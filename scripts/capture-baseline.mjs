@@ -75,9 +75,29 @@ async function newContext(browser, { javaScriptEnabled, gate, consent, compare }
   return context
 }
 
-async function capturePage(page, route, stateDir) {
+async function gotoSettled(page, url) {
+  let lastError
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 })
+      // Let a client redirect (for example an unfinished journey step) finish
+      // before the next route starts, or it aborts that navigation.
+      await page.waitForTimeout(700)
+      return response
+    } catch (err) {
+      lastError = err
+      const message = err instanceof Error ? err.message : String(err)
+      const retryable = message.includes('interrupted') || message.includes('Timeout') || message.includes('ERR_ABORTED')
+      if (!retryable || attempt === 2) throw err
+      await page.goto('about:blank', { timeout: 10_000 }).catch(() => {})
+    }
+  }
+  throw lastError
+}
+
+async function capturePage(page, route) {
   const url = new URL(route.path, baseURL).toString()
-  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+  const response = await gotoSettled(page, url)
   try {
     await page.locator('h1, main, body').first().waitFor({ state: 'attached', timeout: 15_000 })
   } catch {
@@ -122,15 +142,15 @@ async function shoot(page, stateDir, width, meta) {
 
 async function runState(browser, { id, javaScriptEnabled, gate, consent, compare, widths, routes }) {
   const context = await newContext(browser, { javaScriptEnabled, gate, consent, compare })
-  const page = await context.newPage()
   const results = []
   for (const route of routes) {
     const slug = routeSlug(route.path)
     const stateDir = path.join(outDir, slug, id)
     ensureDir(stateDir)
+    const page = await context.newPage()
     process.stdout.write(`${id} ${route.path}\n`)
     try {
-      const { meta } = await capturePage(page, route, stateDir)
+      const { meta } = await capturePage(page, route)
       for (const width of widths) {
         await shoot(page, stateDir, width, { ...meta, state: id })
       }
@@ -140,6 +160,8 @@ async function runState(browser, { id, javaScriptEnabled, gate, consent, compare
       writeJson(path.join(stateDir, 'error.json'), { path: route.path, state: id, message })
       results.push({ path: route.path, state: id, ok: false, error: message })
       process.stderr.write(`FAIL ${id} ${route.path}: ${message}\n`)
+    } finally {
+      await page.close()
     }
   }
   await context.close()
@@ -153,7 +175,9 @@ async function main() {
   const states = (process.env.BASELINE_STATES ?? 'all').split(',').map((s) => s.trim())
   const want = (id) => states.includes('all') || states.includes(id)
   let routes = baselineRoutes()
-  if (filter) {
+  const only = (process.env.BASELINE_PATHS ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  if (only.length > 0) routes = routes.filter((r) => only.includes(r.path))
+  else if (filter) {
     routes = routes.filter((r) => r.path === filter || (filter !== '/' && r.path.startsWith(filter.endsWith('/') ? filter : `${filter}/`)))
   }
   const browser = await chromium.launch({ headless: true })
@@ -292,13 +316,26 @@ async function main() {
   }
   await browser.close()
 
-  writeJson(path.join(outDir, 'index.json'), {
+  const indexPath = path.join(outDir, 'index.json')
+  let previous = { results: [], redirects: [] }
+  try {
+    previous = JSON.parse(fs.readFileSync(indexPath, 'utf8'))
+  } catch {
+    /* first capture */
+  }
+  const merged = new Map()
+  for (const row of previous.results ?? []) merged.set(`${row.state} ${row.path}`, row)
+  for (const row of index) merged.set(`${row.state} ${row.path}`, row)
+  const redirectMap = new Map()
+  for (const row of previous.redirects ?? []) redirectMap.set(row.from, row)
+  for (const row of redirectResults) redirectMap.set(row.from, row)
+  writeJson(indexPath, {
     capturedAt: new Date().toISOString(),
     baseURL,
-    routeCount: routes.length,
+    routeCount: baselineRoutes().length,
     widths: WIDTHS,
-    results: index,
-    redirects: redirectResults,
+    results: [...merged.values()],
+    redirects: [...redirectMap.values()],
   })
 
   const failed = index.filter((r) => !r.ok)
