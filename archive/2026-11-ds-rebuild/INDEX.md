@@ -2,6 +2,8 @@
 
 Files moved here during the design-system rebuild. Nothing in this folder is compiled, linted or served.
 
+These files were archived in `dc8ac22`.
+
 Removed packages, from the lockfile before this phase:
 
 | Package | Version that was installed |

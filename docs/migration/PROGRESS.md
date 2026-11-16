@@ -54,7 +54,7 @@ Not captured, and recorded as the same pattern rather than a separate screenshot
 
 Done:
 
-- Old styles, PostCSS config, the v9 type shim, the previous shell, confirmed-unreferenced components and the Finder duplicates are in `archive/2026-11-ds-rebuild/`. The archive is excluded from TypeScript, ESLint and Vitest.
+- Old styles, PostCSS config, the v9 type shim, the previous shell, confirmed-unreferenced components and the Finder duplicates are in `archive/2026-11-ds-rebuild/` (`dc8ac22`). The archive is excluded from TypeScript, ESLint and Vitest.
 - `app/styles/nhsuk.scss`, `govuk.scss` and `app.scss` are loaded from the layout, in that order. Frutiger Regular (400) and Bold (600 and 700) are declared in `app.scss` under the family name `Frutiger W01`.
 - The shell follows the 10.7.2 page template: skip link, header, phase banner, width container, `<main class="nhsuk-main-wrapper" id="maincontent">`, footer. The Figma capture script is still in the layout. The AI advisor is not mounted.
 - `npm run test:ds` runs the golden markup tests and the stylesheet checks.
