@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/express-interest/details",
+  "group": "expression-of-interest",
+  "kind": "form-error",
+  "note": "Empty details",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/express-interest/details",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/express-interest/details",
+  "status": 200,
+  "title": "Express interest in myCOPD — NHS HealthStore",
+  "h1": "Your details",
+  "state": "form-error",
+  "width": 1280
+}

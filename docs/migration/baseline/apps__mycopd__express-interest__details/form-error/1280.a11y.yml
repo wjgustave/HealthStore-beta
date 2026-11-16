@@ -1,0 +1,73 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - link "Back":
+    - /url: /apps/mycopd/express-interest
+  - alert "There is a problem":
+    - heading "There is a problem" [level=2]
+    - list:
+      - listitem:
+        - link "Enter your full name":
+          - /url: "#eoi-name"
+      - listitem:
+        - link "Enter your NHS work email address":
+          - /url: "#eoi-email"
+      - listitem:
+        - link "Enter your role":
+          - /url: "#eoi-role"
+      - listitem:
+        - link "Enter your organisation":
+          - /url: "#eoi-org"
+  - heading "Your details" [level=1]
+  - text: Full name
+  - alert: "Error: Enter your full name"
+  - textbox "Full name" [invalid]
+  - text: NHS work email address
+  - alert: "Error: Enter your NHS work email address"
+  - textbox "NHS work email address" [invalid]
+  - text: Role
+  - alert: "Error: Enter your role"
+  - textbox "Role" [invalid]
+  - text: Organisation or ICB
+  - alert: "Error: Enter your organisation"
+  - textbox "Organisation or ICB" [invalid]
+  - text: Phone (optional)
+  - textbox "Phone (optional)"
+  - button "Continue"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

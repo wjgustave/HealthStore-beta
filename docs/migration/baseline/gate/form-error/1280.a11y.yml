@@ -1,0 +1,17 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- main:
+  - banner: HealthStore
+  - heading "This is a private prototype" [level=1]
+  - paragraph: NHS HealthStore is in private testing. Enter the password you have been given to continue.
+  - alert "There is a problem":
+    - heading "There is a problem" [level=2]
+    - list:
+      - listitem:
+        - link "The password is not correct":
+          - /url: "#gate-password"
+  - text: "Password Error: The password is not correct"
+  - textbox "Password": not-the-password
+  - button "Continue"
+  - paragraph: Prototype based on publicly available information. Illustrative data only — not a live NHS service.
+- alert

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd",
+  "group": "product",
+  "kind": "product-overview",
+  "note": "Authentication on, sealed session. There is no sign-in page in the app.",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd",
+  "status": 200,
+  "title": "myCOPD — NHS HealthStore",
+  "h1": "myCOPD",
+  "state": "signed-in",
+  "width": 1280
+}

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-16T18:07:10.645Z",
+  "capturedAt": "2026-11-16T18:41:45.090Z",
   "baseURL": "http://127.0.0.1:3002",
   "routeCount": 134,
   "widths": [
@@ -2600,6 +2600,75 @@
       "finalUrl": "http://127.0.0.1:3002/apps/sleepio",
       "title": "Sleepio — NHS HealthStore",
       "h1": "Sleepio"
+    },
+    {
+      "path": "/gate",
+      "state": "form-error",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/gate",
+      "title": "NHS HealthStore",
+      "h1": "This is a private prototype",
+      "note": "Wrong password"
+    },
+    {
+      "path": "/apps/mycopd/express-interest/details",
+      "state": "form-error",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/apps/mycopd/express-interest/details",
+      "title": "Express interest in myCOPD — NHS HealthStore",
+      "h1": "Your details",
+      "note": "Empty details"
+    },
+    {
+      "path": "/supplier-portal/sign-in",
+      "state": "form-error",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in",
+      "title": "Sign in — HealthStore Supplier portal",
+      "h1": "Sign in to the Supplier portal",
+      "note": "Empty email and password"
+    },
+    {
+      "path": "/supplier-portal/products/onboard/respira-cbt/product-details",
+      "state": "form-error",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/product-details",
+      "title": "Product details — HealthStore Onboarding",
+      "h1": "Product details\nWhat is the name of your product?",
+      "note": "Product name left blank. The portal is signed in first, because the question redirects to sign-in otherwise."
+    },
+    {
+      "path": "/",
+      "state": "alpha-line",
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3002/",
+      "title": "NHS HealthStore",
+      "h1": "Enabling the self-management of long-term health conditions"
+    },
+    {
+      "path": "/",
+      "state": "signed-in",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/",
+      "title": "NHS HealthStore",
+      "h1": "Enabling the self-management of long-term health conditions"
+    },
+    {
+      "path": "/apps/mycopd",
+      "state": "signed-in",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/apps/mycopd",
+      "title": "myCOPD — NHS HealthStore",
+      "h1": "myCOPD"
+    },
+    {
+      "path": "/",
+      "state": "ai-advisor-open",
+      "ok": true,
+      "finalUrl": "http://127.0.0.1:3002/",
+      "title": "NHS HealthStore",
+      "h1": "Enabling the self-management of long-term health conditions"
     }
   ],
   "redirects": [

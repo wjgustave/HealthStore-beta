@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/product-details",
+  "group": "supplier-portal",
+  "kind": "form-error",
+  "note": "Product name left blank. The portal is signed in first, because the question redirects to sign-in otherwise.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/product-details",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/product-details",
+  "status": 200,
+  "title": "Product details — HealthStore Onboarding",
+  "h1": "Product details\nWhat is the name of your product?",
+  "state": "form-error",
+  "width": 1280
+}

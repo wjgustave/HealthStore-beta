@@ -1,0 +1,13 @@
+{
+  "path": "/gate",
+  "group": "public",
+  "kind": "form-error",
+  "note": "Wrong password",
+  "requestedUrl": "http://127.0.0.1:3002/gate",
+  "finalUrl": "http://127.0.0.1:3002/gate",
+  "status": 200,
+  "title": "NHS HealthStore",
+  "h1": "This is a private prototype",
+  "state": "form-error",
+  "width": 1280
+}

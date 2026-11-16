@@ -12,6 +12,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { config as loadEnv } from 'dotenv'
+import { sealData } from 'iron-session'
 import { chromium } from 'playwright'
 import { baselineRoutes, REDIRECT_PROBES, routeSlug } from './baseline-routes.mjs'
 
@@ -286,6 +288,222 @@ async function main() {
         })),
       )
     }
+  }
+
+  if (want('form-errors')) {
+    const flows = [
+      {
+        id: 'form-error',
+        path: '/gate',
+        group: 'public',
+        gate: false,
+        note: 'Wrong password',
+        act: async (page) => {
+          await page.locator('#gate-password').fill('not-the-password')
+          await page.getByRole('button', { name: 'Continue' }).click()
+          await page.getByRole('link', { name: 'The password is not correct' }).waitFor()
+        },
+      },
+      {
+        id: 'form-error',
+        path: '/apps/mycopd/express-interest/details',
+        group: 'expression-of-interest',
+        gate: true,
+        note: 'Empty details',
+        act: async (page) => {
+          await page.getByRole('button', { name: 'Continue' }).click()
+          await page.getByRole('heading', { name: 'There is a problem' }).waitFor()
+        },
+      },
+      {
+        id: 'form-error',
+        path: '/supplier-portal/sign-in',
+        group: 'supplier-portal',
+        gate: true,
+        note: 'Empty email and password',
+        act: async (page) => {
+          await page.locator('#email').fill('')
+          await page.locator('#password').fill('')
+          await page.getByRole('button', { name: 'Sign in' }).click()
+          await page.getByRole('heading', { name: 'There is a problem' }).waitFor()
+        },
+      },
+      {
+        id: 'form-error',
+        path: '/supplier-portal/products/onboard/respira-cbt/product-details',
+        group: 'supplier-portal',
+        gate: true,
+        note: 'Product name left blank. The portal is signed in first, because the question redirects to sign-in otherwise.',
+        portalSignedIn: true,
+        act: async (page) => {
+          await page.locator('#a2-product-name').waitFor()
+          await page.locator('#a2-product-name').fill('')
+          await page.getByRole('button', { name: 'Save and Next' }).click()
+          await page.getByRole('link', { name: 'Enter the name of your product' }).waitFor()
+        },
+      },
+    ]
+    for (const flow of flows) {
+      const context = await newContext(browser, {
+        javaScriptEnabled: true,
+        gate: flow.gate,
+        consent: 'rejected',
+        compare: [],
+      })
+      if (flow.portalSignedIn) {
+        await context.addInitScript(() => {
+          localStorage.setItem(
+            'hs-supplier-portal:state',
+            JSON.stringify({ signedIn: { email: 'brandson.sanderson@aurora-health.example', at: '2026-11-16T12:00:00.000Z' } }),
+          )
+        })
+      }
+      const page = await context.newPage()
+      const stateDir = path.join(outDir, routeSlug(flow.path), flow.id)
+      ensureDir(stateDir)
+      process.stdout.write(`${flow.id} ${flow.path}\n`)
+      try {
+        await gotoSettled(page, new URL(flow.path, baseURL).toString())
+        await flow.act(page)
+        await page.waitForTimeout(300)
+        let h1 = ''
+        try {
+          h1 = (await page.locator('h1').first().innerText({ timeout: 2000 })).trim()
+        } catch {
+          h1 = ''
+        }
+        await shoot(page, stateDir, 1280, {
+          path: flow.path,
+          group: flow.group,
+          kind: 'form-error',
+          note: flow.note,
+          requestedUrl: new URL(flow.path, baseURL).toString(),
+          finalUrl: page.url(),
+          status: 200,
+          title: await page.title(),
+          h1,
+          state: flow.id,
+        })
+        index.push({ path: flow.path, state: flow.id, ok: true, finalUrl: page.url(), title: await page.title(), h1, note: flow.note })
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err)
+        writeJson(path.join(stateDir, 'error.json'), { path: flow.path, state: flow.id, message })
+        index.push({ path: flow.path, state: flow.id, ok: false, error: message })
+        process.stderr.write(`FAIL ${flow.id} ${flow.path}: ${message}\n`)
+      } finally {
+        await context.close()
+      }
+    }
+  }
+
+  if (want('alpha-line')) {
+    index.push(
+      ...(await runState(browser, {
+        id: 'alpha-line',
+        javaScriptEnabled: true,
+        gate: true,
+        consent: null,
+        compare: [],
+        widths: [1280, 320],
+        routes: routes.filter((r) => r.path === '/'),
+      })),
+    )
+  }
+
+  if (want('signed-in')) {
+    loadEnv({ path: path.join(root, '.env.local') })
+    const password = process.env.SESSION_SECRET
+    if (!password) throw new Error('SESSION_SECRET is missing from .env.local')
+    const seal = await sealData(
+      {
+        isLoggedIn: true,
+        accountKey: 'baseline',
+        profileDisplayName: 'Baseline commissioner',
+        profileOrganisationName: 'Shropshire, Telford and Wrekin ICB',
+        profileRole: 'Commissioner',
+      },
+      { password },
+    )
+    const context = await newContext(browser, {
+      javaScriptEnabled: true,
+      gate: true,
+      consent: 'rejected',
+      compare: [],
+    })
+    await context.addCookies([
+      { name: 'dtx-store-session', value: seal, url: baseURL },
+    ])
+    const signedInRoutes = routes.filter((r) => r.path === '/' || r.path === '/apps/mycopd')
+    const page = await context.newPage()
+    for (const route of signedInRoutes) {
+      const stateDir = path.join(outDir, routeSlug(route.path), 'signed-in')
+      ensureDir(stateDir)
+      process.stdout.write(`signed-in ${route.path}\n`)
+      try {
+        await gotoSettled(page, new URL(route.path, baseURL).toString())
+        let h1 = ''
+        try {
+          h1 = (await page.locator('h1').first().innerText({ timeout: 2000 })).trim()
+        } catch {
+          h1 = ''
+        }
+        const meta = {
+          path: route.path,
+          group: route.group,
+          kind: route.kind,
+          note: 'Authentication on, sealed session. There is no sign-in page in the app.',
+          requestedUrl: new URL(route.path, baseURL).toString(),
+          finalUrl: page.url(),
+          status: 200,
+          title: await page.title(),
+          h1,
+          state: 'signed-in',
+        }
+        await shoot(page, stateDir, 1280, meta)
+        index.push({ path: route.path, state: 'signed-in', ok: true, finalUrl: page.url(), title: meta.title, h1 })
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err)
+        writeJson(path.join(stateDir, 'error.json'), { path: route.path, message })
+        index.push({ path: route.path, state: 'signed-in', ok: false, error: message })
+        process.stderr.write(`FAIL signed-in ${route.path}: ${message}\n`)
+      }
+    }
+    const home = signedInRoutes.find((r) => r.path === '/')
+    if (home) {
+      const stateDir = path.join(outDir, 'home', 'ai-advisor-open')
+      ensureDir(stateDir)
+      process.stdout.write('ai-advisor-open /\n')
+      try {
+        await gotoSettled(page, new URL('/', baseURL).toString())
+        await page.getByRole('button', { name: 'AI Advisor' }).click()
+        await page.waitForTimeout(400)
+        let h1 = ''
+        try {
+          h1 = (await page.locator('h1').first().innerText({ timeout: 2000 })).trim()
+        } catch {
+          h1 = ''
+        }
+        await shoot(page, stateDir, 1280, {
+          path: '/',
+          group: 'public',
+          kind: 'static',
+          note: 'AI advisor panel opened from the header.',
+          requestedUrl: new URL('/', baseURL).toString(),
+          finalUrl: page.url(),
+          status: 200,
+          title: await page.title(),
+          h1,
+          state: 'ai-advisor-open',
+        })
+        index.push({ path: '/', state: 'ai-advisor-open', ok: true, finalUrl: page.url(), title: await page.title(), h1 })
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err)
+        writeJson(path.join(stateDir, 'error.json'), { path: '/', message })
+        index.push({ path: '/', state: 'ai-advisor-open', ok: false, error: message })
+        process.stderr.write(`FAIL ai-advisor-open /: ${message}\n`)
+      }
+    }
+    await context.close()
   }
 
   const redirectResults = []

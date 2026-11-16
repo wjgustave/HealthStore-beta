@@ -1,0 +1,5 @@
+{
+  "path": "/gate",
+  "state": "form-error",
+  "message": "locator.waitFor: Error: strict mode violation: getByText('The password is not correct') resolved to 2 elements:\n    1) <a href=\"#gate-password\">The password is not correct</a> aka getByRole('link', { name: 'The password is not correct' })\n    2) <span id=\"gate-password-error\" class=\"nhsuk-error-message\">…</span> aka getByText('Error: The password is not')\n\nCall log:\n  - waiting for getByText('The password is not correct') to be visible\n"
+}
