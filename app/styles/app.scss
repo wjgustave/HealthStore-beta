@@ -1,0 +1,30 @@
+// Product exceptions only. Do not add design-system selectors here.
+// Phase 1 has no exception layout yet.
+//
+// Self-hosted Frutiger. The family name matches $nhsuk-font.
+// Regular is weight 400. Bold is used for both 600 (the NHS bold weight)
+// and 700 so headings are not synthetically bolded.
+
+@font-face {
+  font-family: "Frutiger W01";
+  src: url("/fonts/Frutiger-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Frutiger W01";
+  src: url("/fonts/Frutiger-Bold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Frutiger W01";
+  src: url("/fonts/Frutiger-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

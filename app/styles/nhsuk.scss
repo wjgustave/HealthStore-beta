@@ -1,0 +1,9 @@
+// NHS.UK frontend 10.7.2. Settings only: the self-hosted Frutiger family
+// (see app.scss) and no CDN @font-face. $nhsuk-font is the family name;
+// $nhsuk-font-fallback is the rest of the stack. Both are !default in
+// dist/nhsuk/core/settings/_globals.scss.
+@use "nhsuk-frontend/dist/nhsuk" with (
+  $nhsuk-font: "Frutiger W01",
+  $nhsuk-font-fallback: (arial, sans-serif),
+  $nhsuk-include-font-face: false
+);

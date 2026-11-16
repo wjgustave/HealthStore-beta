@@ -4,20 +4,15 @@ Record of the rebuild onto `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. W
 
 Baseline commit: `813e42a` (16 November 2026), branch `beta_v1`. Rebuild branch: `ds-rebuild`.
 
-This document is being filled during phase 0. Screens have not been rebuilt yet.
+Phase 0 recorded the baseline. Phase 1 has replaced the page shell. The screens inside it have not been rebuilt yet.
 
 ## 1. Summary
 
-The Commissioning Store is being rebuilt so every screen uses NHS.UK frontend, and GOV.UK Frontend only where NHS has no component. The current product is the baseline. Nothing in the interface has been replaced yet.
+The Commissioning Store is being rebuilt so every screen uses NHS.UK frontend, and GOV.UK Frontend only where NHS has no component.
 
-Versions in the baseline, before the package change in phase 1:
+Installed for the rebuild: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Next.js 16.1.7 and React 19.2.3 are unchanged.
 
-- `nhsuk-frontend` 9.6.4, plus `nhsuk-frontend` 10.6.1 under the name `nhsuk-frontend-v10`
-- `govuk-frontend` 6.3.0
-- Tailwind CSS 4
-- Next.js 16.1.7, React 19.2.3
-
-Target versions, not installed yet: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0.
+The baseline, before that package change, used `nhsuk-frontend` 9.6.4, `nhsuk-frontend` 10.6.1 under the name `nhsuk-frontend-v10`, `govuk-frontend` 6.3.0 and Tailwind CSS 4. Those are no longer installed. The old files are in `archive/2026-11-ds-rebuild/`.
 
 ## 2. Decisions
 
@@ -383,3 +378,18 @@ Chapter Care Quality Commission.
 11. Is your organisation required to register with the Care Quality Commission (CQC)? (radios).
 12. When was your last CQC assessment? (date). Shown only when an earlier answer matches.
 13. Upload your latest CQC report (upload). Shown only when an earlier answer matches.
+
+## Phase 1 shell
+
+The page shell now follows the NHS.UK frontend 10.7.2 page template.
+
+- Skip link points at `#maincontent`.
+- Header service name is "NHS Commissioning Store", or "HealthStore Supplier portal" inside the supplier portal. The logo and the name are one link, which is what the template does when they share a destination. The accessible name is built the way the template builds it, so it starts with "NHS" and then the service name.
+- Navigation items are the same destinations as before. The AI advisor entry is not in the header.
+- A GOV.UK phase banner, tag "Alpha", sits under the header. Its text is the previous sentence: "This is a new service. Help us improve it and give your feedback."
+- Footer links are Cookies and Supplier portal, then the previous copyright sentence.
+- Manage data and Clear data are not links yet. Decision D4 turns them into confirm pages in phase 3.
+- Back to top is gone (D7).
+- The AI advisor panel is not mounted (D6). Once Tailwind and `globals.css` were archived, that panel has no styles. It stays off.
+
+GOV.UK settings that are `!default` in 6.6.0 and are set from NHS values: functional colours, font family, default font face, spacing points, type scale, gutter, focus width. `$govuk-palette` is not `!default`. That is why `#0b0c0c` remains in the compiled CSS. Details are in `docs/migration/PROGRESS.md`.

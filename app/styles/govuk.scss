@@ -1,0 +1,80 @@
+// GOV.UK frontend 6.6.0, restyled with NHS settings. Only the components
+// NHS does not provide. Cookie banner's stylesheet also pulls in the
+// GOV.UK button, and the phase banner pulls in the GOV.UK tag, because
+// those components import them.
+@use "sass:map";
+
+@use "nhsuk-frontend/dist/nhsuk/core/settings/colours-applied" as nhs-colours;
+@use "nhsuk-frontend/dist/nhsuk/core/settings/globals" as nhs-globals;
+@use "nhsuk-frontend/dist/nhsuk/core/settings/spacing" as nhs-spacing;
+@use "nhsuk-frontend/dist/nhsuk/core/settings/typography" as nhs-type;
+
+// NHS has no surface-* applied colours. GOV.UK says surface-background
+// matches the template background. Surface text uses the NHS text colour.
+// Surface border uses the NHS border colour.
+$nhs-scale: nhs-type.$nhsuk-typography-scale;
+
+// GOV.UK components request points 24, 27 and 80. Those names are not in
+// the NHS scale (22, 26 and 64). The values below are the NHS sizes under
+// the names GOV.UK asks for, so the stylesheet can compile.
+$govuk-type-scale: map.merge(
+  $nhs-scale,
+  (
+    24: map.get($nhs-scale, 22),
+    27: map.get($nhs-scale, 26),
+    80: map.get($nhs-scale, 64)
+  )
+);
+
+@use "govuk-frontend/dist/govuk/settings/colours-functional" with (
+  $govuk-functional-colours: (
+    "brand": nhs-colours.$nhsuk-brand-colour,
+    "text": nhs-colours.$nhsuk-text-colour,
+    "inverse-text": nhs-colours.$nhsuk-reverse-text-colour,
+    "template-background": nhs-colours.$nhsuk-template-background-colour,
+    "body-background": nhs-colours.$nhsuk-body-background-colour,
+    "print-text": nhs-colours.$nhsuk-print-text-colour,
+    "secondary-text": nhs-colours.$nhsuk-secondary-text-colour,
+    "focus": nhs-colours.$nhsuk-focus-colour,
+    "focus-text": nhs-colours.$nhsuk-focus-text-colour,
+    "error": nhs-colours.$nhsuk-error-colour,
+    "success": nhs-colours.$nhsuk-success-colour,
+    "border": nhs-colours.$nhsuk-border-colour,
+    "input-border": nhs-colours.$nhsuk-input-border-colour,
+    "hover": nhs-colours.$nhsuk-hover-colour,
+    "link": nhs-colours.$nhsuk-link-colour,
+    "link-visited": nhs-colours.$nhsuk-link-visited-colour,
+    "link-hover": nhs-colours.$nhsuk-link-hover-colour,
+    "link-active": nhs-colours.$nhsuk-link-active-colour,
+    "surface-background": nhs-colours.$nhsuk-template-background-colour,
+    "surface-text": nhs-colours.$nhsuk-text-colour,
+    "surface-border": nhs-colours.$nhsuk-border-colour
+  )
+);
+
+@use "govuk-frontend/dist/govuk/settings/typography-font" with (
+  $govuk-font-family: nhs-globals.$nhsuk-font-family,
+  $govuk-include-default-font-face: false
+);
+
+@use "govuk-frontend/dist/govuk/settings/typography-responsive" with (
+  $govuk-typography-scale: $govuk-type-scale
+);
+
+@use "govuk-frontend/dist/govuk/settings/spacing" with (
+  $govuk-spacing-points: nhs-spacing.$nhsuk-spacing-points
+);
+
+@use "govuk-frontend/dist/govuk/settings/measurements" with (
+  $govuk-gutter: nhs-globals.$nhsuk-gutter,
+  $govuk-focus-width: nhs-globals.$nhsuk-focus-width
+);
+
+@use "govuk-frontend/dist/govuk/components/accordion";
+@use "govuk-frontend/dist/govuk/components/cookie-banner";
+@use "govuk-frontend/dist/govuk/components/exit-this-page";
+@use "govuk-frontend/dist/govuk/components/feedback";
+@use "govuk-frontend/dist/govuk/components/language-navigation";
+@use "govuk-frontend/dist/govuk/components/phase-banner";
+@use "govuk-frontend/dist/govuk/components/service-navigation";
+@use "govuk-frontend/dist/govuk/components/warning-text";

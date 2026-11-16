@@ -5,9 +5,10 @@ Session protocol for the design-system rebuild. Read the plan, this file and `RE
 ## Current
 
 - Branch: `ds-rebuild` (from `813e42a` on `beta_v1`)
-- Phase: 0 complete enough to start Phase 1. Phase 1 has not started.
+- Phase: 1 in progress. Packages, stylesheets, shell and the test harness are in. The colour check is not fully passed, so phase 2 has not started.
 - App: Next.js dev server on http://localhost:3002
 - Baseline environment (from `.env.local`, values only): `NEXT_PUBLIC_DISABLE_AUTH` unset so authentication is off, `NEXT_PUBLIC_ALPHA_LINE` unset so the cookie banner is on, `NEXT_PUBLIC_AI_ADVISOR_ENABLED` unset so the advisor is hidden.
+- Packages: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Removed `nhsuk-frontend-v10` (`npm:nhsuk-frontend@^10.6.1`), `tailwindcss` ^4 and `@tailwindcss/postcss` ^4. `lucide-react` and `clsx` stay for the AI advisor.
 
 ## Routes
 
@@ -26,11 +27,7 @@ Other product slugs and later question steps use the same templates. They are na
 
 ## Failing checks
 
-No rebuilt-product checks yet. Phase 0 capture script is `npm run baseline`.
-
-## Open decisions
-
-None yet. D1 to D12 stay as agreed.
+`npm run test:ds` passes. The phase 1 colour check does not: compiled GOV.UK CSS still contains `#0b0c0c`. See Phase 1 below. `npm run baseline` is unchanged.
 
 ## States still to capture
 
@@ -53,6 +50,31 @@ Not captured, and recorded as the same pattern rather than a separate screenshot
 - The error state of every other question. The blank product-name page is the example. Each question's required message is in `lib/supplierOnboardingErrors.ts`.
 - A signed-out header with authentication enabled. With authentication on and no session, `isLoggedIn` is false, so the header matches the open-access capture already stored.
 
+## Phase 1
+
+Done:
+
+- Old styles, PostCSS config, the v9 type shim, the previous shell, confirmed-unreferenced components and the Finder duplicates are in `archive/2026-11-ds-rebuild/`. The archive is excluded from TypeScript, ESLint and Vitest.
+- `app/styles/nhsuk.scss`, `govuk.scss` and `app.scss` are loaded from the layout, in that order. Frutiger Regular (400) and Bold (600 and 700) are declared in `app.scss` under the family name `Frutiger W01`.
+- The shell follows the 10.7.2 page template: skip link, header, phase banner, width container, `<main class="nhsuk-main-wrapper" id="maincontent">`, footer. The Figma capture script is still in the layout. The AI advisor is not mounted.
+- `npm run test:ds` runs the golden markup tests and the stylesheet checks.
+
+Not passed, so phase 2 stays closed:
+
+- Compiled GOV.UK CSS has no `#1d70b8`, no `#ffdd00` and no `GDS Transport`. It still contains `#0b0c0c`. `$govuk-palette` is not declared `!default`, so `govuk-colour("black")` cannot be pointed at the NHS black. The leftovers are the accordion hover, the secondary button text and the grey tag.
+
+## Notes from phase 1
+
+D1 to D12 stay as agreed. These are notes, not new decisions:
+
+- NHS has no surface colour. GOV.UK surface background uses the NHS template background, surface text uses the NHS text colour, and surface border uses the NHS border colour.
+- GOV.UK asks for type points 24, 27 and 80. Those names are not on the NHS scale. They use the NHS 22, 26 and 64 sizes so the stylesheet compiles.
+- `$govuk-spacing-points` is the NHS scale. `$govuk-spacing-responsive-scale` is a separate `!default` map and still has the GOV.UK pixel values.
+- Manage data and Clear data are not in the new footer. Their confirm pages are phase 3 (D4).
+- The signed-in organisation line is not in the header. The header has no slot for it yet.
+- When the compare basket has items, the count is part of the navigation link text.
+- The section 13 sweep of the whole repository is phase 5. The harness currently checks the new shell and `app.scss`.
+
 ## Last session
 
-16 November 2026. Phase 0 inventories now list every resource article and every supplier question. The remaining states above were captured. The dev server on port 3002 was put back to the original environment afterwards: authentication off, alpha line off, AI advisor off.
+16 November 2026. Phase 1 foundations are in place. The colour check still finds `#0b0c0c`, so the phase 1 gate is not passed and phase 2 has not started.

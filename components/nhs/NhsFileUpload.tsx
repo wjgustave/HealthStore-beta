@@ -6,10 +6,9 @@ import { useEffect, useRef, type ReactNode } from 'react'
  * NHS File upload. [Provenance: NHS]
  * https://service-manual.nhs.uk/design-system/components/file-upload
  *
- * The component ships in NHS.UK frontend 10.6.1; the app compiles v9, so the
- * v10 package is installed under the `nhsuk-frontend-v10` alias and only this
- * component's CSS is compiled (app/styles/_src/nhsuk-v10-gaps.scss) and its JS
- * loaded here.
+ * The component ships in nhsuk-frontend 10.7.2. Its JavaScript is loaded here.
+ * The page template adds nhsuk-frontend-supported; this effect adds it too
+ * because effect order between siblings is not guaranteed.
  *
  * Markup matches the official example (`nhsuk-form-group nhsuk-file-upload`
  * root with `data-module`, label as page heading, hint, native
@@ -99,11 +98,11 @@ export function NhsFileUpload({
   useEffect(() => {
     const $root = dropZoneRef.current
     if (!$root || $root.hasAttribute('data-nhsuk-file-upload-init')) return
-    // NHS.UK frontend gates all components on this body class (set by NhsFrontendInit;
-    // repeated here because effect order between siblings is not guaranteed).
+    // NHS.UK frontend gates components on this body class. The page template
+    // sets it; this repeats it because effect order is not guaranteed.
     document.body.classList.add('nhsuk-frontend-supported')
     let cancelled = false
-    void import('nhsuk-frontend-v10/dist/nhsuk/components/file-upload/file-upload.mjs').then(({ FileUpload }) => {
+    void import('nhsuk-frontend/dist/nhsuk/components/file-upload/file-upload.mjs').then(({ FileUpload }) => {
       if (cancelled || $root.hasAttribute('data-nhsuk-file-upload-init')) return
       new FileUpload($root)
     })

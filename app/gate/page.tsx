@@ -74,7 +74,7 @@ export default function GatePage() {
         </div>
       </header>
 
-      {/* AppShell already provides the <main id="main-content"> landmark around this page. */}
+      {/* The shell provides the <main id="maincontent"> landmark around this page. */}
       <div
         style={{
           flex: 1,
