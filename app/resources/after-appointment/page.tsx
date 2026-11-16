@@ -16,13 +16,11 @@ const AFTER_LINKS = [
 
 export default function AfterAppointmentPage() {
   return (
-    <div className="nhsuk-width-container">
+    <div className="nhsuk-grid-row">
+      <div className="nhsuk-grid-column-two-thirds">
       <PageBreadcrumb
         items={[{ label: 'Resource library', href: '/resources' }, { label: 'After a patient appointment' }]}
       />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
-      <div className="nhsuk-grid-row">
-      <div className="nhsuk-grid-column-two-thirds">
       <h1 className="nhsuk-heading-xl">After a patient appointment</h1>
       <p className="nhsuk-lede-text">
         What happens once the consultation has ended — the care a patient is entitled to if they choose not to use a
@@ -32,14 +30,12 @@ export default function AfterAppointmentPage() {
       <ul className="nhsuk-list nhsuk-list--bullet">
         {AFTER_LINKS.map(item => (
           <li key={item.title}>
-            <Link href={item.href}>
+            <Link className="nhsuk-link" href={item.href}>
               {item.title}
             </Link>
           </li>
         ))}
       </ul>
-      </div>
-      </div>
       </div>
     </div>
   )

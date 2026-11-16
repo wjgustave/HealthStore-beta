@@ -28,13 +28,11 @@ const DURING_LINKS = [
 
 export default function DuringAppointmentPage() {
   return (
-    <div className="nhsuk-width-container">
+    <div className="nhsuk-grid-row">
+      <div className="nhsuk-grid-column-two-thirds">
       <PageBreadcrumb
         items={[{ label: 'Resource library', href: '/resources' }, { label: 'During the appointment' }]}
       />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
-      <div className="nhsuk-grid-row">
-      <div className="nhsuk-grid-column-two-thirds">
       <h1 className="nhsuk-heading-xl">During the appointment</h1>
       <p className="nhsuk-lede-text">
         What to cover in the consultation — the case for digital therapeutics, what to expect of patients, how the
@@ -44,14 +42,12 @@ export default function DuringAppointmentPage() {
       <ul className="nhsuk-list nhsuk-list--bullet">
         {DURING_LINKS.map(item => (
           <li key={item.title}>
-            <Link href={item.href}>
+            <Link className="nhsuk-link" href={item.href}>
               {item.title}
             </Link>
           </li>
         ))}
       </ul>
-      </div>
-      </div>
       </div>
     </div>
   )

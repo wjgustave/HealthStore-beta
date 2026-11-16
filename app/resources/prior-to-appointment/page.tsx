@@ -20,16 +20,14 @@ const PRIOR_LINKS = [
 
 export default function PriorToAppointmentPage() {
   return (
-    <div className="nhsuk-width-container">
+    <div className="nhsuk-grid-row">
+      <div className="nhsuk-grid-column-two-thirds">
       <PageBreadcrumb
         items={[
           { label: 'Resource library', href: '/resources' },
           { label: 'Prior to patient appointment' },
         ]}
       />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
-      <div className="nhsuk-grid-row">
-      <div className="nhsuk-grid-column-two-thirds">
       <h1 className="nhsuk-heading-xl">Prior to patient appointment</h1>
       <p className="nhsuk-lede-text">
         Preparation before the consultation — making sure your templates capture digital therapeutics, understanding
@@ -39,14 +37,12 @@ export default function PriorToAppointmentPage() {
       <ul className="nhsuk-list nhsuk-list--bullet">
         {PRIOR_LINKS.map(item => (
           <li key={item.title}>
-            <Link href={item.href}>
+            <Link className="nhsuk-link" href={item.href}>
               {item.title}
             </Link>
           </li>
         ))}
       </ul>
-      </div>
-      </div>
       </div>
     </div>
   )
