@@ -1,0 +1,54 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - heading "After a patient appointment" [level=1]
+  - paragraph: What happens once the consultation has ended — the care a patient is entitled to if they choose not to use a digital therapeutic, and who holds clinical responsibility from that point on.
+  - list:
+    - listitem:
+      - link "Continued access to alternative care":
+        - /url: /resources/after-appointment/continued-access-to-alternative-care
+    - listitem:
+      - link "Clinical responsibility":
+        - /url: /resources/after-appointment/clinical-responsibility
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

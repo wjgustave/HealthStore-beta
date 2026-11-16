@@ -1,0 +1,58 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - paragraph:
+      - link "Back to Prior to patient appointment":
+        - /url: /resources/prior-to-appointment
+  - article:
+    - heading "Recognition of the challenges patients might have" [level=1]
+    - paragraph: NHS England is working hard to make digital therapeutics (DTx) within the NHS App easily accessible to its users. We recognise that not everyone owns a digital device or feels confident using digital apps, and that some DTx app users are older, disabled, or have little support. Additionally, we understand that some people find it difficult to locate, understand, and use basic health information and services.
+    - paragraph: "A clinician can support a patient by:"
+    - list:
+      - listitem: directing patients to locations with reliable internet and mobile data
+      - listitem: providing onboarding guidance
+      - listitem: helping patients to navigate the DTx or understand automated medical advice
+      - listitem: monitoring patient progress
+    - paragraph: "NHS England's digital content supports patients by:"
+    - list:
+      - listitem: informing patients how personal health data is stored, shared, or secured
+      - listitem: providing guidance on how to use a DTx effectively
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

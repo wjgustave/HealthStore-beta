@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd",
+  "group": "supplier-portal",
+  "kind": "published-product",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd",
+  "status": 200,
+  "title": "BreatheWell COPD — Product page — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

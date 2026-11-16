@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/procurement",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/myheart/procurement",
+  "finalUrl": "http://127.0.0.1:3002/apps/myheart/procurement",
+  "status": 200,
+  "title": "Procurement — myHeart — NHS HealthStore",
+  "h1": "Procurement",
+  "state": "first-load",
+  "width": 1280
+}

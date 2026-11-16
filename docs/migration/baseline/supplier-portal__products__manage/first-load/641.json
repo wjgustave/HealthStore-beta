@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage",
+  "status": 200,
+  "title": "Manage products — HealthStore Supplier portal",
+  "h1": "",
+  "state": "first-load",
+  "width": 641
+}

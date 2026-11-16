@@ -1,0 +1,126 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "Luscii":
+          - /url: /apps/luscii
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How Luscii helps":
+            - /url: /apps/luscii/how-it-helps
+        - listitem: Local impact and value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/luscii/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/luscii/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/luscii/resources
+  - heading "Local impact and value" [level=1]
+  - text: Luscii
+  - heading "What using Luscii could mean for COPD patients" [level=2]
+  - paragraph: Projections are illustrative and based on published evidence applied to your NHSE average eligible cohort.
+  - paragraph: Based on 28,571 eligible patients enrolled with a 75% uptake.
+  - heading "Emergency admissions" [level=3]
+  - text: Today
+  - strong: 3,333
+  - text: Avoided
+  - strong: 343–549
+  - 'img "Emergency admissions in NHSE Average ICB: 343–549 fewer emergency admissions per year. Today 3,333."'
+  - paragraph: ≈ 343–549 fewer emergency admissions per year
+  - heading "A&E attendances" [level=3]
+  - text: Today
+  - strong: 10,000
+  - text: Avoided
+  - strong: 183–354
+  - 'img "A&E attendances in NHSE Average ICB: 183–354 fewer A&E attendances per year. Today 10,000."'
+  - paragraph: ≈ 183–354 fewer A&E attendances per year
+  - paragraph: 2,857
+  - paragraph: Monitored cohort
+  - paragraph: ~50% of 5,714 high-risk
+  - paragraph: 343–549
+  - paragraph: Admissions avoided / yr
+  - paragraph: vs 3,333 today
+  - paragraph: 183–354
+  - paragraph: A&E avoided / yr
+  - paragraph:
+    - strong: What this means
+    - text: Monitoring roughly 2,857 high-risk patients (about half the high-risk COPD cohort in NHSE Average ICB) could avoid on the order of 343–549 emergency admissions a year, against about 3,333 today. The range spans conservative to evidence-led NHS effect sizes.
+  - heading "What it could be worth" [level=2]
+  - paragraph: Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately.
+  - paragraph: £115k
+  - paragraph: Capacity released / yr
+  - paragraph: Freed acute beds & clinician time
+  - paragraph: £46k
+  - paragraph: Cash-releasing / yr
+  - paragraph: ~40% of capacity converted to elective
+  - paragraph: "-£65k to £60k"
+  - paragraph: Net position / yr*
+  - paragraph: "*across the indicative price band"
+  - strong: Cash vs capacity
+  - text: "Avoided admissions free beds and clinician time first — that is capacity, not cash until you convert it (about 40% typically can). The net position is shown as a range because the price is not yet verified: at roughly"
+  - strong: £229 per patient per year
+  - text: the pathway breaks even on NHS cost alone; below that it is net positive before counting Green Book health and productivity value. Confirm pricing with the supplier before using these figures in a business case.
+  - paragraph: Illustrative model (v5) · 500-patient cohort · central effect sizes · price band £110–£360 per patient / year.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

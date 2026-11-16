@@ -1,0 +1,89 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - link "Back":
+    - /url: /apps/mycopd/express-interest/timing
+  - heading "Check your answers" [level=1]
+  - term: Product
+  - definition: myCOPD
+  - term: Full name
+  - definition
+  - definition:
+    - link "Change your details":
+      - /url: /apps/mycopd/express-interest/details?from=check
+  - term: Email
+  - definition
+  - definition:
+    - link "Change email":
+      - /url: /apps/mycopd/express-interest/details?from=check
+  - term: Role
+  - definition
+  - definition:
+    - link "Change role":
+      - /url: /apps/mycopd/express-interest/details?from=check
+  - term: Organisation
+  - definition
+  - definition:
+    - link "Change organisation":
+      - /url: /apps/mycopd/express-interest/details?from=check
+  - term: Phone
+  - definition: Not provided
+  - definition:
+    - link "Change phone":
+      - /url: /apps/mycopd/express-interest/details?from=check
+  - term: Support requested
+  - definition: Not provided
+  - definition:
+    - link "Change what support you need":
+      - /url: /apps/mycopd/express-interest/support?from=check
+  - term: Desired timeline
+  - definition: Not provided
+  - definition:
+    - link "Change desired timeline":
+      - /url: /apps/mycopd/express-interest/timing?from=check
+  - term: Patient population
+  - definition: Not provided
+  - definition:
+    - link "Change patient population":
+      - /url: /apps/mycopd/express-interest/timing?from=check
+  - term: Additional context
+  - definition: Not provided
+  - definition:
+    - link "Change additional context":
+      - /url: /apps/mycopd/express-interest/timing?from=check
+  - paragraph: By continuing you agree that prototype data will be stored for demonstration purposes.
+  - button "Submit"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

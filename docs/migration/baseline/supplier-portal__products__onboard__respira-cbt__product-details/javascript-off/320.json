@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/product-details",
+  "group": "supplier-portal",
+  "kind": "onboard-question",
+  "note": "First question of the task. Later steps are the same one-question template.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/product-details",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/product-details",
+  "status": 200,
+  "title": "Product details — HealthStore Onboarding",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

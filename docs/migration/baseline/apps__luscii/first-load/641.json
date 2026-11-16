@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii",
+  "group": "product",
+  "kind": "product-overview",
+  "note": "rich product",
+  "requestedUrl": "http://127.0.0.1:3002/apps/luscii",
+  "finalUrl": "http://127.0.0.1:3002/apps/luscii",
+  "status": 200,
+  "title": "Luscii — NHS HealthStore",
+  "h1": "Luscii",
+  "state": "first-load",
+  "width": 641
+}

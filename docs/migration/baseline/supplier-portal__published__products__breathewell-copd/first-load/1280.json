@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd",
+  "group": "supplier-portal",
+  "kind": "published-product",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fpublished%2Fproducts%2Fbreathewell-copd",
+  "status": 200,
+  "title": "Sign in — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 1280
+}

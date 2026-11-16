@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/check-answers",
+  "group": "supplier-portal",
+  "kind": "onboard-check",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/check-answers",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fproducts%2Fonboard%2Frespira-cbt%2Fcheck-answers",
+  "status": 200,
+  "title": "Sign in — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 769
+}

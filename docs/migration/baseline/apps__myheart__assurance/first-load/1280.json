@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/assurance",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/myheart/assurance",
+  "finalUrl": "http://127.0.0.1:3002/apps/myheart/assurance",
+  "status": 200,
+  "title": "Assurance — myHeart — NHS HealthStore",
+  "h1": "Assurance",
+  "state": "first-load",
+  "width": 1280
+}

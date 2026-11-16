@@ -1,0 +1,162 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How Luscii helps":
+            - /url: /apps/luscii/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/luscii/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/luscii/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/luscii/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/luscii/resources
+  - img "Luscii logo"
+  - heading "Luscii" [level=1]
+  - text: Luscii Healthtech B.V. (OMRON Healthcare service) COPD Remote management
+  - paragraph: Luscii is a remote monitoring service for adults with chronic obstructive pulmonary disease (COPD). Patients send their symptoms and oxygen readings through an app, and a clinical team reviews any alerts and contacts patients when needed. It's used in virtual wards, after hospital discharge and in primary care.
+  - region "How Luscii can change a treatment pathway":
+    - heading "How Luscii can change a treatment pathway" [level=2]
+    - list:
+      - listitem: Patients submit symptoms and vital signs through the app between appointments
+      - listitem: A 24/7 clinical monitoring hub reviews alerts and escalates early
+      - listitem: Clinicians enrol eligible patients — the app replaces ad-hoc verbal advice with a structured pathway
+    - link "Learn more about How Luscii helps":
+      - /url: /apps/luscii/how-it-helps
+  - region "Luscii's local impact":
+    - heading "Luscii's local impact" [level=2]
+    - text: "Information:"
+    - paragraph: Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately.
+    - list:
+      - listitem:
+        - strong: £115k
+        - text: capacity released per year — freed acute beds and clinician time
+      - listitem:
+        - strong: £46k
+        - text: cash-releasing per year — about 40% of capacity converted to elective
+      - listitem:
+        - strong: "-£65k to £60k"
+        - text: net position per year, across the indicative price band
+    - link "Learn more about Local impact and value":
+      - /url: /apps/luscii/local-impact-and-value
+  - region "Funding levers and tariffs":
+    - heading "Funding levers and tariffs" [level=2]
+    - paragraph: QOF indicator COPD007 rewards recording a review within 3 months of exacerbation — remote monitoring enables this at scale. The COPD Best Practice Tariff (BPT) rewards complete discharge bundles (see myCOPD). Virtual ward tariff applies where patients meet the NHSE virtual ward definition.
+    - link "Learn more about Funding levers":
+      - /url: /apps/luscii/funding-levers
+  - region "Assurance":
+    - heading "Assurance" [level=2]
+    - term: NICE recommendation
+    - definition:
+      - link "NICE HTG736":
+        - /url: https://www.nice.org.uk/guidance/htg736
+      - text: Last updated 3 February 2026
+    - term: Medical device classification
+    - definition:
+      - text: Class IIa medical device
+      - link "MHRA PARD record":
+        - /url: https://pard.mhra.gov.uk/manufacturer-details/31696
+    - term: DTAC status
+    - definition:
+      - strong: Complete
+      - text: Evidence provided
+    - link "Learn more about Assurance":
+      - /url: /apps/luscii/assurance
+  - region "Making it work at your site":
+    - heading "Making it work at your site" [level=2]
+    - paragraph: "Clinical hub staffing: approximately 1 WTE band 6/7 respiratory nurse per 200 monitored patients (can be shared across conditions). Respiratory team for patient selection, enrolment conversations and periodic review. Admin support (0.2 WTE) for invitation and onboarding in first 3 months."
+    - link "Learn more about Implementation":
+      - /url: /apps/luscii/implementation
+  - region "NHS experience":
+    - heading "NHS experience" [level=2]
+    - paragraph: Luscii has 6 recorded NHS deployments (5 live, 1 pilot), across community care, primary care and secondary care.
+    - link "Learn more about Peer and patient experience":
+      - /url: /apps/luscii/peer-and-patient-experience
+  - region "How to commission and procure":
+    - heading "How to commission and procure" [level=2]
+    - list:
+      - listitem:
+        - strong: "Recommended route:"
+        - text: PSR route — NHS HealthStore buyer pack for local provider selection
+      - listitem:
+        - strong: "Buyer pack:"
+        - text: PSR evidence pack, price schedule and contract schedules available
+    - link "Learn more about Procurement":
+      - /url: /apps/luscii/procurement
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

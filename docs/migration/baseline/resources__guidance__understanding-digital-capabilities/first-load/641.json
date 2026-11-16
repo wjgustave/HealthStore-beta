@@ -1,0 +1,13 @@
+{
+  "path": "/resources/guidance/understanding-digital-capabilities",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/guidance/understanding-digital-capabilities",
+  "finalUrl": "http://127.0.0.1:3002/resources/guidance/understanding-digital-capabilities",
+  "status": 200,
+  "title": "Find ways of understanding patients' digital capabilities — NHS HealthStore",
+  "h1": "Find ways of understanding patients' digital capabilities",
+  "state": "first-load",
+  "width": 641
+}

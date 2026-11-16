@@ -1,0 +1,250 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool, 3 selected":
+          - /url: /compare?ids=mycopd,luscii,wellinks
+          - text: Comparison tool
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Comparison tool" [level=1]
+  - paragraph: Select up to four digital therapeutics from the same condition area in the catalogue, then choose ‘add to compare’. The NHS HealthStore compares your selection side by side — what each product is, the evidence behind it, assurance, what it takes to work locally, NHS experience, and cost.
+  - 'heading "Compared condition: COPD" [level=2]'
+  - button "Clear all"
+  - table "Product details":
+    - caption: Product details
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Name myCOPD Remove myCOPD from the comparison Luscii Remove Luscii from the comparison Wellinks Remove Wellinks from the comparison":
+        - rowheader "Name"
+        - cell "myCOPD Remove myCOPD from the comparison":
+          - text: myCOPD
+          - button "Remove myCOPD from the comparison": Remove
+        - cell "Luscii Remove Luscii from the comparison":
+          - text: Luscii
+          - button "Remove Luscii from the comparison": Remove
+        - cell "Wellinks Remove Wellinks from the comparison":
+          - text: Wellinks
+          - button "Remove Wellinks from the comparison": Remove
+      - row "Supplier my mhealth Limited Luscii Healthtech B.V. (OMRON Healthcare service) Wellinks":
+        - rowheader "Supplier"
+        - cell "my mhealth Limited"
+        - cell "Luscii Healthtech B.V. (OMRON Healthcare service)"
+        - cell "Wellinks"
+  - table "What it is and who it's for":
+    - caption: What it is and who it's for
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Therapeutic type Self-management digital therapeutic Remote patient monitoring with clinical hub COPD self-management platform with health coaching":
+        - rowheader "Therapeutic type"
+        - cell "Self-management digital therapeutic"
+        - cell "Remote patient monitoring with clinical hub"
+        - cell "COPD self-management platform with health coaching"
+      - row "What it does A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app. A 24/7 remote monitoring service for high-risk COPD patients — patients report symptoms in the app, a clinical hub intervenes before an emergency. An online platform for COPD self-management, with health coaching and connected devices for remote monitoring and education.":
+        - rowheader "What it does"
+        - cell "A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app."
+        - cell "A 24/7 remote monitoring service for high-risk COPD patients — patients report symptoms in the app, a clinical hub intervenes before an emergency."
+        - cell "An online platform for COPD self-management, with health coaching and connected devices for remote monitoring and education."
+      - row "Problem it addresses One in four COPD patients are readmitted within 30 days of discharge. COPD drives more emergency admissions than any other respiratory condition — 140,000 per year in England, costing the NHS over £1.9 billion annually. COPD care still depends on people managing exacerbations between appointments.":
+        - rowheader "Problem it addresses"
+        - cell "One in four COPD patients are readmitted within 30 days of discharge."
+        - cell "COPD drives more emergency admissions than any other respiratory condition — 140,000 per year in England, costing the NHS over £1.9 billion annually."
+        - cell "COPD care still depends on people managing exacerbations between appointments."
+      - row "Conditions and pathways COPD, Pulmonary rehab COPD COPD":
+        - rowheader "Conditions and pathways"
+        - cell "COPD, Pulmonary rehab"
+        - cell "COPD"
+        - cell "COPD"
+  - table "Evidence and expected impact":
+    - caption: Evidence and expected impact
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "NICE guidance NICE HTG736 EVA recommendations. NICE HTG736 EVA recommendations. Assessed in NICE HTG736. No recommendation was made, because Wellinks is not used in the NHS and does not have UK regulatory approval.":
+        - rowheader "NICE guidance"
+        - cell "NICE HTG736 EVA recommendations."
+        - cell "NICE HTG736 EVA recommendations."
+        - cell "Assessed in NICE HTG736. No recommendation was made, because Wellinks is not used in the NHS and does not have UK regulatory approval."
+      - row "Expected economic value Crossing the discharge bundle tariff gateway is worth approximately £94,500 cash per year for 500 admissions. For 500 monitored patients, about £245k net economic value per year — mostly from freed acute capacity, with additional Green Book productivity and wellbeing gains. Not held on the HealthStore":
+        - rowheader "Expected economic value"
+        - cell "Crossing the discharge bundle tariff gateway is worth approximately £94,500 cash per year for 500 admissions."
+        - cell "For 500 monitored patients, about £245k net economic value per year — mostly from freed acute capacity, with additional Green Book productivity and wellbeing gains."
+        - cell "Not held on the HealthStore"
+  - table "Assurance":
+    - caption: Assurance
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Clinical safety DCB0129 clinical safety case on file; local DCB0160 template provided. DCB0129 clinical safety case on file; local DCB0160 template provided. No UK regulatory approval is recorded. A DCB0129 clinical safety case, PAQ and hazard log are not held.":
+        - rowheader "Clinical safety"
+        - cell "DCB0129 clinical safety case on file; local DCB0160 template provided."
+        - cell "DCB0129 clinical safety case on file; local DCB0160 template provided."
+        - cell "No UK regulatory approval is recorded. A DCB0129 clinical safety case, PAQ and hazard log are not held."
+      - row "Data protection DTAC data protection section complete; DPA and DPIA template available. DTAC data protection section complete; DPA and DPIA template available. ICO registration, a data processing agreement and a DPIA are not held.":
+        - rowheader "Data protection"
+        - cell "DTAC data protection section complete; DPA and DPIA template available."
+        - cell "DTAC data protection section complete; DPA and DPIA template available."
+        - cell "ICO registration, a data processing agreement and a DPIA are not held."
+      - row "Technical security Security certifications and penetration testing evidence held. Security certifications and penetration testing evidence held. Cyber Essentials, a penetration test and ISO 27001 are not held.":
+        - rowheader "Technical security"
+        - cell "Security certifications and penetration testing evidence held."
+        - cell "Security certifications and penetration testing evidence held."
+        - cell "Cyber Essentials, a penetration test and ISO 27001 are not held."
+      - row "Interoperability FHIR, EMIS, NHS Notify, API. FHIR, EMIS, NHS Notify, API. NHS integration is not confirmed. Wellinks is not used in the NHS.":
+        - rowheader "Interoperability"
+        - cell "FHIR, EMIS, NHS Notify, API."
+        - cell "FHIR, EMIS, NHS Notify, API."
+        - cell "NHS integration is not confirmed. Wellinks is not used in the NHS."
+      - row "Usability and accessibility User journeys and accessibility evidence held. User journeys and accessibility evidence held. User journeys and a WCAG 2.2 AA audit are not held.":
+        - rowheader "Usability and accessibility"
+        - cell "User journeys and accessibility evidence held."
+        - cell "User journeys and accessibility evidence held."
+        - cell "User journeys and a WCAG 2.2 AA audit are not held."
+      - row "NICE recommendation NICE HTG736 EVA recommendations. NICE HTG736 EVA recommendations. Assessed in NICE HTG736. No recommendation was made, because Wellinks is not used in the NHS and does not have UK regulatory approval.":
+        - rowheader "NICE recommendation"
+        - cell "NICE HTG736 EVA recommendations."
+        - cell "NICE HTG736 EVA recommendations."
+        - cell "Assessed in NICE HTG736. No recommendation was made, because Wellinks is not used in the NHS and does not have UK regulatory approval."
+      - row "Completed DTAC form Central DTAC completion is over 3 years old. Updated DTAC form (February 2026) applies from April 2026 — request the current form from the supplier. DTAC completed April 2024 — confirmed in G-Cloud 14 Service Definition. A completed DTAC form is not held.":
+        - rowheader "Completed DTAC form"
+        - cell "Central DTAC completion is over 3 years old. Updated DTAC form (February 2026) applies from April 2026 — request the current form from the supplier."
+        - cell "DTAC completed April 2024 — confirmed in G-Cloud 14 Service Definition."
+        - cell "A completed DTAC form is not held."
+  - table "What it takes to work locally":
+    - caption: What it takes to work locally
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Clinical model Primarily a patient-facing self-management tool — the clinical wrapper is lighter than Luscii. Luscii requires a 24/7 clinical monitoring hub to triage alerts and escalate deteriorating patients. NICE describes health coaching by respiratory professionals and a patient app with connected pulse oximeters and spirometers.":
+        - rowheader "Clinical model"
+        - cell "Primarily a patient-facing self-management tool — the clinical wrapper is lighter than Luscii."
+        - cell "Luscii requires a 24/7 clinical monitoring hub to triage alerts and escalate deteriorating patients."
+        - cell "NICE describes health coaching by respiratory professionals and a patient app with connected pulse oximeters and spirometers."
+      - 'row "Workforce Ward staff time for introduction at discharge (2–3 minutes per patient during existing discharge conversation). Clinical hub staffing: approximately 1 WTE band 6/7 respiratory nurse per 200 monitored patients (can be shared across conditions). No NHS workforce model is held."':
+        - rowheader "Workforce"
+        - cell "Ward staff time for introduction at discharge (2–3 minutes per patient during existing discharge conversation)."
+        - 'cell "Clinical hub staffing: approximately 1 WTE band 6/7 respiratory nurse per 200 monitored patients (can be shared across conditions)."'
+        - cell "No NHS workforce model is held."
+      - row "Time to deploy 6–12 weeks. 3–6 months from agreement to steady-state. There is no NHS go-live timeline.":
+        - rowheader "Time to deploy"
+        - cell "6–12 weeks."
+        - cell "3–6 months from agreement to steady-state."
+        - cell "There is no NHS go-live timeline."
+      - row "Service wrap included Yes Yes Supplier-published coaching and monitoring. Not an NHS service wrap.":
+        - rowheader "Service wrap included"
+        - cell "Yes"
+        - cell "Yes"
+        - cell "Supplier-published coaching and monitoring. Not an NHS service wrap."
+  - table "NHS experience":
+    - caption: NHS experience
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Where it's live 5 Sites. Norfolk & Norwich University Hospital NHS, Southend University Hospital, University Hospital of North Midlands NHS, University Hospital Southampton NHS, Cornwall Partnership NHS 6 Sites. Airedale NHS, All Together Better – Sunderland, Frimley ICS, NHS Dorset, Stockport, Leeds PCN Not used in the NHS":
+        - rowheader "Where it's live"
+        - cell "5 Sites. Norfolk & Norwich University Hospital NHS, Southend University Hospital, University Hospital of North Midlands NHS, University Hospital Southampton NHS, Cornwall Partnership NHS"
+        - cell "6 Sites. Airedale NHS, All Together Better – Sunderland, Frimley ICS, NHS Dorset, Stockport, Leeds PCN"
+        - cell "Not used in the NHS"
+  - table "Cost and commercial route":
+    - caption: Cost and commercial route
+    - rowgroup:
+      - row "Comparison dimension myCOPD Luscii Wellinks":
+        - columnheader "Comparison dimension"
+        - columnheader "myCOPD"
+        - columnheader "Luscii"
+        - columnheader "Wellinks"
+    - rowgroup:
+      - row "Indicative cost Indicative £120,000 annual licence (provider footprint) Pricing on application — contact supplier (figures pending verification) Not held on the HealthStore":
+        - rowheader "Indicative cost"
+        - cell "Indicative £120,000 annual licence (provider footprint)"
+        - cell "Pricing on application — contact supplier (figures pending verification)"
+        - cell "Not held on the HealthStore"
+      - row "Commercial model Software-led with optional clinical dashboard Service-led (software + 24/7 clinical hub) Not held on the HealthStore":
+        - rowheader "Commercial model"
+        - cell "Software-led with optional clinical dashboard"
+        - cell "Service-led (software + 24/7 clinical hub)"
+        - cell "Not held on the HealthStore"
+      - row "Procurement route PA23 / software procurement route — NHS HealthStore buyer pack attached PSR route — NHS HealthStore buyer pack for local provider selection Not held on the HealthStore":
+        - rowheader "Procurement route"
+        - cell "PA23 / software procurement route — NHS HealthStore buyer pack attached"
+        - cell "PSR route — NHS HealthStore buyer pack for local provider selection"
+        - cell "Not held on the HealthStore"
+      - row "Funding levers COPD Best Practice Tariff · QOF — COPD007 · QOF — COPD003 Emergency tariff avoidance · Virtual ward tariff · QOF — COPD007 Not held on the HealthStore":
+        - rowheader "Funding levers"
+        - cell "COPD Best Practice Tariff · QOF — COPD007 · QOF — COPD003"
+        - cell "Emergency tariff avoidance · Virtual ward tariff · QOF — COPD007"
+        - cell "Not held on the HealthStore"
+      - row "Product page View myCOPD page View Luscii page View Wellinks page":
+        - rowheader "Product page"
+        - cell "View myCOPD page":
+          - link "View myCOPD page":
+            - /url: /apps/mycopd
+        - cell "View Luscii page":
+          - link "View Luscii page":
+            - /url: /apps/luscii
+        - cell "View Wellinks page":
+          - link "View Wellinks page":
+            - /url: /apps/wellinks
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

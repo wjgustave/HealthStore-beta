@@ -1,0 +1,13 @@
+{
+  "path": "/resources/prior-to-appointment/self-management-and-remote-care",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/prior-to-appointment/self-management-and-remote-care",
+  "finalUrl": "http://127.0.0.1:3002/resources/prior-to-appointment/self-management-and-remote-care",
+  "status": 200,
+  "title": "What we mean by Self-management, Remote Management and Remote Monitoring — NHS HealthStore",
+  "h1": "What we mean by Self-management, Remote Management and Remote Monitoring",
+  "state": "first-load",
+  "width": 641
+}

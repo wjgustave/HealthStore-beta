@@ -1,0 +1,48 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - link "Back":
+    - /url: /apps/mycopd
+  - heading "Express interest in myCOPD" [level=1]
+  - text: "Information:"
+  - paragraph: This registers an expression of interest with the NHS HealthStore commissioning support team. It is not a purchase or a procurement award.
+  - paragraph: We will ask for your details, what support you need and your timing. It takes about 2 minutes. A member of the commissioning support team will then contact you.
+  - button "Continue"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

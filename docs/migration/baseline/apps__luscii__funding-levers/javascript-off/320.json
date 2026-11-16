@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii/funding-levers",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/luscii/funding-levers",
+  "finalUrl": "http://127.0.0.1:3002/apps/luscii/funding-levers",
+  "status": 200,
+  "title": "Funding levers — Luscii — NHS HealthStore",
+  "h1": "Funding levers",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/assurance",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/assurance",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/assurance",
+  "status": 200,
+  "title": "Assurance — myCOPD — NHS HealthStore",
+  "h1": "Assurance",
+  "state": "first-load",
+  "width": 641
+}

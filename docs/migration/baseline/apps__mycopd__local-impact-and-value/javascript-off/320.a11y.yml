@@ -1,0 +1,119 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - paragraph:
+      - link "Back to myCOPD":
+        - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem: Local impact and value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "Local impact and value" [level=1]
+  - text: myCOPD
+  - heading "What using myCOPD could mean for COPD patients" [level=2]
+  - paragraph: Projections are illustrative and based on published evidence applied to your NHSE average eligible cohort.
+  - paragraph: Based on 28,571 eligible patients enrolled with a 75% uptake.
+  - heading "GP appointments" [level=3]
+  - text: Today
+  - strong: 33,500
+  - text: With myCOPD
+  - strong: 28,726
+  - img "Today 33,500, with mycopd 28,726, 4,774 avoided"
+  - text: Remaining Avoided
+  - paragraph: ≈ 4,774 fewer GP appointments per year
+  - heading "Readmissions" [level=3]
+  - text: Today
+  - strong: 21,428
+  - text: With myCOPD
+  - strong: 17,142
+  - img "Today 21,428, with mycopd 17,142, 4,286 avoided"
+  - text: Remaining Avoided
+  - paragraph: ≈ 4,286 fewer readmissions per year
+  - paragraph: 21,428
+  - paragraph: At 75% uptake
+  - paragraph: of 28,571 eligible
+  - paragraph: 4,774
+  - paragraph: GP appointments avoided / yr
+  - paragraph: vs 33,500 today · 19% effect
+  - paragraph: 4,286
+  - paragraph: Readmissions avoided / yr
+  - paragraph: 20% effect on 21,428 enrolled (RESCUE RCT)
+  - paragraph:
+    - strong: What this means
+    - text: Evidence shows myCOPD can achieve a 19% reduction in GP appointments. Applied to 75% of a 28,571 eligible patients cohort, that's approximately 4,774 fewer events per year.
+  - heading "What it could be worth" [level=2]
+  - paragraph: Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately.
+  - paragraph: £115k
+  - paragraph: Capacity released / yr
+  - paragraph: Freed acute beds & clinician time
+  - paragraph: £46k
+  - paragraph: Cash-releasing / yr
+  - paragraph: ~40% of capacity converted to elective
+  - paragraph: "-£65k to £60k"
+  - paragraph: Net position / yr*
+  - paragraph: "*across the indicative price band"
+  - strong: Cash vs capacity
+  - text: "Avoided admissions free beds and clinician time first — that is capacity, not cash until you convert it (about 40% typically can). The net position is shown as a range because the price is not yet verified: at roughly"
+  - strong: £229 per patient per year
+  - text: the pathway breaks even on NHS cost alone; below that it is net positive before counting Green Book health and productivity value. Confirm pricing with the supplier before using these figures in a business case.
+  - paragraph: Illustrative model (v5) · 500-patient cohort · central effect sizes · price band £110–£360 per patient / year.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

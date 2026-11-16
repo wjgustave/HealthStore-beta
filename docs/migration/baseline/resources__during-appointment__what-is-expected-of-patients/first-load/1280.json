@@ -1,0 +1,13 @@
+{
+  "path": "/resources/during-appointment/what-is-expected-of-patients",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/during-appointment/what-is-expected-of-patients",
+  "finalUrl": "http://127.0.0.1:3002/resources/during-appointment/what-is-expected-of-patients",
+  "status": 200,
+  "title": "Make it clear what is expected of patients and keep it simple — NHS HealthStore",
+  "h1": "Make it clear what is expected of patients and keep it simple",
+  "state": "first-load",
+  "width": 1280
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/confirmation",
+  "group": "supplier-portal",
+  "kind": "manage-confirmation",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/confirmation",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/confirmation",
+  "status": 200,
+  "title": "BreatheWell COPD — Changes submitted — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

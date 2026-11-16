@@ -1,0 +1,55 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - link "Back":
+    - /url: /apps/mycopd/express-interest/verify
+  - group "What support do you need?":
+    - heading "What support do you need?" [level=1]
+    - text: Select all that apply.
+    - checkbox "Assess pathway fit"
+    - text: Assess pathway fit
+    - checkbox "Build or review a business case"
+    - text: Build or review a business case
+    - checkbox "Clarify assurance and local work"
+    - text: Clarify assurance and local work
+    - checkbox "Commercial route and buyer pack"
+    - text: Commercial route and buyer pack
+    - checkbox "Implementation planning"
+    - text: Implementation planning
+    - checkbox "Other"
+    - text: Other
+  - button "Continue"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

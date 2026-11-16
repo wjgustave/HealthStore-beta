@@ -1,0 +1,13 @@
+{
+  "path": "/resources/guidance/dtx-evidence",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/guidance/dtx-evidence",
+  "finalUrl": "http://127.0.0.1:3002/resources/guidance/dtx-evidence",
+  "status": 200,
+  "title": "Evidence of digital therapeutics (DTx) success — NHS HealthStore",
+  "h1": "Evidence of digital therapeutics (DTx) success",
+  "state": "first-load",
+  "width": 641
+}

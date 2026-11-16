@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio/local-impact-and-value",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/sleepio/local-impact-and-value",
+  "finalUrl": "http://127.0.0.1:3002/apps/sleepio/local-impact-and-value",
+  "status": 404,
+  "title": "Not found",
+  "h1": "Page not found",
+  "state": "first-load",
+  "width": 1280
+}

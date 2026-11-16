@@ -1,0 +1,13 @@
+{
+  "path": "/catalogue/digital-therapeutics",
+  "group": "catalogue-and-compare",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/catalogue/digital-therapeutics",
+  "finalUrl": "http://127.0.0.1:3002/catalogue/digital-therapeutics",
+  "status": 200,
+  "title": "Digital therapeutics — NHS HealthStore",
+  "h1": "Digital therapeutics",
+  "state": "compare-full",
+  "width": 1280
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/express-interest",
+  "group": "expression-of-interest",
+  "kind": "eoi",
+  "note": "Template captured on mycopd. The same pages exist for every product slug.",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/express-interest",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/express-interest",
+  "status": 200,
+  "title": "Express interest in myCOPD — NHS HealthStore",
+  "h1": "Express interest in myCOPD",
+  "state": "javascript-off",
+  "width": 1280
+}

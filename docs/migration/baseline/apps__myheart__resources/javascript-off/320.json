@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/resources",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/myheart/resources",
+  "finalUrl": "http://127.0.0.1:3002/apps/myheart/resources",
+  "status": 200,
+  "title": "Resources — myHeart — NHS HealthStore",
+  "h1": "Resources",
+  "state": "javascript-off",
+  "width": 320
+}

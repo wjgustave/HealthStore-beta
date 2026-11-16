@@ -1,0 +1,19 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- main:
+  - banner: HealthStore
+  - heading "This is a private prototype" [level=1]
+  - paragraph: NHS HealthStore is in private testing. Enter the password you have been given to continue.
+  - text: Password
+  - textbox "Password"
+  - button "Continue"
+  - paragraph: Prototype based on publicly available information. Illustrative data only — not a live NHS service.
+- alert

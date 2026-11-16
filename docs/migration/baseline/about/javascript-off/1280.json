@@ -1,0 +1,13 @@
+{
+  "path": "/about",
+  "group": "public",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/about",
+  "finalUrl": "http://127.0.0.1:3002/about",
+  "status": 200,
+  "title": "NHS HealthStore",
+  "h1": "How the NHS HealthStore helps",
+  "state": "javascript-off",
+  "width": 1280
+}

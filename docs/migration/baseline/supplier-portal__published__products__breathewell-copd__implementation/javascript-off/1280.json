@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd/implementation",
+  "group": "supplier-portal",
+  "kind": "published-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/implementation",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/implementation",
+  "status": 200,
+  "title": "Making it work at your site — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

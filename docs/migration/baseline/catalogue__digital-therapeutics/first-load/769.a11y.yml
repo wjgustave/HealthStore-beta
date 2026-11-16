@@ -1,0 +1,98 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+  - heading "Digital therapeutics" [level=1]
+  - heading "Filter" [level=2]
+  - group: Condition
+  - group: Supervision model
+  - button "Apply filters"
+  - paragraph:
+    - strong: 3 results
+  - text: Showing 3 of 3 apps
+  - list:
+    - listitem:
+      - article "Luscii":
+        - heading "Luscii" [level=3]:
+          - link "Luscii":
+            - /url: /apps/luscii
+        - paragraph: Luscii Healthtech B.V. (OMRON Healthcare service)
+        - paragraph: Luscii is a remote monitoring service for adults with chronic obstructive pulmonary disease (COPD).
+        - text: COPD Remote management
+        - link "View product details":
+          - /url: /apps/luscii
+        - button "Add to compare"
+    - listitem:
+      - article "myCOPD":
+        - heading "myCOPD" [level=3]:
+          - link "myCOPD":
+            - /url: /apps/mycopd
+        - paragraph: my mhealth Limited
+        - paragraph: A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app.
+        - text: COPD Pulmonary rehab Self-management
+        - link "View product details":
+          - /url: /apps/mycopd
+        - button "Add to compare"
+    - listitem:
+      - article "myHeart":
+        - heading "myHeart" [level=3]:
+          - link "myHeart":
+            - /url: /apps/myheart
+        - paragraph: my mhealth Limited
+        - paragraph: A home-based cardiac rehabilitation app — patients complete Phase III and IV rehab from home with exercise prescription, and the clinical team monitors progress remotely.
+        - text: Cardiac rehab Self-management
+        - link "View product details":
+          - /url: /apps/myheart
+        - button "Add to compare"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

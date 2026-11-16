@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/value-proposition",
+  "group": "supplier-portal",
+  "kind": "onboard-question",
+  "note": "First question of the task. Later steps are the same one-question template.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/value-proposition",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/value-proposition",
+  "status": 200,
+  "title": "Value proposition — HealthStore Onboarding",
+  "h1": "",
+  "state": "first-load",
+  "width": 641
+}

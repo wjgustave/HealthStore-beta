@@ -1,0 +1,89 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - paragraph:
+      - link "Back to myHeart":
+        - /url: /apps/myheart
+  - complementary:
+    - navigation "myHeart pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myHeart helps":
+            - /url: /apps/myheart/how-it-helps
+        - listitem: Funding levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/myheart/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/myheart/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/myheart/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/myheart/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/myheart/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/myheart/resources
+  - heading "Funding levers" [level=1]
+  - text: myHeart
+  - heading "Funding levers and tariff alignment" [level=2]
+  - paragraph: Where cash, tariff and QOF incentives align with this pathway — plus linked commissioner funding schemes.
+  - text: Tariff and QOF implications
+  - paragraph: CR is delivered within block contracts for most providers. The BPT for cardiac rehabilitation (BPT04) incentivises early and comprehensive rehab. QOF indicator CHD007 rewards recording CR status. Increasing CR uptake supports both provider BPT achievement and commissioner QOF targets — a rare aligned incentive.
+  - paragraph: Best Practice Tariff (BPT04)
+  - text: Applicable
+  - paragraph: Digital CR counts towards BPT achievement for comprehensive cardiac rehab. Confirm local coding approach with provider.
+  - paragraph: QOF — CHD007
+  - text: Supports achievement
+  - paragraph: Recording CR referral and completion supports QOF achievement for coronary heart disease. Digital CR makes completion more trackable.
+  - paragraph: CQUIN
+  - text: Negotiate locally
+  - paragraph: CR uptake improvement can be structured as a local CQUIN. Discuss with provider clinical leads.
+  - heading "Linked funding schemes" [level=3]
+  - heading "Health Innovation Network adoption support" [level=4]
+  - text: Live
+  - paragraph: Regional teams across England support adoption of NICE-endorsed innovations. Contact your local Health Innovation Network for implementation support and to ask whether any adoption funding or facilitation is available for your system.
+  - text: "Value: £1m"
+  - link "Health Innovation Network (opens in a new tab)":
+    - /url: https://www.nhsx.nhs.uk
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

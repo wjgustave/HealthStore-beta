@@ -1,0 +1,13 @@
+{
+  "path": "/resources/prior-to-appointment",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/prior-to-appointment",
+  "finalUrl": "http://127.0.0.1:3002/resources/prior-to-appointment",
+  "status": 200,
+  "title": "Prior to patient appointment — NHS HealthStore",
+  "h1": "Prior to patient appointment",
+  "state": "first-load",
+  "width": 641
+}

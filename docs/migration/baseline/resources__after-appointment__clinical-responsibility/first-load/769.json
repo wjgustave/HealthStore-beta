@@ -1,0 +1,13 @@
+{
+  "path": "/resources/after-appointment/clinical-responsibility",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/after-appointment/clinical-responsibility",
+  "finalUrl": "http://127.0.0.1:3002/resources/after-appointment/clinical-responsibility",
+  "status": 200,
+  "title": "Clinical responsibility — NHS HealthStore",
+  "h1": "Clinical responsibility",
+  "state": "first-load",
+  "width": 769
+}

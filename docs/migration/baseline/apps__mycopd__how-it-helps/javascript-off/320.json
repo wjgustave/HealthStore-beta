@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/how-it-helps",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/how-it-helps",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/how-it-helps",
+  "status": 200,
+  "title": "How myCOPD helps — myCOPD — NHS HealthStore",
+  "h1": "How myCOPD helps",
+  "state": "javascript-off",
+  "width": 320
+}

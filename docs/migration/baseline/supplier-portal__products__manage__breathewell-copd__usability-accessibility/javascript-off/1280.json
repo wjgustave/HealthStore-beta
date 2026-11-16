@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/usability-accessibility",
+  "group": "supplier-portal",
+  "kind": "manage-question",
+  "note": "First question of the task.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/usability-accessibility",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/usability-accessibility",
+  "status": 200,
+  "title": "Can you provide information about how the product fits into existing systems such as care pathways or staff journeys? — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

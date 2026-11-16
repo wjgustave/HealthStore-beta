@@ -1,0 +1,13 @@
+{
+  "path": "/",
+  "group": "public",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/",
+  "finalUrl": "http://127.0.0.1:3002/",
+  "status": 200,
+  "title": "NHS HealthStore",
+  "h1": "Enabling the self-management of long-term health conditions",
+  "state": "first-load",
+  "width": 320
+}

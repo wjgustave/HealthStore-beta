@@ -1,0 +1,191 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myCOPD":
+          - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem: Peer and patient experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "Peer and patient experience" [level=1]
+  - text: myCOPD
+  - heading "NHS experience" [level=2]
+  - paragraph: Where this product is deployed across the NHS today, plus named case studies and evaluations.
+  - table "Where this product is deployed across NHS England, by site, ICB, care setting and status.":
+    - caption: Where this product is deployed across NHS England, by site, ICB, care setting and status.
+    - rowgroup:
+      - row "Site / service ICB / place Care setting Status":
+        - columnheader "Site / service"
+        - columnheader "ICB / place"
+        - columnheader "Care setting"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Norfolk & Norwich University Hospital NHS FT COPD + pulmonary rehab NHS Norfolk & Waveney ICB Acute respiratory service Secondary Live":
+        - cell "Norfolk & Norwich University Hospital NHS FT COPD + pulmonary rehab"
+        - cell "NHS Norfolk & Waveney ICB Acute respiratory service"
+        - cell "Secondary"
+        - cell "Live"
+      - row "Southend University Hospital — 'DEPR' model Pulmonary rehab NHS Mid & South Essex ICB Southend acute PR service (multi-location) Secondary Live":
+        - cell "Southend University Hospital — 'DEPR' model Pulmonary rehab"
+        - cell "NHS Mid & South Essex ICB Southend acute PR service (multi-location)"
+        - cell "Secondary"
+        - cell "Live"
+      - row "University Hospital of North Midlands NHS Trust COPD + pulmonary rehab NHS Staffordshire & Stoke-on-Trent ICB Acute respiratory service Secondary Live":
+        - cell "University Hospital of North Midlands NHS Trust COPD + pulmonary rehab"
+        - cell "NHS Staffordshire & Stoke-on-Trent ICB Acute respiratory service"
+        - cell "Secondary"
+        - cell "Live"
+      - row "University Hospital Southampton NHS FT COPD + pulmonary rehab NHS Hampshire & Isle of Wight ICB UHS acute respiratory (NIHR Southampton) Secondary Live":
+        - cell "University Hospital Southampton NHS FT COPD + pulmonary rehab"
+        - cell "NHS Hampshire & Isle of Wight ICB UHS acute respiratory (NIHR Southampton)"
+        - cell "Secondary"
+        - cell "Live"
+      - row "Cornwall Partnership NHS FT Pulmonary rehab NHS Cornwall & Isles of Scilly ICB Community pulmonary rehab service Community Research":
+        - cell "Cornwall Partnership NHS FT Pulmonary rehab"
+        - cell "NHS Cornwall & Isles of Scilly ICB Community pulmonary rehab service"
+        - cell "Community"
+        - cell "Research"
+  - heading "Case studies and evaluations" [level=3]
+  - article:
+    - text: Case study
+    - heading "NHS Grampian, inhaler technique and admission reduction" [level=4]
+    - text: Stonehaven Medical Group & Aberdeenshire HSCP, primary care, 5 months n = 64
+    - paragraph: Inhaler technique improved from 48% to 91% correct. Rescue inhaler use fell from 3.17 to 2.13 per week. Reduction in unscheduled GP visits and hospital admissions.
+    - paragraph: "Source: my mhealth evidence catalogue (mymhealth.com/studies)"
+  - article:
+    - text: Case study
+    - heading "Jersey, engagement and daily use" [level=4]
+    - text: Jersey Health and Community Services
+    - paragraph: 60% daily login rate. 800+ educational video views per week.
+    - paragraph: "Source: my mhealth / Jersey evaluation"
+  - article:
+    - text: Case study
+    - heading "NHS Highland, remote and rural feasibility" [level=4]
+    - text: NHS Highland, up to 1 year n = 113
+    - paragraph: 78.8% activation rate. No correlation with age, wealth, rurality or COPD severity. Very high-use subgroup (17%) showed moderate reduction in admissions and bed days.
+    - paragraph: "Source: Cooper et al., JMIR mHealth 2022, DOI: 10.2196/30782"
+  - heading "Clinical publications and evaluations" [level=2]
+  - article:
+    - text: Peer-reviewed Randomised controlled trial
+    - heading "RESCUE trial (MMH-R02)" [level=4]
+    - text: Portsmouth Hospitals NHS Trust n = 41
+    - paragraph: "CAT score 4.49 points lower in myCOPD arm (95% CI −8.41 to −0.58). Critical inhaler errors: 101→20 (myCOPD) vs 100→72 (usual care). Exacerbations: 18 vs 34. OR for readmission 0.383 (0.074–1.987)."
+    - link "PubMed (opens in a new tab)":
+      - /url: https://pubmed.ncbi.nlm.nih.gov/33145441/
+  - article:
+    - text: Peer-reviewed Randomised controlled trial
+    - heading "EARLY trial (MMH-R03)" [level=4]
+    - text: Multi-site England n = 60
+    - paragraph: No significant difference in CAT score (−1.27, 95% CI −4.47–1.92, p=0.44). Inhaler error OR 0.30 (p=0.061) favouring myCOPD. PAM OR 1.65 favouring myCOPD.
+    - link "PubMed (opens in a new tab)":
+      - /url: https://pubmed.ncbi.nlm.nih.gov/33263052/
+  - article:
+    - text: Service evaluation
+    - heading "NHS Grampian service evaluation (MMH-E04)" [level=4]
+    - text: Primary care, Aberdeenshire, 5 months (2019–2020) n = 64
+    - paragraph: "Rescue inhaler use: 3.17→2.13/week. Inhaler technique: 48%→91% correct. Reduction in unscheduled GP visits and hospital admissions. Led to ICB-level commissioning decision."
+    - link "my mhealth evidence catalogue (opens in a new tab)":
+      - /url: https://mymhealth.com/studies
+  - article:
+    - text: Peer-reviewed Observational study
+    - heading "NHS Highland feasibility study" [level=4]
+    - text: NHS Highland, up to 1 year n = 113
+    - paragraph: 78.8% activation rate. No correlation between app use and age, wealth, rurality or COPD severity. No significant population-level reduction in NHS resource use. Very high-use subgroup (17%) showed moderate reduction in admissions and bed days.
+    - link "PubMed (opens in a new tab)":
+      - /url: https://pubmed.ncbi.nlm.nih.gov/35129453/
+  - article:
+    - text: Service evaluation
+    - heading "NHS Dorset population health study (MMH-E07)" [level=4]
+    - text: NHS Dorset ICS
+    - paragraph: Integration with Dorset Intelligence and Insight Service (DiiS). Socioeconomic factors did not negatively influence activation. Clinician remote monitoring of CAT scores at population level demonstrated.
+    - link "my mhealth evidence catalogue (MMH-E07) (opens in a new tab)":
+      - /url: https://mymhealth.com/studies
+  - article:
+    - text: Peer-reviewed Observational / ML study
+    - heading "ML exacerbation prediction — BigMedilytics Pilot 4" [level=4]
+    - text: University of Southampton & my mhealth (EU-funded, BigMedilytics) n = 2,374
+    - paragraph: AUROC 0.727 (95% CI 0.720–0.735) for predicting exacerbation within 3 days. 68,139 patient self-reports analysed.
+    - link "PubMed (opens in a new tab)":
+      - /url: https://pubmed.ncbi.nlm.nih.gov/35311685/
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

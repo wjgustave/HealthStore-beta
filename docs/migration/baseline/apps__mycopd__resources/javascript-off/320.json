@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/resources",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/resources",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/resources",
+  "status": 200,
+  "title": "Resources — myCOPD — NHS HealthStore",
+  "h1": "Resources",
+  "state": "javascript-off",
+  "width": 320
+}

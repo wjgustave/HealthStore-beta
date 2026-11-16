@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/local-impact-and-value",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/mycopd/local-impact-and-value",
+  "finalUrl": "http://127.0.0.1:3002/apps/mycopd/local-impact-and-value",
+  "status": 200,
+  "title": "Local impact and value — myCOPD — NHS HealthStore",
+  "h1": "Local impact and value",
+  "state": "javascript-off",
+  "width": 320
+}

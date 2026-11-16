@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio",
+  "group": "product",
+  "kind": "product-overview",
+  "note": "sparse product",
+  "requestedUrl": "http://127.0.0.1:3002/apps/sleepio",
+  "finalUrl": "http://127.0.0.1:3002/apps/sleepio",
+  "status": 200,
+  "title": "Sleepio — NHS HealthStore",
+  "h1": "Sleepio",
+  "state": "compare-one",
+  "width": 1280
+}

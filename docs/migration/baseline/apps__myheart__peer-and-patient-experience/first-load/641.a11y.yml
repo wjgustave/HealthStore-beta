@@ -1,0 +1,149 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myHeart":
+          - /url: /apps/myheart
+  - complementary:
+    - navigation "myHeart pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myHeart helps":
+            - /url: /apps/myheart/how-it-helps
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/myheart/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/myheart/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/myheart/implementation
+        - listitem: Peer and patient experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/myheart/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/myheart/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/myheart/resources
+  - heading "Peer and patient experience" [level=1]
+  - text: myHeart
+  - heading "NHS experience" [level=2]
+  - paragraph: Where this product is deployed across the NHS today, plus named case studies and evaluations.
+  - table "Where this product is deployed across NHS England, by site, ICB, care setting and status.":
+    - caption: Where this product is deployed across NHS England, by site, ICB, care setting and status.
+    - rowgroup:
+      - row "Site / service ICB / place Care setting Status":
+        - columnheader "Site / service"
+        - columnheader "ICB / place"
+        - columnheader "Care setting"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Dorset County Hospital NHS FT (flagship) Cardiac rehab NHS Dorset ICB Acute cardiac rehab service Secondary Live":
+        - cell "Dorset County Hospital NHS FT (flagship) Cardiac rehab"
+        - cell "NHS Dorset ICB Acute cardiac rehab service"
+        - cell "Secondary"
+        - cell "Live"
+      - row "Mid & South Essex (Basildon) Cardiac rehab NHS Mid & South Essex ICB MSE FT cardiac rehab service (Basildon) Secondary Live":
+        - cell "Mid & South Essex (Basildon) Cardiac rehab"
+        - cell "NHS Mid & South Essex ICB MSE FT cardiac rehab service (Basildon)"
+        - cell "Secondary"
+        - cell "Live"
+  - heading "Case studies and evaluations" [level=3]
+  - article:
+    - text: Case study
+    - heading "UH Derby & Burton NHS FT evaluation" [level=4]
+    - text: University Hospitals of Derby and Burton NHSFT n = 721
+    - paragraph: "721 patients across 4 groups. Drop-out rates significantly lower with myHeart: Class+App 25.6% vs Class-only 58.2%; Home+App 42.6% vs Home-only 73.5%."
+    - paragraph: "Source: my mhealth evidence catalogue"
+  - article:
+    - text: Case study
+    - heading "Dorset County Hospital, achieving 2028 NHS targets" [level=4]
+    - text: Dorset County Hospital NHSFT (since 2017, early adopter)
+    - paragraph: 70% CR uptake achieved, surpassing the 2028 NHS Long-Term Plan target. Usage increased 23.7% during COVID-19.
+    - paragraph: "Source: my mhealth case study"
+  - article:
+    - text: Real-world evidence / service evaluation
+    - heading "UH Derby & Burton NHS FT evaluation" [level=4]
+    - text: University Hospitals of Derby and Burton NHSFT n = 721
+    - paragraph: "721 patients across 4 groups. Drop-out rates significantly lower with myHeart: Class+App 25.6% vs Class-only 58.2%; Home+App 42.6% vs Home-only 73.5%."
+    - paragraph: "Source: my mhealth evidence catalogue"
+  - article:
+    - text: Real-world evidence / multi-site service evaluation
+    - heading "COVID-19 multi-site evaluation (MMH-E092)" [level=4]
+    - text: 5 NHS CR services, March–October 2020
+    - paragraph: 89.7% of users accessed CR videos; 99.7% within first 6 weeks. Demonstrated platform utility during COVID-19 disruption to face-to-face CR services.
+    - paragraph: "Source: my mhealth evidence catalogue (MMH-E092)"
+  - heading "Clinical publications and evaluations" [level=2]
+  - article:
+    - text: Service evaluation / case study
+    - heading "Dorset County Hospital, achieving 2028 NHS targets" [level=4]
+    - text: Dorset County Hospital NHSFT (since 2017, early adopter)
+    - paragraph: 70% CR uptake achieved, surpassing the 2028 NHS Long-Term Plan target. Usage increased 23.7% during COVID-19.
+    - paragraph: "Source: my mhealth case study"
+  - article:
+    - text: Service evaluation / case study
+    - heading "Leeds Community Healthcare NHS Trust, COVID-19 adoption" [level=4]
+    - text: Leeds Community Healthcare NHS Trust (since 2020)
+    - paragraph: myHeart adopted during COVID-19 as a digital CR option. Part of multi-site COVID-19 adoption across NHS CR services.
+    - link "my mhealth evidence catalogue (opens in a new tab)":
+      - /url: https://mymhealth.com/studies
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

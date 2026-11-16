@@ -1,0 +1,75 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Cookies" [level=1]
+  - paragraph: This page explains how we use cookies and browser storage for this prototype.
+  - region "Cookie choice (browser storage)":
+    - heading "Cookie choice (browser storage)" [level=2]
+    - paragraph:
+      - text: When you accept or reject analytics, we store that choice in your browser's
+      - strong: local storage
+      - text: (not an HTTP cookie) so we do not ask you again on every visit. If you clear site data for this site, you will be asked again.
+  - region "Analytics (Hotjar)":
+    - heading "Analytics (Hotjar)" [level=2]
+    - paragraph: We use Hotjar to help us understand how this prototype is used and improve it. While the cookie banner is still showing — before you have made a choice — analytics may run.
+    - paragraph:
+      - text: If you choose
+      - strong: Accept analytics cookies
+      - text: ", Hotjar continues to load."
+    - paragraph:
+      - text: If you choose
+      - strong: Reject analytics cookies
+      - text: ", we stop loading Hotjar on your device."
+  - region "Change your mind":
+    - heading "Change your mind" [level=2]
+    - paragraph: Use the button below to clear your saved analytics choice and reload the page. The cookie banner will appear again so you can accept or reject analytics cookies.
+    - button "Show cookie banner again"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

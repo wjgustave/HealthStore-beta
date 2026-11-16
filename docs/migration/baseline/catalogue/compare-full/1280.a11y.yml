@@ -1,0 +1,77 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Product catalogue" [level=1]
+  - paragraph: Browse digital therapeutics by pathway and condition.
+  - region "Care pathways":
+    - heading "Care pathways" [level=2]
+    - list:
+      - listitem:
+        - heading "COPD and pulmonary rehab" [level=3]:
+          - link "COPD and pulmonary rehab":
+            - /url: /catalogue/digital-therapeutics?condition=copd
+        - paragraph: 2 products
+      - listitem:
+        - heading "Cardiac rehabilitation" [level=3]:
+          - link "Cardiac rehabilitation":
+            - /url: /catalogue/digital-therapeutics?condition=cardiac_rehab
+        - paragraph: 1 product
+    - paragraph:
+      - link "See all products in the catalogue":
+        - /url: /catalogue/digital-therapeutics
+      - text: · 3 products
+  - region "Pathways and conditions coming to the NHS HealthStore soon":
+    - heading "Pathways and conditions coming to the NHS HealthStore soon" [level=2]
+    - paragraph: The NHS HealthStore is growing. Additional pathways are on our roadmap and will be available as evidence and supplier readiness are confirmed.
+    - list:
+      - listitem:
+        - heading "Insomnia" [level=3]
+        - paragraph: Coming soon
+      - listitem:
+        - heading "Weight management" [level=3]
+        - paragraph: Coming soon
+      - listitem:
+        - heading "MSK / Osteoarthritis" [level=3]
+        - paragraph: Coming soon
+      - listitem:
+        - heading "Eating disorders" [level=3]
+        - paragraph: Coming soon
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

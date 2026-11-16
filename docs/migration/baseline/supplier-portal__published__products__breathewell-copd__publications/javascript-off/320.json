@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd/publications",
+  "group": "supplier-portal",
+  "kind": "published-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/publications",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/publications",
+  "status": 200,
+  "title": "Clinical publications and evaluations — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

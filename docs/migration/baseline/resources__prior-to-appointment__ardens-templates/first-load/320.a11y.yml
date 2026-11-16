@@ -1,0 +1,60 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - paragraph:
+      - link "Back to Prior to patient appointment":
+        - /url: /resources/prior-to-appointment
+  - article:
+    - heading "Ensuring Ardens templates are updated to include digital therapeutics (DTx)" [level=1]
+    - paragraph: "When you recommend and refer a patient to a DTx, Ardens templates should be amended (with agreed SNOMED codes) to capture:"
+    - list:
+      - listitem: whether a DTx has been recommended (‘Recommended DTx’)
+      - listitem: which one has been recommended (‘DTx name’)
+      - listitem: if the patient is actively using it (‘Patient actively using’)
+    - paragraph: "Templates linked to COPD that may also need to be amended to capture whether a DTx has been recommended are:"
+    - list:
+      - listitem: Annual Review
+      - listitem: Asthma-COPD Overlap Syndrome (ACOS)
+      - listitem: Targeted Lung Health Check
+      - listitem: Multi-Morbidity Annual Review
+      - listitem: Communication Needs and Accessible Information
+      - listitem: Respiratory
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

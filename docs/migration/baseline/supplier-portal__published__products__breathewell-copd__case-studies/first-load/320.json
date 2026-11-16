@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd/case-studies",
+  "group": "supplier-portal",
+  "kind": "published-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/case-studies",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fpublished%2Fproducts%2Fbreathewell-copd%2Fcase-studies",
+  "status": 200,
+  "title": "Case studies and evaluations — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 320
+}

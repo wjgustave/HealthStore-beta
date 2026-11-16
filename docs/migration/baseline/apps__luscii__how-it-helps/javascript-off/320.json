@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii/how-it-helps",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/luscii/how-it-helps",
+  "finalUrl": "http://127.0.0.1:3002/apps/luscii/how-it-helps",
+  "status": 200,
+  "title": "How Luscii helps — Luscii — NHS HealthStore",
+  "h1": "How Luscii helps",
+  "state": "javascript-off",
+  "width": 320
+}

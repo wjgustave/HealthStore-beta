@@ -1,0 +1,13 @@
+{
+  "path": "/catalogue",
+  "group": "catalogue-and-compare",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/catalogue",
+  "finalUrl": "http://127.0.0.1:3002/catalogue",
+  "status": 200,
+  "title": "Product catalogue — NHS HealthStore",
+  "h1": "Product catalogue",
+  "state": "javascript-off",
+  "width": 1280
+}

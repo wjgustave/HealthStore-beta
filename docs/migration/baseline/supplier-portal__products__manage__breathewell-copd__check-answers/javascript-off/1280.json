@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/check-answers",
+  "group": "supplier-portal",
+  "kind": "manage-check",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/check-answers",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/check-answers",
+  "status": 200,
+  "title": "BreatheWell COPD — Check your answers — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

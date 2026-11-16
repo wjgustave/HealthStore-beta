@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt",
+  "group": "supplier-portal",
+  "kind": "onboard-task-list",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt",
+  "status": 200,
+  "title": "Respira CBT — HealthStore Onboarding — NHS HealthStore",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -1,0 +1,86 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Resource library" [level=1]
+  - paragraph: Training and practical guidance for recommending, enrolling and managing digital therapeutics with patients.
+  - list:
+    - listitem:
+      - heading "Training and guidance" [level=2]:
+        - link "Training and guidance":
+          - /url: /resources/guidance
+      - paragraph: Core training materials and guidance for recommending and deploying digital therapeutics.
+    - listitem:
+      - heading "Preparing to recommend a DTx" [level=2]:
+        - link "Preparing to recommend a DTx":
+          - /url: /resources/preparing-to-recommend
+      - paragraph: What to check before recommending a digital therapeutic — suitability, pathway fit and local readiness.
+    - listitem:
+      - heading "Prior to patient appointment" [level=2]:
+        - link "Prior to patient appointment":
+          - /url: /resources/prior-to-appointment
+      - paragraph: Preparation steps before the consultation, including patient information and enrolment readiness.
+    - listitem:
+      - heading "During patient appointment" [level=2]:
+        - link "During patient appointment":
+          - /url: /resources/during-appointment
+      - paragraph: How to introduce, explain and enrol a patient onto a digital therapeutic in clinic.
+    - listitem:
+      - heading "After a patient appointment" [level=2]:
+        - link "After a patient appointment":
+          - /url: /resources/after-appointment
+      - paragraph: Follow-up actions after enrolment — documentation, support contacts and early engagement checks.
+    - listitem:
+      - heading "Long-term management of a DTx" [level=2]:
+        - link "Long-term management of a DTx":
+          - /url: "#"
+      - paragraph: Ongoing monitoring, review and pathway management once a digital therapeutic is in use.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

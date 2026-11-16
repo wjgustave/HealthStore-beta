@@ -1,0 +1,126 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "Luscii":
+          - /url: /apps/luscii
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem: How Luscii helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/luscii/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/luscii/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/luscii/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/luscii/resources
+  - heading "How Luscii helps" [level=1]
+  - text: Luscii
+  - heading "The problem Luscii addresses" [level=2]
+  - paragraph: COPD drives more emergency admissions than any other respiratory condition — 140,000 per year in England, costing the NHS over £1.9 billion annually. The majority are repeat admissions by a small high-risk cohort who deteriorate silently between appointments. Virtual ward capacity reaches only a fraction of this population, and post-exacerbation monitoring is inconsistent, with most patients receiving no structured follow-up until they present again in crisis.
+  - paragraph: The strongest NHS evidence in the COPD portfolio for fewer admissions and A&E attendances — when deployed with a monitoring hub. Bradford deployment showed 30–48% admission reduction across 786 patients. North West London enrolled 6,000+ patients with similar signals.
+  - heading "How Luscii changes a treatment pathway" [level=2]
+  - list:
+    - listitem: Patients submit symptoms and vital signs through the app between appointments
+    - listitem: A 24/7 clinical monitoring hub reviews alerts and escalates early
+    - listitem: Clinicians enrol eligible patients — the app replaces ad-hoc verbal advice with a structured pathway
+  - heading "How it changes the pathway" [level=3]
+  - heading "Current pathway" [level=3]
+  - list "Current pathway":
+    - listitem: GP or hospital identifies high-risk COPD patient
+    - listitem: Verbal self-management advice at discharge or review
+    - listitem: Patient waits for symptoms to worsen
+    - listitem: Unplanned A&E or admission
+  - heading "With Luscii" [level=3]
+  - list "With Luscii":
+    - listitem:
+      - text: Clinician enrols eligible patient on monitoring pathway
+      - strong: Changed
+    - listitem:
+      - text: Patient submits symptoms and vitals via app
+      - strong: New
+    - listitem:
+      - text: Clinical hub reviews alerts and intervenes early
+      - strong: New
+    - listitem:
+      - text: Planned review or virtual consultation
+      - strong: Changed
+    - listitem:
+      - text: Admission only when clinically necessary
+      - strong: Changed
+  - group: Text-only pathway description
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

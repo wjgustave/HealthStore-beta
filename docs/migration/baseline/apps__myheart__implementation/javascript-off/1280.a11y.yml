@@ -1,0 +1,101 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myHeart":
+          - /url: /apps/myheart
+  - complementary:
+    - navigation "myHeart pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myHeart helps":
+            - /url: /apps/myheart/how-it-helps
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/myheart/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/myheart/assurance
+        - listitem: Implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/myheart/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/myheart/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/myheart/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/myheart/resources
+  - heading "Implementation" [level=1]
+  - text: myHeart
+  - heading "Making it work at your site" [level=2]
+  - paragraph: "Successful deployment depends on three things: clinical engagement, systematic patient invitation, and ongoing monitoring. Here is what the supplier provides and what your local team needs to organise."
+  - list:
+    - listitem:
+      - text: Clinical and human wrapper
+      - paragraph: The clinical team handles patient onboarding at discharge and reviews progress data. No monitoring hub required — this is self-management with passive oversight, not remote monitoring.
+    - listitem:
+      - text: What you need locally
+      - paragraph: Existing cardiac rehab team capacity. No additional clinical roles needed. Admin support for initial patient invitations (typically 0.2 WTE band 4 for first 3 months).
+    - listitem:
+      - text: Timeline to go-live
+      - paragraph: 4–6 weeks from agreement to first patients enrolled. Integration with patient administration systems takes 2–4 weeks. Full steady-state within 3 months.
+  - heading "Local prerequisites" [level=3]
+  - list:
+    - listitem: Cardiac rehab lead identified and engaged
+    - listitem: Referral trigger agreed (discharge, outpatient review, or community)
+    - listitem: Patient invitation process established (text, letter, or clinician-led)
+    - listitem: Outcome reporting agreement with supplier
+  - text: Supplier support included
+  - paragraph: The supplier provides onboarding, training materials, technical integration support and ongoing account management as part of the standard package. The NHS HealthStore brokers the introduction and tracks mobilisation milestones.
+  - heading "Interoperability" [level=2]
+  - paragraph: FHIR integration available. EMIS integration available. NHS Notify supported. API integration available. Outcome data exportable for commissioner reporting. Connects to Bluetooth devices (blood pressure monitors). Confirm local EPR integration requirements with supplier.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/peer-and-patient-experience",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/myheart/peer-and-patient-experience",
+  "finalUrl": "http://127.0.0.1:3002/apps/myheart/peer-and-patient-experience",
+  "status": 200,
+  "title": "Peer and patient experience — myHeart — NHS HealthStore",
+  "h1": "Peer and patient experience",
+  "state": "first-load",
+  "width": 769
+}

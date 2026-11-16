@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/supplier/check-answers",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/supplier/check-answers",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fpublished%2Fsupplier%2Fcheck-answers",
+  "status": 200,
+  "title": "Check your answers — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 769
+}

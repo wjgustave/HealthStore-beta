@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart",
+  "group": "product",
+  "kind": "product-overview",
+  "note": "rich product",
+  "requestedUrl": "http://127.0.0.1:3002/apps/myheart",
+  "finalUrl": "http://127.0.0.1:3002/apps/myheart",
+  "status": 200,
+  "title": "myHeart — NHS HealthStore",
+  "h1": "myHeart",
+  "state": "first-load",
+  "width": 769
+}

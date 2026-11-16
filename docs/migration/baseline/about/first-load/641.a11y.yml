@@ -1,0 +1,68 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - button "Browse More"
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "How the NHS HealthStore helps" [level=1]
+  - paragraph: We bring supplier evidence, NICE recommendations and commercial support together in one place. Commissioners retain all commissioning, clinical safety, assurance and deployment accountability.
+  - heading "Assurance support" [level=2]
+  - paragraph: We centrally hold supplier assurance evidence — completed DTAC, accessibility audit, security certifications and more - which are reviewed and monitored for expiry. We make assurance easier and faster by providing access to source documents in your workspace once verified for your local assurance purposes.
+  - heading "Accountability stays local" [level=2]
+  - paragraph: Clinical safety, local assurance, procurement, deployment and governance remain your responsibility.
+  - heading "Impact modelling" [level=2]
+  - paragraph: Pathway fit with visible assumptions — conservative, central and evidence-led scenarios.
+  - heading "Commercial route" [level=2]
+  - paragraph: Buyer documentation, supplier conversations under clear roles, framework guidance.
+  - heading "What we broker" [level=2]
+  - list:
+    - listitem: Pathway fit and impact modelling with visible assumptions
+    - listitem: Commercial route guidance and buyer documentation
+    - listitem: Supplier conversations under clear roles
+    - listitem: Mobilisation and evaluation design support
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
+- status
+- alert

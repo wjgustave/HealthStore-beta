@@ -1,0 +1,13 @@
+{
+  "path": "/compare",
+  "group": "catalogue-and-compare",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/compare",
+  "finalUrl": "http://127.0.0.1:3002/compare",
+  "status": 200,
+  "title": "Comparison tool — NHS HealthStore",
+  "h1": "Comparison tool",
+  "state": "first-load",
+  "width": 320
+}

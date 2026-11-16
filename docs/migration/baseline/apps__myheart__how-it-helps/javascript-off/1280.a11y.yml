@@ -1,0 +1,111 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myHeart":
+          - /url: /apps/myheart
+  - complementary:
+    - navigation "myHeart pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem: How myHeart helps
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/myheart/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/myheart/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/myheart/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/myheart/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/myheart/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/myheart/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/myheart/resources
+  - heading "How myHeart helps" [level=1]
+  - text: myHeart
+  - heading "The problem myHeart addresses" [level=2]
+  - paragraph: Only 33% of eligible cardiac patients complete rehabilitation nationally. Capacity constraints in face-to-face programmes mean most patients receive no structured recovery support after a cardiac event. The NHS Long-Term Plan requires 85% CR uptake by 2028 — at current trajectories, most areas will fall far short.
+  - paragraph: myHeart addresses the largest single barrier to cardiac rehab uptake — limited face-to-face capacity. It offers Phase III and IV rehabilitation content with exercise prescription, enabling patients to participate from home. The Dorset deployment achieved 70% CR uptake, demonstrating that digital CR can exceed face-to-face programme completion rates.
+  - heading "How myHeart changes a treatment pathway" [level=2]
+  - list:
+    - listitem: Structured Phase III and IV cardiac rehabilitation content accessible from home — no clinic attendance required
+    - listitem: Exercise prescription with video demonstrations graded by cardiac risk and baseline fitness
+    - listitem: Clinical team receives patient progress and completion data to inform follow-up decisions
+    - listitem: Scales CR capacity without additional clinical staff — one programme supports unlimited concurrent patients
+  - heading "How it changes the pathway" [level=3]
+  - heading "Current pathway" [level=3]
+  - list "Current pathway":
+    - listitem: Cardiac event or procedure
+    - listitem: Referral to cardiac rehab (6–12 week wait)
+    - listitem: Group-based face-to-face sessions (8 weeks)
+    - listitem: 67% drop out or never attend
+  - heading "With myHeart" [level=3]
+  - list "With myHeart":
+    - listitem: Cardiac event or procedure
+    - listitem:
+      - text: Immediate digital CR invitation at discharge
+      - strong: Changed
+    - listitem:
+      - text: Patient starts home-based rehab within days
+      - strong: New
+    - listitem:
+      - text: Progress monitored remotely by CR team
+      - strong: Changed
+    - listitem:
+      - text: Face-to-face reserved for complex patients
+      - strong: Changed
+  - group: Text-only pathway description
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

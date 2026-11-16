@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd/the-problem",
+  "group": "supplier-portal",
+  "kind": "published-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/published/products/breathewell-copd/the-problem",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fpublished%2Fproducts%2Fbreathewell-copd%2Fthe-problem",
+  "status": 200,
+  "title": "The problem BreatheWell COPD addresses — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 320
+}

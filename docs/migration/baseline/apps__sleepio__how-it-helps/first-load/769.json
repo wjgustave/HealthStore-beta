@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio/how-it-helps",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/sleepio/how-it-helps",
+  "finalUrl": "http://127.0.0.1:3002/apps/sleepio/how-it-helps",
+  "status": 404,
+  "title": "Not found",
+  "h1": "Page not found",
+  "state": "first-load",
+  "width": 769
+}

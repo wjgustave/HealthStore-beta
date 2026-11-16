@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/product-details",
+  "group": "supplier-portal",
+  "kind": "manage-question",
+  "note": "First question of the task.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/product-details",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/product-details",
+  "status": 200,
+  "title": "What is the name of your product? — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

@@ -1,0 +1,63 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - link "NHS Commissioning Store homepage":
+    - /url: /
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - paragraph:
+    - strong: Alpha
+    - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+  - heading "Training and guidance" [level=1]
+  - paragraph: Practical guidance to help clinicians and commissioners recommend digital therapeutics well — from national policy alignment and evidence, through to understanding patient digital capability and supporting digital inclusion.
+  - list:
+    - listitem:
+      - link "Alignment with The NHS 10-Year Health Plan":
+        - /url: /resources/guidance/nhs-10-year-health-plan
+    - listitem:
+      - link "Evidence of digital therapeutics (DTx) success":
+        - /url: /resources/guidance/dtx-evidence
+    - listitem:
+      - link "Find ways of understanding patients' digital capabilities":
+        - /url: /resources/guidance/understanding-digital-capabilities
+    - listitem:
+      - link "Using targeted human support to enable digital inclusion":
+        - /url: /resources/guidance/targeted-human-support
+    - listitem:
+      - link "Utilising local partners and third-sector organisations to help deliver digital inclusion work":
+        - /url: /resources/guidance/local-partners-digital-inclusion
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

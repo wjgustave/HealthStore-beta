@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/interoperability",
+  "group": "supplier-portal",
+  "kind": "manage-question",
+  "note": "First question of the task.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/interoperability",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/interoperability",
+  "status": 200,
+  "title": "Establishing how well your product exchanges data with other systems. — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

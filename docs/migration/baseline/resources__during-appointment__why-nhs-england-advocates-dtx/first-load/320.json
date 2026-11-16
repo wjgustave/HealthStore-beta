@@ -1,0 +1,13 @@
+{
+  "path": "/resources/during-appointment/why-nhs-england-advocates-dtx",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/resources/during-appointment/why-nhs-england-advocates-dtx",
+  "finalUrl": "http://127.0.0.1:3002/resources/during-appointment/why-nhs-england-advocates-dtx",
+  "status": 200,
+  "title": "Why NHS England is an advocate of digital therapeutics (DTx) — NHS HealthStore",
+  "h1": "Why NHS England is an advocate of digital therapeutics (DTx)",
+  "state": "first-load",
+  "width": 320
+}

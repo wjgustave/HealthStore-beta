@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/clinical-safety",
+  "group": "supplier-portal",
+  "kind": "manage-question",
+  "note": "First question of the task.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/clinical-safety",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/manage/breathewell-copd/clinical-safety",
+  "status": 200,
+  "title": "Establishing that your product is clinically safe to use. — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii/local-impact-and-value",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://127.0.0.1:3002/apps/luscii/local-impact-and-value",
+  "finalUrl": "http://127.0.0.1:3002/apps/luscii/local-impact-and-value",
+  "status": 200,
+  "title": "Local impact and value — Luscii — NHS HealthStore",
+  "h1": "Local impact and value",
+  "state": "first-load",
+  "width": 769
+}

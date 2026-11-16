@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/usability-accessibility",
+  "group": "supplier-portal",
+  "kind": "onboard-question",
+  "note": "First question of the task. Later steps are the same one-question template.",
+  "requestedUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/usability-accessibility",
+  "finalUrl": "http://127.0.0.1:3002/supplier-portal/products/onboard/respira-cbt/usability-accessibility",
+  "status": 200,
+  "title": "Usability and accessibility — HealthStore Onboarding",
+  "h1": "",
+  "state": "first-load",
+  "width": 769
+}
