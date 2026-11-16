@@ -4,11 +4,9 @@ import { LOCAL_ASSURANCE_SENTENCE } from '@/lib/content/productNarratives'
 /** NHS content page: breadcrumb, small main wrapper, two-thirds reading column, heading-xl / heading-m. */
 export default function AboutPage() {
   return (
-    <div className="nhsuk-width-container">
-      <PageBreadcrumb items={[{ label: 'How it works' }]} />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
         <div className="nhsuk-grid-row">
           <div className="nhsuk-grid-column-two-thirds">
+            <PageBreadcrumb items={[{ label: 'How it works' }]} />
             <h1 className="nhsuk-heading-xl">How the NHS HealthStore helps</h1>
             <p className="nhsuk-lede-text">
               We bring supplier evidence, NICE recommendations and commercial support together in one place.
@@ -46,7 +44,5 @@ export default function AboutPage() {
             </section>
           </div>
         </div>
-      </div>
-    </div>
   )
 }

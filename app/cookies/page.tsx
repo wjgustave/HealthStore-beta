@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { CookiePreferenceForm } from '@/components/cookies/CookiePreferenceForm'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
 import ResetCookieConsentButton from '@/components/ResetCookieConsentButton'
 
@@ -10,11 +11,9 @@ export const metadata: Metadata = {
 /** NHS content page: breadcrumb, small main wrapper, two-thirds reading column, heading-xl / heading-m. */
 export default function CookiesPage() {
   return (
-    <div className="nhsuk-width-container">
-      <PageBreadcrumb items={[{ label: 'Cookies' }]} />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
         <div className="nhsuk-grid-row">
           <div className="nhsuk-grid-column-two-thirds">
+            <PageBreadcrumb items={[{ label: 'Cookies' }]} />
             <h1 className="nhsuk-heading-xl">Cookies</h1>
             <p className="nhsuk-lede-text">This page explains how we use cookies and browser storage for this prototype.</p>
 
@@ -49,6 +48,8 @@ export default function CookiesPage() {
               <h2 id="cookies-change-heading" className="nhsuk-heading-m">
                 Change your mind
               </h2>
+              <p>Choose whether this browser may use analytics cookies. Saving reloads the page.</p>
+              <CookiePreferenceForm />
               <p>
                 Use the button below to clear your saved analytics choice and reload the page. The cookie banner will appear
                 again so you can accept or reject analytics cookies.
@@ -57,7 +58,5 @@ export default function CookiesPage() {
             </section>
           </div>
         </div>
-      </div>
-    </div>
   )
 }

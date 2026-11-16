@@ -27,6 +27,7 @@ Removed packages, from the lockfile before this phase:
 | `components/AppShell.tsx` | replaced | components/app/SiteShell.tsx and the nhsuk and govuk wrappers |
 | `components/BackToTop.tsx` | removed | nothing (D7) |
 | `components/ClearDataModal.tsx` | unused until its confirm page | a confirm page in phase 3 (D4) |
+| `components/CookieBanner.tsx` | replaced | components/govuk/CookieBanner.tsx, used by CookieConsentRoot |
 | `components/CollapsibleSection.tsx` | unused | nothing; no imports were found |
 | `components/DeploymentRegisterTable 2.tsx` | unused Finder duplicate | the file without " 2" in the name |
 | `components/HealthIcons.tsx` | unused | nothing; no imports were found |

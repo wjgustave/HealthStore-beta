@@ -1,5 +1,5 @@
+import { Card } from '@/components/nhsuk/Card'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
-import { ClickableChevronCard } from '@/components/ui/ClickableChevronCard'
 
 export const metadata = { title: 'Resource library — NHS HealthStore' }
 
@@ -38,34 +38,29 @@ const RESOURCES = [
 
 export default function ResourcesPage() {
   return (
-    <div className="nhsuk-width-container">
-      <PageBreadcrumb items={[{ label: 'Resource library' }]} />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
-        <div className="nhsuk-grid-row">
-          <div className="nhsuk-grid-column-two-thirds">
-            <h1 className="nhsuk-heading-xl">Resource library</h1>
-            <p className="nhsuk-lede-text">
-              Training and practical guidance for recommending, enrolling and managing digital therapeutics with patients.
-            </p>
-          </div>
+    <>
+      <div className="nhsuk-grid-row">
+        <div className="nhsuk-grid-column-two-thirds">
+          <PageBreadcrumb items={[{ label: 'Resource library' }]} />
+          <h1 className="nhsuk-heading-xl">Resource library</h1>
+          <p className="nhsuk-lede-text">
+            Training and practical guidance for recommending, enrolling and managing digital therapeutics with patients.
+          </p>
         </div>
-
-        {/* [Provenance: NHS] Secondary cards in a card group — same pattern as nhs.uk/nhs-services */}
-        <ul className="nhsuk-grid-row nhsuk-card-group">
-          {RESOURCES.map(item => (
-            <li key={item.title} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
-              <ClickableChevronCard
-                variant="secondary"
-                href={item.href}
-                title={item.title}
-                description={item.description}
-                headingLevel={2}
-                className="flex h-full w-full flex-col"
-              />
-            </li>
-          ))}
-        </ul>
       </div>
-    </div>
+      <ul className="nhsuk-grid-row nhsuk-card-group">
+        {RESOURCES.map((item) => (
+          <li key={item.title} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
+            <Card
+              variant="secondary"
+              clickable
+              href={item.href}
+              heading={{ text: item.title, size: 'm' }}
+              description={item.description}
+            />
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }

@@ -45,7 +45,7 @@ export function CaseStudyCard({ study, href }: { study: CaseStudy; href?: string
 
   const body = (
     <>
-      <div className="relative min-h-[10rem] flex-1 overflow-hidden">
+      <div className="relative min-h-[10rem] flex-1 overflow-hidden" style={{ position: 'relative', minHeight: '10rem', overflow: 'hidden' }}>
         <Image
           src={study.image}
           alt={study.image_alt ?? ''}
@@ -97,7 +97,7 @@ export function CaseStudyCard({ study, href }: { study: CaseStudy; href?: string
 function FeaturedCaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <div className="app-card flex h-full min-h-[22rem] w-full min-w-0 flex-col overflow-hidden">
-      <div className="relative min-h-[14rem] flex-1 overflow-hidden">
+      <div className="relative min-h-[14rem] flex-1 overflow-hidden" style={{ position: 'relative', minHeight: '14rem', overflow: 'hidden' }}>
         <Image
           src={study.image}
           alt={study.image_alt ?? ''}

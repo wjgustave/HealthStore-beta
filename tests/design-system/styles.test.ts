@@ -35,15 +35,22 @@ describe('Phase 1 stylesheets', () => {
     expect(css).not.toContain('gds transport')
   })
 
-  it('still emits #0b0c0c from the private GOV.UK palette', () => {
-    // $govuk-palette is not !default, so govuk-colour("black") cannot be
-    // pointed at the NHS black. These leftovers are the open colour-check item.
+  it('keeps #0b0c0c only where exception E1 allows it', () => {
+    // Accepted in docs/migration/EXCEPTIONS.md. The palette is not !default.
     const css = compile('app/styles/govuk.scss').toLowerCase()
-    const count = css.match(/#0b0c0c/g)?.length ?? 0
-    expect(count).toBeGreaterThan(0)
     expect(css).toContain('.govuk-button--secondary')
     expect(css).toContain('.govuk-tag--grey')
     expect(css).toContain('.govuk-accordion__show-all:hover')
+    const outside = css
+      .split('}')
+      .filter((rule) => rule.includes('#0b0c0c'))
+      .filter(
+        (rule) =>
+          !rule.includes('govuk-button--secondary') &&
+          !rule.includes('govuk-tag--grey') &&
+          !rule.includes('govuk-accordion__'),
+      )
+    expect(outside).toEqual([])
   })
 
   it('finds every design-system class used by the new shell in the compiled CSS', () => {

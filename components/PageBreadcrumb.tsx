@@ -1,59 +1,29 @@
-import Link from 'next/link'
+import { Breadcrumb } from '@/components/nhsuk/Breadcrumb'
 
 export type PageBreadcrumbItem = { label: string; href?: string }
 
 const HOME_CRUMB: PageBreadcrumbItem = { label: 'Home', href: '/' }
 
 /**
- * Breadcrumb. [Provenance: NHS]
- *
- * Renders the official NHS Breadcrumb (`.nhsuk-breadcrumb`). Only ancestor crumbs
- * are shown (the current page is omitted, per the NHS pattern).
- * The NHS mobile back-link (`.nhsuk-breadcrumb__back`) points at the parent crumb.
+ * Product breadcrumb. Ancestors only: the current page is the last item and is
+ * omitted. The official NHS breadcrumb then uses that parent as its back link.
+ * The App Router shell already opens <main>, so this sits inside main.
  */
 export function PageBreadcrumb({
   items,
-  className = '',
   includeHome = true,
 }: {
   items: PageBreadcrumbItem[]
   className?: string
-  /** When true (default), prepends `Home` → `/`. Callers must not pass Home in `items`. */
   includeHome?: boolean
 }) {
   if (items.length === 0 && !includeHome) return null
 
   const trail = includeHome ? [HOME_CRUMB, ...items] : items
-  if (trail.length === 0) return null
-
-  // Only ancestors are shown (the current page is omitted); the parent is also
-  // used for the mobile back link.
-  const ancestors = trail.slice(0, -1)
-  const parent = ancestors[ancestors.length - 1]
+  const ancestors = trail.slice(0, -1).filter((item) => item.href)
   if (ancestors.length === 0) return null
 
   return (
-    <nav className={`nhsuk-breadcrumb${className ? ` ${className}` : ''}`} aria-label="Breadcrumb">
-      <ol className="nhsuk-breadcrumb__list">
-        {ancestors.map((item, i) => (
-          <li key={`${i}-${item.label}`} className="nhsuk-breadcrumb__item">
-            {item.href ? (
-              <Link className="nhsuk-breadcrumb__link" href={item.href}>
-                {item.label}
-              </Link>
-            ) : (
-              item.label
-            )}
-          </li>
-        ))}
-      </ol>
-      {parent?.href ? (
-        <p className="nhsuk-breadcrumb__back">
-          <Link className="nhsuk-breadcrumb__backlink" href={parent.href}>
-            Back to {parent.label}
-          </Link>
-        </p>
-      ) : null}
-    </nav>
+    <Breadcrumb items={ancestors.map((item) => ({ href: item.href as string, text: item.label }))} />
   )
 }

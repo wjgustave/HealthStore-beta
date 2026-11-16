@@ -32,6 +32,7 @@ Agreed by the owner on 16 November 2026. These are not being reopened.
 | D10 | React components | Thin wrappers in `components/nhsuk` and `components/govuk`, one per component, checked against the package fixtures. |
 | D11 | Charts and diagrams | Kept as exceptions, redrawn with NHS colour, type and spacing, each with a table or text equivalent. |
 | D12 | Figma capture script | The script tag in `app/layout.tsx` stays. It is a third-party script. |
+| D13 | GOV.UK palette black | Accepted by the owner on 16 November 2026. `#0b0c0c` stays where GOV.UK reads palette black, because `$govuk-palette` is not a setting. Logged as E1 in `docs/migration/EXCEPTIONS.md`. |
 
 No new decisions yet.
 
@@ -45,15 +46,30 @@ No files archived yet. The archive will be `archive/2026-11-ds-rebuild/`.
 
 ## 5. Provenance register
 
-Empty until wrappers and screens are rebuilt. The baseline still mixes NHS classes, custom `hs-*` classes, Tailwind utilities and inline styles.
+| Wrapper | Package | Fixture the test uses |
+| --- | --- | --- |
+| Skip link, Header, Footer | nhsuk-frontend 10.7.2 | default, and the header and footer fixtures named in `shell.test.tsx` |
+| Button, Tag, Inset text, Warning callout, Details, Back link, Action link, Breadcrumb, Contents list, Error summary, Notification banner, Panel, Do and don't list | nhsuk-frontend 10.7.2 | default |
+| Input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
+| Password input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
+| Radios | nhsuk-frontend 10.7.2 | default |
+| Card | nhsuk-frontend 10.7.2 | clickable, secondary |
+| Phase banner, Cookie banner | govuk-frontend 6.6.0 | default. Cookie banner also uses "client-side implementation" |
+
+Screens rebuilt onto these wrappers so far: cookies, page not found, gate, about, the resource library hub, and resource articles that use `GuidanceArticle`. The shell supplies the width container and `<main>`, so those screens no longer add a second one. Breadcrumbs stay inside `<main>` because the App Router renders the page as the shell's children.
 
 ## 6. GOV.UK register
 
-Empty until the restyled GOV.UK stylesheet exists. The baseline uses a cookie banner and a phase banner, and the GOV.UK colour override does not take effect (plan section 4).
+| Component | Why NHS is not used | Settings |
+| --- | --- | --- |
+| Phase banner | The NHS environment banner names a deployment environment, such as development or test. This service is showing that it is in alpha. | Colours, type and spacing from `app/styles/govuk.scss`. Palette black is exception E1. |
+| Cookie banner | NHS has no cookie banner. | Same stylesheet. The product uses the question message, then the accepted or rejected confirmation, with the existing local-storage choice. |
 
 ## 7. Exclusions register
 
-Empty until something is removed. Planned exclusions are recorded as D4, D5, D6, D7 and D11 and will be copied here when they are carried out.
+| Element | Was | Now | Reason | User impact | Decision |
+| --- | --- | --- | --- | --- | --- |
+| GOV.UK palette black | `#0b0c0c` from `govuk-colour("black")` | Still `#0b0c0c` on accordion hover, secondary GOV.UK button text and the grey tag | `$govuk-palette` is not `!default` | Those three stay GOV.UK black. Focus, links and brand are NHS colours. | D13, E1 |
 
 ## 8. Custom values register
 
@@ -386,7 +402,7 @@ The page shell now follows the NHS.UK frontend 10.7.2 page template.
 - Skip link points at `#maincontent`.
 - Header service name is "NHS Commissioning Store", or "HealthStore Supplier portal" inside the supplier portal. The logo and the name are one link, which is what the template does when they share a destination. The accessible name is built the way the template builds it, so it starts with "NHS" and then the service name.
 - Navigation items are the same destinations as before. The AI advisor entry is not in the header.
-- A GOV.UK phase banner, tag "Alpha", sits under the header. Its text is the previous sentence: "This is a new service. Help us improve it and give your feedback."
+- A GOV.UK phase banner, tag "Alpha", sits under the header. Its text is the previous sentence: "This is a new service. Help us improve it and give your feedback." NHS has an environment banner, which names a deployment environment such as development or test. This service is showing its phase, so the phase banner is the component that fits.
 - Footer links are Cookies and Supplier portal, then the previous copyright sentence.
 - Manage data and Clear data are not links yet. Decision D4 turns them into confirm pages in phase 3.
 - Back to top is gone (D7).
