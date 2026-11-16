@@ -1,5 +1,0 @@
-{
-  "path": "/supplier-portal/products/onboard/respira-cbt/product-details",
-  "state": "form-error",
-  "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#a2-product-name')\n"
-}
