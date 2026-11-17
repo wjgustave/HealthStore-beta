@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": { "incremental": false, "allowJs": true },
-  "include": ["build.tsx", "react-global.ts", "../baseline-routes.mjs", "../../*.d.ts", "../../types/**/*.d.ts"],
+  "include": ["build.tsx", "visual-compare.tsx", "react-global.ts", "../baseline-routes.mjs", "../../*.d.ts", "../../types/**/*.d.ts"],
   "exclude": []
 }

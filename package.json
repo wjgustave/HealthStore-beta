@@ -20,6 +20,7 @@
     "check:smoke": "node scripts/smoke-routes.mjs",
     "check:a11y": "node scripts/a11y-check.mjs",
     "check:keyboard": "node scripts/keyboard-check.mjs",
+    "check:visual": "tsx scripts/reference/visual-compare.tsx",
     "reference": "tsx scripts/reference/build.tsx"
   },
   "dependencies": {

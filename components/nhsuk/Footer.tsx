@@ -1,5 +1,7 @@
 // Markup from nhsuk-frontend 10.7.2 components/footer/template.njk.
 
+import { Fragment } from 'react'
+
 export type FooterLink = {
   href: string
   text: string
@@ -29,12 +31,16 @@ export function Footer({ meta, copyright }: FooterProps) {
                 {meta?.visuallyHiddenText ?? 'Support links'}
               </h2>
               <ul className="nhsuk-footer__list">
-                {items.map((item) => (
-                  <li className="nhsuk-footer__list-item" key={`${item.href}-${item.text}`}>
-                    <a className="nhsuk-footer__list-item-link" href={item.href}>
-                      {item.text}
-                    </a>
-                  </li>
+                {/* The list items are inline blocks; the template's whitespace between them is part of the spacing. */}
+                {items.map((item, index) => (
+                  <Fragment key={`${item.href}-${item.text}`}>
+                    {index > 0 ? ' ' : null}
+                    <li className="nhsuk-footer__list-item">
+                      <a className="nhsuk-footer__list-item-link" href={item.href}>
+                        {item.text}
+                      </a>
+                    </li>
+                  </Fragment>
                 ))}
               </ul>
             </>

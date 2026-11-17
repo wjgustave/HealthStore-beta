@@ -1,0 +1,512 @@
+{
+  "widths": [
+    320,
+    1280
+  ],
+  "results": [
+    {
+      "component": "action-link",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "back-link",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "breadcrumb",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "button",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "button",
+      "fixture": "secondary",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "card",
+      "fixture": "clickable",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "card",
+      "fixture": "secondary",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "character-count",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "checkboxes",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "contents-list",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "date-input",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "details",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "do-dont-list",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "error-summary",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "fieldset",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "file-upload",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "footer",
+      "fixture": "with meta links",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "header",
+      "fixture": "with navigation",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "header",
+      "fixture": "with service name (linked with logo)",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "hero",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "hint",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "images",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "input",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "input",
+      "fixture": "with error message, without heading",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "inset-text",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "notification-banner",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "pagination",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "panel",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "password-input",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "password-input",
+      "fixture": "with error message, without heading",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "radios",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "search-input",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "select",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "skip-link",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "summary-list",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "summary-list",
+      "fixture": "with actions",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "tables",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "tabs",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "tag",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "task-list",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "textarea",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "warning-callout",
+      "fixture": "default",
+      "width": 320,
+      "identical": true
+    },
+    {
+      "component": "action-link",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "back-link",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "breadcrumb",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "button",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "button",
+      "fixture": "secondary",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "card",
+      "fixture": "clickable",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "card",
+      "fixture": "secondary",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "character-count",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "checkboxes",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "contents-list",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "date-input",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "details",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "do-dont-list",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "error-summary",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "fieldset",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "file-upload",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "footer",
+      "fixture": "with meta links",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "header",
+      "fixture": "with navigation",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "header",
+      "fixture": "with service name (linked with logo)",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "hero",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "hint",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "images",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "input",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "input",
+      "fixture": "with error message, without heading",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "inset-text",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "notification-banner",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "pagination",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "panel",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "password-input",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "password-input",
+      "fixture": "with error message, without heading",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "radios",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "search-input",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "select",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "skip-link",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "summary-list",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "summary-list",
+      "fixture": "with actions",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "tables",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "tabs",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "tag",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "task-list",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "textarea",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    },
+    {
+      "component": "warning-callout",
+      "fixture": "default",
+      "width": 1280,
+      "identical": true
+    }
+  ]
+}
