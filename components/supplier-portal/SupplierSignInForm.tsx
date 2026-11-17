@@ -2,10 +2,12 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { initAll } from 'nhsuk-frontend'
 import { ErrorSummary } from '@/components/eoi/journey/shared'
 import type { FieldError } from '@/components/eoi/journey/EoiJourneyProvider'
-import { Button } from '@/components/ui/Button'
-import { FormField, TextInput } from '@/components/ui/FormField'
+import { Button } from '@/components/nhsuk/Button'
+import { Input } from '@/components/nhsuk/Input'
+import { PasswordInput } from '@/components/nhsuk/PasswordInput'
 import { PORTAL_BASE_PATH, PORTAL_PATHS } from '@/lib/supplierPortal'
 import { useSupplierPortal } from './useSupplierPortal'
 
@@ -27,6 +29,15 @@ export default function SupplierSignInForm() {
   const [email, setEmail] = useState(DEMO_EMAIL)
   const [password, setPassword] = useState(DEMO_PASSWORD)
   const [errors, setErrors] = useState<FieldError[]>([])
+  const [passwordReady, setPasswordReady] = useState(false)
+
+  useEffect(() => {
+    setPasswordReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (passwordReady) initAll()
+  }, [passwordReady])
 
   const nextParam = params.get('next') ?? ''
   const next = nextParam.startsWith(PORTAL_BASE_PATH) && nextParam !== PORTAL_PATHS.signIn ? nextParam : PORTAL_PATHS.dashboard
@@ -58,34 +69,45 @@ export default function SupplierSignInForm() {
             and password.
           </p>
           <form noValidate onSubmit={handleSubmit}>
-            <FormField id="email" label="Email address" error={errorFor('email')}>
-              {(field) => (
-                <TextInput
-                  {...field}
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  spellCheck={false}
-                  className="nhsuk-input--width-20"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              )}
-            </FormField>
-            <FormField id="password" label="Password" error={errorFor('password')}>
-              {(field) => (
-                <TextInput
-                  {...field}
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              label="Email address"
+              value={email}
+              autoComplete="email"
+              spellcheck={false}
+              width={20}
+              errorMessage={errorFor('email') ? { text: errorFor('email') } : undefined}
+              onChange={setEmail}
+            />
+            {passwordReady ? (
+              <PasswordInput
+                id="password"
+                name="password"
+                label="Password"
+                value={password}
+                errorMessage={errorFor('password') ? { text: errorFor('password') } : undefined}
+                onChange={setPassword}
+              />
+            ) : (
+              <div className="nhsuk-form-group">
+                <label className="nhsuk-label" htmlFor="password">
+                  Password
+                </label>
+                <input
+                  className="nhsuk-input"
+                  id="password"
                   name="password"
                   type="password"
-                  autoComplete="current-password"
-                  className="nhsuk-input--width-20"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  spellCheck={false}
+                  onChange={(event) => setPassword(event.target.value)}
                 />
-              )}
-            </FormField>
-            <Button type="submit">Sign in</Button>
+              </div>
+            )}
+            <Button variant="brand" type="submit" text="Sign in" />
           </form>
         </div>
       </div>

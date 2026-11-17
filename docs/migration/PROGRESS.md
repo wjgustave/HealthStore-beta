@@ -79,4 +79,4 @@ D1 to D12 stay as agreed. These are notes, not new decisions:
 
 ## Last session
 
-17 November 2026. Catalogue filters, comparison tables and the manage-data and clear-data confirm pages use official components. Main NHS actions use the brand button. Page messages use the notification banner with a dismiss button (E2). Product section bodies, expression of interest fields and portal forms are still on the previous controls.
+17 November 2026. Catalogue filters and cards, comparison tables, expression of interest actions, supplier sign-in and the manage-data and clear-data confirm pages use official components. Main NHS actions use the brand button. Page messages use the notification banner with a dismiss button (E2). Product section bodies and the remaining portal forms are still on the previous controls.
