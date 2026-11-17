@@ -9,7 +9,7 @@ export default function OnboardingFormsTable() {
   const { hydrated, summaries } = useOnboardingFormSummaries()
   if (!hydrated) return null
   if (summaries.length === 0) {
-    return <p className="nhsuk-body-m">There are no products awaiting onboarding.</p>
+    return <p>There are no products awaiting onboarding.</p>
   }
   return (
     <StatusTable

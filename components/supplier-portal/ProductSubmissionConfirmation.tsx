@@ -42,8 +42,8 @@ export default function ProductSubmissionConfirmation({ productId }: { productId
     <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
-            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__title outline-none">
+          <div className="nhsuk-panel">
+            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__heading">
               Changes submitted
             </h1>
             <div className="nhsuk-panel__body">
@@ -51,15 +51,15 @@ export default function ProductSubmissionConfirmation({ productId }: { productId
             </div>
           </div>
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-6">What happens next</h2>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             Your product information and documents have been updated. You can make further changes at any time.
           </p>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             <Link className="nhsuk-link" href={productHref}>
               View {product.name}
             </Link>
           </p>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             <Link className="nhsuk-link" href={PORTAL_PATHS.manage}>
               Manage products
             </Link>

@@ -41,10 +41,11 @@ export function NhsRadios({
         )}
         {error && (
           <span className="nhsuk-error-message" id={errorId}>
-            <span className="nhsuk-u-visually-hidden">Error:</span> {error}
+            <span className="nhsuk-u-visually-hidden">Error: </span>
+            {error}
           </span>
         )}
-        <div className={`nhsuk-radios${inline ? ' nhsuk-radios--inline' : ''}`}>
+        <div className={`nhsuk-radios${inline ? ' nhsuk-radios--inline' : ''}`} data-module="nhsuk-radios">
           {options.map((option, i) => {
             const inputId = i === 0 ? id : `${id}-${i + 1}`
             return (

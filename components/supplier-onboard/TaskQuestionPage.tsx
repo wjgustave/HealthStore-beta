@@ -1,15 +1,14 @@
 'use client'
 
-import { Fragment, createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { ErrorSummary } from '@/components/eoi/journey/shared'
+import { BackLink } from '@/components/nhsuk/BackLink'
+import { ErrorSummary, TextInputField, initNhsComponents } from '@/components/eoi/journey/shared'
 import { CountryAutocomplete } from '@/components/nhs/CountryAutocomplete'
 import { NhsCharacterCount } from '@/components/nhs/NhsCharacterCount'
 import { NhsFileUpload } from '@/components/nhs/NhsFileUpload'
-import { Button } from '@/components/ui/Button'
-import { FormField, TextInput } from '@/components/ui/FormField'
+import { Button } from '@/components/nhsuk/Button'
 import {
   CHECKBOX_SEPARATOR,
   CONFIRMED_VALUE,
@@ -35,7 +34,6 @@ import {
   questionError,
   questionErrorFieldId,
   questionForDisplay,
-  questionHasConditionalInput,
   questionKeys,
   serializeCountries,
   serializeCountryDetails,
@@ -206,20 +204,15 @@ export default function TaskQuestionPage({
             />
 
             {!blocked && !info && (
-              <p className="nhsuk-body-m nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
-                <button
-                  type="button"
-                  className="nhsuk-link"
-                  onClick={fillWithSample}
-                  style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-                >
+              <p className="nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
+                <button type="button" className="nhsuk-link" onClick={fillWithSample}>
                   Fill with sample
                 </button>
               </p>
             )}
 
             {blocked && (
-              <p className="nhsuk-body-m">
+              <p>
                 <Link className="nhsuk-link" href={backHref}>
                   You can change your answer
                 </Link>
@@ -231,24 +224,19 @@ export default function TaskQuestionPage({
               </p>
             )}
 
-            {/* 96px above the actions (collapses with the field's form-group margin) — matches
-                the gap above "Mark as complete" on the DTAC page. */}
             {!blocked && (
-            <div className="nhsuk-u-margin-top-6 flex flex-wrap items-center gap-4">
-              {!isLast && <Button type="submit">{info ? 'Continue' : 'Save and Next'}</Button>}
-              {!info && (
-                <Button
-                  type={isLast ? 'submit' : 'button'}
-                  variant={isLast ? 'primary' : 'secondary'}
-                  onClick={isLast ? undefined : saveAndExit}
-                >
-                  Save and Exit
-                </Button>
-              )}
-              <Button type="button" variant="secondary" onClick={cancel}>
-                Cancel
-              </Button>
-            </div>
+              <div className="nhsuk-button-group nhsuk-u-margin-top-6">
+                {!isLast && <Button variant="brand" type="submit" text={info ? 'Continue' : 'Save and Next'} />}
+                {!info && (
+                  <Button
+                    type={isLast ? 'submit' : 'button'}
+                    variant={isLast ? 'brand' : 'secondary'}
+                    onClick={isLast ? undefined : saveAndExit}
+                    text="Save and Exit"
+                  />
+                )}
+                <Button type="button" variant="secondary" onClick={cancel} text="Cancel" />
+              </div>
             )}
           </form>
         </div>
@@ -265,7 +253,8 @@ function FieldErrorMessage({ id, error }: { id?: string; error?: string }) {
   if (!error) return null
   return (
     <span className="nhsuk-error-message" id={id}>
-      <span className="nhsuk-u-visually-hidden">Error:</span> {error}
+      <span className="nhsuk-u-visually-hidden">Error: </span>
+      {error}
     </span>
   )
 }
@@ -380,9 +369,7 @@ function richText(text: string, link?: OnboardingQuestion['hintLink'], body = fa
       const content = linkedText(part, takeLinks(part))
       blocks.push(
         body ? (
-          <p key={`text-${index}`} className="nhsuk-body-m">
-            {content}
-          </p>
+          <p key={`text-${index}`}>{content}</p>
         ) : (
           <span key={`text-${index}`}>
             {blocks.length > 0 && (
@@ -488,9 +475,21 @@ function QuestionDisclosures({ question }: { question: OnboardingQuestion }) {
  * identically.
  */
 export function QuestionField({ caption, ...props }: QuestionFieldProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { question, draft } = props
+  const prefilled = questionKeys(question).every((key) => draft[key] !== undefined)
+
+  // The portal renders after the shell's initAll, so start NHS components here,
+  // once the answers are in so the character count starts from the saved text.
+  useEffect(() => {
+    if (prefilled) initNhsComponents(ref.current)
+  }, [prefilled, question.id])
+
   return (
     <CaptionContext.Provider value={caption}>
-      <QuestionControls {...props} />
+      <div ref={ref}>
+        <QuestionControls {...props} />
+      </div>
     </CaptionContext.Provider>
   )
 }
@@ -507,7 +506,6 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
     case 'checkboxes': {
       const isCheckbox = question.type === 'checkboxes'
       const options = question.options.filter((o) => !o.hidden)
-      const hasConditional = questionHasConditionalInput(question)
       const detailsKey = otherDetailsKey(question.id)
       const followUpError =
         error &&
@@ -571,11 +569,8 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
             {!pageTitle && <QuestionDisclosures question={question} />}
             <FieldErrorMessage id={groupErrorId} error={groupError} />
             <div
-              className={
-                isCheckbox
-                  ? `nhsuk-checkboxes${hasConditional ? ' nhsuk-checkboxes--conditional' : ''}`
-                  : `nhsuk-radios${hasConditional ? ' nhsuk-radios--conditional' : ''}`
-              }
+              className={isCheckbox ? 'nhsuk-checkboxes' : 'nhsuk-radios'}
+              data-module={isCheckbox ? 'nhsuk-checkboxes' : 'nhsuk-radios'}
             >
               {options.map((o) => {
                 const id = `${question.id}-${o.value}`
@@ -599,9 +594,8 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
                         type={isCheckbox ? 'checkbox' : 'radio'}
                         value={o.value}
                         checked={open}
-                        aria-controls={reveals ? conditionalId : undefined}
+                        data-aria-controls={reveals ? conditionalId : undefined}
                         aria-describedby={optionHintId}
-                        aria-expanded={reveals ? open : undefined}
                         onChange={() => (isCheckbox ? toggle(o.value) : patch({ [question.id]: o.value }))}
                       />
                       <label
@@ -616,9 +610,14 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
                         </div>
                       )}
                     </div>
-                    {reveals && open && followUp && (
+                    {reveals && followUp && (
                       <div
-                        className={isCheckbox ? 'nhsuk-checkboxes__conditional' : 'nhsuk-radios__conditional'}
+                        className={[
+                          isCheckbox ? 'nhsuk-checkboxes__conditional' : 'nhsuk-radios__conditional',
+                          open ? '' : isCheckbox ? 'nhsuk-checkboxes__conditional--hidden' : 'nhsuk-radios__conditional--hidden',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
                         id={conditionalId}
                       >
                         <div className={`nhsuk-form-group${followUpError ? ' nhsuk-form-group--error' : ''}`}>
@@ -631,7 +630,8 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
                             </div>
                           )}
                           <FieldErrorMessage id={followUpError ? `${detailsKey}-error` : undefined} error={followUpError} />
-                          <TextInput
+                          <input
+                            className={`nhsuk-input${followUpError ? ' nhsuk-input--error' : ''}`}
                             id={detailsKey}
                             name={detailsKey}
                             type={followUpType}
@@ -641,7 +641,6 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
                             aria-describedby={[followUpHintId, followUpError ? `${detailsKey}-error` : undefined]
                               .filter(Boolean)
                               .join(' ') || undefined}
-                            aria-invalid={followUpError ? true : undefined}
                             value={draft[detailsKey] ?? ''}
                             onChange={(e) => patch({ [detailsKey]: e.target.value })}
                           />
@@ -670,7 +669,11 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
           )}
           {pageTitle && <Hint question={question} id={hintId} />}
           {pageTitle && <QuestionDisclosures question={question} />}
-          <div className={`nhsuk-form-group nhsuk-character-count${error ? ' nhsuk-form-group--error' : ''}`} data-maxlength="500" data-count-type="characters">
+          <div
+            className={`nhsuk-form-group nhsuk-character-count${error ? ' nhsuk-form-group--error' : ''}`}
+            data-module="nhsuk-character-count"
+            data-maxlength="500"
+          >
             {pageTitle ? (
               <label className="nhsuk-label" htmlFor={question.id}>
                 {question.label}
@@ -722,16 +725,15 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
         ? [fieldHintId, errorId].filter(Boolean).join(' ') || undefined
         : describedBy
       const input = (
-        <TextInput
+        <input
+          className={['nhsuk-input', error ? 'nhsuk-input--error' : '', width].filter(Boolean).join(' ')}
           id={question.id}
           name={question.id}
           type={inputType}
           inputMode={inputType === 'text' ? undefined : inputType}
           autoComplete={inputType === 'email' ? 'email' : inputType === 'tel' ? 'tel' : inputType === 'url' ? 'url' : undefined}
           spellCheck={noSpellCheck ? false : undefined}
-          className={width}
           aria-describedby={inputDescribedBy}
-          aria-invalid={error ? true : undefined}
           value={draft[question.id] ?? ''}
           onChange={(e) => patch({ [question.id]: e.target.value })}
         />
@@ -832,16 +834,15 @@ function QuestionControls({ question, draft, answers, patch, commit, error }: Fi
                       {field.label}
                       {field.optional ? ' (optional)' : ''}
                     </label>
-                    <TextInput
+                    <input
+                      className={['nhsuk-input', emptyRequired ? 'nhsuk-input--error' : '', field.width].filter(Boolean).join(' ')}
                       id={id}
                       name={key}
                       type={inputType}
                       inputMode={inputType === 'text' ? undefined : inputType}
                       autoComplete={field.autoComplete}
                       spellCheck={inputType === 'url' || inputType === 'email' ? false : undefined}
-                      className={field.width}
                       aria-describedby={error ? errorId : undefined}
-                      aria-invalid={emptyRequired || undefined}
                       value={draft[key] ?? ''}
                       onChange={(e) => patch({ [key]: e.target.value })}
                     />
@@ -950,11 +951,7 @@ function DateField({ question, draft, patch, describedBy, hintId, optionalSuffix
           </h1>
         </legend>
         <Hint question={question} id={hintId} />
-        {error && (
-          <span className="nhsuk-error-message" id={errorId}>
-            <span className="nhsuk-u-visually-hidden">Error:</span> {error}
-          </span>
-        )}
+        <FieldErrorMessage id={errorId} error={error} />
         <div className="nhsuk-date-input" id={question.id}>
           {parts.map(({ part, label, value, width }) => {
             const id = `${question.id}-${part}`
@@ -964,8 +961,8 @@ function DateField({ question, draft, patch, describedBy, hintId, optionalSuffix
                   <label className="nhsuk-label nhsuk-date-input__label" htmlFor={id}>
                     {label}
                   </label>
-                  <TextInput
-                    className={`nhsuk-date-input__input ${width}${error ? ' nhsuk-input--error' : ''}`}
+                  <input
+                    className={`nhsuk-input nhsuk-date-input__input ${width}${error ? ' nhsuk-input--error' : ''}`}
                     id={id}
                     name={id}
                     type="text"
@@ -1055,34 +1052,23 @@ function MultipleFileUpload({ question, draft, commit, optionalSuffix, error }: 
         onFilesChange={addFiles}
       />
       {documents.length > 0 && (
-        <ul className="nhsuk-list nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0" style={{ padding: 0 }}>
+        <dl className="nhsuk-summary-list nhsuk-u-margin-top-4">
           {documents.map((doc, index) => (
-            <li
-              key={`${doc.uploadedAt}-${index}`}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) auto auto auto',
-                columnGap: '1.5rem',
-                alignItems: 'start',
-                marginBottom: index === documents.length - 1 ? 0 : '1rem',
-              }}
-            >
-              <span style={{ overflowWrap: 'anywhere' }}>{doc.name}</span>
-              <span style={{ whiteSpace: 'nowrap' }}>{formatCompactSize(doc.size)}</span>
-              <strong className="nhsuk-tag nhsuk-tag--green">Uploaded</strong>
-              <button
-                type="button"
-                className="hs-link-button"
-                onClick={() => remove(index)}
-                style={{ justifySelf: 'end' }}
-              >
-                Remove<span className="nhsuk-u-visually-hidden"> {doc.name}</span>
-              </button>
-            </li>
+            <div key={`${doc.uploadedAt}-${index}`} className="nhsuk-summary-list__row">
+              <dt className="nhsuk-summary-list__key">{doc.name}</dt>
+              <dd className="nhsuk-summary-list__value">
+                {formatCompactSize(doc.size)} <strong className="nhsuk-tag nhsuk-tag--green">Uploaded</strong>
+              </dd>
+              <dd className="nhsuk-summary-list__actions">
+                <button type="button" className="nhsuk-link" onClick={() => remove(index)}>
+                  Remove<span className="nhsuk-u-visually-hidden"> {doc.name}</span>
+                </button>
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       )}
-      {footnote && <p className="nhsuk-body-m">{footnote}</p>}
+      {footnote && <p>{footnote}</p>}
     </>
   )
 }
@@ -1125,7 +1111,7 @@ function UploadField({ question, draft, patch, optionalSuffix, error }: SubField
         className="nhsuk-u-margin-bottom-3"
       />
       {storedFileName && !pickedThisSession && (
-        <p className="nhsuk-body-m nhsuk-u-margin-bottom-5">
+        <p className="nhsuk-u-margin-bottom-5">
           Previously selected file: <strong>{storedFileName}</strong>
         </p>
       )}
@@ -1139,12 +1125,12 @@ function UploadField({ question, draft, patch, optionalSuffix, error }: SubField
             Label the document with your company name, the question number and the date of submission.
           </div>
           <FieldErrorMessage id={refErrorId} error={refError} />
-          <TextInput
-            className="nhsuk-input--width-20"
+          <input
+            className={`nhsuk-input nhsuk-input--width-20${refError ? ' nhsuk-input--error' : ''}`}
             id={referenceKey}
             name={referenceKey}
+            type="text"
             aria-describedby={[`${referenceKey}-hint`, refErrorId].filter(Boolean).join(' ')}
-            aria-invalid={refError ? true : undefined}
             value={draft[referenceKey] ?? ''}
             onChange={(e) => patch({ [referenceKey]: e.target.value })}
           />
@@ -1214,7 +1200,7 @@ function CountriesField({ question, draft, patch, hintId, optionalSuffix, error 
                 {name}
               </label>
               <FieldErrorMessage id={rowError ? `${id}-error` : undefined} error={rowError} />
-              <div className="nhsuk-u-width-two-thirds" style={{ minWidth: '16rem' }}>
+              <div className="nhsuk-u-width-two-thirds">
                 <CountryAutocomplete
                   id={id}
                   value={row.value}
@@ -1226,7 +1212,7 @@ function CountriesField({ question, draft, patch, hintId, optionalSuffix, error 
               {rows.length > 1 && (
                 <button
                   type="button"
-                  className="hs-link-button nhsuk-u-margin-top-2"
+                  className="nhsuk-link nhsuk-u-margin-top-2"
                   onClick={() => update(rows.filter((r) => r.key !== row.key))}
                 >
                   Delete<span className="nhsuk-u-visually-hidden"> {name.toLowerCase()}</span>
@@ -1244,9 +1230,8 @@ function CountriesField({ question, draft, patch, hintId, optionalSuffix, error 
               setFocusKey(key)
               update([...rows, { key, value: '' }])
             }}
-          >
-            Add another country
-          </Button>
+            text="Add another country"
+          />
         </div>
       </fieldset>
     </div>
@@ -1267,9 +1252,7 @@ function CountryDetailsField({ question, draft, answers = {}, patch, hintId, err
         {question.label}
       </h1>
       {question.hint && (
-        <p className="nhsuk-body-m" id={hintId}>
-          {question.hint}
-        </p>
+        <p id={hintId}>{question.hint}</p>
       )}
       {countries.map((country, index) => {
         const id = countryFieldId(question.id, index)
@@ -1278,7 +1261,11 @@ function CountryDetailsField({ question, draft, answers = {}, patch, hintId, err
         return (
           <Fragment key={country}>
             {index > 0 && <hr className="nhsuk-section-break nhsuk-section-break--m nhsuk-section-break--visible" />}
-            <div className={`nhsuk-form-group nhsuk-character-count${rowError ? ' nhsuk-form-group--error' : ''}`} data-maxlength="500" data-count-type="characters">
+            <div
+              className={`nhsuk-form-group nhsuk-character-count${rowError ? ' nhsuk-form-group--error' : ''}`}
+              data-module="nhsuk-character-count"
+              data-maxlength="500"
+            >
               <label className="nhsuk-label nhsuk-label--s" htmlFor={id}>
                 {country}
               </label>
@@ -1405,15 +1392,10 @@ function MultiUploadField({ question, draft, patch, commit, hintId, optionalSuff
                 <dd className="nhsuk-summary-list__value">
                   {doc.name}
                   <br />
-                  <span className="nhsuk-u-secondary-text-color nhsuk-body-s">{formatFileSize(doc.size)}</span>
+                  <span className="nhsuk-u-secondary-text-colour nhsuk-body-s">{formatFileSize(doc.size)}</span>
                 </dd>
                 <dd className="nhsuk-summary-list__actions">
-                  <button
-                    type="button"
-                    className="nhsuk-link"
-                    onClick={() => remove(index)}
-                    style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-                  >
+                  <button type="button" className="nhsuk-link" onClick={() => remove(index)}>
                     Remove<span className="nhsuk-u-visually-hidden"> {doc.reference}</span>
                   </button>
                 </dd>
@@ -1438,37 +1420,23 @@ function MultiUploadField({ question, draft, patch, commit, hintId, optionalSuff
         }}
         className="nhsuk-u-margin-bottom-3"
       />
-      <FormField
+      <TextInputField
         id={referenceId}
         label="Required reference name"
         hint="Label the document with your company name, the question number and the date of submission."
         error={errors.reference}
-      >
-        {(field) => (
-          <TextInput
-            {...field}
-            name={referenceId}
-            className="nhsuk-input--width-20"
-            value={reference}
-            onChange={(e) => {
-              setReference(e.target.value)
-              if (e.target.value.trim()) setErrors((er) => ({ ...er, reference: undefined }))
-            }}
-          />
-        )}
-      </FormField>
-      <Button type="button" variant="secondary" onClick={upload}>
-        Upload file
-      </Button>
+        className="nhsuk-input--width-20"
+        value={reference}
+        onChange={(e) => {
+          setReference(e.target.value)
+          if (e.target.value.trim()) setErrors((er) => ({ ...er, reference: undefined }))
+        }}
+      />
+      <Button type="button" variant="secondary" onClick={upload} text="Upload file" />
 
-      {/* Deliberately wide gap (96px) to separate the completion gate from the upload controls. */}
       <div className={`nhsuk-form-group nhsuk-u-margin-top-6${confirmError ? ' nhsuk-form-group--error' : ''}`}>
-        {confirmError && (
-          <span className="nhsuk-error-message" id={`${confirmedKey}-error`}>
-            <span className="nhsuk-u-visually-hidden">Error:</span> {confirmError}
-          </span>
-        )}
-        <div className="nhsuk-checkboxes">
+        <FieldErrorMessage id={confirmError ? `${confirmedKey}-error` : undefined} error={confirmError} />
+        <div className="nhsuk-checkboxes" data-module="nhsuk-checkboxes">
           <div className="nhsuk-checkboxes__item">
             <input
               className="nhsuk-checkboxes__input"

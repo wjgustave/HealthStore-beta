@@ -39,7 +39,7 @@ export function NhsFileUpload({
   label: ReactNode
   /** Hint content; rendered in `.nhsuk-hint` with id `${id}-hint`, unless `hintClassName` is set. */
   hint?: ReactNode
-  /** Class for the hint wrapper. Body guidance uses `nhsuk-body-m`. */
+  /** Class for the hint wrapper. Pass an empty string for body guidance. */
   hintClassName?: string
   /** Rendered directly after the label (or its `<h1>`), before the hint. */
   afterHeading?: ReactNode
@@ -138,8 +138,9 @@ export function NhsFileUpload({
       ) : null}
       {afterHint}
       {error ? (
-        <span className="nhsuk-error-message" id={errorId} role="alert">
-          <span className="nhsuk-u-visually-hidden">Error:</span> {error}
+        <span className="nhsuk-error-message" id={errorId}>
+          <span className="nhsuk-u-visually-hidden">Error: </span>
+          {error}
         </span>
       ) : null}
       <div ref={dropZoneRef} className="nhsuk-file-upload nhsuk-file-upload__drop-zone" data-module="nhsuk-file-upload">

@@ -11,7 +11,6 @@ import {
   type FieldError,
 } from '../EoiJourneyProvider'
 import { BackLink, ErrorSummary, useStepHeadingFocus } from '../shared'
-import { Button } from '@/components/ui/Button'
 
 const PROTOTYPE_REFERENCE = 'HSC6589L'
 
@@ -93,7 +92,7 @@ export default function CheckAnswersStep() {
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={`${basePath}/timing`} />
           <ErrorSummary errors={errors} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Check your answers
           </h1>
           <dl className="nhsuk-summary-list" id="eoi-check-answers">
@@ -186,9 +185,16 @@ export default function CheckAnswersStep() {
           <p>
             By continuing you agree that prototype data will be stored for demonstration purposes.
           </p>
-          <Button onClick={() => void handleSubmit()} loading={submitting}>
+          <button
+            className="nhsuk-button nhsuk-button--brand"
+            data-module="nhsuk-button"
+            type="button"
+            disabled={submitting}
+            aria-busy={submitting || undefined}
+            onClick={() => void handleSubmit()}
+          >
             {submitting ? 'Submitting…' : 'Submit'}
-          </Button>
+          </button>
         </div>
       </div>
     </>

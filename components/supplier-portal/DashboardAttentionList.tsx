@@ -72,12 +72,12 @@ export default function DashboardAttentionList() {
   )
 
   return (
-    <section aria-labelledby="attention-heading" className="hs-section">
+    <section aria-labelledby="attention-heading" className="nhsuk-u-margin-bottom-7">
       <h2 id="attention-heading" className="nhsuk-heading-m">
         Needs your attention
       </h2>
       {items.length === 0 ? (
-        <p className="nhsuk-body-m">There is nothing waiting for you.</p>
+        <p>There is nothing waiting for you.</p>
       ) : (
         <>
           {ungrouped.length > 0 && <TaskList items={ungrouped} />}
@@ -85,11 +85,9 @@ export default function DashboardAttentionList() {
             const headingId = `attention-${group.toLowerCase().replace(/\s+/g, '-')}`
             return (
               <div key={group} role="group" aria-labelledby={headingId}>
-                {/* Subheading styled like a task-list row (same size and 12px vertical padding), in bold grey. */}
                 <h3
                   id={headingId}
-                  className="nhsuk-body-m nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0"
-                  style={{ paddingTop: 12, paddingBottom: 12 }}
+                  className="nhsuk-heading-s nhsuk-u-secondary-text-colour nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-2"
                 >
                   {group}
                 </h3>

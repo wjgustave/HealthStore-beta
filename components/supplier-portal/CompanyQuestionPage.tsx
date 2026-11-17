@@ -2,10 +2,10 @@
 
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import { ErrorSummary } from '@/components/eoi/journey/shared'
 import { QuestionField } from '@/components/supplier-onboard/TaskQuestionPage'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/nhsuk/Button'
 import {
   COMPANY_PATHS,
   COMPANY_SAMPLE_ANSWERS,
@@ -171,31 +171,22 @@ function QuestionForm({
           >
             <QuestionField question={question} draft={draft} patch={patch} commit={commit} error={error} caption={section.title} />
 
-            <p className="nhsuk-body-m nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
-              <button
-                type="button"
-                className="nhsuk-link"
-                onClick={fillWithSample}
-                style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-              >
+            <p className="nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
+              <button type="button" className="nhsuk-link" onClick={fillWithSample}>
                 Fill with sample
               </button>
             </p>
 
-            <div className="nhsuk-u-margin-top-6 flex flex-wrap items-center gap-4">
+            <div className="nhsuk-button-group nhsuk-u-margin-top-6">
               {singleEdit ? (
-                <Button type="submit">Save and exit</Button>
+                <Button variant="brand" type="submit" text="Save and exit" />
               ) : (
                 <>
-                  <Button type="submit">Save and continue</Button>
-                  <Button type="button" variant="secondary" onClick={saveAndExit}>
-                    Save and exit
-                  </Button>
+                  <Button variant="brand" type="submit" text="Save and continue" />
+                  <Button type="button" variant="secondary" onClick={saveAndExit} text="Save and exit" />
                 </>
               )}
-              <Button type="button" variant="secondary" onClick={() => router.push(exitHref)}>
-                Cancel and exit
-              </Button>
+              <Button type="button" variant="secondary" onClick={() => router.push(exitHref)} text="Cancel and exit" />
             </div>
           </form>
         </div>

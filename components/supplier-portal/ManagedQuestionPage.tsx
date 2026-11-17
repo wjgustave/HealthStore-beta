@@ -3,10 +3,10 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import { ErrorSummary } from '@/components/eoi/journey/shared'
 import { QuestionField } from '@/components/supplier-onboard/TaskQuestionPage'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/nhsuk/Button'
 import {
   isQuestionAnswered,
   isQuestionVisible,
@@ -146,7 +146,7 @@ function ManagedQuestionPageInner({ productId, task, section, step, defaults }: 
             />
 
             {blocked ? (
-              <p className="nhsuk-body">
+              <p>
                 <Link className="nhsuk-link" href={exitHref}>
                   Go back to your product
                 </Link>{' '}
@@ -154,21 +154,18 @@ function ManagedQuestionPageInner({ productId, task, section, step, defaults }: 
               </p>
             ) : (
               <>
-                <p className="nhsuk-body-m nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
+                <p className="nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
                   <button
                     type="button"
                     className="nhsuk-link"
                     onClick={() => setDraft((d) => ({ ...d, ...sampleAnswerFor(question, merged) }))}
-                    style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
                   >
                     Fill with sample
                   </button>
                 </p>
-                <div className="nhsuk-u-margin-top-6 flex flex-wrap items-center gap-4">
-                  <Button type="submit">Save and continue</Button>
-                  <Button type="button" variant="secondary" onClick={() => router.push(exitHref)}>
-                    Cancel
-                  </Button>
+                <div className="nhsuk-button-group nhsuk-u-margin-top-6">
+                  <Button variant="brand" type="submit" text="Save and continue" />
+                  <Button type="button" variant="secondary" onClick={() => router.push(exitHref)} text="Cancel" />
                 </div>
               </>
             )}

@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { AnswerSummaryList } from '@/components/supplier-onboard/AnswerSummaryList'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/nhsuk/Button'
 import { SECTIONS, sectionHeading, taskListLabel, type TaskAnswers } from '@/lib/supplierOnboarding'
 import {
   findManagedProduct,
@@ -55,7 +55,7 @@ export default function ManagedProductView({
         draftMessage="You have changes saved as a draft. They will not be used until you submit them."
       />
 
-      <p className="nhsuk-body-m nhsuk-u-margin-top-5">
+      <p className="nhsuk-u-margin-top-5">
         This is the information you gave when you onboarded {product.name}. You can change an answer or replace a
         document with a newer version. Only the latest version of each document is shown; the NHS HealthStore keeps
         previous versions.
@@ -84,10 +84,8 @@ export default function ManagedProductView({
       {status === 'draft_changes' && (
         <div className="nhsuk-u-margin-top-7">
           <h2 className="nhsuk-heading-m">Submit your changes</h2>
-          <p className="nhsuk-body-m">Your changes will be used as soon as you submit them.</p>
-          <Button type="button" onClick={() => router.push(managedProductCheckAnswersHref(productId))}>
-            Submit changes
-          </Button>
+          <p>Your changes will be used as soon as you submit them.</p>
+          <Button variant="brand" type="button" onClick={() => router.push(managedProductCheckAnswersHref(productId))} text="Submit changes" />
         </div>
       )}
     </>

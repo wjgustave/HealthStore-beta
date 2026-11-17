@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { STATUS_LABELS, STATUS_TAG } from '@/components/product/AssurancePassport'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/nhsuk/Button'
 import { DTAC_DOMAIN } from '@/lib/content/assuranceDomains'
 import { pdpSectionTitle } from '@/lib/pdpSections'
 import type { PortalProductRecord } from '@/lib/portalProducts'
@@ -81,7 +81,7 @@ export default function ProductPageOverview({ productId, base }: { productId: st
         }
       />
 
-      <p className="nhsuk-body-m">
+      <p>
         <a
           className="nhsuk-button nhsuk-button--secondary nhsuk-u-margin-bottom-0"
           href={publishedProductPreviewHref(productId)}
@@ -109,7 +109,7 @@ export default function ProductPageOverview({ productId, base }: { productId: st
         <h2 id="assurance-heading" className="nhsuk-heading-m">
           {pdpSectionTitle('assurance')}
         </h2>
-        <p className="nhsuk-body-m">
+        <p>
           This comes from your answers in <Link href={managedProductHref(productId)}>Manage products</Link>. To change
           it, update your product information there.
         </p>
@@ -132,12 +132,10 @@ export default function ProductPageOverview({ productId, base }: { productId: st
       {hasDraft && (
         <div className="nhsuk-u-margin-top-7">
           <h2 className="nhsuk-heading-m">Publish your changes</h2>
-          <p className="nhsuk-body-m">
+          <p>
             Check how the page will look with <a href={publishedProductPreviewHref(productId)} target="_blank" rel="noopener noreferrer">Preview page (opens in new tab)</a>, then submit your changes to publish them.
           </p>
-          <Button type="button" onClick={() => router.push(publishedProductCheckAnswersHref(productId))}>
-            Submit changes
-          </Button>
+          <Button variant="brand" type="button" onClick={() => router.push(publishedProductCheckAnswersHref(productId))} text="Submit changes" />
         </div>
       )}
     </>

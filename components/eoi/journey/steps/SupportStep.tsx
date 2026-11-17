@@ -3,9 +3,8 @@
 import { Fragment, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { HELP_OPTIONS, useEoiJourney, type FieldError } from '../EoiJourneyProvider'
-import { BackLink, ErrorSummary, useStepHeadingFocus } from '../shared'
-import { Button } from '@/components/ui/Button'
-import { FormField, TextInput } from '@/components/ui/FormField'
+import { BackLink, ErrorSummary, TextInputField, useStepHeadingFocus } from '../shared'
+import { Button } from '@/components/nhsuk/Button'
 
 export default function SupportStep() {
   const router = useRouter()
@@ -46,6 +45,8 @@ export default function SupportStep() {
     router.push(returnToCheck ? `${basePath}/check-answers` : `${basePath}/timing`)
   }
 
+  const groupError = Boolean(errorFor(`eoi-help-${HELP_OPTIONS[0].id}`))
+
   return (
     <>
       <div className="nhsuk-grid-row">
@@ -59,40 +60,39 @@ export default function SupportStep() {
               handleSubmit()
             }}
           >
-            <div
-              className={`nhsuk-form-group${errorFor(`eoi-help-${HELP_OPTIONS[0].id}`) ? ' nhsuk-form-group--error' : ''}`}
-            >
-              <fieldset className="nhsuk-fieldset" aria-describedby="eoi-help-hint">
-                <legend className="nhsuk-fieldset__legend">
-                  <h1
-                    ref={headingRef}
-                    tabIndex={-1}
-                    className="nhsuk-heading-xl outline-none nhsuk-fieldset__heading"
-                  >
+            <div className={`nhsuk-form-group${groupError ? ' nhsuk-form-group--error' : ''}`}>
+              <fieldset
+                className="nhsuk-fieldset"
+                aria-describedby={groupError ? 'eoi-help-hint eoi-help-error' : 'eoi-help-hint'}
+              >
+                <legend className="nhsuk-fieldset__legend nhsuk-fieldset__legend--xl">
+                  <h1 ref={headingRef} tabIndex={-1} className="nhsuk-fieldset__heading">
                     What support do you need?
                   </h1>
                 </legend>
                 <div id="eoi-help-hint" className="nhsuk-hint">
                   Select all that apply.
                 </div>
-                {errorFor(`eoi-help-${HELP_OPTIONS[0].id}`) ? (
-                  <span className="nhsuk-error-message" role="alert">
-                    <span className="nhsuk-u-visually-hidden">Error:</span> Select what help you need
+                {groupError ? (
+                  <span className="nhsuk-error-message" id="eoi-help-error">
+                    <span className="nhsuk-u-visually-hidden">Error: </span>Select what help you need
                   </span>
                 ) : null}
-                <div className="nhsuk-checkboxes nhsuk-checkboxes--conditional">
+                <div className="nhsuk-checkboxes" data-module="nhsuk-checkboxes">
                   {HELP_OPTIONS.map((o) => {
                     const isOther = o.id === 'other'
+                    const checked = data.help.includes(o.id)
                     return (
                       <Fragment key={o.id}>
                         <div className="nhsuk-checkboxes__item">
                           <input
                             className="nhsuk-checkboxes__input"
                             id={`eoi-help-${o.id}`}
+                            name="eoi-help"
                             type="checkbox"
-                            checked={data.help.includes(o.id)}
-                            aria-controls={isOther ? 'conditional-eoi-help-other' : undefined}
-                            aria-expanded={isOther ? data.help.includes('other') : undefined}
+                            value={o.id}
+                            checked={checked}
+                            data-aria-controls={isOther ? 'conditional-eoi-help-other' : undefined}
                             onChange={(e) =>
                               update({
                                 help: e.target.checked
@@ -102,28 +102,24 @@ export default function SupportStep() {
                             }
                           />
                           <label
-                            className="nhsuk-checkboxes__label nhsuk-label"
+                            className="nhsuk-label nhsuk-checkboxes__label"
                             htmlFor={`eoi-help-${o.id}`}
                           >
                             {o.label}
                           </label>
                         </div>
-                        {isOther && data.help.includes('other') ? (
-                          <div className="nhsuk-checkboxes__conditional" id="conditional-eoi-help-other">
-                            <FormField
+                        {isOther ? (
+                          <div
+                            className={`nhsuk-checkboxes__conditional${checked ? '' : ' nhsuk-checkboxes__conditional--hidden'}`}
+                            id="conditional-eoi-help-other"
+                          >
+                            <TextInputField
                               id="eoi-help-other-details"
                               label="Give details"
-                              required
                               error={errorFor('eoi-help-other-details')}
-                            >
-                              {(field) => (
-                                <TextInput
-                                  {...field}
-                                  value={data.helpOtherDetails}
-                                  onChange={(e) => update({ helpOtherDetails: e.target.value })}
-                                />
-                              )}
-                            </FormField>
+                              value={data.helpOtherDetails}
+                              onChange={(e) => update({ helpOtherDetails: e.target.value })}
+                            />
                           </div>
                         ) : null}
                       </Fragment>
@@ -132,7 +128,7 @@ export default function SupportStep() {
                 </div>
               </fieldset>
             </div>
-            <Button type="submit">Continue</Button>
+            <Button variant="brand" type="submit" text="Continue" />
           </form>
         </div>
       </div>

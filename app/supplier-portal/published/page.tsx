@@ -10,13 +10,11 @@ export default function PublishedPagesPage() {
       <PortalBreadcrumb items={[{ label: 'Published pages' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="hs-section">
-            <h1 className="nhsuk-heading-xl">Published pages</h1>
-            <p className="nhsuk-body-l hs-measure">
-              These are the pages commissioners see on the NHS Commissioning Store. Some content comes from your product
-              onboarding and cannot be changed here.
-            </p>
-          </div>
+          <h1 className="nhsuk-heading-xl">Published pages</h1>
+          <p className="nhsuk-body-l">
+            These are the pages commissioners see on the NHS Commissioning Store. Some content comes from your product
+            onboarding and cannot be changed here.
+          </p>
           <PublishedPagesTable />
         </div>
       </div>

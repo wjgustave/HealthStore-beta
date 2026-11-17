@@ -3,9 +3,8 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import { formatAnswer } from '@/components/supplier-onboard/CheckAnswersPage'
-import { Button } from '@/components/ui/Button'
 import {
   COMPANY_PATHS,
   COMPANY_SUBMITTED_SESSION_KEY,
@@ -100,7 +99,7 @@ function SectionCheckAnswers({ section }: { section: CompanySection }) {
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={COMPANY_PATHS.page} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             <span className="nhsuk-caption-l">{section.title}</span>
             {firstTime ? 'Check your answers before submitting' : 'Check your changes before submitting'}
           </h1>
@@ -111,7 +110,7 @@ function SectionCheckAnswers({ section }: { section: CompanySection }) {
                 <dt className="nhsuk-summary-list__key">{question.label}</dt>
                 <dd className="nhsuk-summary-list__value">{formatAnswer(question, merged)}</dd>
                 <dd className="nhsuk-summary-list__actions">
-                  <Link className="hs-link-button" href={companyQuestionHref(step, { returnTo: 'check-answers' })}>
+                  <Link className="nhsuk-link" href={companyQuestionHref(step, { returnTo: 'check-answers' })}>
                     Change<span className="nhsuk-u-visually-hidden"> {question.label.toLowerCase()}</span>
                   </Link>
                 </dd>
@@ -120,10 +119,17 @@ function SectionCheckAnswers({ section }: { section: CompanySection }) {
           </dl>
 
           <h2 className="nhsuk-heading-m">{firstTime ? 'Submit this section' : 'Submit your changes'}</h2>
-          <p className="nhsuk-body-m">{DECLARATION}</p>
-          <Button variant="confirm" onClick={confirmAndSubmit} loading={submitting}>
+          <p>{DECLARATION}</p>
+          <button
+            className="nhsuk-button nhsuk-button--brand"
+            data-module="nhsuk-button"
+            type="button"
+            disabled={submitting}
+            aria-busy={submitting || undefined}
+            onClick={confirmAndSubmit}
+          >
             {submitting ? 'Submitting…' : 'Confirm and submit'}
-          </Button>
+          </button>
         </div>
       </div>
     </>

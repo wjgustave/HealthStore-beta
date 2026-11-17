@@ -1,8 +1,9 @@
+import { InsetText } from '@/components/nhsuk/InsetText'
 import { PortalBreadcrumb } from './PortalBreadcrumb'
 
 /**
- * Page skeleton for portal sections whose scope is still to be confirmed
- * (Company information, Account management, Contact us in the IA).
+ * Page for portal sections whose scope is still to be confirmed
+ * (Account management, Contact us in the IA).
  */
 export function PortalSkeletonPage({ title, lede }: { title: string; lede: string }) {
   return (
@@ -10,16 +11,9 @@ export function PortalSkeletonPage({ title, lede }: { title: string; lede: strin
       <PortalBreadcrumb items={[{ label: title }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="hs-section">
-            <h1 className="nhsuk-heading-xl">{title}</h1>
-            <p className="nhsuk-body-l hs-measure">
-              {lede}
-            </p>
-          </div>
-          <div className="nhsuk-inset-text">
-            <span className="nhsuk-u-visually-hidden">Information: </span>
-            <p>This section is not available yet.</p>
-          </div>
+          <h1 className="nhsuk-heading-xl">{title}</h1>
+          <p className="nhsuk-lede-text">{lede}</p>
+          <InsetText text="This section is not available yet." />
         </div>
       </div>
     </>

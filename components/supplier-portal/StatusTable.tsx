@@ -49,7 +49,7 @@ export function StatusTable({
               <Link className="nhsuk-link" href={row.href}>
                 {row.name}
               </Link>
-              {row.detail ? <div className="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0">{row.detail}</div> : null}
+              {row.detail ? <div className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-0">{row.detail}</div> : null}
             </td>
             <td className="nhsuk-table__cell">
               <PortalStatusTags statuses={row.statuses?.length ? row.statuses : [row.status]} />

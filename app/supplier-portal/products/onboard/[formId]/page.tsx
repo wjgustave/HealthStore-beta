@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { InsetText } from '@/components/nhsuk/InsetText'
 import SupplierOnboardingTaskList from '@/components/supplier-onboard/SupplierOnboardingTaskList'
 import { PortalBreadcrumb } from '@/components/supplier-portal/PortalBreadcrumb'
 import { ONBOARDING_NOTICE, SERVICE_NAME } from '@/lib/supplierOnboarding'
@@ -35,23 +36,15 @@ export default async function SupplierOnboardFormPage({ params }: { params: Para
       />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="hs-section">
-            <h1 className="nhsuk-heading-xl">
-              <span className="nhsuk-caption-l">{form.productName}</span>
-              {SERVICE_NAME}
-            </h1>
-            <p className="nhsuk-body-l">
-              Complete the numbered tasks to onboard your product onto the NHS HealthStore. You can
-              complete the tasks in any order and return to this page at any time.
-            </p>
-            {/* NHS inset text for the onboarding notice. */}
-            <div className="nhsuk-inset-text">
-              <span className="nhsuk-u-visually-hidden">Information: </span>
-              <p className="nhsuk-u-margin-bottom-0">
-                {ONBOARDING_NOTICE}
-              </p>
-            </div>
-          </div>
+          <h1 className="nhsuk-heading-xl">
+            <span className="nhsuk-caption-l">{form.productName}</span>
+            {SERVICE_NAME}
+          </h1>
+          <p className="nhsuk-body-l">
+            Complete the numbered tasks to onboard your product onto the NHS HealthStore. You can
+            complete the tasks in any order and return to this page at any time.
+          </p>
+          <InsetText text={ONBOARDING_NOTICE} />
           <SupplierOnboardingTaskList formId={form.id} />
         </div>
       </div>

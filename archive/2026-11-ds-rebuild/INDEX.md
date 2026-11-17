@@ -71,3 +71,10 @@ Removed packages, from the lockfile before this phase:
 | `nhsuk-frontend.d.ts` | replaced | the types shipped with nhsuk-frontend 10.7.2 |
 | `postcss.config.mjs` | replaced | app/styles/nhsuk.scss, govuk.scss and app.scss, loaded by Next |
 | `scripts/migrate-deployment-register 2.cjs` | unused Finder duplicate | the file without " 2" in the name |
+
+## Archived while rebuilding screens (phase 3)
+
+| Original path | Reason | What replaced it |
+| --- | --- | --- |
+| `components/ActionLink.tsx` | unused | components/nhsuk/ActionLink.tsx |
+| `components/BackLink.tsx` | replaced | components/nhsuk/BackLink.tsx, now used by every back link |

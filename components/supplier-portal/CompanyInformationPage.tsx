@@ -25,15 +25,6 @@ import { StatusSummary } from './StatusSummary'
 import { companyStatus } from './portalStatus'
 import { useSupplierPortal } from './useSupplierPortal'
 
-const LINK_BUTTON_STYLE = {
-  background: 'none',
-  border: 0,
-  padding: 0,
-  cursor: 'pointer',
-  textDecoration: 'underline',
-  font: 'inherit',
-} as const
-
 /**
  * Company information. [Provenance: NHS Complete multiple tasks / Summary list]
  *
@@ -66,14 +57,12 @@ export default function CompanyInformationPage() {
       <PortalBreadcrumb items={[{ label: COMPANY_TITLE }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="hs-section">
-            <h1 className="nhsuk-heading-xl">{COMPANY_TITLE}</h1>
-            {outstanding.length === 0 && (
-              <p className="nhsuk-body-l hs-measure">
-                The company and key contact details we hold for your organisation.
-              </p>
-            )}
-          </div>
+          <h1 className="nhsuk-heading-xl">{COMPANY_TITLE}</h1>
+          {outstanding.length === 0 && (
+            <p className="nhsuk-body-l">
+              The company and key contact details we hold for your organisation.
+            </p>
+          )}
 
           {!hydrated ? null : (
             <>
@@ -167,13 +156,13 @@ function OutstandingSections({
 
       {/* Prototype shortcuts, same treatment as "Mark all as complete" on the onboarding form. */}
       <p className="nhsuk-body-s nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0">
-        <button type="button" className="nhsuk-link" onClick={onFillSamples} style={LINK_BUTTON_STYLE}>
+        <button type="button" className="nhsuk-link" onClick={onFillSamples}>
           Fill with sample answers
         </button>
         {hasDraft && (
           <>
             {' · '}
-            <button type="button" className="nhsuk-link" onClick={onClear} style={LINK_BUTTON_STYLE}>
+            <button type="button" className="nhsuk-link" onClick={onClear}>
               Clear unsubmitted answers
             </button>
           </>
@@ -212,24 +201,23 @@ function SubmittedSection({
 
   return (
     <section aria-labelledby={headingId} className="nhsuk-u-margin-bottom-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 nhsuk-u-margin-bottom-3">
-        <h2 id={headingId} className="nhsuk-heading-m nhsuk-u-margin-bottom-0">
-          {section.title}
-        </h2>
-        {/* Text link button, same style as the Change links on a summary list. */}
-        <button type="button" className="hs-link-button nhsuk-body-m nhsuk-u-margin-bottom-0" onClick={onChange}>
+      <h2 id={headingId} className="nhsuk-heading-m nhsuk-u-margin-bottom-2">
+        {section.title}
+      </h2>
+      <p className="nhsuk-u-margin-bottom-3">
+        <button type="button" className="nhsuk-link" onClick={onChange}>
           Change<span className="nhsuk-u-visually-hidden"> {section.title.toLowerCase()}</span>
         </button>
-      </div>
+      </p>
 
       {changed && (
-        <p className="nhsuk-body-s nhsuk-u-secondary-text-color">
+        <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">
           Changes to this section have not been submitted.{' '}
           <Link className="nhsuk-link" href={reviewHref}>
             Review and submit
           </Link>
           {' · '}
-          <button type="button" className="nhsuk-link" onClick={onDiscard} style={LINK_BUTTON_STYLE}>
+          <button type="button" className="nhsuk-link" onClick={onDiscard}>
             Discard changes
           </button>
         </p>
@@ -250,7 +238,7 @@ function SubmittedSection({
                 {row.kind === 'question' ? (
                   formatAnswer(row.question, merged)
                 ) : row.lines.length === 0 ? (
-                  <span className="nhsuk-u-secondary-text-color">Not provided</span>
+                  <span className="nhsuk-u-secondary-text-colour">Not provided</span>
                 ) : (
                   row.lines.map((line, i) => (
                     <span key={i}>
@@ -262,7 +250,7 @@ function SubmittedSection({
                 {rowChanged && (
                   <>
                     <br />
-                    <span className="nhsuk-u-secondary-text-color nhsuk-body-s">Not yet submitted</span>
+                    <span className="nhsuk-u-secondary-text-colour nhsuk-body-s">Not yet submitted</span>
                   </>
                 )}
               </dd>

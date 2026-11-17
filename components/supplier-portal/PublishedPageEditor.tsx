@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { ErrorSummary } from '@/components/eoi/journey/shared'
+import { ErrorSummary, TextareaField, TextInputField } from '@/components/eoi/journey/shared'
 import type { FieldError } from '@/components/eoi/journey/EoiJourneyProvider'
-import { Button } from '@/components/ui/Button'
-import { FormField, Textarea, TextInput } from '@/components/ui/FormField'
+import { Button } from '@/components/nhsuk/Button'
+import { InsetText } from '@/components/nhsuk/InsetText'
 import {
   PORTAL_PATHS,
   PUBLISHED_PAGE_DUMMY_ANSWERS,
@@ -131,53 +131,42 @@ export default function PublishedPageEditor({
       <h2 id="your-content" className="nhsuk-heading-m nhsuk-u-margin-top-7">
         Your content
       </h2>
-      <p className="nhsuk-body-m">
-        <button
-          type="button"
-          className="nhsuk-link"
-          onClick={fillWithDummyText}
-          style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-        >
+      <p>
+        <button type="button" className="nhsuk-link" onClick={fillWithDummyText}>
           Fill with sample
         </button>
       </p>
       <form noValidate onSubmit={handleSubmit}>
-        {fields.map((f) => (
-          <FormField
-            key={f.id}
-            id={`page-${f.id}`}
-            label={f.label}
-            hint={f.hint}
-            error={fieldError(f.id)}
-            required
-          >
-            {(field) =>
-              f.type === 'textarea' ? (
-                <Textarea
-                  {...field}
-                  name={f.id}
-                  rows={5}
-                  value={form[f.id] ?? ''}
-                  onChange={(e) => setForm((s) => ({ ...s, [f.id]: e.target.value }))}
-                />
-              ) : (
-                <TextInput
-                  {...field}
-                  name={f.id}
-                  className="nhsuk-input--width-30"
-                  value={form[f.id] ?? ''}
-                  onChange={(e) => setForm((s) => ({ ...s, [f.id]: e.target.value }))}
-                />
-              )
-            }
-          </FormField>
-        ))}
+        {fields.map((f) =>
+          f.type === 'textarea' ? (
+            <TextareaField
+              key={f.id}
+              id={`page-${f.id}`}
+              name={f.id}
+              label={f.label}
+              hint={f.hint}
+              error={fieldError(f.id)}
+              rows={5}
+              value={form[f.id] ?? ''}
+              onChange={(e) => setForm((s) => ({ ...s, [f.id]: e.target.value }))}
+            />
+          ) : (
+            <TextInputField
+              key={f.id}
+              id={`page-${f.id}`}
+              name={f.id}
+              label={f.label}
+              hint={f.hint}
+              error={fieldError(f.id)}
+              className="nhsuk-input--width-30"
+              value={form[f.id] ?? ''}
+              onChange={(e) => setForm((s) => ({ ...s, [f.id]: e.target.value }))}
+            />
+          ),
+        )}
 
         <h2 className="nhsuk-heading-m nhsuk-u-margin-top-7">{readOnlyHeading}</h2>
-        <div className="nhsuk-inset-text">
-          <span className="nhsuk-u-visually-hidden">Information: </span>
-          <p>{readOnlyIntro}</p>
-        </div>
+        <InsetText text={readOnlyIntro} />
         <dl className="nhsuk-summary-list">
           {readOnlyRows.map((row) => (
             <div key={row.label} className="nhsuk-summary-list__row">
@@ -188,15 +177,15 @@ export default function PublishedPageEditor({
         </dl>
 
         {viewHref ? (
-          <p className="nhsuk-body-m nhsuk-u-margin-top-4">
+          <p className="nhsuk-u-margin-top-4">
             <a className="nhsuk-link" href={viewHref} target="_blank" rel="noopener noreferrer">
               Preview changes
             </a>
           </p>
         ) : null}
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button type="submit">Submit changes</Button>
+        <div className="nhsuk-button-group nhsuk-u-margin-top-7">
+          <Button variant="brand" type="submit" text="Submit changes" />
           <Button
             type="button"
             variant="secondary"
@@ -204,12 +193,9 @@ export default function PublishedPageEditor({
               saveDraft('pages', pageId, trimmed())
               router.push(PORTAL_PATHS.published)
             }}
-          >
-            Save and exit
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => router.push(PORTAL_PATHS.published)}>
-            Cancel and exit
-          </Button>
+            text="Save and exit"
+          />
+          <Button type="button" variant="secondary" onClick={() => router.push(PORTAL_PATHS.published)} text="Cancel and exit" />
         </div>
       </form>
     </>

@@ -18,7 +18,7 @@ import {
   type SiteInput,
 } from '@/lib/supplierProductPage'
 
-const NOT_PROVIDED = <span className="nhsuk-u-secondary-text-color">Not provided</span>
+const NOT_PROVIDED = <span className="nhsuk-u-secondary-text-colour">Not provided</span>
 
 const optionLabel = (options: { value: string; label: string }[], value: string) =>
   options.find((o) => o.value === value)?.label ?? value
@@ -30,7 +30,16 @@ export function PageRowValue({ row, value }: { row: PageRow; value: string | und
 
   switch (row.kind) {
     case 'text':
-      return <span style={{ whiteSpace: 'pre-wrap' }}>{raw}</span>
+      return (
+        <>
+          {raw.split('\n').map((line, i) => (
+            <span key={i}>
+              {i > 0 && <br />}
+              {line}
+            </span>
+          ))}
+        </>
+      )
     case 'url':
       return (
         <a className="nhsuk-link" href={raw} target="_blank" rel="noopener noreferrer">
@@ -57,7 +66,7 @@ export function PageRowValue({ row, value }: { row: PageRow; value: string | und
             <li key={i}>
               {step.label}
               {step.change && step.change !== 'unchanged' && (
-                <span className="nhsuk-u-secondary-text-color"> ({optionLabel(PATHWAY_CHANGES, step.change).toLowerCase()})</span>
+                <span className="nhsuk-u-secondary-text-colour"> ({optionLabel(PATHWAY_CHANGES, step.change).toLowerCase()})</span>
               )}
             </li>
           ))}
@@ -73,7 +82,7 @@ export function PageRowValue({ row, value }: { row: PageRow; value: string | und
             <li key={i}>
               <strong>{p.title}</strong>
               <br />
-              <span className="nhsuk-u-secondary-text-color">
+              <span className="nhsuk-u-secondary-text-colour">
                 {optionLabel(PUBLICATION_TYPES, p.type)}, {p.setting}
               </span>
             </li>
@@ -90,7 +99,7 @@ export function PageRowValue({ row, value }: { row: PageRow; value: string | und
             <li key={i}>
               <strong>{c.title}</strong>
               <br />
-              <span className="nhsuk-u-secondary-text-color">{c.setting}</span>
+              <span className="nhsuk-u-secondary-text-colour">{c.setting}</span>
             </li>
           ))}
         </ul>
@@ -152,7 +161,7 @@ export function HeldItemsRow({ app, row }: { app: PortalApp; row: PageRow }) {
             <li key={i}>
               <strong>{item.title}</strong>
               <br />
-              <span className="nhsuk-u-secondary-text-color">{item.detail}</span>
+              <span className="nhsuk-u-secondary-text-colour">{item.detail}</span>
             </li>
           ))}
         </ul>
@@ -195,7 +204,7 @@ export function ProductPageSectionSummary({
               <PageRowValue row={row} value={values[row.key]} />
             </dd>
             <dd className="nhsuk-summary-list__actions">
-              <Link className="hs-link-button" href={changeHref(row)}>
+              <Link className="nhsuk-link" href={changeHref(row)}>
                 Change<span className="nhsuk-u-visually-hidden"> {label.toLowerCase()}</span>
               </Link>
             </dd>

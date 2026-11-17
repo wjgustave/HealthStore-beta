@@ -8,11 +8,13 @@ export default function ProductManagementPage() {
   return (
     <>
       <PortalBreadcrumb items={[{ label: 'Product management' }]} />
-      <div className="hs-section">
-        <h1 className="nhsuk-heading-xl">Product management</h1>
-        <p className="nhsuk-body-l hs-measure">
-          Manage and onboard products on to the HealthStore.
-        </p>
+      <div className="nhsuk-grid-row">
+        <div className="nhsuk-grid-column-two-thirds">
+          <h1 className="nhsuk-heading-xl">Product management</h1>
+          <p className="nhsuk-body-l">
+            Manage and onboard products on to the HealthStore.
+          </p>
+        </div>
       </div>
       <PortalCardGrid
         cards={[

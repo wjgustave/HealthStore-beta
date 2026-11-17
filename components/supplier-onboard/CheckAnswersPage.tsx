@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { Button } from '@/components/ui/Button'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import { useSupplierPortal } from '@/components/supplier-portal/useSupplierPortal'
 import {
   ALL_TASKS,
@@ -68,7 +67,7 @@ export default function CheckAnswersPage({ formId }: { formId: string }) {
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={taskListHref} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Check your answers before submitting
           </h1>
 
@@ -91,10 +90,17 @@ export default function CheckAnswersPage({ formId }: { formId: string }) {
           ))}
 
           <h2 className="nhsuk-heading-m">Submit your onboarding form</h2>
-          <p className="nhsuk-body-m">{SUBMISSION_DECLARATION}</p>
-          <Button variant="confirm" onClick={confirmAndSubmit} loading={submitting}>
+          <p>{SUBMISSION_DECLARATION}</p>
+          <button
+            className="nhsuk-button nhsuk-button--brand"
+            data-module="nhsuk-button"
+            type="button"
+            disabled={submitting}
+            aria-busy={submitting || undefined}
+            onClick={confirmAndSubmit}
+          >
             {submitting ? 'Submitting…' : 'Confirm and submit'}
-          </Button>
+          </button>
         </div>
       </div>
     </>

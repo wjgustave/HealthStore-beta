@@ -3,9 +3,8 @@
 import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { TIMELINE_OPTIONS, useEoiJourney } from '../EoiJourneyProvider'
-import { BackLink, useStepHeadingFocus } from '../shared'
-import { Button } from '@/components/ui/Button'
-import { FormField, TextInput, Textarea } from '@/components/ui/FormField'
+import { BackLink, TextareaField, TextInputField, useStepHeadingFocus } from '../shared'
+import { Button } from '@/components/nhsuk/Button'
 
 export default function TimingStep() {
   const router = useRouter()
@@ -25,7 +24,7 @@ export default function TimingStep() {
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={returnToCheck ? `${basePath}/check-answers` : `${basePath}/support`} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Timing and context
           </h1>
           <form
@@ -40,7 +39,7 @@ export default function TimingStep() {
                 <legend className="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">
                   Desired timeline (optional)
                 </legend>
-                <div className="nhsuk-radios">
+                <div className="nhsuk-radios" data-module="nhsuk-radios">
                   {TIMELINE_OPTIONS.map((o) => (
                     <div key={o.id} className="nhsuk-radios__item">
                       <input
@@ -48,11 +47,12 @@ export default function TimingStep() {
                         id={`eoi-timeline-${o.id}`}
                         type="radio"
                         name="eoi-timeline"
+                        value={o.id}
                         checked={data.timeline === o.id}
                         onChange={() => update({ timeline: o.id })}
                       />
                       <label
-                        className="nhsuk-radios__label nhsuk-label"
+                        className="nhsuk-label nhsuk-radios__label"
                         htmlFor={`eoi-timeline-${o.id}`}
                       >
                         {o.label}
@@ -62,35 +62,23 @@ export default function TimingStep() {
                 </div>
               </fieldset>
             </div>
-            <FormField
+            <TextInputField
               id="eoi-population"
               label="Estimated patient population (optional)"
               hint="For example, 2,000 COPD patients."
-            >
-              {(field) => (
-                <TextInput
-                  {...field}
-                  value={data.population}
-                  onChange={(e) => update({ population: e.target.value })}
-                  className="nhsuk-input--width-20"
-                />
-              )}
-            </FormField>
-            <FormField
+              value={data.population}
+              onChange={(e) => update({ population: e.target.value })}
+              className="nhsuk-input--width-20"
+            />
+            <TextareaField
               id="eoi-notes"
               label="Additional context (optional)"
               hint="Do not enter patient-identifiable information."
-            >
-              {(field) => (
-                <Textarea
-                  {...field}
-                  rows={4}
-                  value={data.notes}
-                  onChange={(e) => update({ notes: e.target.value })}
-                />
-              )}
-            </FormField>
-            <Button type="submit">Continue</Button>
+              rows={4}
+              value={data.notes}
+              onChange={(e) => update({ notes: e.target.value })}
+            />
+            <Button variant="brand" type="submit" text="Continue" />
           </form>
         </div>
       </div>

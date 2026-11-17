@@ -85,29 +85,29 @@ function Confirmation({ section }: { section: CompanySection }) {
     <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
-            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__title outline-none">
+          <div className="nhsuk-panel">
+            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__heading">
               {section.title} completed
             </h1>
           </div>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             This section is now up to date on your Company information page.
           </p>
           {outstanding.length > 0 ? (
             <>
-              <p style={{ fontSize: 'var(--text-body)' }}>You still need to complete:</p>
+              <p>You still need to complete:</p>
               {outstanding.map((s) => {
                 const resume = companySectionResumeStep(s.id, answers)
                 const href = resume ? companyQuestionHref(resume) : companyCheckAnswersHref(s.id)
                 return (
-                  <p key={s.id} style={{ fontSize: 'var(--text-body)' }}>
+                  <p key={s.id}>
                     <Link className="nhsuk-link" href={href}>
                       {s.title}
                     </Link>
                   </p>
                 )
               })}
-              <p style={{ fontSize: 'var(--text-body)' }}>
+              <p>
                 <Link className="nhsuk-link" href={PORTAL_PATHS.dashboard}>
                   Return to portal dashboard
                 </Link>
@@ -115,12 +115,12 @@ function Confirmation({ section }: { section: CompanySection }) {
             </>
           ) : (
             <>
-              <p style={{ fontSize: 'var(--text-body)' }}>
+              <p>
                 <Link className="nhsuk-link" href={COMPANY_PATHS.page}>
                   {COMPANY_TITLE}
                 </Link>
               </p>
-              <p style={{ fontSize: 'var(--text-body)' }}>
+              <p>
                 <Link className="nhsuk-link" href={PORTAL_PATHS.dashboard}>
                   Dashboard
                 </Link>

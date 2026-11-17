@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { PROTOTYPE_OTP, useEoiJourney, type FieldError } from '../EoiJourneyProvider'
-import { BackLink, ErrorSummary, useStepHeadingFocus } from '../shared'
-import { Button } from '@/components/ui/Button'
-import { FormField, TextInput } from '@/components/ui/FormField'
+import { BackLink, ErrorSummary, TextInputField, useStepHeadingFocus } from '../shared'
+import { Button } from '@/components/nhsuk/Button'
 
 export default function VerifyStep() {
   const router = useRouter()
@@ -64,7 +63,7 @@ export default function VerifyStep() {
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={`${basePath}/details`} />
           <ErrorSummary errors={errors} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Verify your email
           </h1>
           <div className="nhsuk-inset-text">
@@ -75,22 +74,20 @@ export default function VerifyStep() {
             </p>
           </div>
           <form noValidate onSubmit={handleVerify}>
-            <FormField id="eoi-otp" label="One-time code" required error={errors[0]?.message}>
-              {(field) => (
-                <TextInput
-                  {...field}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  spellCheck={false}
-                  className="nhsuk-input--width-5"
-                />
-              )}
-            </FormField>
-            <Button type="submit">Continue</Button>
+            <TextInputField
+              id="eoi-otp"
+              label="One-time code"
+              error={errors[0]?.message}
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              spellCheck={false}
+              className="nhsuk-input--width-5"
+            />
+            <Button variant="brand" type="submit" text="Continue" />
           </form>
-          <details className="nhsuk-details mt-6">
+          <details className="nhsuk-details">
             <summary className="nhsuk-details__summary">
               <span className="nhsuk-details__summary-text">I did not receive an email</span>
             </summary>
@@ -103,9 +100,13 @@ export default function VerifyStep() {
                 Check your junk or spam folder — emails from the NHS HealthStore can sometimes end
                 up there.
               </p>
-              <Button variant="secondary" onClick={handleResendCode} disabled={resendCooldown > 0}>
-                {resendCooldown > 0 ? `Resend code (${resendCooldown}s)` : 'Resend code'}
-              </Button>
+              <Button
+                variant="secondary"
+                type="button"
+                onClick={handleResendCode}
+                disabled={resendCooldown > 0}
+                text={resendCooldown > 0 ? `Resend code (${resendCooldown}s)` : 'Resend code'}
+              />
               {resendConfirmation ? (
                 <p role="status" className="nhsuk-u-margin-top-2">
                   {resendConfirmation}

@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import { AnswerSummaryList } from '@/components/supplier-onboard/AnswerSummaryList'
-import { Button } from '@/components/ui/Button'
 import {
   SECTIONS,
   questionKeys,
@@ -85,11 +84,11 @@ export default function ProductCheckAnswers({
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={productHref} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             <span className="nhsuk-caption-l">{product.name}</span>
             Check your answers before submitting
           </h1>
-          <p className="nhsuk-body-m">Only the answers you have changed are shown below.</p>
+          <p>Only the answers you have changed are shown below.</p>
 
           {SECTIONS.map((section) => {
             const tasks = section.tasks.filter((t) =>
@@ -118,10 +117,17 @@ export default function ProductCheckAnswers({
           })}
 
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-7">Submit your changes</h2>
-          <p className="nhsuk-body-m">{DECLARATION}</p>
-          <Button variant="confirm" onClick={confirmAndSubmit} loading={submitting}>
+          <p>{DECLARATION}</p>
+          <button
+            className="nhsuk-button nhsuk-button--brand"
+            data-module="nhsuk-button"
+            type="button"
+            disabled={submitting}
+            aria-busy={submitting || undefined}
+            onClick={confirmAndSubmit}
+          >
             {submitting ? 'Submitting…' : 'Confirm and submit'}
-          </Button>
+          </button>
         </div>
       </div>
     </>

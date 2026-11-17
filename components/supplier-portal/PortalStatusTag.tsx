@@ -31,9 +31,12 @@ export function PortalStatusTag({ status }: { status: PortalStatus }) {
 /** One or more status tags, in priority order. */
 export function PortalStatusTags({ statuses }: { statuses: PortalStatus[] }) {
   return (
-    <span className="hs-portal-status-tags">
-      {statuses.map((status) => (
-        <PortalStatusTag key={status} status={status} />
+    <span>
+      {statuses.map((status, index) => (
+        <span key={status}>
+          {index > 0 ? ' ' : null}
+          <PortalStatusTag status={status} />
+        </span>
       ))}
     </span>
   )

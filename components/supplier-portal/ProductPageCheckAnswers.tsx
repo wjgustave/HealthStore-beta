@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { Button } from '@/components/ui/Button'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import type { PortalProductRecord } from '@/lib/portalProducts'
 import {
   publishedProductConfirmationHref,
@@ -67,11 +66,11 @@ export default function ProductPageCheckAnswers({ productId, base }: { productId
   return (
     <>
       <BackLink href={hubHref} />
-      <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+      <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
         <span className="nhsuk-caption-l">{name} product page</span>
         Check your answers before publishing
       </h1>
-      <p className="nhsuk-body-m">
+      <p>
         {isFirstSubmission
           ? 'Check everything you have written for the page.'
           : 'Only the parts of the page you have changed are shown below.'}{' '}
@@ -100,10 +99,17 @@ export default function ProductPageCheckAnswers({ productId, base }: { productId
       ))}
 
       <h2 className="nhsuk-heading-m nhsuk-u-margin-top-7">Publish your changes</h2>
-      <p className="nhsuk-body-m">{DECLARATION}</p>
-      <Button variant="confirm" onClick={confirmAndSubmit} loading={submitting}>
+      <p>{DECLARATION}</p>
+      <button
+        className="nhsuk-button nhsuk-button--brand"
+        data-module="nhsuk-button"
+        type="button"
+        disabled={submitting}
+        aria-busy={submitting || undefined}
+        onClick={confirmAndSubmit}
+      >
         {submitting ? 'Submitting…' : 'Confirm and submit'}
-      </Button>
+      </button>
     </>
   )
 }

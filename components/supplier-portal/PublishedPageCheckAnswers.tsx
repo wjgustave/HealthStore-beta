@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { Button } from '@/components/ui/Button'
+import { BackLink } from '@/components/nhsuk/BackLink'
 import type { ContentField } from '@/lib/supplierPortal'
 import { publishedPageStatus } from './portalStatus'
 import { useSupplierPortal } from './useSupplierPortal'
@@ -84,11 +83,11 @@ export default function PublishedPageCheckAnswers({
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={editHref} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             <span className="nhsuk-caption-l">{caption}</span>
             Check your answers before submitting
           </h1>
-          <p className="nhsuk-body-m">Only the fields you have changed are shown below.</p>
+          <p>Only the fields you have changed are shown below.</p>
 
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-7">Your changes</h2>
           <dl className="nhsuk-summary-list">
@@ -99,13 +98,18 @@ export default function PublishedPageCheckAnswers({
                   <dt className="nhsuk-summary-list__key">{field.label}</dt>
                   <dd className="nhsuk-summary-list__value">
                     {v.trim() ? (
-                      <span style={{ whiteSpace: 'pre-wrap' }}>{v}</span>
+                      v.split('\n').map((line, i) => (
+                        <span key={i}>
+                          {i > 0 && <br />}
+                          {line}
+                        </span>
+                      ))
                     ) : (
-                      <span className="nhsuk-u-secondary-text-color">{NOT_PROVIDED}</span>
+                      <span className="nhsuk-u-secondary-text-colour">{NOT_PROVIDED}</span>
                     )}
                   </dd>
                   <dd className="nhsuk-summary-list__actions">
-                    <Link className="hs-link-button" href={`${editHref}#page-${field.id}`}>
+                    <Link className="nhsuk-link" href={`${editHref}#page-${field.id}`}>
                       Change<span className="nhsuk-u-visually-hidden"> {field.label.toLowerCase()}</span>
                     </Link>
                   </dd>
@@ -115,10 +119,17 @@ export default function PublishedPageCheckAnswers({
           </dl>
 
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-7">Submit your changes</h2>
-          <p className="nhsuk-body-m">{DECLARATION}</p>
-          <Button variant="confirm" onClick={confirmAndSubmit} loading={submitting}>
+          <p>{DECLARATION}</p>
+          <button
+            className="nhsuk-button nhsuk-button--brand"
+            data-module="nhsuk-button"
+            type="button"
+            disabled={submitting}
+            aria-busy={submitting || undefined}
+            onClick={confirmAndSubmit}
+          >
             {submitting ? 'Submitting…' : 'Confirm and submit'}
-          </Button>
+          </button>
         </div>
       </div>
     </>

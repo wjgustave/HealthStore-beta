@@ -1,8 +1,9 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { Button } from '@/components/ui/Button'
+import { BackLink } from '@/components/nhsuk/BackLink'
+import { Button } from '@/components/nhsuk/Button'
+import { InsetText } from '@/components/nhsuk/InsetText'
 import { formBasePath, type OnboardingSection, type OnboardingTask } from '@/lib/supplierOnboarding'
 
 /**
@@ -32,14 +33,9 @@ export default function TaskStubPage({
             {task.title}
           </h1>
 
-          <div className="nhsuk-inset-text">
-            <span className="nhsuk-u-visually-hidden">Information: </span>
-            <p>Questions for this task will be added here.</p>
-          </div>
+          <InsetText text="Questions for this task will be added here." />
 
-          <Button type="button" variant="secondary" onClick={() => router.push(taskListHref)}>
-            Cancel
-          </Button>
+          <Button type="button" variant="secondary" onClick={() => router.push(taskListHref)} text="Cancel" />
         </div>
       </div>
     </>

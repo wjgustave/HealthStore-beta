@@ -14,15 +14,13 @@ export default function PortalStatusesPage() {
       <PortalBreadcrumb items={[{ label: 'Statuses' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="hs-section">
-            <h1 className="nhsuk-heading-xl">Statuses</h1>
-            <p className="nhsuk-body-l hs-measure">
-              All status tags used in the supplier portal, grouped by where they appear. Prototype reference only.
-            </p>
-          </div>
+          <h1 className="nhsuk-heading-xl">Statuses</h1>
+          <p className="nhsuk-body-l">
+            All status tags used in the supplier portal, grouped by where they appear. Prototype reference only.
+          </p>
 
           {PORTAL_STATUS_GROUPS.map((group) => (
-            <section key={group.title} className="hs-section" aria-labelledby={`status-${group.title}`}>
+            <section key={group.title} aria-labelledby={`status-${group.title}`}>
               <h2 id={`status-${group.title}`} className="nhsuk-heading-m">
                 {group.title}
               </h2>

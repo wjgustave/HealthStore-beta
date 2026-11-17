@@ -8,15 +8,17 @@ export const metadata = { title: `Dashboard — ${PORTAL_SERVICE_NAME}` }
 export default function SupplierPortalDashboardPage() {
   return (
     <>
-      <div className="hs-section">
-        <h1 className="nhsuk-heading-xl">
-          <span className="nhsuk-caption-l">{SAMPLE_SUPPLIER.name}</span>
-          Dashboard
-        </h1>
-        <p className="nhsuk-body-l hs-measure">
-          Keep your product information and documents up to date, and manage the pages buyers see on the NHS
-          Commissioning Store.
-        </p>
+      <div className="nhsuk-grid-row">
+        <div className="nhsuk-grid-column-two-thirds">
+          <h1 className="nhsuk-heading-xl">
+            <span className="nhsuk-caption-l">{SAMPLE_SUPPLIER.name}</span>
+            Dashboard
+          </h1>
+          <p className="nhsuk-body-l">
+            Keep your product information and documents up to date, and manage the pages buyers see on the NHS
+            Commissioning Store.
+          </p>
+        </div>
       </div>
 
       <div className="nhsuk-grid-row">
@@ -25,7 +27,7 @@ export default function SupplierPortalDashboardPage() {
         </div>
       </div>
 
-      <section aria-labelledby="sections-heading" className="hs-section">
+      <section aria-labelledby="sections-heading">
         <h2 id="sections-heading" className="nhsuk-u-visually-hidden">
           Portal sections
         </h2>

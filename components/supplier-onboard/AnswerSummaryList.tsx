@@ -78,16 +78,17 @@ export function AnswerSummaryList({
           <div key={question.id} className="nhsuk-summary-list__row">
             <dt className="nhsuk-summary-list__key">
               {showQuestionCode && question.code && (
-                <span className="nhsuk-u-secondary-text-color nhsuk-body-s nhsuk-u-margin-bottom-0" style={{ display: 'block' }}>
-                  {question.code}
-                </span>
+                <>
+                  <span className="nhsuk-u-secondary-text-colour nhsuk-body-s">{question.code}</span>
+                  <br />
+                </>
               )}
               {question.label}
             </dt>
             <dd className="nhsuk-summary-list__value">{formatAnswer(question, answers)}</dd>
             {changeHref && (
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref(step, original)}>
+                <Link className="nhsuk-link" href={changeHref(step, original)}>
                   {replaceUploads && question.type === 'upload' && isQuestionAnswered(question, answers) ? 'Replace' : 'Change'}
                   <span className="nhsuk-u-visually-hidden">
                     {' '}
@@ -104,6 +105,16 @@ export function AnswerSummaryList({
   )
 }
 
+/** Multi-line answer text with its line breaks kept. */
+function lineBreaks(text: string): ReactNode {
+  return text.split('\n').map((line, i) => (
+    <span key={i}>
+      {i > 0 && <br />}
+      {line}
+    </span>
+  ))
+}
+
 /** Option label, with nested follow-up text appended when that option reveals a field. */
 function choiceLabel(question: OnboardingQuestion, value: string, answers: TaskAnswers): string | undefined {
   if (question.type !== 'radios' && question.type !== 'checkboxes') return undefined
@@ -118,7 +129,7 @@ function choiceLabel(question: OnboardingQuestion, value: string, answers: TaskA
 /** Human-readable replay of one answer, per question type. Shared with Company information. */
 export function formatAnswer(question: OnboardingQuestion, answers: TaskAnswers): ReactNode {
   const raw = answers[question.id] ?? ''
-  const empty = <span className="nhsuk-u-secondary-text-color">{NOT_PROVIDED}</span>
+  const empty = <span className="nhsuk-u-secondary-text-colour">{NOT_PROVIDED}</span>
 
   switch (question.type) {
     case 'radios':
@@ -133,14 +144,14 @@ export function formatAnswer(question: OnboardingQuestion, answers: TaskAnswers)
     }
 
     case 'textarea':
-      return raw.trim() ? <span style={{ whiteSpace: 'pre-wrap' }}>{raw.trim()}</span> : empty
+      return raw.trim() ? lineBreaks(raw.trim()) : empty
 
     case 'text': {
       const value = raw.trim()
       if (!value) return empty
       if (question.inputType === 'url' && /^https?:\/\//i.test(value)) {
         return (
-          <a className="nhsuk-link" href={value} target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+          <a className="nhsuk-link" href={value} target="_blank" rel="noopener noreferrer">
             {value}
             <span className="nhsuk-u-visually-hidden"> (opens in new tab)</span>
           </a>
@@ -216,7 +227,7 @@ export function formatAnswer(question: OnboardingQuestion, answers: TaskAnswers)
             <p key={country} className={i === given.length - 1 ? 'nhsuk-u-margin-bottom-0' : 'nhsuk-u-margin-bottom-3'}>
               <strong>{country}</strong>
               <br />
-              <span style={{ whiteSpace: 'pre-wrap' }}>{details[country].trim()}</span>
+              {lineBreaks(details[country].trim())}
             </p>
           ))}
         </>
@@ -242,7 +253,7 @@ export function formatAnswer(question: OnboardingQuestion, answers: TaskAnswers)
               </li>
             ))}
           </ul>
-          <span className="nhsuk-body-m nhsuk-u-margin-bottom-0">
+          <span>
             {docs.length} {docs.length === 1 ? 'document' : 'documents'}
             {confirmed ? ', marked as complete' : ''}
           </span>

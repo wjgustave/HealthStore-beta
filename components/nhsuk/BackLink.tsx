@@ -1,4 +1,5 @@
 // Markup from nhsuk-frontend 10.7.2 components/back-link/template.njk.
+import Link from 'next/link'
 
 export function BackLink({
   text = 'Back',
@@ -10,11 +11,11 @@ export function BackLink({
   visuallyHiddenText?: string
 }) {
   return (
-    <a className="nhsuk-back-link" href={href}>
+    <Link className="nhsuk-back-link" href={href}>
       {visuallyHiddenText ? (
         <span className="nhsuk-u-visually-hidden">{visuallyHiddenText} </span>
       ) : null}
       {text}
-    </a>
+    </Link>
   )
 }

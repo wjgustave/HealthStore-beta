@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/Button'
 import { PortalStatusTag } from '@/components/supplier-portal/PortalStatusTag'
 import { SECTIONS, checkAnswersPath, sectionHeading, taskHref, taskListLabel } from '@/lib/supplierOnboarding'
 import { useOnboardingProgress } from './useOnboardingProgress'
@@ -34,7 +33,7 @@ export default function SupplierOnboardingTaskList({ formId }: { formId: string 
           <h2 id={`${section.id}-heading`} className="nhsuk-heading-m">
             {sectionHeading(section)}
           </h2>
-          <p className="nhsuk-body-m nhsuk-u-secondary-text-color">{section.description}</p>
+          <p className="nhsuk-u-secondary-text-colour">{section.description}</p>
           <ul className="nhsuk-task-list">
             {section.tasks.map((task, taskIndex) => {
               const statusId = `task-${sectionIndex + 1}-${taskIndex + 1}-status`
@@ -66,25 +65,22 @@ export default function SupplierOnboardingTaskList({ formId }: { formId: string 
         </section>
       ))}
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="nhsuk-button-group nhsuk-u-margin-top-7">
         {/* Submit is enabled only once every task in every section is Completed and
             leads to Check your answers before the final confirmation. */}
-        <Button
+        <button
+          className="nhsuk-button nhsuk-button--brand"
+          data-module="nhsuk-button"
           type="button"
           disabled={!allComplete}
           title={allComplete ? undefined : 'Complete every task before submitting'}
           onClick={() => router.push(checkAnswersPath(formId))}
         >
           Submit
-        </Button>
+        </button>
 
         {/* Prototype shortcut: marks every task Completed so Submit can be exercised. */}
-        <button
-          type="button"
-          className="nhsuk-link"
-          onClick={markAllComplete}
-          style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-        >
+        <button type="button" className="nhsuk-link" onClick={markAllComplete}>
           Mark all as complete
         </button>
       </div>

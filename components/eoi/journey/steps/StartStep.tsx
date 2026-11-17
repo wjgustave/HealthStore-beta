@@ -3,7 +3,8 @@
 import { useRouter } from 'next/navigation'
 import { useEoiJourney } from '../EoiJourneyProvider'
 import { BackLink, useStepHeadingFocus } from '../shared'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/nhsuk/Button'
+import { InsetText } from '@/components/nhsuk/InsetText'
 
 export default function StartStep() {
   const router = useRouter()
@@ -18,18 +19,12 @@ export default function StartStep() {
           <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Express interest in {app.name}
           </h1>
-          <div className="nhsuk-inset-text">
-            <span className="nhsuk-u-visually-hidden">Information: </span>
-            <p>
-              This registers an expression of interest with the NHS HealthStore commissioning
-              support team. It is not a purchase or a procurement award.
-            </p>
-          </div>
+          <InsetText text="This registers an expression of interest with the NHS HealthStore commissioning support team. It is not a purchase or a procurement award." />
           <p>
             We will ask for your details, what support you need and your timing. It takes about 2
             minutes. A member of the commissioning support team will then contact you.
           </p>
-          <Button onClick={() => router.push(`${basePath}/details`)}>Continue</Button>
+          <Button variant="brand" type="button" text="Continue" onClick={() => router.push(`${basePath}/details`)} />
         </div>
       </div>
     </>

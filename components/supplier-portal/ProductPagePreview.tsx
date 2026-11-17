@@ -61,26 +61,29 @@ function Preview({ productId, base }: { productId: string; base: PortalProductRe
 
   return (
     <PdpSharePrintProvider>
-      <div className="nhsuk-warning-callout">
-        <h2 className="nhsuk-warning-callout__label">
-          <span role="text">
+      <div className="nhsuk-card nhsuk-card--warning">
+        <div className="nhsuk-card__content">
+          <h2 className="nhsuk-card__heading">
             <span className="nhsuk-u-visually-hidden">Important: </span>
             {showPublished ? 'Published page' : 'Preview'}
-          </span>
-        </h2>
-        {showPublished ? (
-          <p>
-            {notPublishedYet
-              ? 'This page has not been published yet. This is how it will look with the information the NHS HealthStore holds.'
-              : 'This is the version of your product page that commissioners can see on the Commissioning Store.'}
-          </p>
-        ) : (
-          <p>
-            This is how your product page will look, including changes you have not published yet. Commissioners cannot see
-            these changes until you{' '}
-            <a href={publishedProductHref(productId)}>submit them from your product page</a>.
-          </p>
-        )}
+          </h2>
+          {showPublished ? (
+            <p className="nhsuk-card__description">
+              {notPublishedYet
+                ? 'This page has not been published yet. This is how it will look with the information the NHS HealthStore holds.'
+                : 'This is the version of your product page that commissioners can see on the Commissioning Store.'}
+            </p>
+          ) : (
+            <p className="nhsuk-card__description">
+              This is how your product page will look, including changes you have not published yet. Commissioners cannot see
+              these changes until you{' '}
+              <a className="nhsuk-link" href={publishedProductHref(productId)}>
+                submit them from your product page
+              </a>
+              .
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="nhsuk-u-margin-bottom-6">
@@ -88,15 +91,16 @@ function Preview({ productId, base }: { productId: string; base: PortalProductRe
           <span className="nhsuk-caption-xl">{app.supplier_name}</span>
           {app.app_name}
         </h1>
-        <div className="flex flex-wrap gap-2 nhsuk-u-margin-bottom-4">
-          {(app.condition_tags ?? []).map((t: string) => (
-            <ConditionTag key={t} tag={t} />
+        <p className="nhsuk-u-margin-bottom-4">
+          {(app.condition_tags ?? []).map((t: string, i: number) => (
+            <span key={t}>
+              {i > 0 ? ' ' : null}
+              <ConditionTag tag={t} />
+            </span>
           ))}
-        </div>
+        </p>
         {app.one_line_value_proposition && (
-          <p className="nhsuk-body-l" style={{ color: 'var(--text-secondary)' }}>
-            {app.one_line_value_proposition}
-          </p>
+          <p className="nhsuk-body-l nhsuk-u-secondary-text-colour">{app.one_line_value_proposition}</p>
         )}
       </div>
 

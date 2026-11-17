@@ -1,7 +1,7 @@
 'use client'
 
 import { NhsRadios } from '@/components/nhs/NhsRadios'
-import { FormField, TextInput } from '@/components/ui/FormField'
+import { TextInputField } from '@/components/eoi/journey/shared'
 import { PATHWAY_CHANGES, type PathwayStepInput } from '@/lib/supplierProductPage'
 import { AddAnotherList } from './AddAnotherList'
 
@@ -37,15 +37,13 @@ export function PathwayStepsEditor({
       reorderable
       renderItem={(step, index, update) => (
         <>
-          <FormField
+          <TextInputField
             id={`${id}-${index}-label`}
             label="What happens at this step"
             error={errorFor?.(`${id}-${index}-label`)}
-          >
-            {(field) => (
-              <TextInput {...field} value={step.label} onChange={(e) => update({ ...step, label: e.target.value })} />
-            )}
-          </FormField>
+            value={step.label}
+            onChange={(e) => update({ ...step, label: e.target.value })}
+          />
           {markChanges && (
             <NhsRadios
               id={`${id}-${index}-change`}

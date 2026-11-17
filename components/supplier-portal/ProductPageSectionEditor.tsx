@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { BackLink } from '@/components/BackLink'
-import { ErrorSummary } from '@/components/eoi/journey/shared'
+import { BackLink } from '@/components/nhsuk/BackLink'
+import { ErrorSummary, TextareaField, TextInputField } from '@/components/eoi/journey/shared'
 import { NhsRadios } from '@/components/nhs/NhsRadios'
 import PathwayDiagram from '@/components/product/PathwayDiagram'
-import { Button } from '@/components/ui/Button'
-import { FormField, Textarea, TextInput } from '@/components/ui/FormField'
+import { Button } from '@/components/nhsuk/Button'
 import type { PortalProductRecord } from '@/lib/portalProducts'
 import { publishedProductHref, publishedProductPreviewHref } from '@/lib/supplierPortal'
 import {
@@ -177,24 +176,52 @@ export default function ProductPageSectionEditor({
     const label = withName(row.label, name)
     const value = form[row.key] ?? ''
     switch (row.kind) {
-      case 'text':
+      case 'text': {
+        const rowHint = hint(row.key)
+        const rowError = error(row.key)
         return (
-          <FormField key={row.key} id={row.key} label={<strong>{label}</strong>} hint={hint(row.key)} error={error(row.key)}>
-            {(field) => (
-              <>
-                {WHAT_TO_INCLUDE[row.key] && <WhatToInclude items={WHAT_TO_INCLUDE[row.key]} />}
-                <Textarea {...field} name={row.key} rows={row.key.startsWith('support_') ? 3 : 8} value={value} onChange={(e) => set(row.key, e.target.value)} />
-              </>
+          <div key={row.key} className={`nhsuk-form-group${rowError ? ' nhsuk-form-group--error' : ''}`}>
+            <label className="nhsuk-label nhsuk-label--s" htmlFor={row.key}>
+              {label}
+            </label>
+            {rowHint && (
+              <div className="nhsuk-hint" id={`${row.key}-hint`}>
+                {rowHint}
+              </div>
             )}
-          </FormField>
+            {rowError && (
+              <span className="nhsuk-error-message" id={`${row.key}-error`}>
+                <span className="nhsuk-u-visually-hidden">Error: </span>
+                {rowError}
+              </span>
+            )}
+            {WHAT_TO_INCLUDE[row.key] && <WhatToInclude items={WHAT_TO_INCLUDE[row.key]} />}
+            <textarea
+              className={`nhsuk-textarea${rowError ? ' nhsuk-textarea--error' : ''}`}
+              id={row.key}
+              name={row.key}
+              rows={row.key.startsWith('support_') ? 3 : 8}
+              aria-describedby={[rowHint ? `${row.key}-hint` : '', rowError ? `${row.key}-error` : ''].filter(Boolean).join(' ') || undefined}
+              value={value}
+              onChange={(e) => set(row.key, e.target.value)}
+            />
+          </div>
         )
+      }
       case 'url':
         return (
-          <FormField key={row.key} id={row.key} label={<strong>{label}</strong>} hint={hint(row.key)} error={error(row.key)}>
-            {(field) => (
-              <TextInput {...field} name={row.key} type="url" spellCheck={false} value={value} onChange={(e) => set(row.key, e.target.value)} />
-            )}
-          </FormField>
+          <TextInputField
+            key={row.key}
+            id={row.key}
+            label={label}
+            labelClassName="nhsuk-label--s"
+            hint={hint(row.key)}
+            error={error(row.key)}
+            type="url"
+            spellCheck={false}
+            value={value}
+            onChange={(e) => set(row.key, e.target.value)}
+          />
         )
       case 'bullets':
         return (
@@ -207,13 +234,14 @@ export default function ProductPageSectionEditor({
               itemName={ITEM_NAME[row.key] ?? 'item'}
               reorderable={row.key === 'support_steps'}
               renderItem={(item, i, update) => (
-                <FormField
+                <TextInputField
                   id={`${row.key}-${i}`}
-                  label={<span className="nhsuk-u-visually-hidden">{`${label} ${i + 1}`}</span>}
+                  label={`${label} ${i + 1}`}
+                  labelClassName="nhsuk-u-visually-hidden"
                   error={error(`${row.key}-${i}`)}
-                >
-                  {(field) => <TextInput {...field} value={item} onChange={(e) => update(e.target.value)} />}
-                </FormField>
+                  value={item}
+                  onChange={(e) => update(e.target.value)}
+                />
               )}
             />
           </ListRow>
@@ -383,18 +411,13 @@ export default function ProductPageSectionEditor({
     <>
       <BackLink href={hubHref} />
       {errors.length > 0 && <ErrorSummary errors={errors} />}
-      <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+      <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
         <span className="nhsuk-caption-l">{name} product page</span>
         {section.title(name)}
       </h1>
-      {intro && <p className="nhsuk-body-m">{withName(intro, name)}</p>}
-      <p className="nhsuk-body-m">
-        <button
-          type="button"
-          className="nhsuk-link"
-          onClick={fillWithSample}
-          style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline', font: 'inherit' }}
-        >
+      {intro && <p>{withName(intro, name)}</p>}
+      <p>
+        <button type="button" className="nhsuk-link" onClick={fillWithSample}>
           Fill with sample
         </button>
       </p>
@@ -403,21 +426,21 @@ export default function ProductPageSectionEditor({
         {section.rows.map(renderRow)}
 
         {sectionId === 'how-it-helps' && (pathwayCurrent.length > 0 || pathwayFuture.length > 0) && (
-          <div className="hs-pathway-editor-preview" aria-live="polite">
+          <div className="nhsuk-u-margin-top-7" aria-live="polite">
             <h2 className="nhsuk-heading-s">How the pathway will look</h2>
             <PathwayDiagram productName={name} currentSteps={toSteps(pathwayCurrent, 'c')} futureSteps={toSteps(pathwayFuture, 'f')} />
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button type="submit">Save and continue</Button>
+        <div className="nhsuk-button-group nhsuk-u-margin-top-7">
+          <Button variant="brand" type="submit" text="Save and continue" />
           <Link className="nhsuk-link" href={hubHref}>
             Cancel
           </Link>
         </div>
         <p className="nhsuk-body-s nhsuk-u-margin-top-4">
           Saving does not publish your changes.{' '}
-          <a href={publishedProductPreviewHref(productId)} target="_blank" rel="noopener noreferrer">
+          <a className="nhsuk-link" href={publishedProductPreviewHref(productId)} target="_blank" rel="noopener noreferrer">
             Preview page (opens in new tab)
           </a>{' '}
           to see saved changes.
@@ -446,13 +469,14 @@ function ListRow({
 }) {
   return (
     <div className={`nhsuk-form-group${error ? ' nhsuk-form-group--error' : ''}`} id={`${row.key}-group`}>
-      <h2 id={row.key} tabIndex={-1} className="nhsuk-heading-s outline-none">
+      <h2 id={row.key} tabIndex={-1} className="nhsuk-heading-s">
         {label}
       </h2>
       {hint && <p className="nhsuk-hint">{hint}</p>}
       {error && (
         <span className="nhsuk-error-message" id={`${row.key}-error`}>
-          <span className="nhsuk-u-visually-hidden">Error:</span> {error}
+          <span className="nhsuk-u-visually-hidden">Error: </span>
+          {error}
         </span>
       )}
       {children}
@@ -472,7 +496,7 @@ function HeldList({ app, row, heading }: { app: PortalProductRecord['app']; row:
           <li key={i}>
             <strong>{item.title}</strong>
             <br />
-            <span className="nhsuk-u-secondary-text-color">{item.detail}</span>
+            <span className="nhsuk-u-secondary-text-colour">{item.detail}</span>
           </li>
         ))}
       </ul>
@@ -520,11 +544,17 @@ function ItemInput({
   width?: string
 }) {
   return (
-    <FormField id={id} label={label} hint={hint} error={error}>
-      {(field) => (
-        <TextInput {...field} type={type} inputMode={inputMode} className={width} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />
-      )}
-    </FormField>
+    <TextInputField
+      id={id}
+      label={label}
+      hint={hint}
+      error={error}
+      type={type}
+      inputMode={inputMode}
+      className={width}
+      value={value ?? ''}
+      onChange={(e) => onChange(e.target.value)}
+    />
   )
 }
 
@@ -544,8 +574,6 @@ function ItemTextarea({
   onChange: (value: string) => void
 }) {
   return (
-    <FormField id={id} label={label} hint={hint} error={error}>
-      {(field) => <Textarea {...field} rows={4} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />}
-    </FormField>
+    <TextareaField id={id} label={label} hint={hint} error={error} rows={4} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />
   )
 }

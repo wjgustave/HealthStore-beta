@@ -43,16 +43,16 @@ export default function OnboardingConfirmationPage({
     <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
-            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__title outline-none">
+          <div className="nhsuk-panel">
+            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__heading">
               {productName} has been onboarded
             </h1>
           </div>
-          <p className="nhsuk-body-m">
+          <p>
             Your product has been onboarded to the NHS HealthStore. You can keep its information and
             documents up to date from <Link className="nhsuk-link" href={PORTAL_PATHS.manage}>Manage products</Link>.
           </p>
-          <p className="nhsuk-body-m">
+          <p>
             <Link className="nhsuk-link" href={PORTAL_PATHS.dashboard}>
               Dashboard
             </Link>

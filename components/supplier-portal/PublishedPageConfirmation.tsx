@@ -42,17 +42,17 @@ export default function PublishedPageConfirmation({
     <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
-          <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
-            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__title outline-none">
+          <div className="nhsuk-panel">
+            <h1 ref={headingRef} tabIndex={-1} className="nhsuk-panel__heading">
               Page published
             </h1>
             <div className="nhsuk-panel__body">{title}</div>
           </div>
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-6">What happens next</h2>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             Your changes are now live on the Commissioning Store. You can make further changes at any time.
           </p>
-          <p style={{ fontSize: 'var(--text-body)' }}>
+          <p>
             <Link className="nhsuk-link" href={PORTAL_PATHS.published}>
               Published pages
             </Link>
