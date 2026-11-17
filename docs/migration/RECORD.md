@@ -70,6 +70,7 @@ Screens rebuilt onto these wrappers so far: cookies, page not found, gate, about
 | Element | Was | Now | Reason | User impact | Decision |
 | --- | --- | --- | --- | --- | --- |
 | GOV.UK palette black | `#0b0c0c` from `govuk-colour("black")` | Still `#0b0c0c` on accordion hover, secondary GOV.UK button text and the grey tag | `$govuk-palette` is not `!default` | Those three stay GOV.UK black. Focus, links and brand are NHS colours. | D13, E1 |
+| Notification banner dismiss | A button after the banner message | `nhsuk-button nhsuk-button--secondary nhsuk-button--small`, text "Dismiss this message" | Neither package ships a dismiss control | Focus moves to the page heading. The banner is not on a timer. | D5, E2 |
 
 ## 8. Custom values register
 

@@ -1,6 +1,5 @@
 'use client'
 
-import { GitCompare } from 'lucide-react'
 import { useCompareBasket } from '@/components/CompareBasketProvider'
 import { Button, type ButtonSize } from '@/components/ui/Button'
 
@@ -27,13 +26,9 @@ export function CompareToggleButton({
   /** Use aria-disabled (not native disabled) so the control stays in the tab order. */
   const blocked = !added && !canAdd(appId)
 
-  /* nhsuk-colour("grey-1") fill, nhsuk-colour("black") press shadow, nhsuk-colour("white") text. */
-  const solidClasses =
-    'bg-[#4C6272] text-white shadow-[0_4px_0_#212B32] hover:bg-[#425563] active:shadow-none'
-
   return (
     <Button
-      variant={solid ? 'primary' : 'toggle'}
+      variant="secondary"
       pressed={added}
       borderless={borderless}
       size={size}
@@ -48,18 +43,9 @@ export function CompareToggleButton({
           : undefined
       }
       onClick={() => toggle(appId)}
-      className={`${solid ? solidClasses : ''} ${size === 'none' ? 'py-4 hs-text-label' : ''} ${className}`}
+      className={className}
     >
-      <span className="inline-flex items-center justify-center gap-2">
-        {added ? (
-          'Remove from compare'
-        ) : (
-          <>
-            <GitCompare className="w-4 h-4 shrink-0" aria-hidden />
-            Add to compare
-          </>
-        )}
-      </span>
+      {added ? 'Remove from compare' : 'Add to compare'}
     </Button>
   )
 }

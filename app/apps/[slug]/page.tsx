@@ -99,7 +99,7 @@ export default async function AppPage({
               {!marketPreview && (
                 <Link
                   href={`/apps/${app.slug}/express-interest`}
-                  className="nhsuk-button mb-0 inline-flex items-center justify-center gap-2 align-top max-sm:mb-2 max-sm:w-full no-underline"
+                  className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-0"
                 >
                   Get commissioning support
                 </Link>

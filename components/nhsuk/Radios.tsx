@@ -12,12 +12,14 @@ export function Radios({
   name = 'radios',
   id,
   items = [],
+  small,
   onChange,
 }: {
-  fieldset?: { legend?: { heading?: string; text?: string; size?: string } }
+  fieldset?: { legend?: { heading?: string; text?: string; size?: string; classes?: string } }
   name?: string
   id?: string
   items?: RadioItem[]
+  small?: boolean
   onChange?: (value: string) => void
 }) {
   const prefix = id || name
@@ -30,14 +32,14 @@ export function Radios({
       <fieldset className="nhsuk-fieldset">
         {legendText ? (
           <legend
-            className={['nhsuk-fieldset__legend', legend?.size ? `nhsuk-fieldset__legend--${legend.size}` : '']
+            className={['nhsuk-fieldset__legend', legend?.size ? `nhsuk-fieldset__legend--${legend.size}` : '', legend?.classes ?? '']
               .filter(Boolean)
               .join(' ')}
           >
             {heading ? <h1 className="nhsuk-fieldset__heading">{legendText}</h1> : legendText}
           </legend>
         ) : null}
-        <div className="nhsuk-radios" data-module="nhsuk-radios">
+        <div className={['nhsuk-radios', small ? 'nhsuk-radios--small' : ''].filter(Boolean).join(' ')} data-module="nhsuk-radios">
           {items.map((item, index) => {
             const itemId = item.id || (index === 0 ? prefix : `${prefix}-${index + 1}`)
             return (

@@ -1,12 +1,17 @@
 'use client'
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getConditionAreas, supervisionLabels, type App } from '@/lib/data'
 import { MaturityBadge, SupervisionBadge, ConditionTag } from '@/components/Badges'
 import { CompareToggleButton } from '@/components/CompareToggleButton'
-import { X } from 'lucide-react'
+import { Button } from '@/components/nhsuk/Button'
+import { Checkboxes } from '@/components/nhsuk/Checkboxes'
+import { Details } from '@/components/nhsuk/Details'
+import { InsetText } from '@/components/nhsuk/InsetText'
+import { Radios } from '@/components/nhsuk/Radios'
+import { Tag } from '@/components/nhsuk/Tag'
 import { buildBrowseSearchParams, parseBrowseConditionParam } from '@/lib/catalogueSearch'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
 import { getProductNarrative } from '@/lib/content/productNarratives'
@@ -43,9 +48,7 @@ function ProductCard({ app }: { app: App }) {
               <p className="nhsuk-body-s" style={{ color: 'var(--text-secondary)' }}>{app.supplier_name}</p>
             </div>
             {app.nhse_125k_eligible && app.slug !== 'clinitouch' && (
-              <span className="badge badge-green" style={{ flexShrink: 0 }}>
-                ★ NHSE £125k
-              </span>
+              <Tag text="NHSE £125k" colour="green" />
             )}
           </div>
 
@@ -59,15 +62,13 @@ function ProductCard({ app }: { app: App }) {
             ))}
             <SupervisionBadge model={app.supervision_model} />
             {app.maturity_level ? <MaturityBadge level={app.maturity_level} hideEstablished /> : null}
-            {isMarketPreview(app) && (
-              <span className="badge badge-grey">Not available to commission</span>
-            )}
+            {isMarketPreview(app) && <Tag text="Not available to commission" colour="grey" />}
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href={`/apps/${app.slug}`}
-              className="nhsuk-button nhsuk-u-margin-bottom-0 inline-flex items-center justify-center gap-2 align-top no-underline max-sm:w-full"
+              className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-0"
             >
               View product details
             </Link>
@@ -87,46 +88,6 @@ function appMatchesCondition(app: App, conditionId: string): boolean {
   return app.condition_tags.includes(conditionId)
 }
 
-/**
- * Nested facet accordion — mirrors GOV.UK `.app-c-filter-section` (details/summary
- * with a chevron that flips when open). Collapsed by default, like the live
- * gov.uk/search/all panel.
- */
-function FilterSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <details className="hs-filter-section group">
-      <summary className="hs-filter-section__summary">
-        <span className="hs-filter-section__heading">{title}</span>
-      </summary>
-      <div className="hs-filter-section__content">{children}</div>
-    </details>
-  )
-}
-
-function FilterPill({ label, onRemove }: { label: string; onRemove: () => void }) {
-  return (
-    <span
-      className="pill hs-text-caption"
-      style={{
-        background: '#E6F0FB',
-        color: 'var(--nhs-dark)',
-        border: '1px solid var(--nhs-dark)',
-      }}
-    >
-      {label}
-      <button
-        type="button"
-        onClick={onRemove}
-        className="rounded-sm p-1 transition-colors hover:bg-[#E6F0FB] hover:opacity-90"
-        aria-label={`Remove ${label} filter`}
-        style={{ color: 'var(--nhs-dark)' }}
-      >
-        <X className="w-3 h-3" />
-      </button>
-    </span>
-  )
-}
-
 export default function CatalogueClient({ apps }: { apps: App[] }) {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -143,10 +104,18 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
   const [draftCondition, setDraftCondition] = useState('all')
   const [draftSupervision, setDraftSupervision] = useState<string[]>([])
 
-  /** Panel starts collapsed (`aria-expanded=false`), same as GOV.UK. */
-  const [filtersOpen, setFiltersOpen] = useState(false)
+  /** Narrow screens keep the filter form inside a closed Details until it is opened. */
+  const [wide, setWide] = useState(false)
 
   const liveRegion = useRef<HTMLDivElement>(null)
+  const filterPanel = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    const apply = () => setWide(window.innerWidth >= 641)
+    apply()
+    window.addEventListener('resize', apply)
+    return () => window.removeEventListener('resize', apply)
+  }, [])
 
   const replaceBrowseUrl = useCallback(
     (nextCondition: string) => {
@@ -166,26 +135,12 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
     setDraftSupervision(prev => (prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]))
   }
 
-  const openFilters = () => {
-    // Sync draft from applied so reopening shows the current selection.
-    setDraftCondition(condition)
-    setDraftSupervision(supervision)
-    setFiltersOpen(true)
-  }
-
-  const closeFilters = () => setFiltersOpen(false)
-
-  const toggleFilters = () => {
-    if (filtersOpen) closeFilters()
-    else openFilters()
-  }
-
   const applyFilters = (e?: FormEvent) => {
     e?.preventDefault()
     setCondition(draftCondition)
     setSupervision(draftSupervision)
     replaceBrowseUrl(draftCondition)
-    setFiltersOpen(false)
+    if (!wide) filterPanel.current?.removeAttribute('open')
   }
 
   const clearAllFilters = () => {
@@ -257,88 +212,49 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
               panel is always open in the sidebar. Form controls are nhsuk-radios /
               nhsuk-checkboxes; sections use the NHS Details disclosure.
             */}
-            <div className="hs-filter-panel">
-              <div className="hs-filter-panel__header">
-                <button
-                  type="button"
-                  id={`${filterPanelId}-button`}
-                  className="hs-filter-panel__button"
-                  aria-expanded={filtersOpen}
-                  aria-controls={`${filterPanelId}-content`}
-                  onClick={toggleFilters}
-                >
-                  <span className="hs-filter-panel__button-inner">Filter</span>
-                </button>
-                <h2 className="nhsuk-heading-s hs-filter-panel__title">Filter</h2>
-              </div>
-
-              <div
-                id={`${filterPanelId}-content`}
-                className={`hs-filter-panel__content${filtersOpen ? ' hs-filter-panel__content--open' : ''}`}
-              >
+            <details className="nhsuk-details" id={filterPanelId} open={wide || undefined} ref={filterPanel}>
+              <summary className="nhsuk-details__summary" hidden={wide || undefined}>
+                <span className="nhsuk-details__summary-text">Filter</span>
+              </summary>
+              <div className="nhsuk-details__text" id={`${filterPanelId}-content`}>
                 <form onSubmit={applyFilters}>
-                  <FilterSection title="Condition">
-                    <fieldset className="nhsuk-fieldset">
-                      <legend className="nhsuk-u-visually-hidden">Condition</legend>
-                      <div className="nhsuk-radios nhsuk-radios--small">
-                        {conditionOptions.map(o => (
-                          <div key={o.id} className="nhsuk-radios__item">
-                            <input
-                              id={`filter-condition-${o.id}`}
-                              className="nhsuk-radios__input"
-                              name="filter-condition"
-                              type="radio"
-                              checked={draftCondition === o.id}
-                              onChange={() => setDraftCondition(o.id)}
-                            />
-                            <label className="nhsuk-radios__label" htmlFor={`filter-condition-${o.id}`}>
-                              {o.label}
-                            </label>
-                          </div>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </FilterSection>
-
-                  <FilterSection title="Supervision model">
-                    <fieldset className="nhsuk-fieldset">
-                      <legend className="nhsuk-u-visually-hidden">Supervision model</legend>
-                      <div className="nhsuk-checkboxes nhsuk-checkboxes--small">
-                        {supervisionOptions.map(o => (
-                          <div key={o.id} className="nhsuk-checkboxes__item">
-                            <input
-                              id={`filter-supervision-${o.id}`}
-                              className="nhsuk-checkboxes__input"
-                              type="checkbox"
-                              checked={draftSupervision.includes(o.id)}
-                              onChange={() => toggleDraftSupervision(o.id)}
-                            />
-                            <label className="nhsuk-checkboxes__label" htmlFor={`filter-supervision-${o.id}`}>
-                              {o.label}
-                            </label>
-                          </div>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </FilterSection>
-
-                  <div className="hs-filter-panel__actions">
-                    <button type="submit" className="nhsuk-button nhsuk-u-margin-bottom-0">
-                      Apply filters
-                    </button>
-                    {(draftCondition !== 'all' || draftSupervision.length > 0) && (
-                      <button
-                        type="button"
-                        className="hs-filter-panel__clear"
-                        onClick={clearAllFilters}
-                      >
-                        Clear filters
-                      </button>
-                    )}
-                  </div>
+                  <Details summary="Condition">
+                    <Radios
+                      small
+                      name="filter-condition"
+                      id="filter-condition"
+                      fieldset={{ legend: { text: 'Condition', classes: 'nhsuk-u-visually-hidden' } }}
+                      items={conditionOptions.map((option) => ({
+                        id: `filter-condition-${option.id}`,
+                        value: option.id,
+                        text: option.label,
+                        checked: draftCondition === option.id,
+                      }))}
+                      onChange={setDraftCondition}
+                    />
+                  </Details>
+                  <Details summary="Supervision model">
+                    <Checkboxes
+                      small
+                      name="filter-supervision"
+                      id="filter-supervision"
+                      fieldset={{ legend: { text: 'Supervision model', classes: 'nhsuk-u-visually-hidden' } }}
+                      items={supervisionOptions.map((option) => ({
+                        id: `filter-supervision-${option.id}`,
+                        value: option.id,
+                        text: option.label,
+                        checked: draftSupervision.includes(option.id),
+                      }))}
+                      onChange={(value) => toggleDraftSupervision(value)}
+                    />
+                  </Details>
+                  <Button variant="brand" type="submit" text="Apply filters" />
+                  {draftCondition !== 'all' || draftSupervision.length > 0 ? (
+                    <Button variant="secondary" type="button" text="Clear filters" onClick={clearAllFilters} />
+                  ) : null}
                 </form>
               </div>
-            </div>
+            </details>
           </div>
 
           <div className="nhsuk-grid-column-two-thirds">
@@ -347,11 +263,15 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
             </p>
 
             {activeFilters.length > 0 && (
-              <div className="flex flex-wrap gap-2 nhsuk-u-margin-bottom-4">
+              <ul className="nhsuk-list">
                 {activeFilters.map((f, i) => (
-                  <FilterPill key={`${i}-${f.label}`} label={f.label} onRemove={f.clear} />
+                  <li key={`${i}-${f.label}`}>
+                    <button type="button" className="nhsuk-link" onClick={f.clear}>
+                      {`Remove filter: ${f.label}`}
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
 
             <div ref={liveRegion} aria-live="polite" aria-atomic="true" className="sr-only">
@@ -359,12 +279,7 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
             </div>
 
             {filteredSorted.length === 0 ? (
-              // [Provenance: NHS] Inset text for the empty state.
-              <div className="nhsuk-inset-text">
-                <span className="nhsuk-u-visually-hidden">Information: </span>
-                <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-1">No apps match your filters</p>
-                <p className="nhsuk-u-margin-bottom-0">Try adjusting your filter criteria</p>
-              </div>
+              <InsetText text="No apps match your filters. Try adjusting your filter criteria." />
             ) : (
               <ul className="nhsuk-list">
                 {filteredSorted.map((app) => (

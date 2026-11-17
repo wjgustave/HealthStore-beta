@@ -66,7 +66,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** NHS variants render official nhsuk-frontend button CSS. */
 const NHS_VARIANT: Partial<Record<ButtonVariant, string>> = {
-  primary: 'nhsuk-button',
+  primary: 'nhsuk-button nhsuk-button--brand',
   secondary: 'nhsuk-button nhsuk-button--secondary',
   destructive: 'nhsuk-button nhsuk-button--warning',
   'on-accent': 'nhsuk-button nhsuk-button--reverse',

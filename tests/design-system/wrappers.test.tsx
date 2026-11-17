@@ -6,6 +6,7 @@ import { ActionLink } from '../../components/nhsuk/ActionLink'
 import { BackLink } from '../../components/nhsuk/BackLink'
 import { Breadcrumb } from '../../components/nhsuk/Breadcrumb'
 import { Button } from '../../components/nhsuk/Button'
+import { Checkboxes } from '../../components/nhsuk/Checkboxes'
 import { Card } from '../../components/nhsuk/Card'
 import { ContentsList } from '../../components/nhsuk/ContentsList'
 import { Details } from '../../components/nhsuk/Details'
@@ -68,6 +69,7 @@ describe('component wrappers match the package fixtures the product uses', () =>
   it('password input with error', () =>
     expectFixture('nhsuk-frontend', 'password-input', 'with error message, without heading', PasswordInput))
   it('radios', () => expectFixture('nhsuk-frontend', 'radios', 'default', Radios))
+  it('checkboxes', () => expectFixture('nhsuk-frontend', 'checkboxes', 'default', Checkboxes))
   it('cookie banner', () => expectFixture('govuk-frontend', 'cookie-banner', 'default', CookieBanner))
   it('cookie banner client-side', () =>
     expectFixture('govuk-frontend', 'cookie-banner', 'client-side implementation', CookieBanner))
