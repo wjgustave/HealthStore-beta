@@ -15,7 +15,7 @@ export default function StartStep() {
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={`/apps/${app.slug}`} />
-          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="nhsuk-heading-xl">
             Express interest in {app.name}
           </h1>
           <div className="nhsuk-inset-text">
@@ -25,7 +25,7 @@ export default function StartStep() {
               support team. It is not a purchase or a procurement award.
             </p>
           </div>
-          <p style={{ fontSize: 'var(--text-body)', color: 'var(--text-muted)' }}>
+          <p>
             We will ask for your details, what support you need and your timing. It takes about 2
             minutes. A member of the commissioning support team will then contact you.
           </p>

@@ -37,26 +37,16 @@ function ProductCard({ app }: { app: App }) {
     <li key={app.id}>
       <article className="nhsuk-card" aria-labelledby={`app-card-${app.id}`}>
         <div className="nhsuk-card__content">
-          <div className="flex items-start gap-3">
-            {app.logo_path && (
-              <Image src={app.logo_path} alt="" width={40} height={40} className="flex-shrink-0" />
-            )}
-            <div className="min-w-0 flex-1">
-              <h3 id={`app-card-${app.id}`} className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">
-                <Link className="nhsuk-card__link" href={`/apps/${app.slug}`}>{app.app_name}</Link>
-              </h3>
-              <p className="nhsuk-body-s" style={{ color: 'var(--text-secondary)' }}>{app.supplier_name}</p>
-            </div>
-            {app.nhse_125k_eligible && app.slug !== 'clinitouch' && (
-              <Tag text="NHSE £125k" colour="green" />
-            )}
-          </div>
+          {app.logo_path ? <Image src={app.logo_path} alt="" width={40} height={40} /> : null}
+          <h3 id={`app-card-${app.id}`} className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">
+            <Link className="nhsuk-card__link" href={`/apps/${app.slug}`}>{app.app_name}</Link>
+          </h3>
+          <p className="nhsuk-body-s">{app.supplier_name}</p>
+          {app.nhse_125k_eligible && app.slug !== 'clinitouch' ? <Tag text="NHSE £125k" colour="green" /> : null}
 
-          <p className="nhsuk-card__description nhsuk-body-m" style={{ color: 'var(--text-secondary)' }}>
-            {cardDescription}
-          </p>
+          <p className="nhsuk-card__description">{cardDescription}</p>
 
-          <div className="flex flex-wrap gap-1 nhsuk-u-margin-bottom-4">
+          <div className="nhsuk-u-margin-bottom-4">
             {app.condition_tags.map((t: string) => (
               <ConditionTag key={t} tag={t} />
             ))}
@@ -65,7 +55,7 @@ function ProductCard({ app }: { app: App }) {
             {isMarketPreview(app) && <Tag text="Not available to commission" colour="grey" />}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="nhsuk-button-group">
             <Link
               href={`/apps/${app.slug}`}
               className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-0"
@@ -274,7 +264,7 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
               </ul>
             )}
 
-            <div ref={liveRegion} aria-live="polite" aria-atomic="true" className="sr-only">
+            <div ref={liveRegion} aria-live="polite" aria-atomic="true" className="nhsuk-u-visually-hidden">
               {resultSummary}
             </div>
 

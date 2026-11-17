@@ -1,7 +1,10 @@
 'use client'
 
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import clsx from 'clsx'
+
+function joinClasses(...parts: Array<string | false | undefined>) {
+  return parts.filter(Boolean).join(' ')
+}
 
 /**
  * Button primitive.
@@ -70,7 +73,7 @@ const NHS_VARIANT: Partial<Record<ButtonVariant, string>> = {
   secondary: 'nhsuk-button nhsuk-button--secondary',
   destructive: 'nhsuk-button nhsuk-button--warning',
   'on-accent': 'nhsuk-button nhsuk-button--reverse',
-  confirm: 'nhsuk-button hs-button--confirm',
+  confirm: 'nhsuk-button nhsuk-button--brand',
 }
 
 // Paddings use NHS spacing steps (8/16/24px); min-height holds the 44px touch target.
@@ -106,12 +109,12 @@ function bespokeVariantClasses(variant: ButtonVariant, pressed: boolean, borderl
       return 'bg-transparent text-[var(--text-secondary)] hover:bg-[#eef2f7] hover:text-[var(--text-primary)]'
     case 'toggle':
       return pressed
-        ? clsx(
+        ? joinClasses(
             'bg-[#E6F0FB] text-[var(--nhs-dark)] hover:bg-[#d7e6f8]',
             ring,
             shadowOn,
           )
-        : clsx('bg-white text-[var(--nhs-blue)] hover:bg-[#E6F0FB]', ring, shadowOff)
+        : joinClasses('bg-white text-[var(--nhs-blue)] hover:bg-[#E6F0FB]', ring, shadowOff)
     default:
       return ''
   }
@@ -156,18 +159,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const nhsClass = !iconOnly ? NHS_VARIANT[variant] : undefined
 
   const classes = nhsClass
-    ? clsx(
-        nhsClass,
-        // Reset NHS's in-form bottom margin; align icon + label.
-        'mb-0 inline-flex items-center gap-2 align-top',
-        size !== 'md' && SIZE[size],
-        align === 'start' ? 'justify-start text-left' : 'justify-center text-center',
-        widthClass,
-        smSpaceClass,
-        (softDisabled || isNativeDisabled) && 'nhsuk-button--disabled',
-        className,
-      )
-    : clsx(
+    ? joinClasses(nhsClass, className)
+    : joinClasses(
         'inline-flex hs-font-bold transition-[background-color,color,border-color,box-shadow,opacity] disabled:opacity-40 disabled:cursor-not-allowed',
         softDisabled && 'opacity-40 cursor-not-allowed shadow-none',
         align === 'start' ? 'items-start justify-start text-left' : 'items-center justify-center text-center',

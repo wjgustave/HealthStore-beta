@@ -107,7 +107,7 @@ export default function VerifyStep() {
                 {resendCooldown > 0 ? `Resend code (${resendCooldown}s)` : 'Resend code'}
               </Button>
               {resendConfirmation ? (
-                <p role="status" style={{ marginTop: 8 }}>
+                <p role="status" className="nhsuk-u-margin-top-2">
                   {resendConfirmation}
                 </p>
               ) : null}

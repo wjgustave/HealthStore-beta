@@ -105,7 +105,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Full name</dt>
               <dd className="nhsuk-summary-list__value">{data.name}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('details')}>
+                <Link className="nhsuk-link" href={changeHref('details')}>
                   Change<span className="nhsuk-u-visually-hidden"> your details</span>
                 </Link>
               </dd>
@@ -114,7 +114,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Email</dt>
               <dd className="nhsuk-summary-list__value">{data.email}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('details')}>
+                <Link className="nhsuk-link" href={changeHref('details')}>
                   Change<span className="nhsuk-u-visually-hidden"> email</span>
                 </Link>
               </dd>
@@ -123,7 +123,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Role</dt>
               <dd className="nhsuk-summary-list__value">{data.role}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('details')}>
+                <Link className="nhsuk-link" href={changeHref('details')}>
                   Change<span className="nhsuk-u-visually-hidden"> role</span>
                 </Link>
               </dd>
@@ -132,7 +132,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Organisation</dt>
               <dd className="nhsuk-summary-list__value">{data.organisation}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('details')}>
+                <Link className="nhsuk-link" href={changeHref('details')}>
                   Change<span className="nhsuk-u-visually-hidden"> organisation</span>
                 </Link>
               </dd>
@@ -141,7 +141,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Phone</dt>
               <dd className="nhsuk-summary-list__value">{data.phone.trim() || 'Not provided'}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('details')}>
+                <Link className="nhsuk-link" href={changeHref('details')}>
                   Change<span className="nhsuk-u-visually-hidden"> phone</span>
                 </Link>
               </dd>
@@ -150,7 +150,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Support requested</dt>
               <dd className="nhsuk-summary-list__value">{helpSummary}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('support')}>
+                <Link className="nhsuk-link" href={changeHref('support')}>
                   Change<span className="nhsuk-u-visually-hidden"> what support you need</span>
                 </Link>
               </dd>
@@ -159,7 +159,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Desired timeline</dt>
               <dd className="nhsuk-summary-list__value">{timelineLabel}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('timing')}>
+                <Link className="nhsuk-link" href={changeHref('timing')}>
                   Change<span className="nhsuk-u-visually-hidden"> desired timeline</span>
                 </Link>
               </dd>
@@ -168,7 +168,7 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Patient population</dt>
               <dd className="nhsuk-summary-list__value">{data.population.trim() || 'Not provided'}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('timing')}>
+                <Link className="nhsuk-link" href={changeHref('timing')}>
                   Change<span className="nhsuk-u-visually-hidden"> patient population</span>
                 </Link>
               </dd>
@@ -177,13 +177,13 @@ export default function CheckAnswersStep() {
               <dt className="nhsuk-summary-list__key">Additional context</dt>
               <dd className="nhsuk-summary-list__value">{data.notes.trim() || 'Not provided'}</dd>
               <dd className="nhsuk-summary-list__actions">
-                <Link className="hs-link-button" href={changeHref('timing')}>
+                <Link className="nhsuk-link" href={changeHref('timing')}>
                   Change<span className="nhsuk-u-visually-hidden"> additional context</span>
                 </Link>
               </dd>
             </div>
           </dl>
-          <p style={{ fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>
+          <p>
             By continuing you agree that prototype data will be stored for demonstration purposes.
           </p>
           <Button onClick={() => void handleSubmit()} loading={submitting}>
