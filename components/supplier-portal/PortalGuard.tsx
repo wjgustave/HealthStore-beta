@@ -16,14 +16,15 @@ export default function PortalGuard({ children }: { children: ReactNode }) {
   const router = useRouter()
   const { hydrated, signedIn } = useSupplierPortal()
   const isSignIn = pathname === PORTAL_PATHS.signIn
+  const isClearData = pathname === `${PORTAL_PATHS.dashboard}/clear-data`
 
   useEffect(() => {
-    if (hydrated && !signedIn && !isSignIn) {
+    if (hydrated && !signedIn && !isSignIn && !isClearData) {
       router.replace(`${PORTAL_PATHS.signIn}?next=${encodeURIComponent(pathname ?? PORTAL_PATHS.dashboard)}`)
     }
-  }, [hydrated, signedIn, isSignIn, pathname, router])
+  }, [hydrated, signedIn, isSignIn, isClearData, pathname, router])
 
-  if (isSignIn) return <>{children}</>
+  if (isSignIn || isClearData) return <>{children}</>
   if (!hydrated || !signedIn) return null
   return <>{children}</>
 }

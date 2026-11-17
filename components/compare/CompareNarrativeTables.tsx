@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { App } from '@/lib/data'
 import { CHECK_WITH_SUPPLIER } from '@/lib/data'
+import { Tag } from '@/components/nhsuk/Tag'
 import {
   COMPARE_TABLE_SECTIONS,
   type CompareCell,
@@ -10,22 +11,14 @@ import {
 } from '@/lib/compareNarrativeContent'
 
 /**
- * Comparison tables — one NHS responsive table per narrative section
- * (service-manual.nhs.uk/design-system/components/table).
- *
- * Structure:
- *  - Product details (name / Remove / supplier) sit above the narrative sections
- *  - strip and every table share the same <colgroup> so product heads line up
- *    horizontally with the compare-value columns
- *  - each table keeps visually-hidden product col headers for screen readers
- *  - row labels are <th scope="row">; body cell values are the grey compared content
- *
- * Content resolves narrative-first via lib/compareNarrativeContent.ts.
+ * Comparison tables. Each section is an NHS table inside the scrolling region
+ * from the 10.7.2 table template. Row labels are header cells. Product names
+ * are visually hidden column headers, and shown again in the Name row.
  */
 
 function CellContent({ cell }: { cell: CompareCell }) {
   if (cell.kind === 'tag') {
-    return <strong className={`nhsuk-tag nhsuk-tag--${cell.colour}`} style={{ whiteSpace: 'nowrap' }}>{cell.label}</strong>
+    return <Tag text={cell.label} colour={cell.colour} />
   }
   if (cell.kind === 'status_detail') {
     if (!cell.detail) {
@@ -35,7 +28,7 @@ function CellContent({ cell }: { cell: CompareCell }) {
   }
   if (cell.kind === 'link') {
     return (
-      <Link href={cell.href} className="hs-compare-product-page-link">
+      <Link href={cell.href} className="nhsuk-link">
         {cell.label}
       </Link>
     )
@@ -60,31 +53,21 @@ function CellContent({ cell }: { cell: CompareCell }) {
 
 function ProductColumnHeader({ app, onRemove }: { app: App; onRemove?: (id: string) => void }) {
   return (
-    <span className="hs-compare-product-head">
-      <span className="hs-compare-product-head__name">{app.app_name}</span>
+    <>
+      <span className="nhsuk-u-font-weight-bold">{app.app_name}</span>
       {onRemove ? (
-        <button
-          type="button"
-          onClick={() => onRemove(app.id)}
-          className="hs-compare-product-head__remove"
-          aria-label={`Remove ${app.app_name} from the comparison`}
-        >
-          Remove
-        </button>
+        <div>
+          <button
+            type="button"
+            onClick={() => onRemove(app.id)}
+            className="nhsuk-button nhsuk-button--secondary nhsuk-button--small"
+            aria-label={`Remove ${app.app_name} from the comparison`}
+          >
+            Remove
+          </button>
+        </div>
       ) : null}
-    </span>
-  )
-}
-
-/** Shared column widths — strip and every section table must use the same colgroup. */
-function CompareColGroup({ productCount }: { productCount: number }) {
-  return (
-    <colgroup>
-      <col className="hs-compare-dimension-col" style={{ width: '18%' }} />
-      {Array.from({ length: productCount }, (_, i) => (
-        <col key={i} />
-      ))}
-    </colgroup>
+    </>
   )
 }
 
@@ -96,57 +79,52 @@ function CompareProductStrip({
   onRemove?: (id: string) => void
 }) {
   return (
-    <table className="nhsuk-table-responsive" role="table" id="compare-product-details">
-      <CompareColGroup productCount={apps.length} />
-      <caption className="nhsuk-table__caption nhsuk-table__caption--m">Product details</caption>
-      <thead className="nhsuk-table__head" role="rowgroup">
-        <tr className="nhsuk-table__row" role="row">
-          <th scope="col" className="nhsuk-table__header hs-compare-dimension-col" role="columnheader">
-            <span className="nhsuk-u-visually-hidden">Comparison dimension</span>
-          </th>
-          {apps.map((app) => (
-            <th key={app.id} scope="col" className="nhsuk-table__header" role="columnheader">
-              <span className="nhsuk-u-visually-hidden">{app.app_name}</span>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="nhsuk-table__body">
-        <tr className="nhsuk-table__row" role="row">
-          <th scope="row" className="nhsuk-table__header" role="rowheader">
-            Name
-          </th>
-          {apps.map((app) => (
-            <td key={app.id} className="nhsuk-table__cell" role="cell">
-              <span className="nhsuk-table-responsive__heading" aria-hidden="true">
-                {app.app_name}{' '}
-              </span>
-              <ProductColumnHeader app={app} onRemove={onRemove} />
-            </td>
-          ))}
-        </tr>
-        <tr className="nhsuk-table__row" role="row">
-          <th scope="row" className="nhsuk-table__header" role="rowheader">
-            Supplier
-          </th>
-          {apps.map((app) => {
-            const supplier = typeof app.supplier_name === 'string' ? app.supplier_name.trim() : ''
-            return (
-              <td key={app.id} className="nhsuk-table__cell hs-compare-value" role="cell">
-                <span className="nhsuk-table-responsive__heading" aria-hidden="true">
-                  {app.app_name}{' '}
-                </span>
-                {supplier ? (
-                  supplier
-                ) : (
-                  <span className="nhsuk-u-secondary-text-colour">{CHECK_WITH_SUPPLIER}</span>
-                )}
-              </td>
-            )
-          })}
-        </tr>
-      </tbody>
-    </table>
+    <div className="nhsuk-scroll" data-module="nhsuk-scroll">
+      <div className="nhsuk-scroll__content" role="region" aria-labelledby="compare-product-details-caption">
+        <table className="nhsuk-table" id="compare-product-details">
+          <caption className="nhsuk-table__caption nhsuk-table__caption--m" id="compare-product-details-caption">
+            Product details
+          </caption>
+          <thead className="nhsuk-table__head">
+            <tr className="nhsuk-table__row">
+              <th scope="col" className="nhsuk-table__header">
+                <span className="nhsuk-u-visually-hidden">Comparison dimension</span>
+              </th>
+              {apps.map((app) => (
+                <th key={app.id} scope="col" className="nhsuk-table__header">
+                  <span className="nhsuk-u-visually-hidden">{app.app_name}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="nhsuk-table__body">
+            <tr className="nhsuk-table__row">
+              <th scope="row" className="nhsuk-table__header">
+                Name
+              </th>
+              {apps.map((app) => (
+                <td key={app.id} className="nhsuk-table__cell">
+                  <ProductColumnHeader app={app} onRemove={onRemove} />
+                </td>
+              ))}
+            </tr>
+            <tr className="nhsuk-table__row">
+              <th scope="row" className="nhsuk-table__header">
+                Supplier
+              </th>
+              {apps.map((app) => {
+                const supplier = typeof app.supplier_name === 'string' ? app.supplier_name.trim() : ''
+                return (
+                  <td key={app.id} className="nhsuk-table__cell">
+                    {supplier ? supplier : <span className="nhsuk-u-secondary-text-colour">{CHECK_WITH_SUPPLIER}</span>}
+                  </td>
+                )
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
 
@@ -157,44 +135,43 @@ function CompareSectionTable({
   section: CompareTableSectionDef
   apps: App[]
 }) {
+  const captionId = `compare-${section.id}-caption`
   return (
-    <table className="nhsuk-table-responsive" role="table" id={`compare-${section.id}`}>
-      <CompareColGroup productCount={apps.length} />
-      <caption className="nhsuk-table__caption nhsuk-table__caption--m">{section.caption}</caption>
-      <thead className="nhsuk-table__head" role="rowgroup">
-        <tr className="nhsuk-table__row" role="row">
-          <th scope="col" className="nhsuk-table__header hs-compare-dimension-col" role="columnheader">
-            <span className="nhsuk-u-visually-hidden">Comparison dimension</span>
-          </th>
-          {apps.map((app) => (
-            <th key={app.id} scope="col" className="nhsuk-table__header" role="columnheader">
-              <span className="nhsuk-u-visually-hidden">{app.app_name}</span>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="nhsuk-table__body">
-        {section.rows.map((row) => (
-          <tr
-            key={row.key}
-            className={`nhsuk-table__row${row.key === 'product_profile' ? ' hs-compare-row--product-page' : ''}`}
-            role="row"
-          >
-            <th scope="row" className="nhsuk-table__header" role="rowheader">
-              {row.label}
-            </th>
-            {apps.map((app) => (
-              <td key={app.id} className="nhsuk-table__cell hs-compare-value" role="cell">
-                <span className="nhsuk-table-responsive__heading" aria-hidden="true">
-                  {app.app_name}{' '}
-                </span>
-                <CellContent cell={row.getCell(app)} />
-              </td>
+    <div className="nhsuk-scroll" data-module="nhsuk-scroll">
+      <div className="nhsuk-scroll__content" role="region" aria-labelledby={captionId}>
+        <table className="nhsuk-table" id={`compare-${section.id}`}>
+          <caption className="nhsuk-table__caption nhsuk-table__caption--m" id={captionId}>
+            {section.caption}
+          </caption>
+          <thead className="nhsuk-table__head">
+            <tr className="nhsuk-table__row">
+              <th scope="col" className="nhsuk-table__header">
+                <span className="nhsuk-u-visually-hidden">Comparison dimension</span>
+              </th>
+              {apps.map((app) => (
+                <th key={app.id} scope="col" className="nhsuk-table__header">
+                  <span className="nhsuk-u-visually-hidden">{app.app_name}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="nhsuk-table__body">
+            {section.rows.map((row) => (
+              <tr key={row.key} className="nhsuk-table__row">
+                <th scope="row" className="nhsuk-table__header">
+                  {row.label}
+                </th>
+                {apps.map((app) => (
+                  <td key={app.id} className="nhsuk-table__cell">
+                    <CellContent cell={row.getCell(app)} />
+                  </td>
+                ))}
+              </tr>
             ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
 
@@ -206,7 +183,7 @@ export default function CompareNarrativeTables({
   onRemove?: (id: string) => void
 }) {
   return (
-    <div className="hs-compare-tables">
+    <div>
       <CompareProductStrip apps={selected} onRemove={onRemove} />
       {COMPARE_TABLE_SECTIONS.map((section) => (
         <CompareSectionTable key={section.id} section={section} apps={selected} />

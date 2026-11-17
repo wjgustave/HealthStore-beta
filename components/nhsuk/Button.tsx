@@ -11,6 +11,7 @@ export type ButtonProps = {
   value?: string
   disabled?: boolean
   classes?: string
+  id?: string
   onClick?: () => void
 }
 
@@ -24,6 +25,7 @@ export function Button({
   value,
   disabled,
   classes,
+  id,
   onClick,
 }: ButtonProps) {
   const className = ['nhsuk-button', variant ? `nhsuk-button--${variant}` : '', classes]
@@ -33,7 +35,7 @@ export function Button({
 
   if (href) {
     return (
-      <a className={className} href={href}>
+      <a className={className} href={href} id={id}>
         {label}
       </a>
     )
@@ -42,6 +44,7 @@ export function Button({
   return (
     <button
       className={className}
+      id={id}
       data-module="nhsuk-button"
       type={type}
       name={name}

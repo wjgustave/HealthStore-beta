@@ -77,17 +77,14 @@ export function FormField({
   )
 }
 
-const readOnlyStyle = { background: '#f0f4f5' } as const
-
 export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
-  function TextInput({ className = '', style, readOnly, ...props }, ref) {
+  function TextInput({ className = '', readOnly, ...props }, ref) {
     const invalid = props['aria-invalid']
     return (
       <input
         ref={ref}
         readOnly={readOnly}
-        className={`nhsuk-input${invalid ? ' nhsuk-input--error' : ''}${readOnly ? ' cursor-default' : ''}${className ? ` ${className}` : ''}`}
-        style={readOnly ? { ...readOnlyStyle, ...style } : style}
+        className={`nhsuk-input${invalid ? ' nhsuk-input--error' : ''}${className ? ` ${className}` : ''}`}
         aria-readonly={readOnly || undefined}
         {...props}
       />
@@ -96,15 +93,10 @@ export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
 )
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  function Select({ className = '', style, children, ...props }, ref) {
+  function Select({ className = '', children, ...props }, ref) {
     const invalid = props['aria-invalid']
     return (
-      <select
-        ref={ref}
-        className={`nhsuk-select${invalid ? ' nhsuk-select--error' : ''}${className ? ` ${className}` : ''}`}
-        style={style}
-        {...props}
-      >
+      <select ref={ref} className={`nhsuk-select${invalid ? ' nhsuk-select--error' : ''}${className ? ` ${className}` : ''}`} {...props}>
         {children}
       </select>
     )
@@ -112,14 +104,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 )
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
-  function Textarea({ className = '', style, readOnly, ...props }, ref) {
+  function Textarea({ className = '', readOnly, ...props }, ref) {
     const invalid = props['aria-invalid']
     return (
       <textarea
         ref={ref}
         readOnly={readOnly}
         className={`nhsuk-textarea${invalid ? ' nhsuk-textarea--error' : ''}${className ? ` ${className}` : ''}`}
-        style={readOnly ? { ...readOnlyStyle, ...style } : style}
         aria-readonly={readOnly || undefined}
         {...props}
       />

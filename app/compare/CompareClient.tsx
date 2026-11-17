@@ -42,21 +42,14 @@ export default function CompareClient({ allApps }: Props) {
         </div>
       </div>
 
-      <div className="hs-compare-toolbar flex flex-wrap items-baseline gap-x-4 gap-y-2 mb-6">
-        <h2 className="nhsuk-heading-xs nhsuk-u-margin-bottom-0 nhsuk-u-margin-top-0">
-          Compared condition{sharedTags.length > 1 ? 's' : ''}:{' '}
-          {sharedTags.length > 0 ? formatConditionLabels(sharedTags) : 'None'}
-        </h2>
-        {selected.length > 0 && (
-          <button
-            type="button"
-            onClick={() => clear()}
-            className="hs-compare-clear-all shrink-0 min-h-[44px]"
-          >
-            Clear all
-          </button>
-        )}
-      </div>
+      <h2 className="nhsuk-heading-s">
+        Compared condition{sharedTags.length > 1 ? 's' : ''}: {sharedTags.length > 0 ? formatConditionLabels(sharedTags) : 'None'}
+      </h2>
+      {selected.length > 0 ? (
+        <button type="button" className="nhsuk-button nhsuk-button--secondary" onClick={() => clear()}>
+          Clear all
+        </button>
+      ) : null}
 
       {selected.length === 0 ? (
         <div className="nhsuk-grid-row">

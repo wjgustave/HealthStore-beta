@@ -10,6 +10,7 @@ import { Header } from '@/components/nhsuk/Header'
 import { SkipLink } from '@/components/nhsuk/SkipLink'
 import { DesignSystemInit } from '@/components/nhsuk/DesignSystemInit'
 import { PhaseBanner } from '@/components/govuk/PhaseBanner'
+import { AUTH_DISABLED } from '@/lib/authMode'
 import {
   PORTAL_NAME,
   PORTAL_PATHS,
@@ -114,6 +115,8 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
           items: [
             { href: '/cookies', text: 'Cookies' },
             { href: PORTAL_PATHS.dashboard, text: PORTAL_NAME },
+            ...(AUTH_DISABLED ? [] : [{ href: '/manage-data', text: 'Manage data' }]),
+            ...(isPortal ? [{ href: '/supplier-portal/clear-data', text: 'Clear data' }] : []),
           ],
         }}
         copyright={{ text: COPYRIGHT }}
