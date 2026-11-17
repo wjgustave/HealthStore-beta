@@ -6,8 +6,23 @@ import { ActionLink } from '../../components/nhsuk/ActionLink'
 import { BackLink } from '../../components/nhsuk/BackLink'
 import { Breadcrumb } from '../../components/nhsuk/Breadcrumb'
 import { Button } from '../../components/nhsuk/Button'
+import { CharacterCount } from '../../components/nhsuk/CharacterCount'
 import { Checkboxes } from '../../components/nhsuk/Checkboxes'
 import { Card } from '../../components/nhsuk/Card'
+import { DateInput } from '../../components/nhsuk/DateInput'
+import { Fieldset } from '../../components/nhsuk/Fieldset'
+import { FileUpload } from '../../components/nhsuk/FileUpload'
+import { Hero } from '../../components/nhsuk/Hero'
+import { Hint } from '../../components/nhsuk/Hint'
+import { Images } from '../../components/nhsuk/Images'
+import { Pagination } from '../../components/nhsuk/Pagination'
+import { SearchInput } from '../../components/nhsuk/SearchInput'
+import { Select } from '../../components/nhsuk/Select'
+import { SummaryList } from '../../components/nhsuk/SummaryList'
+import { Table } from '../../components/nhsuk/Table'
+import { Tabs } from '../../components/nhsuk/Tabs'
+import { TaskList } from '../../components/nhsuk/TaskList'
+import { Textarea } from '../../components/nhsuk/Textarea'
 import { ContentsList } from '../../components/nhsuk/ContentsList'
 import { Details } from '../../components/nhsuk/Details'
 import { DoDontList } from '../../components/nhsuk/DoDontList'
@@ -70,6 +85,22 @@ describe('component wrappers match the package fixtures the product uses', () =>
     expectFixture('nhsuk-frontend', 'password-input', 'with error message, without heading', PasswordInput))
   it('radios', () => expectFixture('nhsuk-frontend', 'radios', 'default', Radios))
   it('checkboxes', () => expectFixture('nhsuk-frontend', 'checkboxes', 'default', Checkboxes))
+  it('hint', () => expectFixture('nhsuk-frontend', 'hint', 'default', Hint))
+  it('fieldset', () => expectFixture('nhsuk-frontend', 'fieldset', 'default', Fieldset))
+  it('images', () => expectFixture('nhsuk-frontend', 'images', 'default', Images))
+  it('hero', () => expectFixture('nhsuk-frontend', 'hero', 'default', Hero))
+  it('summary list', () => expectFixture('nhsuk-frontend', 'summary-list', 'default', SummaryList))
+  it('summary list with actions', () => expectFixture('nhsuk-frontend', 'summary-list', 'with actions', SummaryList))
+  it('table', () => expectFixture('nhsuk-frontend', 'tables', 'default', Table))
+  it('textarea', () => expectFixture('nhsuk-frontend', 'textarea', 'default', Textarea))
+  it('select', () => expectFixture('nhsuk-frontend', 'select', 'default', Select))
+  it('date input', () => expectFixture('nhsuk-frontend', 'date-input', 'default', DateInput))
+  it('character count', () => expectFixture('nhsuk-frontend', 'character-count', 'default', CharacterCount))
+  it('file upload', () => expectFixture('nhsuk-frontend', 'file-upload', 'default', FileUpload))
+  it('pagination', () => expectFixture('nhsuk-frontend', 'pagination', 'default', Pagination))
+  it('search input', () => expectFixture('nhsuk-frontend', 'search-input', 'default', SearchInput))
+  it('task list', () => expectFixture('nhsuk-frontend', 'task-list', 'default', TaskList))
+  it('tabs', () => expectFixture('nhsuk-frontend', 'tabs', 'default', Tabs))
   it('cookie banner', () => expectFixture('govuk-frontend', 'cookie-banner', 'default', CookieBanner))
   it('cookie banner client-side', () =>
     expectFixture('govuk-frontend', 'cookie-banner', 'client-side implementation', CookieBanner))

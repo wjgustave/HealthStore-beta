@@ -2,6 +2,7 @@
 // attribute order and entity spelling the same as the template's.
 export function normaliseHtml(html: string): string {
   const flattened = html
+    .replace(/<link\b[^>]*rel="preload"[^>]*>/gi, '')
     .replace(/\s+/g, ' ')
     .replace(/>\s+/g, '>')
     .replace(/\s+</g, '<')

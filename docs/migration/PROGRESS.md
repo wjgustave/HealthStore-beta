@@ -5,7 +5,7 @@ Session protocol for the design-system rebuild. Read the plan, this file and `RE
 ## Current
 
 - Branch: `ds-rebuild` (from `813e42a` on `beta_v1`)
-- Phase: 1 gate passed with exception E1. Phase 2 includes checkboxes, and the notification banner is used for page messages (exception E2). Phase 3 catalogue filters use radios, checkboxes and details; main NHS actions use the brand button. Product section bodies, compare tables, expression of interest fields and portal forms still use previous controls. Phases 5 and 6 are not started.
+- Phase: 1 gate passed with exception E1. Phase 2 wrappers now cover the components the product needs, each with a golden test. Phase 3 catalogue filters use radios, checkboxes and details; main NHS actions use the brand button. Product section bodies, compare tables, expression of interest fields and portal forms still use previous controls. Phases 5 and 6 are not started.
 - App: Next.js dev server on http://localhost:3002
 - Baseline environment (from `.env.local`, values only): `NEXT_PUBLIC_DISABLE_AUTH` unset so authentication is off, `NEXT_PUBLIC_ALPHA_LINE` unset so the cookie banner is on, `NEXT_PUBLIC_AI_ADVISOR_ENABLED` unset so the advisor is hidden.
 - Packages: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Removed `nhsuk-frontend-v10` (`npm:nhsuk-frontend@^10.6.1`), `tailwindcss` ^4 and `@tailwindcss/postcss` ^4. `lucide-react` and `clsx` stay for the AI advisor.

@@ -52,7 +52,10 @@ No files archived yet. The archive will be `archive/2026-11-ds-rebuild/`.
 | Button, Tag, Inset text, Warning callout, Details, Back link, Action link, Breadcrumb, Contents list, Error summary, Notification banner, Panel, Do and don't list | nhsuk-frontend 10.7.2 | default |
 | Input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
 | Password input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
-| Radios | nhsuk-frontend 10.7.2 | default |
+| Radios, Checkboxes | nhsuk-frontend 10.7.2 | default |
+| Hint, Fieldset, Textarea, Select, Date input, Character count, File upload, Search input | nhsuk-frontend 10.7.2 | default |
+| Summary list | nhsuk-frontend 10.7.2 | default, and "with actions" |
+| Table, Tabs, Task list, Pagination, Hero, Images | nhsuk-frontend 10.7.2 | default |
 | Card | nhsuk-frontend 10.7.2 | clickable, secondary |
 | Phase banner, Cookie banner | govuk-frontend 6.6.0 | default. Cookie banner also uses "client-side implementation" |
 
