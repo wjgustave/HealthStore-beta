@@ -81,6 +81,30 @@ Phase 4, 17 November 2026.
 | Forced colours | No custom colour is relied on. |
 | Impact | The previous custom card and thumbnail overlay are gone. Each video plays in place. |
 
+## E7. `aria-expanded` on NHS radios that reveal content
+
+Found 17 November 2026 by the automated accessibility check (plan section 13, item 5).
+
+| | |
+| --- | --- |
+| What | axe-core reports `aria-allowed-attr` on a radio button that reveals a conditional question. The first case is "Other" on the intended-use question (`#b1-intended-use-other`) in the supplier portal value proposition task, for onboarding and for managing a product. |
+| Where it comes from | NHS.UK Frontend 10.7.2, `common/index.mjs`, sets `aria-expanded` on every radio and checkbox that controls conditional content when its radios or checkboxes script starts. The product markup matches the package template, which has no `aria-expanded`. ARIA 1.2 allows `aria-expanded` on a checkbox, so only radios are reported. |
+| Reason | The plan keeps every `aria-*` the design system outputs and forbids editing `node_modules`. Removing the attribute after the NHS script runs would undo package behaviour and would be custom ARIA. |
+| Impact | Screen readers that honour the attribute announce "collapsed" or "expanded" on the radio, which says whether the follow-up question is showing. Others ignore it. The conditional question still appears after the radio in reading and tab order, and works with JavaScript off. No user is blocked. |
+| How the check treats it | `scripts/a11y-check.mjs` lists it as a known design-system finding: it stays in `docs/migration/a11y/axe.json` under `known` and does not fail the run. Any other violation fails the run. |
+| Follow-up | Suggested NHS design system backlog item: set `aria-expanded` on checkboxes only, or move it to an attribute radios allow. GOV.UK Frontend 6.6.0 sets it on radios in the same way, so the item applies to both systems. Listed in the open items in `RECORD.md`. Screen reader behaviour is a human check and is not marked as passed. |
+
+## E8. Production build uses webpack
+
+Found 17 November 2026 while running the build check (plan section 13, item 9).
+
+| | |
+| --- | --- |
+| What | `package.json` `build` is now `next build --webpack`. It was `next build`, which uses Turbopack in Next.js 16.1.7. |
+| Reason | NHS.UK Frontend 10.7.2 compiles a `@container scroll-state(scrollable: inline)` rule for the scroll container, used by tables. The Turbopack CSS parser in Next.js 16.1.7 rejects `scroll-state()` and the build stops with an internal error. The webpack CSS pipeline accepts it. The baseline already ran the development server with `next dev --webpack`, so development and production now use the same bundler. |
+| Impact | None for users: the same CSS and JavaScript ship. Builds take a few seconds longer. The NHS stylesheet is not edited and nothing is removed from it. The existing `dev:turbo` script stops on the same rule, so `dev` (webpack) is the development command. |
+| Review | Return to `next build` when Turbopack parses `scroll-state()`. Listed in the open items in `RECORD.md`. |
+
 Not exceptions, after review: the "What it could be worth" figures are an NHS summary list (`components/product/PdpWorthTiles.tsx`). The catalogue loading skeleton is gone because the catalogue now renders on the server with its data, so there is no loading state to show.
 
 ## Related settings notes

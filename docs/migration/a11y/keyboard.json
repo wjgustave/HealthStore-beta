@@ -1,0 +1,300 @@
+{
+  "results": [
+    {
+      "name": "skip link",
+      "route": "/",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "first": {
+          "tag": "a",
+          "id": "",
+          "type": null,
+          "classes": "nhsuk-skip-link",
+          "text": "Skip to main content",
+          "expanded": null,
+          "selected": null
+        },
+        "after": {
+          "tag": "main",
+          "id": "maincontent",
+          "type": null,
+          "classes": "nhsuk-main-wrapper nhsuk-skip-link-focused-element",
+          "text": "Enabling the self-management of long-term health conditionsT",
+          "expanded": null,
+          "selected": null
+        }
+      }
+    },
+    {
+      "name": "tab order (1280px)",
+      "route": "/",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "stops": 14,
+        "outOfOrder": [],
+        "hidden": [],
+        "noIndicator": [],
+        "positive": []
+      }
+    },
+    {
+      "name": "tab order (320px)",
+      "route": "/",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "stops": 12,
+        "outOfOrder": [],
+        "hidden": [],
+        "noIndicator": [],
+        "positive": []
+      }
+    },
+    {
+      "name": "tab order (1280px)",
+      "route": "/catalogue/digital-therapeutics",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "stops": 23,
+        "outOfOrder": [],
+        "hidden": [],
+        "noIndicator": [],
+        "positive": []
+      }
+    },
+    {
+      "name": "tab order (1280px)",
+      "route": "/apps/mycopd",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "stops": 25,
+        "outOfOrder": [],
+        "hidden": [],
+        "noIndicator": [],
+        "positive": []
+      }
+    },
+    {
+      "name": "tab order (1280px)",
+      "route": "/supplier-portal",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "stops": 17,
+        "outOfOrder": [],
+        "hidden": [],
+        "noIndicator": [],
+        "positive": []
+      }
+    },
+    {
+      "name": "header menu (320px)",
+      "route": "/",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "presses": 5,
+        "opened": {
+          "tag": "button",
+          "id": "toggle-menu",
+          "type": "button",
+          "classes": "nhsuk-header__menu-toggle nhsuk-header__navigation-link",
+          "text": "Browse More",
+          "expanded": "true",
+          "selected": null
+        },
+        "listVisible": true,
+        "closed": {
+          "tag": "button",
+          "id": "toggle-menu",
+          "type": "button",
+          "classes": "nhsuk-header__menu-toggle nhsuk-header__navigation-link",
+          "text": "Browse More",
+          "expanded": "false",
+          "selected": null
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "route": "/DS/components/tabs.html",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "first": {
+          "tag": "a",
+          "id": "tab_example-1",
+          "type": null,
+          "classes": "nhsuk-tabs__tab",
+          "text": "Past day",
+          "expanded": null,
+          "selected": "true"
+        },
+        "second": {
+          "tag": "a",
+          "id": "tab_example-2",
+          "type": null,
+          "classes": "nhsuk-tabs__tab",
+          "text": "Past week",
+          "expanded": null,
+          "selected": "true"
+        },
+        "panelShown": true
+      }
+    },
+    {
+      "name": "details",
+      "route": "/catalogue/digital-therapeutics",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "before": false,
+        "afterEnter": true,
+        "afterSpace": false
+      }
+    },
+    {
+      "name": "error summary focus",
+      "route": "/apps/mycopd/express-interest/details",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "summary": {
+          "tag": "div",
+          "id": "",
+          "type": null,
+          "classes": "nhsuk-error-summary",
+          "text": "There is a problemEnter your full nameEnter your NHS work em",
+          "expanded": null,
+          "selected": null
+        },
+        "link": {
+          "tag": "a",
+          "id": "",
+          "type": null,
+          "classes": "",
+          "text": "Enter your full name",
+          "expanded": null,
+          "selected": null
+        },
+        "target": {
+          "tag": "input",
+          "id": "eoi-name",
+          "type": "text",
+          "classes": "nhsuk-input nhsuk-input--error",
+          "text": "",
+          "expanded": null,
+          "selected": null
+        }
+      }
+    },
+    {
+      "name": "error summary focus",
+      "route": "/supplier-portal/sign-in",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "summary": {
+          "tag": "div",
+          "id": "",
+          "type": null,
+          "classes": "nhsuk-error-summary",
+          "text": "There is a problemEnter your email addressEnter your passwor",
+          "expanded": null,
+          "selected": null
+        },
+        "link": {
+          "tag": "a",
+          "id": "",
+          "type": null,
+          "classes": "",
+          "text": "Enter your email address",
+          "expanded": null,
+          "selected": null
+        },
+        "target": {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "classes": "nhsuk-input nhsuk-input--error nhsuk-input--width-20",
+          "text": "",
+          "expanded": null,
+          "selected": null
+        }
+      }
+    },
+    {
+      "name": "conditional reveal",
+      "route": "/supplier-portal/products/onboard/respira-cbt/value-proposition",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "before": {
+          "focused": false,
+          "expanded": "false",
+          "shown": false
+        },
+        "after": {
+          "focused": true,
+          "expanded": "true",
+          "shown": true
+        },
+        "intoPanel": 1
+      }
+    },
+    {
+      "name": "file upload",
+      "route": "/supplier-portal/products/onboard/respira-cbt/value-proposition/4",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "button": "Save and Next",
+        "presses": 2,
+        "field": {
+          "tag": "button",
+          "id": "b4-data-flow-upload-file",
+          "type": "button",
+          "classes": "nhsuk-file-upload__drop-button nhsuk-file-upload__drop-button--empty",
+          "text": "No file chosen, Choose file or drop file",
+          "expanded": null,
+          "selected": null
+        },
+        "name": "Value propositionUpload your journey maps and data flows , No file chosen, Choos",
+        "opened": true
+      }
+    },
+    {
+      "name": "add another",
+      "route": "/supplier-portal/published/products/breathewell-copd/how-it-helps",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "before": 0,
+        "added": 1,
+        "afterAdd": {
+          "tag": "input",
+          "id": "how_bullets-0",
+          "type": "text",
+          "classes": "nhsuk-input",
+          "text": "",
+          "expanded": null,
+          "selected": null
+        },
+        "removed": 0,
+        "afterRemove": {
+          "tag": "button",
+          "id": "",
+          "type": "button",
+          "classes": "nhsuk-button nhsuk-button--secondary",
+          "text": "Add a point",
+          "expanded": null,
+          "selected": null
+        }
+      }
+    }
+  ]
+}
