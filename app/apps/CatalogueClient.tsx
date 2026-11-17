@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { getConditionAreas, supervisionLabels, type App } from '@/lib/data'
 import { MaturityBadge, SupervisionBadge, ConditionTag } from '@/components/Badges'
 import { CompareToggleButton } from '@/components/CompareToggleButton'
@@ -12,7 +12,7 @@ import { Details } from '@/components/nhsuk/Details'
 import { InsetText } from '@/components/nhsuk/InsetText'
 import { Radios } from '@/components/nhsuk/Radios'
 import { Tag } from '@/components/nhsuk/Tag'
-import { buildBrowseSearchParams, parseBrowseConditionParam } from '@/lib/catalogueSearch'
+import { buildBrowseSearchParams } from '@/lib/catalogueSearch'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
 import { getProductNarrative } from '@/lib/content/productNarratives'
 import { catalogueSummary } from '@/lib/pdpSummary'
@@ -38,9 +38,9 @@ function ProductCard({ app }: { app: App }) {
       <article className="nhsuk-card" aria-labelledby={`app-card-${app.id}`}>
         <div className="nhsuk-card__content">
           {app.logo_path ? <Image src={app.logo_path} alt="" width={40} height={40} /> : null}
-          <h3 id={`app-card-${app.id}`} className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">
+          <h2 id={`app-card-${app.id}`} className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">
             <Link className="nhsuk-card__link" href={`/apps/${app.slug}`}>{app.app_name}</Link>
-          </h3>
+          </h2>
           <p className="nhsuk-body-s">{app.supplier_name}</p>
           {app.nhse_125k_eligible && app.slug !== 'clinitouch' ? <Tag text="NHSE £125k" colour="green" /> : null}
 
@@ -62,7 +62,7 @@ function ProductCard({ app }: { app: App }) {
             >
               View product details
             </Link>
-            <CompareToggleButton appId={app.id} solid />
+            <CompareToggleButton appId={app.id} />
           </div>
         </div>
       </article>
@@ -78,20 +78,26 @@ function appMatchesCondition(app: App, conditionId: string): boolean {
   return app.condition_tags.includes(conditionId)
 }
 
-export default function CatalogueClient({ apps }: { apps: App[] }) {
+export default function CatalogueClient({
+  apps,
+  initialCondition,
+}: {
+  apps: App[]
+  /** Condition from the URL, read on the server so the first render matches it. */
+  initialCondition: string
+}) {
   const router = useRouter()
-  const searchParams = useSearchParams()
   const filterPanelId = useId()
 
   /** Applied filters — drive the result list. */
-  const [condition, setCondition] = useState('all')
+  const [condition, setCondition] = useState(initialCondition)
   const [supervision, setSupervision] = useState<string[]>([])
 
   /**
    * Draft filters — edited inside the panel. Applied only when the user clicks
    * Apply, matching GOV.UK's filter-panel submit interaction.
    */
-  const [draftCondition, setDraftCondition] = useState('all')
+  const [draftCondition, setDraftCondition] = useState(initialCondition)
   const [draftSupervision, setDraftSupervision] = useState<string[]>([])
 
   /** Narrow screens keep the filter form inside a closed Details until it is opened. */
@@ -116,10 +122,9 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
   )
 
   useEffect(() => {
-    const c = parseBrowseConditionParam(searchParams.get('condition'))
-    setCondition(c)
-    setDraftCondition(c)
-  }, [searchParams])
+    setCondition(initialCondition)
+    setDraftCondition(initialCondition)
+  }, [initialCondition])
 
   const toggleDraftSupervision = (id: string) => {
     setDraftSupervision(prev => (prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]))

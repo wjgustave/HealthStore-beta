@@ -37,7 +37,7 @@ export default function FundingPage() {
                   Closed (confirm current status) <Tag text={String(closed.length)} colour="grey" />
                 </h2>
                 {closed.map(f => (
-                  <FundingDirectoryCard key={f.id} f={f} />
+                  <FundingDirectoryCard key={f.id} f={f} headingLevel={3} />
                 ))}
               </section>
             )}

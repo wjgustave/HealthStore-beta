@@ -1,15 +1,15 @@
-import { Suspense } from 'react'
 import { getAllApps } from '@/lib/data'
+import { parseBrowseConditionParam } from '@/lib/catalogueSearch'
 import CatalogueClient from '../../apps/CatalogueClient'
-import CatalogueSkeleton from '../../apps/CatalogueSkeleton'
 
 export const metadata = { title: 'Digital therapeutics — NHS HealthStore' }
 
-export default function DigitalTherapeuticsPage() {
+export default async function DigitalTherapeuticsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ condition?: string }>
+}) {
+  const { condition } = await searchParams
   const apps = getAllApps()
-  return (
-    <Suspense fallback={<CatalogueSkeleton />}>
-      <CatalogueClient apps={apps} />
-    </Suspense>
-  )
+  return <CatalogueClient apps={apps} initialCondition={parseBrowseConditionParam(condition)} />
 }

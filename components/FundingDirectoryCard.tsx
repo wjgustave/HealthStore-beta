@@ -47,7 +47,15 @@ function formatClosingSummary(f: FundingDirectoryRecord): string {
   return 'Ongoing — confirm with sponsor'
 }
 
-export function FundingDirectoryCard({ f }: { f: FundingDirectoryRecord; apps?: App[] }) {
+export function FundingDirectoryCard({
+  f,
+  headingLevel = 2,
+}: {
+  f: FundingDirectoryRecord
+  apps?: App[]
+  headingLevel?: 2 | 3
+}) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
   const titleId = `funding-title-${f.id}`
   const metaLine = `${f.sponsoring_body || 'Sponsor not stated'} · ${formatClosingSummary(f)}`
   const conditions = f.condition_tags.filter(isFundingCondition)
@@ -55,9 +63,9 @@ export function FundingDirectoryCard({ f }: { f: FundingDirectoryRecord; apps?: 
   return (
     <article aria-labelledby={titleId} className="nhsuk-card nhsuk-u-margin-bottom-4">
       <div className="nhsuk-card__content">
-        <h3 id={titleId} className="nhsuk-card__heading nhsuk-heading-m">
+        <Heading id={titleId} className="nhsuk-card__heading nhsuk-heading-m">
           {f.title}
-        </h3>
+        </Heading>
         <p className="nhsuk-u-font-weight-bold">{f.total_value || 'Amount not stated'}</p>
         <p className="nhsuk-card__description">{f.description}</p>
         <p>{metaLine}</p>
