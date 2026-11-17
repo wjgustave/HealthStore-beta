@@ -1,9 +1,12 @@
 // Product exceptions only. Do not add design-system selectors here.
-// Phase 1 has no exception layout yet.
+// Every value comes from an NHS function, mixin or variable. Settings, tools
+// and helpers are loaded on their own so no NHS CSS is emitted a second time.
 //
 // Self-hosted Frutiger. The family name matches $nhsuk-font.
 // Regular is weight 400. Bold is used for both 600 (the NHS bold weight)
 // and 700 so headings are not synthetically bolded.
+
+@use "nhsuk-frontend/dist/nhsuk/core/settings" as *;
 
 @font-face {
   font-family: "Frutiger W01";
@@ -27,4 +30,16 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+
+// Exception E3. NHS sets the page font only together with its CDN @font-face
+// rules, which D8 turns off, so the self-hosted family is applied here.
+html {
+  font-family: $nhsuk-font-family;
+}
+
+@media print {
+  html {
+    font-family: $nhsuk-font-family-print;
+  }
 }

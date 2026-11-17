@@ -70,6 +70,14 @@ $govuk-type-scale: map.merge(
   $govuk-focus-width: nhs-globals.$nhsuk-focus-width
 );
 
+// The cookie banner template is built on these GOV.UK layout and text
+// classes. They emit only govuk- classes.
+@use "govuk-frontend/dist/govuk/core/links";
+@use "govuk-frontend/dist/govuk/core/typography";
+@use "govuk-frontend/dist/govuk/objects/button-group";
+@use "govuk-frontend/dist/govuk/objects/grid";
+@use "govuk-frontend/dist/govuk/objects/width-container";
+
 @use "govuk-frontend/dist/govuk/components/accordion";
 @use "govuk-frontend/dist/govuk/components/cookie-banner";
 @use "govuk-frontend/dist/govuk/components/exit-this-page";

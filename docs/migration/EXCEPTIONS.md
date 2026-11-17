@@ -25,6 +25,17 @@ Decision D5. Neither NHS.UK Frontend 10.7.2 nor GOV.UK Frontend 6.6.0 ships a di
 | Behaviour | Dismiss removes the banner and moves focus to the page `h1`, which is given `tabindex="-1"`. The banner is not on a timer. Changing route clears it. Form errors stay on the error summary. |
 | Why an exception | The banner markup and roles are the official component. The button is the only addition. |
 
+## E3. Page font family set in app.scss
+
+Found 17 November 2026. Decision D8 (self-hosted Frutiger) made it necessary.
+
+| | |
+| --- | --- |
+| What | `app/styles/app.scss` sets `html { font-family: $nhsuk-font-family; }`, and the NHS print family in print. |
+| Reason | In NHS.UK Frontend 10.7.2, `core/elements/_page.scss` applies `$nhsuk-font-family` to `html` only inside the same condition that emits the NHS `@font-face` rules for the CDN font files. D8 turns those rules off (`$nhsuk-include-font-face: false`) so the site loads its own Frutiger files. Turning them off also drops the font family, and no other setting restores it. |
+| Impact | Before this rule, every page from the phase 1 shell onwards rendered in the browser's default serif font, because NHS components inherit the family from `html`. With the rule, pages use Frutiger with the Arial fallback, as the NHS stylesheet would. The value is the NHS variable, so no family name is hard-coded. |
+| What we will not do | Turn the NHS `@font-face` rules back on. They point at the NHS font CDN and at file names the product does not host. |
+
 ## Related settings notes
 
 These are recorded so they are not lost. They are not a second colour exception.
