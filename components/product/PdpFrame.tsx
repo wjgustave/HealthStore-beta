@@ -28,30 +28,28 @@ export default function PdpFrame({
   const hasSidebar = sections.length > 0
 
   return (
-    <div className="hs-pdp">
-      <PdpSharePrintProvider>
-          <PdpShareRegion shareKey="breadcrumb" label="Browse trail" excludeFromShareUi>
-            <PageBreadcrumb items={breadcrumb} />
-          </PdpShareRegion>
+    <PdpSharePrintProvider>
+      <PdpShareRegion shareKey="breadcrumb" label="Browse trail" excludeFromShareUi>
+        <PageBreadcrumb items={breadcrumb} />
+      </PdpShareRegion>
 
-            <div className="nhsuk-grid-row">
-              {hasSidebar ? (
-                <aside className="nhsuk-grid-column-one-third hs-pdp-aside">
-                  <PdpSectionNav sections={sections} title={app.app_name} />
-                </aside>
-              ) : null}
+      <div className="nhsuk-grid-row">
+        {hasSidebar ? (
+          <aside className="nhsuk-grid-column-one-third">
+            <PdpSectionNav sections={sections} title={app.app_name} />
+          </aside>
+        ) : null}
 
-              <div className="nhsuk-grid-column-two-thirds hs-pdp-main">
-                {isMarketPreview(app) && (
-                  <WarningCallout
-                    heading="Limited view"
-                    text={`${app.app_name} is included so you can see the wider market. It is not available to commission through the NHS HealthStore.`}
-                  />
-                )}
-                {children}
-              </div>
-            </div>
-      </PdpSharePrintProvider>
-    </div>
+        <div className="nhsuk-grid-column-two-thirds">
+          {isMarketPreview(app) && (
+            <WarningCallout
+              heading="Limited view"
+              text={`${app.app_name} is included so you can see the wider market. It is not available to commission through the NHS HealthStore.`}
+            />
+          )}
+          {children}
+        </div>
+      </div>
+    </PdpSharePrintProvider>
   )
 }

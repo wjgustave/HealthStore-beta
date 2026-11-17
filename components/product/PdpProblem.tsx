@@ -14,10 +14,8 @@ export default function PdpProblem({ app, narrative }: { app: App; narrative: Pr
       shareKey="narrative-problem"
       title={pdpSectionTitle('the-problem', { appName: app.app_name })}
     >
-      <p className="nhsuk-body-m">{problem}</p>
-      {narrative.decision_summary?.why_relevant && (
-        <p className="nhsuk-body-m">{narrative.decision_summary.why_relevant}</p>
-      )}
+      <p>{problem}</p>
+      {narrative.decision_summary?.why_relevant && <p>{narrative.decision_summary.why_relevant}</p>}
     </PdpSection>
   )
 }

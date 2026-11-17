@@ -8,7 +8,6 @@ import { PdpSection } from '@/components/PdpSection'
 import MycopdImpactCharts from '@/components/product/MycopdImpactCharts'
 import LusciiImpactCharts from '@/components/product/LusciiImpactCharts'
 import PdpWorthTiles, { PdpTileRow, Tile } from '@/components/product/PdpWorthTiles'
-import { InsightCallout } from '@/components/charts'
 import { computeIllustrativeWorth, formatGbp, PRICE_HIGH, PRICE_LOW } from '@/lib/pdpWorth'
 
 /**
@@ -65,10 +64,10 @@ export default function PdpLocalValue({
   const { breakEvenPrice } = computeIllustrativeWorth()
 
   return (
-    <div className="hs-pdp-spine-group mb-6 space-y-4">
+    <>
       {/* R2-1: context line showing which area the projections apply to */}
       {!isExample ? (
-        <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
+        <p className="nhsuk-u-margin-bottom-4">
           Showing projected figures for <strong>{areaLabel}</strong>.
         </p>
       ) : null}
@@ -108,16 +107,12 @@ export default function PdpLocalValue({
                 sub={`${mycopdImpact.readmit.effectPct}% effect on ${mycopdImpact.atUptake.toLocaleString()} enrolled (RESCUE RCT)`}
               />
             </PdpTileRow>
-            <div className="mt-4">
-              <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-                <strong className="nhsuk-u-font-weight-bold" style={{ display: 'block', marginBottom: 6, color: 'var(--text-primary)' }}>
-                  What this means
-                </strong>
-                Evidence shows myCOPD can achieve a {mycopdImpact.gp.effectPct}% reduction in GP appointments. Applied to 75% of
-                a {ref.eligible_cohort.toLocaleString()} eligible patients cohort, that&apos;s approximately{' '}
-                {mycopdImpact.gp.delta.toLocaleString()} fewer events per year.
-              </p>
-            </div>
+            <h3 className="nhsuk-heading-s">What this means</h3>
+            <p>
+              Evidence shows myCOPD can achieve a {mycopdImpact.gp.effectPct}% reduction in GP appointments. Applied to 75% of
+              a {ref.eligible_cohort.toLocaleString()} eligible patients cohort, that&apos;s approximately{' '}
+              {mycopdImpact.gp.delta.toLocaleString()} fewer events per year.
+            </p>
           </>
         ) : (
           <>
@@ -136,17 +131,13 @@ export default function PdpLocalValue({
               <Tile value={`${admLow.toLocaleString()}–${admHigh.toLocaleString()}`} label="Admissions avoided / yr" sub={`vs ${(ref.annual_admissions ?? 0).toLocaleString()} today`} />
               <Tile value={`${aeLow.toLocaleString()}–${aeHigh.toLocaleString()}`} label="A&E avoided / yr" />
             </PdpTileRow>
-            <div className="mt-4">
-              <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-                <strong className="nhsuk-u-font-weight-bold" style={{ display: 'block', marginBottom: 6, color: 'var(--text-primary)' }}>
-                  What this means
-                </strong>
-                Monitoring roughly {monitored.toLocaleString()} high-risk patients (about half the high-risk COPD cohort in{' '}
-                {areaLabel}) could avoid on the order of {admLow.toLocaleString()}–{admHigh.toLocaleString()} emergency
-                admissions a year, against about {(ref.annual_admissions ?? 0).toLocaleString()} today. The range spans conservative
-                to evidence-led NHS effect sizes.
-              </p>
-            </div>
+            <h3 className="nhsuk-heading-s">What this means</h3>
+            <p>
+              Monitoring roughly {monitored.toLocaleString()} high-risk patients (about half the high-risk COPD cohort in{' '}
+              {areaLabel}) could avoid on the order of {admLow.toLocaleString()}–{admHigh.toLocaleString()} emergency
+              admissions a year, against about {(ref.annual_admissions ?? 0).toLocaleString()} today. The range spans conservative
+              to evidence-led NHS effect sizes.
+            </p>
           </>
         )}
       </PdpSection>
@@ -158,19 +149,21 @@ export default function PdpLocalValue({
         description="Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately."
       >
         <PdpWorthTiles />
-        <div className="mt-4">
-          <InsightCallout title="Cash vs capacity">
+        <div className="nhsuk-inset-text">
+          <span className="nhsuk-u-visually-hidden">Information: </span>
+          <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-1">Cash vs capacity</p>
+          <p>
             Avoided admissions free beds and clinician time first — that is capacity, not cash until you convert it (about 40%
             typically can). The net position is shown as a range because the price is not yet verified: at roughly{' '}
             <strong>{formatGbp(breakEvenPrice)} per patient per year</strong> the pathway breaks even on NHS cost alone; below
             that it is net positive before counting Green Book health and productivity value. Confirm pricing with the supplier
             before using these figures in a business case.
-          </InsightCallout>
+          </p>
         </div>
-        <p className="mt-3 hs-text-caption" style={{ color: 'var(--text-muted)' }}>
+        <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">
           Illustrative model (v5) &middot; 500-patient cohort &middot; central effect sizes &middot; price band {formatGbp(PRICE_LOW)}&ndash;{formatGbp(PRICE_HIGH)} per patient / year.
         </p>
       </PdpSection>
-    </div>
+    </>
   )
 }

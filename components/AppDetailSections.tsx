@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import type { ReactNode } from 'react'
 import {
   AlertBox,
   DtacBadge,
@@ -12,8 +12,32 @@ import enumsData from '@/content/common/enums.json'
 import ProductVideosSection from '@/components/ProductVideosSection'
 import { DeviceClassDetails } from '@/components/DeviceClassDetails'
 import { DeploymentRegisterTable } from '@/components/DeploymentRegisterTable'
+import { Tag } from '@/components/nhsuk/Tag'
+import { WarningCallout } from '@/components/nhsuk/WarningCallout'
 import { getDeploymentRegister } from '@/lib/deploymentRegister'
 import { CHECK_WITH_SUPPLIER, getCommissionerFacingFunding } from '@/lib/data'
+
+/** Summary list row (official NHS Summary list markup); the value is muted when empty. */
+function SummaryRow({
+  label,
+  value,
+  children,
+}: {
+  label: string
+  value?: string | null
+  mutedWhenEmpty?: boolean
+  children?: ReactNode
+}) {
+  const has = children != null ? true : !!(value && String(value).trim())
+  return (
+    <div className="nhsuk-summary-list__row">
+      <dt className="nhsuk-summary-list__key">{label}</dt>
+      <dd className={`nhsuk-summary-list__value${has ? '' : ' nhsuk-u-secondary-text-colour'}`}>
+        {children ?? (has ? value : CHECK_WITH_SUPPLIER)}
+      </dd>
+    </div>
+  )
+}
 
 export function TechnicalIntegrationTable({
   app,
@@ -63,20 +87,16 @@ export function TechnicalIntegrationTable({
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full">
-        <tbody>
-          {rows.filter((r) => !exclude.has(r.label)).map(r => (
-            <tr key={r.label} className="border-b last:border-0" style={{ borderColor: 'var(--border)' }}>
-              <td className="py-2 pr-4 nhsuk-body-s nhsuk-u-font-weight-bold w-56 nhsuk-u-secondary-text-color">{r.label}</td>
-              <td className={`py-2${r.value ? '' : ' nhsuk-body-s nhsuk-u-secondary-text-color'}`}>
-                {r.value || 'Not confirmed'}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <dl className="nhsuk-summary-list">
+      {rows.filter((r) => !exclude.has(r.label)).map(r => (
+        <div key={r.label} className="nhsuk-summary-list__row">
+          <dt className="nhsuk-summary-list__key">{r.label}</dt>
+          <dd className={`nhsuk-summary-list__value${r.value ? '' : ' nhsuk-u-secondary-text-colour'}`}>
+            {r.value || 'Not confirmed'}
+          </dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -85,39 +105,31 @@ export function ScaleAndMaturitySection({ app, showDeploymentRegister = true }: 
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row sm:flex-nowrap gap-4 mb-6">
-        <div
-          className="rounded-lg px-4 py-2 hs-text-label w-fit"
-          style={{ background: '#F0F4F5', border: '1px solid var(--border)' }}
-        >
-          <span className="hs-text-label hs-font-bold" style={{ color: 'var(--text-muted)' }}>Maturity </span>
-          <MaturityBadge level={app.maturity_level} />
+      <dl className="nhsuk-summary-list">
+        <div className="nhsuk-summary-list__row">
+          <dt className="nhsuk-summary-list__key">Maturity</dt>
+          <dd className="nhsuk-summary-list__value"><MaturityBadge level={app.maturity_level} /></dd>
         </div>
-        <div
-          className="rounded-lg px-4 py-2 hs-text-label w-fit"
-          style={{ background: '#F0F4F5', border: '1px solid var(--border)' }}
-        >
-          <span className="hs-text-label hs-font-bold" style={{ color: 'var(--text-muted)' }}>Evidence strength </span>
-          <EvidenceBadge strength={app.evidence_strength} />
+        <div className="nhsuk-summary-list__row">
+          <dt className="nhsuk-summary-list__key">Evidence strength</dt>
+          <dd className="nhsuk-summary-list__value"><EvidenceBadge strength={app.evidence_strength} /></dd>
         </div>
-      </div>
-      <dl className="space-y-4 mb-6">
         {app.evidence_strength_rationale && (
-          <div>
-            <dt className="hs-text-label hs-font-bold mb-1" style={{ color: 'var(--text-muted)' }}>Evidence overview</dt>
-            <dd className="nhsuk-body-m nhsuk-u-margin-bottom-0">{app.evidence_strength_rationale}</dd>
+          <div className="nhsuk-summary-list__row">
+            <dt className="nhsuk-summary-list__key">Evidence overview</dt>
+            <dd className="nhsuk-summary-list__value">{app.evidence_strength_rationale}</dd>
           </div>
         )}
         {app.patients_covered_note && (
-          <div>
-            <dt className="hs-text-label hs-font-bold mb-1" style={{ color: 'var(--text-muted)' }}>Population reach</dt>
-            <dd className="nhsuk-body-m nhsuk-u-margin-bottom-0">{app.patients_covered_note}</dd>
+          <div className="nhsuk-summary-list__row">
+            <dt className="nhsuk-summary-list__key">Population reach</dt>
+            <dd className="nhsuk-summary-list__value">{app.patients_covered_note}</dd>
           </div>
         )}
       </dl>
       {showDeploymentRegister && (
         <div>
-          <div className="hs-text-label hs-font-bold mb-4" style={{ color: 'var(--text-muted)' }}>Where it&apos;s live</div>
+          <p className="nhsuk-u-font-weight-bold">Where it&apos;s live</p>
           <DeploymentRegisterTable rows={deploymentRows} />
         </div>
       )}
@@ -143,123 +155,130 @@ export function hasWhatItTakesContent(app: any) {
   )
 }
 
-export function WhatItTakesLocallySection({ app, accent }: { app: any; accent: string }) {
+export function WhatItTakesLocallySection({ app }: { app: any; accent: string }) {
   if (!hasWhatItTakesContent(app)) return null
 
   return (
     <div>
       {app.local_wraparound && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 hs-text-label">
-          <span className="hs-text-label hs-font-bold" style={{ color: 'var(--text-muted)' }}>Local effort</span>
+        <p>
+          <span className="nhsuk-u-font-weight-bold">Local effort</span>{' '}
           <EffortBadge level={app.local_wraparound} />
+        </p>
+      )}
+      {app.local_wraparound_detail && <p>{app.local_wraparound_detail}</p>}
+      {app.onboarding_model && (
+        <p>
+          <strong>Onboarding model:</strong>{' '}
+          {String(app.onboarding_model).replace(/_/g, ' ')}
+        </p>
+      )}
+      {app.onboarding_detail && (
+        <p>
+          <strong>Onboarding:</strong> {app.onboarding_detail}
+        </p>
+      )}
+      {(app.training_required || app.training_note) && (
+        <p>
+          <strong>Training:</strong>{' '}
+          {app.training_required ? 'Required. ' : ''}{app.training_note ?? ''}
+        </p>
+      )}
+      {app.supplier_wrap && (
+        <p>
+          <strong>Supplier wrap:</strong> {app.supplier_wrap}
+        </p>
+      )}
+      {(app.service_wrap_included !== undefined || app.service_wrap_note) && (
+        <p>
+          <strong>Service wrap:</strong>{' '}
+          {app.service_wrap_included === true ? 'Included in offer. ' : app.service_wrap_included === false ? 'Not included by default. ' : ''}{app.service_wrap_note ?? ''}
+        </p>
+      )}
+      {app.monitoring_note && (
+        <p>
+          <strong>Monitoring:</strong> {app.monitoring_note}
+        </p>
+      )}
+      {app.escalation_note && (
+        <p>
+          <strong>Escalation:</strong> {app.escalation_note}
+        </p>
+      )}
+      {app.operating_hours_caveat && (
+        <div className="nhsuk-inset-text">
+          <span className="nhsuk-u-visually-hidden">Information: </span>
+          <p>
+            <strong>Hours caveat:</strong> {app.operating_hours_caveat}
+          </p>
         </div>
       )}
-      {app.local_wraparound_detail && (
-        <p className="nhsuk-body-m">{app.local_wraparound_detail}</p>
-      )}
-      <div className="space-y-4">
-        {app.onboarding_model && (
-          <div>
-            <strong style={{ color: 'var(--text-primary)' }}>Onboarding model:</strong>{' '}
-            {String(app.onboarding_model).replace(/_/g, ' ')}
-          </div>
-        )}
-        {app.onboarding_detail && (
-          <div>
-            <strong style={{ color: 'var(--text-primary)' }}>Onboarding:</strong> {app.onboarding_detail}
-          </div>
-        )}
-        {(app.training_required || app.training_note) && (
-          <div className="rounded-lg p-4" style={{ background: '#F0F4F5' }}>
-            <strong style={{ color: 'var(--text-primary)' }}>Training:</strong>{' '}
-            {app.training_required ? 'Required. ' : ''}{app.training_note ?? ''}
-          </div>
-        )}
-        {app.supplier_wrap && (
-          <div>
-            <strong style={{ color: 'var(--text-primary)' }}>Supplier wrap:</strong> {app.supplier_wrap}
-          </div>
-        )}
-        {(app.service_wrap_included !== undefined || app.service_wrap_note) && (
-          <div className="rounded-lg p-4" style={{ background: '#F0F4F5' }}>
-            <strong style={{ color: 'var(--text-primary)' }}>Service wrap:</strong>{' '}
-            {app.service_wrap_included === true ? 'Included in offer. ' : app.service_wrap_included === false ? 'Not included by default. ' : ''}{app.service_wrap_note ?? ''}
-          </div>
-        )}
-        {app.monitoring_note && (
-          <div className="rounded-lg p-4" style={{ background: '#F0F4F5' }}>
-            <strong style={{ color: 'var(--text-primary)' }}>Monitoring:</strong> {app.monitoring_note}
-          </div>
-        )}
-        {app.escalation_note && (
-          <div>
-            <strong style={{ color: 'var(--text-primary)' }}>Escalation:</strong> {app.escalation_note}
-          </div>
-        )}
-        {app.operating_hours_caveat && (
-          <div className="rounded-lg p-4" style={{ background: '#FEF5E6', color: '#7A4800' }}>
-            <strong>Hours caveat:</strong> {app.operating_hours_caveat}
-          </div>
-        )}
-      </div>
       {app.implementation_prerequisites?.length > 0 && (
-        <div className="mt-6">
-          <div className="hs-text-label hs-font-bold mb-2" style={{ color: 'var(--text-muted)' }}>Prerequisites</div>
-          <ul className="space-y-2">
+        <>
+          <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-2">Prerequisites</p>
+          <ul className="nhsuk-list nhsuk-list--bullet">
             {app.implementation_prerequisites.map((p: string, i: number) => (
-              <li key={i} className="nhsuk-body-m flex items-start gap-2">
-                <span className="mt-1 flex-shrink-0" style={{ color: accent }}>✓</span>
-                {p}
-              </li>
+              <li key={i}>{p}</li>
             ))}
           </ul>
-        </div>
+        </>
       )}
     </div>
   )
 }
 
+/** Card heading tag for the evidence cards; the level follows the surrounding section. */
+type CardHeadingLevel = 3 | 4
+
 /**
  * Case study card — type tag, title, detail (setting, sample size, outcome), source footer.
  */
-function CaseStudyCard({ caseStudy: cs, plain }: { caseStudy: any; plain?: boolean }) {
+function CaseStudyCard({
+  caseStudy: cs,
+  plain,
+  headingLevel,
+}: {
+  caseStudy: any
+  plain?: boolean
+  headingLevel: CardHeadingLevel
+}) {
   const hasDetail = !!(cs.setting || cs.sample_size || cs.outcome)
   const typeLabel = cs.type_label ?? 'Case study'
+  const Heading = `h${headingLevel}` as 'h3' | 'h4'
   return (
-    <article className={`hs-case-card${plain ? ' hs-case-card--publication' : ''}`}>
-      {plain ? (
-        <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{typeLabel}</span>
-      ) : (
-        <span className="hs-case-card__pill">{typeLabel}</span>
-      )}
-      <h4 className="hs-case-card__title">{cs.title ?? cs.setting}</h4>
-      {hasDetail ? (
-        <div className="hs-case-card__detail-body">
-          {(cs.setting && cs.title) || cs.sample_size ? (
-            <div className="flex flex-wrap items-center gap-2">
-              {cs.setting && cs.title ? (
-                <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{cs.setting}</span>
-              ) : null}
-              {cs.sample_size ? (
-                plain ? (
-                  <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>
-                    n = {cs.sample_size.toLocaleString()}
-                  </span>
-                ) : (
-                  <span className="hs-case-card__pill">n = {cs.sample_size.toLocaleString()}</span>
-                )
-              ) : null}
-            </div>
-          ) : null}
-          {cs.outcome ? (
-            <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">{cs.outcome}</p>
-          ) : null}
-        </div>
-      ) : null}
-      {cs.source ? (
-        <p className="hs-case-card__source m-0">Source: {cs.source}</p>
-      ) : null}
-    </article>
+    <div className="nhsuk-card">
+      <div className="nhsuk-card__content">
+        {plain ? (
+          <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-2">{typeLabel}</p>
+        ) : (
+          <p className="nhsuk-u-margin-bottom-2">
+            <Tag colour="grey" text={typeLabel} />
+          </p>
+        )}
+        <Heading className="nhsuk-card__heading nhsuk-heading-s">{cs.title ?? cs.setting}</Heading>
+        {hasDetail ? (
+          <>
+            {(cs.setting && cs.title) || cs.sample_size ? (
+              <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-2">
+                {cs.setting && cs.title ? cs.setting : null}
+                {cs.setting && cs.title && cs.sample_size ? ' ' : null}
+                {cs.sample_size ? (
+                  plain ? (
+                    `n = ${cs.sample_size.toLocaleString()}`
+                  ) : (
+                    <Tag colour="grey" text={`n = ${cs.sample_size.toLocaleString()}`} />
+                  )
+                ) : null}
+              </p>
+            ) : null}
+            {cs.outcome ? <p>{cs.outcome}</p> : null}
+          </>
+        ) : null}
+        {cs.source ? (
+          <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-0">Source: {cs.source}</p>
+        ) : null}
+      </div>
+    </div>
   )
 }
 
@@ -270,10 +289,11 @@ function CaseStudyCard({ caseStudy: cs, plain }: { caseStudy: any; plain?: boole
  */
 export function PeerReviewedEvaluationCard({
   study,
-  accent,
+  headingLevel = 3,
 }: {
   study: any
   accent: string
+  headingLevel?: CardHeadingLevel
 }) {
   const meta = [study.authors, study.journal, study.year].filter(Boolean).join(' · ')
   const links = [
@@ -287,51 +307,50 @@ export function PeerReviewedEvaluationCard({
 
   const hasDetail = !!(meta || study.n || study.key_results || study.setting)
   const typeLabel = study.type_label ?? study.type ?? 'Publication'
+  const Heading = `h${headingLevel}` as 'h3' | 'h4'
+  const detailMeta = study.setting || meta || null
 
   return (
-    <article className="hs-case-card hs-case-card--publication">
-      {study.peer_reviewed ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>Peer-reviewed</span>
-          {(study.type_label || study.type) ? (
-            <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{typeLabel}</span>
-          ) : null}
-        </div>
-      ) : (
-        <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{typeLabel}</span>
-      )}
-      <h4 className="hs-case-card__title">{study.ref}</h4>
-      {hasDetail ? (
-        <div className="hs-case-card__detail-body">
-          {(meta || study.n || study.setting) ? (
-            <div className="flex flex-wrap items-center gap-2">
-              {study.setting ? (
-                <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{study.setting}</span>
-              ) : meta ? (
-                <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>{meta}</span>
-              ) : null}
-              {study.n ? (
-                <span className="hs-text-caption" style={{ color: 'var(--text-muted)' }}>n = {study.n.toLocaleString()}</span>
-              ) : null}
-            </div>
-          ) : null}
-          {study.key_results ? (
-            <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">{study.key_results}</p>
-          ) : null}
-        </div>
-      ) : null}
-      {links.length > 0 ? (
-        <div className="hs-case-card__source m-0 flex flex-wrap gap-x-3 gap-y-1">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="hs-font-bold underline" style={{ color: accent }}>
-              {l.label}
-            </a>
-          ))}
-        </div>
-      ) : study.source_label ? (
-        <p className="hs-case-card__source m-0">Source: {study.source_label}</p>
-      ) : null}
-    </article>
+    <div className="nhsuk-card">
+      <div className="nhsuk-card__content">
+        <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-2">
+          {study.peer_reviewed ? (
+            <>
+              Peer-reviewed
+              {(study.type_label || study.type) ? <> {typeLabel}</> : null}
+            </>
+          ) : (
+            typeLabel
+          )}
+        </p>
+        <Heading className="nhsuk-card__heading nhsuk-heading-s">{study.ref}</Heading>
+        {hasDetail ? (
+          <>
+            {(detailMeta || study.n) ? (
+              <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-2">
+                {detailMeta}
+                {detailMeta && study.n ? ' ' : null}
+                {study.n ? `n = ${study.n.toLocaleString()}` : null}
+              </p>
+            ) : null}
+            {study.key_results ? <p>{study.key_results}</p> : null}
+          </>
+        ) : null}
+        {links.length > 0 ? (
+          <ul className="nhsuk-list nhsuk-body-s nhsuk-u-margin-bottom-0">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : study.source_label ? (
+          <p className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-bottom-0">Source: {study.source_label}</p>
+        ) : null}
+      </div>
+    </div>
   )
 }
 
@@ -345,18 +364,22 @@ export function CaseStudyCards({
   /** Peer-reviewed studies to surface alongside case studies (rendered first). */
   studies?: any[]
   accent?: string
-  /** Flat non-clickable card chrome (no green keyline). */
+  /** Flat cards: type and sample size as plain caption text instead of tags. */
   plainCards?: boolean
 }) {
   return (
-    <div className="hs-case-grid">
+    <ul className="nhsuk-grid-row nhsuk-card-group">
       {studies.map((s: any, i: number) => (
-        <PeerReviewedEvaluationCard key={`study-${s.id ?? i}`} study={s} accent={accent} />
+        <li key={`study-${s.id ?? i}`} className="nhsuk-grid-column-one-half nhsuk-card-group__item">
+          <PeerReviewedEvaluationCard study={s} accent={accent} headingLevel={4} />
+        </li>
       ))}
       {caseStudies.map((cs: any, i: number) => (
-        <CaseStudyCard key={`case-${i}`} caseStudy={cs} plain={plainCards} />
+        <li key={`case-${i}`} className="nhsuk-grid-column-one-half nhsuk-card-group__item">
+          <CaseStudyCard caseStudy={cs} plain={plainCards} headingLevel={4} />
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
@@ -383,9 +406,7 @@ export function ImpactAndCaseStudiesSection({
 
   return (
     <div>
-      {hasImpact && (
-        <p style={{ fontSize: 'var(--text-body)', lineHeight: 1.7, color: 'var(--text-secondary)' }}>{app.expected_benefit_note}</p>
-      )}
+      {hasImpact && <p>{app.expected_benefit_note}</p>}
       {hasCases && <CaseStudyCards caseStudies={app.case_studies} />}
       {hasVideos && <ProductVideosSection videos={app.product_videos} embedded />}
     </div>
@@ -411,34 +432,26 @@ const SUPPLIER_STUDIES_LINKS: Record<string, { href: string; label: string }> = 
   },
 }
 
-export function DemoAccessSection({ app, accent }: { app: any; accent: string }) {
+export function DemoAccessSection({ app }: { app: any; accent: string }) {
   const hasDemo = (app.demo_variants?.length > 0) || !!(app.demo_notes && String(app.demo_notes).trim())
   const studiesLink = SUPPLIER_STUDIES_LINKS[app.slug]
   if (!hasDemo && !studiesLink) return null
 
   return (
     <div>
-      {app.demo_notes && (
-        <p className="nhsuk-body-m" style={{ color: 'var(--text-secondary)' }}>{app.demo_notes}</p>
-      )}
+      {app.demo_notes && <p>{app.demo_notes}</p>}
       {(app.demo_variants?.length > 0 || studiesLink) && (
-        <ul className="space-y-2">
+        <ul className="nhsuk-list">
           {app.demo_variants?.map((d: any) => (
             <li key={d.url}>
-              <a href={d.url} target="_blank" rel="noopener noreferrer" className="hs-text-label hs-font-normal underline hover:no-underline" style={{ color: accent }}>
+              <a href={d.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
                 {d.label} (opens in a new tab)
               </a>
             </li>
           ))}
           {studiesLink && (
             <li>
-              <a
-                href={studiesLink.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hs-text-label hs-font-normal underline hover:no-underline"
-                style={{ color: accent }}
-              >
+              <a href={studiesLink.href} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
                 {studiesLink.label} (opens in a new tab)
               </a>
             </li>
@@ -474,35 +487,6 @@ function yesNo(value: boolean | undefined | null): string {
   return CHECK_WITH_SUPPLIER
 }
 
-function CommercialDlRow({
-  label,
-  value,
-  children,
-}: {
-  label: string
-  value?: string | null
-  mutedWhenEmpty?: boolean
-  children?: React.ReactNode
-}) {
-  const has = children != null ? true : !!(value && String(value).trim())
-  const content = children ?? value
-  return (
-    <div
-      className="flex flex-col sm:flex-row sm:gap-4 gap-1 py-4 border-b last:border-0"
-      style={{ borderColor: 'var(--border)' }}
-    >
-      <dt className="w-full sm:w-52 flex-shrink-0 nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color">
-        {label}
-      </dt>
-      <dd
-        className={`min-w-0 flex-1 leading-relaxed${has ? '' : ' nhsuk-body-s nhsuk-u-secondary-text-color'}`}
-      >
-        {has ? content : CHECK_WITH_SUPPLIER}
-      </dd>
-    </div>
-  )
-}
-
 /** Pricing, procurement, service wrap — mirrors healthstore-m “Commercial model and cost”. */
 export function CommercialModelAndCostSection({ app }: { app: any }) {
   const procurement = app.procurement_notes ?? app.contract_note
@@ -511,9 +495,9 @@ export function CommercialModelAndCostSection({ app }: { app: any }) {
 
   return (
     <div>
-      <dl className="mt-0">
-        <CommercialDlRow label="Pricing model" value={formatPricingModelDisplay(app.pricing_model)} />
-        <CommercialDlRow
+      <dl className="nhsuk-summary-list">
+        <SummaryRow label="Pricing model" value={formatPricingModelDisplay(app.pricing_model)} />
+        <SummaryRow
           label="National price"
           value={
             app.national_price_available === true
@@ -524,53 +508,31 @@ export function CommercialModelAndCostSection({ app }: { app: any }) {
           }
           mutedWhenEmpty
         />
-        <div
-          className="flex flex-col sm:flex-row sm:gap-4 gap-1 py-4 border-b"
-          style={{ borderColor: 'var(--border)' }}
-        >
-          <dt className="w-full sm:w-52 flex-shrink-0 nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color">
-            Indicative price
-          </dt>
-          <dd className="min-w-0 flex-1 leading-relaxed">
-            {app.indicative_price_text ?? <span className="nhsuk-body-s nhsuk-u-secondary-text-color">{CHECK_WITH_SUPPLIER}</span>}
-            {conf ? (
-              <div className="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-top-2">
-                Pricing confidence: {conf}
-              </div>
-            ) : null}
-          </dd>
-        </div>
-        <CommercialDlRow label="Service wrap included" value={yesNo(app.service_wrap_included)} />
-        <CommercialDlRow label="Service wrap details" value={serviceWrapDetail} mutedWhenEmpty />
-        <CommercialDlRow label="Procurement notes" value={procurement} mutedWhenEmpty />
+        <SummaryRow label="Indicative price">
+          {app.indicative_price_text ?? <span className="nhsuk-u-secondary-text-colour">{CHECK_WITH_SUPPLIER}</span>}
+          {conf ? (
+            <span className="nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-display-block nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-0">
+              Pricing confidence: {conf}
+            </span>
+          ) : null}
+        </SummaryRow>
+        <SummaryRow label="Service wrap included" value={yesNo(app.service_wrap_included)} />
+        <SummaryRow label="Service wrap details" value={serviceWrapDetail} mutedWhenEmpty />
+        <SummaryRow label="Procurement notes" value={procurement} mutedWhenEmpty />
         {app.nhse_125k_note && (
-          <CommercialDlRow label="NHSE £125k funding" value={app.nhse_125k_note} />
+          <SummaryRow label="NHSE £125k funding" value={app.nhse_125k_note} />
         )}
         {app.monitoring_model && (
-          <CommercialDlRow label="Monitoring / ongoing service model" value={app.monitoring_model} />
+          <SummaryRow label="Monitoring / ongoing service model" value={app.monitoring_model} />
         )}
       </dl>
       {app.free_offer_flag === true && (
-        <div className="mt-4">
-          <AlertBox type="warning">
-            <strong>Free-tier access: </strong>
-            Free-tier access typically does not include a full supplier service wrap. The ICB should expect to
-            provide local onboarding, training and support independently unless otherwise agreed in contract.
-          </AlertBox>
-        </div>
+        <AlertBox type="warning">
+          <strong>Free-tier access: </strong>
+          Free-tier access typically does not include a full supplier service wrap. The ICB should expect to
+          provide local onboarding, training and support independently unless otherwise agreed in contract.
+        </AlertBox>
       )}
-    </div>
-  )
-}
-
-function GovernanceRow({ label, value, children }: { label: string; value?: string | null; mutedWhenEmpty?: boolean; children?: React.ReactNode }) {
-  const has = children != null ? true : !!(value && String(value).trim())
-  return (
-    <div className="flex flex-col gap-1 py-4 border-b last:border-0 sm:flex-row sm:gap-4" style={{ borderColor: 'var(--border)' }}>
-      <dt className="w-full flex-shrink-0 nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color sm:w-52">{label}</dt>
-      <dd className={`min-w-0 flex-1 leading-relaxed${has ? '' : ' nhsuk-body-s nhsuk-u-secondary-text-color'}`}>
-        {children ?? (has ? value : CHECK_WITH_SUPPLIER)}
-      </dd>
     </div>
   )
 }
@@ -581,54 +543,42 @@ function GovernanceRow({ label, value, children }: { label: string; value?: stri
  */
 export function SafetyAndGovernanceSection({ app }: { app: any }) {
   return (
-    <div className="space-y-6">
+    <div>
       {app.clinical_safety_alert ? (
-        <div className="space-y-4">
-          <AlertBox type="danger"><strong>Clinical safety: </strong>{app.clinical_safety_alert}</AlertBox>
-        </div>
+        <AlertBox type="danger"><strong>Clinical safety: </strong>{app.clinical_safety_alert}</AlertBox>
       ) : null}
 
-      <div>
-        <div className="mb-1 hs-text-label hs-font-bold" style={{ color: 'var(--text-muted)' }}>Clinical safety</div>
-        <dl>
-          <GovernanceRow label="DTAC">
-            <span className="inline-flex flex-wrap items-center gap-2">
-              <DtacBadge status={app.dtac_status} />
-              {app.dtac_note ? <span>{app.dtac_note}</span> : null}
-            </span>
-          </GovernanceRow>
-          <GovernanceRow label="DCB0129 (manufacturer)" value={app.dcb0129_status} mutedWhenEmpty />
-          <GovernanceRow label="DCB0160 (deploying org)">
-            {app.dcb0160_boilerplate_available
-              ? 'Boilerplate clinical safety case available to support local DCB0160.'
-              : 'No supplier boilerplate recorded — complete local DCB0160 safety case.'}
-          </GovernanceRow>
-          <GovernanceRow label="Device class">
-            <div>
-              <div style={{ fontWeight: 600 }}>{app.device_class ?? CHECK_WITH_SUPPLIER}</div>
-              {app.device_class_note && <div className="nhsuk-body-m nhsuk-u-margin-top-1">{app.device_class_note}</div>}
-              <DeviceClassDetails deviceClass={app.device_class} />
-            </div>
-          </GovernanceRow>
-          <GovernanceRow label="Supervision model">
-            <SupervisionBadge model={app.supervision_model} />
-          </GovernanceRow>
-        </dl>
-      </div>
+      <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-2">Clinical safety</p>
+      <dl className="nhsuk-summary-list">
+        <SummaryRow label="DTAC">
+          <DtacBadge status={app.dtac_status} />
+          {app.dtac_note ? <> {app.dtac_note}</> : null}
+        </SummaryRow>
+        <SummaryRow label="DCB0129 (manufacturer)" value={app.dcb0129_status} mutedWhenEmpty />
+        <SummaryRow label="DCB0160 (deploying org)">
+          {app.dcb0160_boilerplate_available
+            ? 'Boilerplate clinical safety case available to support local DCB0160.'
+            : 'No supplier boilerplate recorded — complete local DCB0160 safety case.'}
+        </SummaryRow>
+        <SummaryRow label="Device class">
+          <p className="nhsuk-u-font-weight-bold">{app.device_class ?? CHECK_WITH_SUPPLIER}</p>
+          {app.device_class_note && <p>{app.device_class_note}</p>}
+          <DeviceClassDetails deviceClass={app.device_class} />
+        </SummaryRow>
+        <SummaryRow label="Supervision model">
+          <SupervisionBadge model={app.supervision_model} />
+        </SummaryRow>
+      </dl>
 
       <div id="data-information-governance">
-        <div className="mb-1 hs-text-label hs-font-bold" style={{ color: 'var(--text-muted)' }}>Data & information governance</div>
-        <dl>
-          <GovernanceRow label="GDPR / data protection" value={app.gdpr_note} mutedWhenEmpty />
-          <GovernanceRow label="ISO 27001" value={app.iso27001} mutedWhenEmpty />
-          <GovernanceRow label="Cyber Essentials" value={app.cyber_essentials} mutedWhenEmpty />
-          <GovernanceRow label="DSP Toolkit" value={app.dspt_status} mutedWhenEmpty />
+        <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-2">Data & information governance</p>
+        <dl className="nhsuk-summary-list">
+          <SummaryRow label="GDPR / data protection" value={app.gdpr_note} mutedWhenEmpty />
+          <SummaryRow label="ISO 27001" value={app.iso27001} mutedWhenEmpty />
+          <SummaryRow label="Cyber Essentials" value={app.cyber_essentials} mutedWhenEmpty />
+          <SummaryRow label="DSP Toolkit" value={app.dspt_status} mutedWhenEmpty />
         </dl>
-        {app.cyber_notes && (
-          <div className="nhsuk-warning-callout nhsuk-u-margin-top-4">
-            <p className="nhsuk-body-m">{app.cyber_notes}</p>
-          </div>
-        )}
+        {app.cyber_notes && <WarningCallout text={app.cyber_notes} />}
       </div>
     </div>
   )
@@ -639,25 +589,27 @@ export function RelatedFundingSection({ fundingIds }: { fundingIds: string[] }) 
   if (funding.length === 0) return null
   return (
     <div>
-      <div className="space-y-4">
-        {funding.map((f: any) => (
-            <div key={f.id} className="rounded-lg border p-4" style={{ borderColor: 'var(--border)', background: '#F0F4F5' }}>
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <h3 className="nhsuk-heading-s nhsuk-u-margin-bottom-0">{f.title}</h3>
-                <FundingStatusBadge status={f.status} />
-              </div>
-              <p className="nhsuk-body-m">{f.description}</p>
-              {f.total_value && (
-                <div className="nhsuk-body-s nhsuk-u-secondary-text-color">Value: {f.total_value}</div>
-              )}
-              {f.external_url && (
-                <a href={f.external_url} target="_blank" rel="noopener noreferrer" className="nhsuk-body-m">
+      {funding.map((f: any) => (
+        <div key={f.id} className="nhsuk-card">
+          <div className="nhsuk-card__content">
+            <h3 className="nhsuk-card__heading nhsuk-heading-s">{f.title}</h3>
+            <p className="nhsuk-u-margin-bottom-2">
+              <FundingStatusBadge status={f.status} />
+            </p>
+            <p>{f.description}</p>
+            {f.total_value && (
+              <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">Value: {f.total_value}</p>
+            )}
+            {f.external_url && (
+              <p className="nhsuk-u-margin-bottom-0">
+                <a href={f.external_url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
                   {f.external_url_label ?? `More information about ${f.title}`} (opens in a new tab)
                 </a>
-              )}
-            </div>
-          ))}
-      </div>
+              </p>
+            )}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

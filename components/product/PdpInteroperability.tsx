@@ -15,7 +15,7 @@ export default function PdpInteroperability({ app, narrative }: { app: App; narr
 
   return (
     <PdpSection id="interoperability" shareKey="narrative-interoperability" title={pdpSectionTitle('interoperability')}>
-      <p className="nhsuk-body-m">{interop.summary}</p>
+      <p>{interop.summary}</p>
     </PdpSection>
   )
 }

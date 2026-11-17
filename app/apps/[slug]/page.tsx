@@ -9,8 +9,8 @@ import PdpOverviewSummary from '@/components/product/PdpOverviewSummary'
 import { PdpCommissioningSnapshot } from '@/components/PdpCommissioningSnapshot'
 import { overviewParagraphs, usesSummaryOverview } from '@/lib/pdpSummary'
 import { MaturityBadge, SupervisionBadge, ConditionTag, AlertBox } from '@/components/Badges'
+import { Tag } from '@/components/nhsuk/Tag'
 import { CompareToggleButton } from '@/components/CompareToggleButton'
-import { STORE_ACCENT } from '@/lib/storeAccent'
 import { isMarketPreview } from '@/lib/marketPreview'
 import { PdpShareRegion } from '@/components/PdpSharePrintContext'
 
@@ -41,7 +41,6 @@ export default async function AppPage({
   if (!model) notFound()
 
   const { app, narrative, commissioningCards, hasNhsExperience, hasPdpAlerts, heroProposition, showNarrativeSpine, sections } = model
-  const accent = STORE_ACCENT
   const marketPreview = isMarketPreview(app)
   // Summary-style overview (Luscii only for now): no action buttons or snapshot;
   // one short block per section page instead of the plain-English overview.
@@ -62,61 +61,56 @@ export default async function AppPage({
         shareKey="hero"
         label="DTx app summary"
         description="Supplier, proposition, and actions."
-        className="mb-4"
+        className="nhsuk-u-margin-bottom-4"
       >
-        {/* Page heading: H1 (heading-xl) with the supplier as a caption under it,
-            then tags and the lede proposition in body text. */}
-        <div className="overflow-visible">
-          <div className="w-full min-w-0">
-            <div className="flex items-start gap-4">
-              {app.logo_path && (
-                <Image src={app.logo_path} alt={`${app.app_name} logo`} width={48} height={48}
-                  className="rounded-lg flex-shrink-0" />
-              )}
-              <div className="min-w-0">
-                <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
-                <span className="nhsuk-caption-xl hs-caption-below">{app.supplier_name}</span>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2 nhsuk-u-margin-bottom-4">
-              {(app.condition_tags ?? []).map((t: string) => (
-                <ConditionTag key={t} tag={t} />
-              ))}
-              {app.supervision_model ? <SupervisionBadge model={app.supervision_model} /> : null}
-              {app.maturity_level ? <MaturityBadge level={app.maturity_level} hideEstablished /> : null}
-              {app.content_confidence && app.content_confidence !== 'Confirmed' && (
-                <span className={`badge ${app.content_confidence === 'Supplier-reported' ? 'badge-blue' : 'badge-amber'}`}>
-                  {app.content_confidence}
-                </span>
-              )}
-            </div>
-            <p className="nhsuk-body-m" style={{ color: 'var(--text-secondary)' }}>
-              {heroProposition}
-            </p>
-          </div>
-          {!summaryOverview && (
-            <div className="nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-4 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-              {!marketPreview && (
-                <Link
-                  href={`/apps/${app.slug}/express-interest`}
-                  className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-0"
-                >
-                  Get commissioning support
-                </Link>
-              )}
-              <CompareToggleButton
-                appId={app.id}
-                solid
-              />
-            </div>
+        {app.logo_path && (
+          <Image
+            src={app.logo_path}
+            alt=""
+            width={48}
+            height={48}
+            className="nhsuk-u-display-block nhsuk-u-margin-bottom-3"
+          />
+        )}
+        <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
+        <span className="nhsuk-caption-xl nhsuk-caption--bottom">{app.supplier_name}</span>
+        <p className="nhsuk-u-margin-bottom-4">
+          {(app.condition_tags ?? []).map((t: string) => (
+            <span key={t}>
+              <ConditionTag tag={t} />{' '}
+            </span>
+          ))}
+          {app.supervision_model ? <><SupervisionBadge model={app.supervision_model} />{' '}</> : null}
+          {app.maturity_level ? <><MaturityBadge level={app.maturity_level} hideEstablished />{' '}</> : null}
+          {app.content_confidence && app.content_confidence !== 'Confirmed' && (
+            <Tag
+              text={app.content_confidence}
+              colour={app.content_confidence === 'Supplier-reported' ? 'blue' : 'orange'}
+            />
           )}
-        </div>
+        </p>
+        <p>{heroProposition}</p>
+        {!summaryOverview && (
+          <div className="nhsuk-button-group nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-4">
+            {!marketPreview && (
+              <Link
+                href={`/apps/${app.slug}/express-interest`}
+                className="nhsuk-button nhsuk-button--brand"
+                data-module="nhsuk-button"
+                draggable={false}
+              >
+                Get commissioning support
+              </Link>
+            )}
+            <CompareToggleButton appId={app.id} />
+          </div>
+        )}
       </PdpShareRegion>
 
       {hasPdpAlerts ? (
-        <PdpShareRegion shareKey="alerts" label="Alerts and notices" excludeFromShareUi className="mb-6 space-y-6">
-          {app.clinical_safety_alert && <div><AlertBox type="danger"><strong>Clinical safety: </strong>{app.clinical_safety_alert}</AlertBox></div>}
-          {app.dtac_status === 'required_not_confirmed' && <div><AlertBox type="danger"><strong>DTAC not confirmed: </strong>{app.dtac_note}</AlertBox></div>}
+        <PdpShareRegion shareKey="alerts" label="Alerts and notices" excludeFromShareUi className="nhsuk-u-margin-bottom-6">
+          {app.clinical_safety_alert && <AlertBox type="danger" headingLevel={2}><strong>Clinical safety: </strong>{app.clinical_safety_alert}</AlertBox>}
+          {app.dtac_status === 'required_not_confirmed' && <AlertBox type="danger" headingLevel={2}><strong>DTAC not confirmed: </strong>{app.dtac_note}</AlertBox>}
         </PdpShareRegion>
       ) : null}
 
@@ -127,7 +121,7 @@ export default async function AppPage({
           shareKey="commissioning-snapshot"
           label="Commissioning snapshot"
           description="Governance, pricing model, integration, and where it's live."
-          className="hs-decision-snapshot mb-6"
+          className="nhsuk-u-margin-bottom-6"
         >
           <PdpCommissioningSnapshot
             cards={commissioningCards}
@@ -142,18 +136,14 @@ export default async function AppPage({
           shareKey="overview"
           label={`Overview of ${app.app_name}`}
           description="Plain-English summary for buyers and commissioners."
-          className="mb-8"
+          className="nhsuk-u-margin-bottom-8"
         >
           <section aria-labelledby="pdp-overview-heading">
-            <h2 id="pdp-overview-heading" className="nhsuk-heading-l hs-pdp-heading">
+            <h2 id="pdp-overview-heading" className="nhsuk-heading-l">
               Overview of {app.app_name}
             </h2>
             {overview.map((paragraph, i) => (
-              <p
-                key={i}
-                className={`nhsuk-body-m ${i < overview.length - 1 ? '' : 'nhsuk-u-margin-bottom-0'}`}
-                style={{ color: 'var(--text-secondary)' }}
-              >
+              <p key={i} className={i < overview.length - 1 ? undefined : 'nhsuk-u-margin-bottom-0'}>
                 {paragraph}
               </p>
             ))}
@@ -163,9 +153,7 @@ export default async function AppPage({
 
       {!showNarrativeSpine && (
         <PdpShareRegion shareKey="express-interest" label="Express interest callout" excludeFromShareUi>
-          <div className="hs-surface-card-sm rounded-b-xl border overflow-hidden" style={{ borderColor: accent }}>
-            <PdpExpressInterestCallout accent={accent} slug={app.slug} />
-          </div>
+          <PdpExpressInterestCallout slug={app.slug} />
         </PdpShareRegion>
       )}
     </PdpFrame>

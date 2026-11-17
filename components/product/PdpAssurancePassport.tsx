@@ -20,6 +20,8 @@ import PdpRegulatoryPosition from '@/components/product/PdpRegulatoryPosition'
  *            certify products. Domains follow the DTAC layout and list the supplier
  *            evidence held.
  *
+ * This section is the page H1 on its own route, so its sub-headings are H2.
+ *
  * Server component — no client boundary.
  */
 
@@ -58,84 +60,67 @@ export default function PdpAssurancePassport({
       }
     >
       {speedNote && (
-        <div className="mb-4">
-          <div className="hs-font-bold hs-text-label mb-1" style={{ color: 'var(--text-primary)' }}>
-            How we support your local assurance
-          </div>
-          <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-            {speedNote}
-          </p>
-        </div>
+        <>
+          <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-1">How we support your local assurance</p>
+          <p>{speedNote}</p>
+        </>
       )}
 
       {material.length > 0 && (
-        <div
-          className="rounded-lg p-4 mb-4"
-          style={{ borderLeft: '8px solid #d5281b', background: '#FDECEA' }}
-          role="note"
-          aria-label="Material assurance gaps"
-        >
-          <div className="hs-font-bold hs-text-label mb-1" style={{ color: '#7A1210' }}>
-            Material assurance gaps
+        <div className="nhsuk-card nhsuk-card--warning">
+          <div className="nhsuk-card__content">
+            <h2 className="nhsuk-card__heading">
+              <span className="nhsuk-u-visually-hidden">Important: </span>
+              Material assurance gaps
+            </h2>
+            <ul className="nhsuk-list nhsuk-list--bullet">
+              {material.map((d) => (
+                <li key={d.domain}>
+                  <strong>{d.domain}:</strong> {d.summary}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="nhsuk-body-m" style={{ color: '#5A1010', margin: 0, paddingLeft: 20 }}>
-            {material.map((d) => (
-              <li key={d.domain}>
-                <strong>{d.domain}:</strong> {d.summary}
-              </li>
-            ))}
-          </ul>
         </div>
       )}
 
-      {/* R4-2 B: dedicated regulatory-position card */}
       <PdpRegulatoryPosition narrative={narrative} app={app} />
 
-      {/* R3-2 D: NHS task list for domain status (replaces compact chips) */}
       {packDomains.length > 0 && (
-      <>
-      <div className="nhsuk-task-list" style={{ marginBottom: 0, marginTop: 40, listStyle: 'none', padding: 0 }}>
-        <div className="flex justify-between gap-4" style={{ marginBottom: 0 }}>
-          <span className="hs-font-bold" style={{ color: '#212b32' }}>
-            Assurance pack
-          </span>
-        </div>
-      </div>
-      <ul className="nhsuk-task-list" style={{ marginTop: 0 }}>
-        {packDomains.map((d, index) => {
-          const hintId = `assurance-${index + 1}-hint`
-          const hint = d.summary?.trim()
-          const items = d.items ?? []
-          return (
-            <li key={d.domain} className="nhsuk-task-list__item">
-              <div className="nhsuk-task-list__name-and-hint">
-                <div className="hs-font-bold">{d.domain}</div>
-                {hint && (
-                  <div id={hintId} className="nhsuk-task-list__hint hs-text-label">
-                    {hint}
-                  </div>
-                )}
-                {items.length > 0 && (
-                  <dl
-                    className="nhsuk-body-m nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-0"
-                    aria-label={`${d.domain} evidence held`}
-                  >
-                    {items.map((item) => (
-                      <div key={item.label} style={{ display: 'flex', flexWrap: 'wrap', gap: '0 6px' }}>
-                        <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{item.label}:</dt>
-                        <dd style={{ margin: 0 }}>{item.value}</dd>
+        <>
+          <h2 className="nhsuk-heading-m nhsuk-u-margin-top-6">Assurance pack</h2>
+          <ul className="nhsuk-task-list">
+            {packDomains.map((d, index) => {
+              const hintId = `assurance-${index + 1}-hint`
+              const statusId = `assurance-${index + 1}-status`
+              const hint = d.summary?.trim()
+              const items = d.items ?? []
+              return (
+                <li key={d.domain} className="nhsuk-task-list__item">
+                  <div className="nhsuk-task-list__name-and-hint">
+                    <div className="nhsuk-u-font-weight-bold">{d.domain}</div>
+                    {hint && (
+                      <div className="nhsuk-task-list__hint" id={hintId}>
+                        {hint}
                       </div>
-                    ))}
-                  </dl>
-                )}
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      </>
+                    )}
+                    {items.length > 0 && (
+                      <ul className="nhsuk-list nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-0">
+                        {items.map((item) => (
+                          <li key={item.label} className="nhsuk-u-margin-bottom-1">
+                            <strong>{item.label}:</strong> {item.value}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div className="nhsuk-task-list__status" id={statusId} />
+                </li>
+              )
+            })}
+          </ul>
+        </>
       )}
-
     </PdpSection>
   )
 }

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { App } from '@/lib/data'
 import type { ProductNarrative } from '@/lib/content/productModel'
 import { niceTechGuidanceRefs } from '@/lib/pdpEvidence'
-import { STORE_ACCENT } from '@/lib/storeAccent'
+import { Tag } from '@/components/nhsuk/Tag'
 
 type RegFact = { label: string; value: ReactNode }
 
@@ -13,7 +13,6 @@ type RegFact = { label: string; value: ReactNode }
  */
 export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): RegFact[] {
   const reg = narrative.regulatory_position
-  const linkStyle = { color: STORE_ACCENT }
   const facts: RegFact[] = []
   if (reg?.nice) {
     const noRecommendation = /no recommendation/i.test(reg.nice.status)
@@ -21,11 +20,11 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
       label: noRecommendation ? 'NICE guidance' : 'NICE recommendation',
       value: (
         <>
-          <a href={reg.nice.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link" style={linkStyle}>
+          <a href={reg.nice.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
             {reg.nice.ref}
           </a>
-          {noRecommendation ? <span className="block">{reg.nice.status}</span> : null}
-          <span className="block">Last updated {reg.nice.last_updated}</span>
+          {noRecommendation ? <span className="nhsuk-u-display-block">{reg.nice.status}</span> : null}
+          <span className="nhsuk-u-display-block">Last updated {reg.nice.last_updated}</span>
         </>
       ),
     })
@@ -39,14 +38,14 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
           {techGuidance.map((g) => (
             <li key={g.ref}>
               {g.url ? (
-                <a href={g.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link" style={linkStyle}>
+                <a href={g.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
                   {g.ref}
                 </a>
               ) : (
                 g.ref
               )}
-              {g.date ? <span className="block">{g.date}</span> : null}
-              {g.note ? <span className="block">{g.note}</span> : null}
+              {g.date ? <span className="nhsuk-u-display-block">{g.date}</span> : null}
+              {g.note ? <span className="nhsuk-u-display-block">{g.note}</span> : null}
             </li>
           ))}
         </ul>
@@ -58,9 +57,9 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
       label: 'Medical device classification',
       value: (
         <>
-          <span className="block">{reg.device_class}</span>
+          <span className="nhsuk-u-display-block">{reg.device_class}</span>
           {reg.mhra_pard && (
-            <a href={reg.mhra_pard.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link" style={linkStyle}>
+            <a href={reg.mhra_pard.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
               MHRA PARD record
             </a>
           )}
@@ -73,13 +72,13 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
       label: 'DTAC status',
       value: reg.dtac_complete ? (
         <>
-          <strong className="nhsuk-tag nhsuk-tag--green">Complete</strong>
-          <span className="block mt-1">Evidence provided</span>
+          <Tag text="Complete" colour="green" />
+          <span className="nhsuk-u-display-block nhsuk-u-margin-top-1">Evidence provided</span>
         </>
       ) : (
         <>
-          <strong className="nhsuk-tag nhsuk-tag--grey">Not complete</strong>
-          <span className="block mt-1">Evidence not provided</span>
+          <Tag text="Not complete" colour="grey" />
+          <span className="nhsuk-u-display-block nhsuk-u-margin-top-1">Evidence not provided</span>
         </>
       ),
     })
@@ -87,7 +86,10 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
   return facts
 }
 
-/** Three-column definition list of regulatory facts. Renders nothing when there are none. */
+/**
+ * Summary list of regulatory facts. Renders nothing when there are none.
+ * The heading is an H2 because the assurance section it sits in is the page H1.
+ */
 export default function PdpRegulatoryPosition({
   narrative,
   app,
@@ -103,10 +105,7 @@ export default function PdpRegulatoryPosition({
   if (facts.length === 0) return null
   return (
     <div>
-      {heading ? (
-        <h3 className="nhsuk-heading-s">{heading}</h3>
-      ) : null}
-      {/* [Provenance: NHS] Summary list for key facts. */}
+      {heading ? <h2 className="nhsuk-heading-m">{heading}</h2> : null}
       <dl className="nhsuk-summary-list nhsuk-u-margin-bottom-0">
         {facts.map((f) => (
           <div key={f.label} className="nhsuk-summary-list__row">

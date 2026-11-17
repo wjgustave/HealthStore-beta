@@ -2,6 +2,7 @@ import type { ProductNarrative } from '@/lib/content/productModel'
 import { getCommissionerFacingFunding } from '@/lib/data'
 import { PdpSection } from '@/components/PdpSection'
 import { FundingStatusBadge } from '@/components/Badges'
+import { Tag } from '@/components/nhsuk/Tag'
 import { pdpSectionTitle } from '@/lib/pdpSections'
 
 /**
@@ -11,18 +12,18 @@ import { pdpSectionTitle } from '@/lib/pdpSections'
  *
  * Server component — no client boundary.
  */
-function leverStatusClass(status: string): string {
+function leverStatusColour(status: string): 'orange' | 'green' | 'blue' | 'grey' {
   const s = status.toLowerCase()
   if (s.includes('future') || s.includes('proposed') || s.includes('upcoming')) {
-    return 'badge badge-amber'
+    return 'orange'
   }
   if (s.includes('live') || s.includes('applicable')) {
-    return 'badge badge-green'
+    return 'green'
   }
   if (s.includes('support') || s.includes('negotiate')) {
-    return 'badge badge-blue'
+    return 'blue'
   }
-  return 'badge badge-grey'
+  return 'grey'
 }
 
 export default function PdpFundingLevers({
@@ -47,78 +48,57 @@ export default function PdpFundingLevers({
       description="Where cash, tariff and QOF incentives align with this pathway — plus linked commissioner funding schemes."
     >
       {tariffNote && (
-        <div className="rounded-lg p-4 mb-4" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
-          <div className="hs-font-bold hs-text-label mb-1" style={{ color: 'var(--text-primary)' }}>
-            Tariff and QOF implications
-          </div>
-          <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-            {tariffNote}
-          </p>
+        <div className="nhsuk-inset-text nhsuk-u-margin-top-0">
+          <span className="nhsuk-u-visually-hidden">Information: </span>
+          <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-1">Tariff and QOF implications</p>
+          <p>{tariffNote}</p>
         </div>
       )}
 
       {levers.length > 0 && (
-        // [Provenance: NHS] grid row, one-half columns from tablet.
-        <div className="nhsuk-grid-row">
+        <ul className="nhsuk-grid-row nhsuk-card-group">
           {levers.map((f) => (
-            <div key={f.label} className="nhsuk-grid-column-one-half">
-              <div
-                className="hs-surface-card-sm bg-white border p-4 nhsuk-u-margin-bottom-3"
-                style={{ borderColor: 'var(--border)' }}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                  <p className="nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-0" style={{ color: 'var(--text-primary)' }}>
-                    {f.label}
+            <li key={f.label} className="nhsuk-grid-column-one-half nhsuk-card-group__item">
+              <div className="nhsuk-card">
+                <div className="nhsuk-card__content">
+                  <h3 className="nhsuk-card__heading nhsuk-heading-xs">{f.label}</h3>
+                  <p className="nhsuk-u-margin-bottom-2">
+                    <Tag text={f.status} colour={leverStatusColour(f.status)} />
                   </p>
-                  <span className={leverStatusClass(f.status)}>{f.status}</span>
+                  <p>{f.note}</p>
                 </div>
-                <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-                  {f.note}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {schemes.length > 0 && (
+        <div>
+          <h3 className="nhsuk-heading-s">Linked funding schemes</h3>
+          {schemes.map((f: any) => (
+            <div key={f.id} className="nhsuk-card">
+              <div className="nhsuk-card__content">
+                <h4 className="nhsuk-card__heading nhsuk-heading-s">{f.title}</h4>
+                <p className="nhsuk-u-margin-bottom-2">
+                  <FundingStatusBadge status={f.status} />
                 </p>
+                <p>{f.description}</p>
+                {f.total_value && (
+                  <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">Value: {f.total_value}</p>
+                )}
+                {f.external_url && (
+                  <p>
+                    <a href={f.external_url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
+                      {f.external_url_label ?? `More information about ${f.title}`} (opens in a new tab)
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           ))}
         </div>
       )}
-
-      {schemes.length > 0 && (
-        <div>
-          <h3 className="nhsuk-heading-s hs-pdp-subheading">
-            Linked funding schemes
-          </h3>
-          <div className="grid gap-4 grid-cols-1">
-            {schemes.map((f: any) => (
-              <div
-                key={f.id}
-                className="hs-surface-card-sm bg-white rounded-lg border p-4"
-                style={{ borderColor: 'var(--border)' }}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                  <h4 className="nhsuk-heading-s nhsuk-u-margin-bottom-0">
-                    {f.title}
-                  </h4>
-                  <FundingStatusBadge status={f.status} />
-                </div>
-                <p className="nhsuk-body-m">{f.description}</p>
-                {f.total_value && (
-                  <div className="nhsuk-body-s nhsuk-u-secondary-text-color">Value: {f.total_value}</div>
-                )}
-                {f.external_url && (
-                  <a
-                    href={f.external_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nhsuk-body-m nhsuk-u-margin-top-2"
-                  >
-                    {f.external_url_label ?? `More information about ${f.title}`} (opens in a new tab)
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
     </PdpSection>
   )
 }

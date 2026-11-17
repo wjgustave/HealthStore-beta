@@ -23,16 +23,22 @@ export default function AssurancePassport({ domains }: { domains: AssuranceDomai
   return (
     <div>
       {material.length > 0 ? (
-        <div className="nhsuk-warning-callout nhsuk-u-margin-bottom-4">
-          <h3 className="nhsuk-warning-callout__label">Material assurance gaps</h3>
-          <ul className="nhsuk-list nhsuk-list--bullet">
-            {material.map((d) => (
-              <li key={d.domain}>{d.domain}: {d.summary}</li>
-            ))}
-          </ul>
+        <div className="nhsuk-card nhsuk-card--warning">
+          <div className="nhsuk-card__content">
+            <h3 className="nhsuk-card__heading">
+              <span className="nhsuk-u-visually-hidden">Important: </span>
+              Material assurance gaps
+            </h3>
+            <ul className="nhsuk-list nhsuk-list--bullet">
+              {material.map((d) => (
+                <li key={d.domain}>{d.domain}: {d.summary}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : null}
       <table className="nhsuk-table">
+        <caption className="nhsuk-table__caption nhsuk-u-visually-hidden">Assurance domains</caption>
         <thead className="nhsuk-table__head">
           <tr className="nhsuk-table__row">
             <th className="nhsuk-table__header" scope="col">Domain</th>
@@ -44,13 +50,13 @@ export default function AssurancePassport({ domains }: { domains: AssuranceDomai
           {domains.map((d) => (
             <tr key={d.domain} className="nhsuk-table__row">
               <td className="nhsuk-table__cell">{d.domain}</td>
-              <td className="nhsuk-table__cell" style={{ whiteSpace: 'nowrap' }}>
-                <span className={STATUS_TAG[d.status]} style={{ whiteSpace: 'nowrap' }}>{STATUS_LABELS[d.status]}</span>
-                {d.review_due ? <div className="nhsuk-body-s">Review due: {d.review_due}</div> : null}
+              <td className="nhsuk-table__cell nhsuk-u-nowrap">
+                <strong className={STATUS_TAG[d.status]}>{STATUS_LABELS[d.status]}</strong>
+                {d.review_due ? <p className="nhsuk-body-s nhsuk-u-margin-top-1 nhsuk-u-margin-bottom-0">Review due: {d.review_due}</p> : null}
               </td>
               <td className="nhsuk-table__cell">
                 {d.summary}
-                {d.residual_action ? <div className="nhsuk-body-s"><strong>Local action:</strong> {d.residual_action}</div> : null}
+                {d.residual_action ? <p className="nhsuk-body-s nhsuk-u-margin-top-1 nhsuk-u-margin-bottom-0"><strong>Local action:</strong> {d.residual_action}</p> : null}
               </td>
             </tr>
           ))}

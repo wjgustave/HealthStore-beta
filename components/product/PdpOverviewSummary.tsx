@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import type { App } from '@/lib/data'
 import type { ProductNarrative } from '@/lib/content/productModel'
 import { getDeploymentRegister, summarizeDeployments } from '@/lib/deploymentRegister'
@@ -6,7 +7,6 @@ import { pdpSectionPath } from '@/lib/pdpPageModel'
 import type { PdpSectionLink } from '@/lib/pdpOnThisPage'
 import type { PdpPageId } from '@/lib/pdpSections'
 import { PdpShareRegion } from '@/components/PdpSharePrintContext'
-import ActionLink from '@/components/ActionLink'
 import PdpRegulatoryPosition from '@/components/product/PdpRegulatoryPosition'
 import { computeIllustrativeWorth, formatGbp } from '@/lib/pdpWorth'
 
@@ -34,15 +34,25 @@ function Block({
 }) {
   const headingId = `pdp-summary-${sectionId}`
   return (
-    <section aria-labelledby={headingId} className="hs-pdp-summary-block">
-      <h2 id={headingId} className="nhsuk-heading-l hs-pdp-heading">
+    <section aria-labelledby={headingId}>
+      <h2 id={headingId} className="nhsuk-heading-l">
         {title}
       </h2>
       <div className="nhsuk-u-margin-bottom-4">{children}</div>
-      {/* Bottom margin lives on the action link; the last block's link has none (see globals.css). */}
-      <ActionLink href={pdpSectionPath(slug, sectionId)} className="hs-pdp-summary-block__link">
-        {`Learn more about ${sectionLabel}`}
-      </ActionLink>
+      <Link className="nhsuk-action-link" href={pdpSectionPath(slug, sectionId)}>
+        <svg
+          className="nhsuk-icon nhsuk-icon--arrow-right-circle"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
+        </svg>
+        <span className="nhsuk-action-link__text">{`Learn more about ${sectionLabel}`}</span>
+      </Link>
     </section>
   )
 }
@@ -108,7 +118,7 @@ export default function PdpOverviewSummary({
         block(
           'how-it-helps',
           `How ${name} can change a treatment pathway`,
-          <ul className="nhsuk-list nhsuk-list--bullet" style={{ margin: 0 }}>
+          <ul className="nhsuk-list nhsuk-list--bullet nhsuk-u-margin-bottom-0">
             {bullets.map((b) => (
               <li key={b}>{b}</li>
             ))}
@@ -119,13 +129,13 @@ export default function PdpOverviewSummary({
         'local-impact-and-value',
         `${name}'s local impact`,
         <>
-          <div className="nhsuk-inset-text" style={{ marginTop: 0, marginBottom: 24 }}>
+          <div className="nhsuk-inset-text nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">
             <span className="nhsuk-u-visually-hidden">Information: </span>
-            <p style={{ margin: 0 }}>
+            <p>
               Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately.
             </p>
           </div>
-          <ul className="nhsuk-list nhsuk-list--bullet" style={{ margin: 0 }}>
+          <ul className="nhsuk-list nhsuk-list--bullet nhsuk-u-margin-bottom-0">
             <li>
               <strong>{formatGbp(worth.capacity)}</strong> capacity released per year — freed acute beds and clinician time
             </li>
@@ -146,7 +156,7 @@ export default function PdpOverviewSummary({
         block(
           'funding-levers',
           'Funding levers and tariffs',
-          <p className="nhsuk-body-m" style={{ margin: 0 }}>
+          <p className="nhsuk-u-margin-bottom-0">
             {fundingTeaser(tariffNote)}
           </p>,
         )}
@@ -158,7 +168,7 @@ export default function PdpOverviewSummary({
         block(
           'implementation',
           'Making it work at your site',
-          <p className="nhsuk-body-m" style={{ margin: 0 }}>
+          <p className="nhsuk-u-margin-bottom-0">
             {impl.workforce}
           </p>,
         )}
@@ -167,7 +177,7 @@ export default function PdpOverviewSummary({
         block(
           'peer-and-patient-experience',
           'NHS experience',
-          <p className="nhsuk-body-m" style={{ margin: 0 }}>
+          <p className="nhsuk-u-margin-bottom-0">
             {name} has {deploymentSummary.total} recorded NHS deployment{deploymentSummary.total === 1 ? '' : 's'}
             {deploymentSummary.liveCount > 0 ? ` (${deploymentSummary.liveCount} live` : ''}
             {deploymentSummary.liveCount > 0 && deploymentSummary.pilotCount > 0
@@ -182,7 +192,7 @@ export default function PdpOverviewSummary({
         block(
           'procurement',
           'How to commission and procure',
-          <ul className="nhsuk-list nhsuk-list--bullet" style={{ margin: 0 }}>
+          <ul className="nhsuk-list nhsuk-list--bullet nhsuk-u-margin-bottom-0">
             {[
               { label: 'Recommended route', value: commercial.route_status },
               { label: 'Buyer pack', value: commercial.buyer_pack_status },

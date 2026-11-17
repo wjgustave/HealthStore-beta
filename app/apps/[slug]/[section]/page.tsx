@@ -92,7 +92,7 @@ export default async function AppSectionPage({
       {!h1SectionId && (
         <>
           <h1 className="nhsuk-heading-xl">{current.label}</h1>
-          <span className="nhsuk-caption-xl hs-caption-below">{app.app_name}</span>
+          <span className="nhsuk-caption-xl nhsuk-caption--bottom">{app.app_name}</span>
         </>
       )}
       <PdpSectionHeadingProvider value={{ h1SectionId, pageTitle: current.label, caption: app.app_name }}>

@@ -57,16 +57,14 @@ export default function PdpNhsExperience({ app }: { app: any }) {
       description="Where this product is deployed across the NHS today, plus named case studies and evaluations."
     >
       {hasRegister && (
-        <div className={hasCases ? 'mb-8' : ''}>
+        <div className={hasCases ? 'nhsuk-u-margin-bottom-8' : undefined}>
           <DeploymentRegisterTable rows={rows} />
         </div>
       )}
 
       {hasCases && (
         <div>
-          <h3 className="nhsuk-heading-s">
-            Case studies and evaluations
-          </h3>
+          <h3 className="nhsuk-heading-s">Case studies and evaluations</h3>
           <CaseStudyCards caseStudies={caseStudies} />
         </div>
       )}

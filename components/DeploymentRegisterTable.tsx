@@ -1,25 +1,18 @@
 'use client'
 
 import { statusMeta, type DeploymentRow } from '@/lib/deploymentRegister'
+import { Tag } from '@/components/nhsuk/Tag'
 
-/** Map deployment status onto GOV.UK-style `.badge` colour modifiers. */
-function statusBadgeClass(status: string | undefined): string {
+type StatusColour = 'green' | 'blue' | 'purple' | 'red' | 'orange' | 'grey'
+
+function statusColour(status: string | undefined): StatusColour {
   const key = (status ?? 'unknown').toLowerCase()
-  if (key === 'live') return 'badge badge-green'
-  if (key === 'pilot') return 'badge badge-blue'
-  if (key === 'research') return 'badge badge-purple'
-  if (key === 'historic') return 'badge badge-red'
-  if (key === 'undocumented') return 'badge badge-amber'
-  return 'badge badge-grey'
-}
-
-function StatusBadge({ status }: { status: string | undefined }) {
-  const meta = statusMeta(status)
-  return (
-    <span className={`${statusBadgeClass(status)} whitespace-nowrap text-center`}>
-      {meta.label}
-    </span>
-  )
+  if (key === 'live') return 'green'
+  if (key === 'pilot') return 'blue'
+  if (key === 'research') return 'purple'
+  if (key === 'historic') return 'red'
+  if (key === 'undocumented') return 'orange'
+  return 'grey'
 }
 
 function dash(v?: string) {
@@ -35,91 +28,72 @@ function formatCareSetting(v?: string) {
 }
 
 /**
- * "Where it's live" deployment register table.
+ * "Where it's live" deployment register — official NHS responsive Table, which
+ * stacks each row with its column headings on small screens.
  * See docs/PDP_WHERE_ITS_LIVE_REDESIGN.md.
  */
 export function DeploymentRegisterTable({ rows }: { rows: DeploymentRow[] }) {
   if (rows.length === 0) {
     return (
-      <p className="nhsuk-body-m">
+      <p>
         No named NHS deployments are recorded for this product in catalogue sources.
       </p>
     )
   }
 
   return (
-    <div>
-      {/* [Provenance: NHS] Official NHS Table. */}
-      <div className="hidden overflow-x-auto sm:block">
-        <table className="nhsuk-table">
-          <caption className="nhsuk-table__caption nhsuk-u-visually-hidden">
-            Where this product is deployed across NHS England, by site, ICB, care setting and status.
-          </caption>
-          <thead className="nhsuk-table__head">
-            <tr className="nhsuk-table__row">
-              <th scope="col" className="nhsuk-table__header">Site / service</th>
-              <th scope="col" className="nhsuk-table__header">ICB / place</th>
-              <th scope="col" className="nhsuk-table__header">Care setting</th>
-              <th scope="col" className="nhsuk-table__header" style={{ textAlign: 'right' }}>Status</th>
-            </tr>
-          </thead>
-          <tbody className="nhsuk-table__body">
-            {rows.map((r, i) => (
-              <tr key={i} className="nhsuk-table__row hs-deploy-row align-top">
-                <td className="nhsuk-table__cell">
-                  <div className="hs-font-normal">{r.site}</div>
-                  {r.condition ? (
-                    <div>{r.condition}</div>
-                  ) : null}
-                </td>
-                <td className="nhsuk-table__cell">
-                  <div>{dash(r.icb)}</div>
-                  {r.location ? (
-                    <div>{r.location}</div>
-                  ) : null}
-                </td>
-                <td className="nhsuk-table__cell">
-                  {formatCareSetting(r.care_setting)}
-                </td>
-                <td className="nhsuk-table__cell" style={{ textAlign: 'right' }}>
-                  <StatusBadge status={r.status} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <ul className="hs-deploy-sites m-0 list-none space-y-4 p-0 sm:hidden">
-        {rows.map((r, i) => {
-          return (
-            <li key={i} className="p-4">
-              <div className="mb-2 flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="hs-font-bold">{r.site}</div>
-                  {r.condition ? (
-                    <div>{r.condition}</div>
-                  ) : null}
-                </div>
-                <StatusBadge status={r.status} />
-              </div>
-              <dl className="nhsuk-body-m">
-                <div>
-                  <dt className="inline nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color">ICB / place: </dt>
-                  <dd className="inline">
-                    {dash(r.icb)}
-                    {r.location ? ` — ${r.location}` : ''}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="inline nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-secondary-text-color">Care setting: </dt>
-                  <dd className="inline">{formatCareSetting(r.care_setting)}</dd>
-                </div>
-              </dl>
-            </li>
-          )
-        })}
-      </ul>
-    </div>
+    <table className="nhsuk-table nhsuk-table--responsive" role="table">
+      <caption className="nhsuk-table__caption nhsuk-u-visually-hidden">
+        Where this product is deployed across NHS England, by site, ICB, care setting and status.
+      </caption>
+      <thead className="nhsuk-table__head" role="rowgroup">
+        <tr className="nhsuk-table__row" role="row">
+          <th scope="col" className="nhsuk-table__header" role="columnheader">Site / service</th>
+          <th scope="col" className="nhsuk-table__header" role="columnheader">ICB / place</th>
+          <th scope="col" className="nhsuk-table__header" role="columnheader">Care setting</th>
+          <th scope="col" className="nhsuk-table__header nhsuk-u-text-align-right" role="columnheader">Status</th>
+        </tr>
+      </thead>
+      <tbody className="nhsuk-table__body">
+        {rows.map((r, i) => (
+          <tr key={i} className="nhsuk-table__row" role="row">
+            <td className="nhsuk-table__cell" role="cell">
+              <span className="nhsuk-table__heading" aria-hidden="true">Site / service </span>
+              <span>
+                {r.site}
+                {r.condition ? (
+                  <>
+                    <br />
+                    {r.condition}
+                  </>
+                ) : null}
+              </span>
+            </td>
+            <td className="nhsuk-table__cell" role="cell">
+              <span className="nhsuk-table__heading" aria-hidden="true">ICB / place </span>
+              <span>
+                {dash(r.icb)}
+                {r.location ? (
+                  <>
+                    <br />
+                    {r.location}
+                  </>
+                ) : null}
+              </span>
+            </td>
+            <td className="nhsuk-table__cell" role="cell">
+              <span className="nhsuk-table__heading" aria-hidden="true">Care setting </span>
+              {formatCareSetting(r.care_setting)}
+            </td>
+            <td className="nhsuk-table__cell nhsuk-u-text-align-right" role="cell">
+              <span className="nhsuk-table__heading" aria-hidden="true">Status </span>
+              <span>
+                <Tag colour={statusColour(r.status)} text={statusMeta(r.status).label} />
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   )
 }

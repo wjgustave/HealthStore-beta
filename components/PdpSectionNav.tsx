@@ -31,7 +31,7 @@ export default function PdpSectionNav({
           return (
             <li
               key={item.id}
-              className={`nhsuk-contents-list__item${isActive ? ' nhsuk-contents-list__item--current' : ''}`}
+              className="nhsuk-contents-list__item"
               aria-current={isActive ? 'page' : undefined}
             >
               {isActive ? (

@@ -14,7 +14,7 @@ export type PdpSectionHeading = {
   h1SectionId?: string
   /** Text of the H1 when it replaces the section title (the page name). */
   pageTitle?: string
-  /** Caption shown above the H1 (the product name). */
+  /** Caption shown under the H1 (the product name). */
   caption?: string
 }
 
@@ -64,21 +64,15 @@ export function PdpSection({
       className={`${isPageTitle ? 'nhsuk-u-margin-bottom-6' : 'nhsuk-u-margin-bottom-8'} ${className}`.trim()}
     >
       <section id={id}>
-        {/* NHS typography: page title = heading-xl with the product name as a caption under it;
-            section titles = heading-l; descriptions sit in body text. */}
         {isPageTitle ? (
           <>
             <h1 className="nhsuk-heading-xl">{heading.pageTitle ?? title}</h1>
-            {heading.caption ? <span className="nhsuk-caption-xl hs-caption-below">{heading.caption}</span> : null}
+            {heading.caption ? <span className="nhsuk-caption-xl nhsuk-caption--bottom">{heading.caption}</span> : null}
           </>
         ) : (
-          <h2 className="nhsuk-heading-l hs-pdp-heading">{title}</h2>
+          <h2 className="nhsuk-heading-l">{title}</h2>
         )}
-        {description ? (
-          <p className="nhsuk-body-m" style={{ color: 'var(--text-secondary)' }}>
-            {description}
-          </p>
-        ) : null}
+        {description ? <p>{description}</p> : null}
         <div>{children}</div>
       </section>
     </PdpShareRegion>

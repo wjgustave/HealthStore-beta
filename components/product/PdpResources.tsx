@@ -5,7 +5,7 @@ import ProductVideosSection from '@/components/ProductVideosSection'
 import { DemoAccessSection, shouldShowDemoAccess } from '@/components/AppDetailSections'
 import { STORE_ACCENT } from '@/lib/storeAccent'
 
-/** Narrative spine — product videos and demo links. */
+/** Narrative spine — product videos and demo links. This section is the page H1 on its own route. */
 export default function PdpResources({ app }: { app: App }) {
   const hasVideos = (app.product_videos?.length ?? 0) > 0
   const hasDemo = shouldShowDemoAccess(app)
@@ -29,22 +29,15 @@ export default function PdpResources({ app }: { app: App }) {
       )}
 
       {hasDemo && (
-        <div
-          className={hasVideos ? 'mt-8 border-t pt-8' : undefined}
-          style={hasVideos ? { borderColor: 'var(--border)' } : undefined}
-        >
+        <div>
+          {hasVideos && <hr className="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible" />}
           {showSubheads && (
-            <h3
-              className="mb-1 hs-text-card-title-sm hs-font-bold"
-              style={{ fontFamily: 'Frutiger, Arial, sans-serif', color: 'var(--text-primary)' }}
-            >
-              Demo access
-            </h3>
-          )}
-          {showSubheads && (
-            <p className="nhsuk-body-m nhsuk-u-margin-bottom-4">
-              Try the product or request a configured demonstration from the supplier.
-            </p>
+            <>
+              <h2 className="nhsuk-heading-m">Demo access</h2>
+              <p className="nhsuk-u-margin-bottom-4">
+                Try the product or request a configured demonstration from the supplier.
+              </p>
+            </>
           )}
           <DemoAccessSection app={app} accent={STORE_ACCENT} />
         </div>

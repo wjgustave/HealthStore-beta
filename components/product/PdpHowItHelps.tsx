@@ -26,9 +26,7 @@ export default function PdpHowItHelps({ app, narrative }: { app: App; narrative:
 
       {pathway && (
         <div>
-          <h3 className="nhsuk-heading-s hs-pdp-subheading">
-            How it changes the pathway
-          </h3>
+          <h3 className="nhsuk-heading-s">How it changes the pathway</h3>
           <PathwayDiagram
             productName={app.app_name}
             currentSteps={pathway.current_steps}
