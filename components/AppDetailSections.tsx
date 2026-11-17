@@ -9,7 +9,7 @@ import {
   SupervisionBadge,
 } from '@/components/Badges'
 import enumsData from '@/content/common/enums.json'
-import ProductVideosSection from '@/components/ProductVideosSection'
+import ProductVideos from '@/components/exceptions/ProductVideos'
 import { DeviceClassDetails } from '@/components/DeviceClassDetails'
 import { DeploymentRegisterTable } from '@/components/DeploymentRegisterTable'
 import { Tag } from '@/components/nhsuk/Tag'
@@ -408,7 +408,7 @@ export function ImpactAndCaseStudiesSection({
     <div>
       {hasImpact && <p>{app.expected_benefit_note}</p>}
       {hasCases && <CaseStudyCards caseStudies={app.case_studies} />}
-      {hasVideos && <ProductVideosSection videos={app.product_videos} embedded />}
+      {hasVideos && <ProductVideos videos={app.product_videos} embedded />}
     </div>
   )
 }

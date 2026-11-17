@@ -36,6 +36,53 @@ Found 17 November 2026. Decision D8 (self-hosted Frutiger) made it necessary.
 | Impact | Before this rule, every page from the phase 1 shell onwards rendered in the browser's default serif font, because NHS components inherit the family from `html`. With the rule, pages use Frutiger with the Arial fallback, as the NHS stylesheet would. The value is the NHS variable, so no family name is hard-coded. |
 | What we will not do | Turn the NHS `@font-face` rules back on. They point at the NHS font CDN and at file names the product does not host. |
 
+## E4. Impact charts
+
+Decision D11. Phase 4, 17 November 2026.
+
+| | |
+| --- | --- |
+| What | `components/exceptions/charts/HorizontalBarChart.tsx` and `BeforeAfterImpact.tsx`, used by `components/exceptions/product/LusciiImpactCharts.tsx` and `MycopdImpactCharts.tsx` on the Local impact and value section of product pages. |
+| Why no component fits | Neither NHS.UK Frontend 10.7.2 nor GOV.UK Frontend 6.6.0 has a chart or data-visualisation component. The NHS table is the closest, and it is used as the text equivalent. |
+| Built from | NHS card around each chart, NHS details and responsive table (`ChartTable.tsx`) for the figures. Bars are HTML `div`s with `app-chart__*` classes. Colours come from `nhsuk-colour()` and NHS applied colour variables in `app.scss`. The bar width is the only inline style, as a percentage. |
+| Text equivalent | Every label and figure is visible text. The bars are `aria-hidden`. Each chart has a "View as table" details with a captioned table that has column headers. When a bar is shown without row text, the track has `role="img"` and a label that states the figure. |
+| Keyboard and focus | The only interactive element is the details summary, which keeps the NHS focus style. |
+| Reduced motion | No animation or transition. |
+| Forced colours | Bars, tracks, swatches and tiles get a `CanvasText` border, so they stay visible when backgrounds are removed. The "avoided" pattern uses a dashed border. |
+| Impact | Charts look like NHS cards with flat NHS-coloured bars. The previous charts used product colours, shadows and custom type. |
+
+## E5. Pathway diagram
+
+Decision D11. Phase 4, 17 November 2026.
+
+| | |
+| --- | --- |
+| What | `components/exceptions/PathwayDiagram.tsx`, on the How it helps section of product pages and in the supplier portal pathway editor and preview. |
+| Why no component fits | There is no NHS or GOV.UK component for comparing two sequences side by side. The NHS task list and contents list describe progress or navigation, not a change between two pathways. |
+| Built from | Two ordered lists, each under a heading. New and changed steps carry an NHS tag with the words "New" or "Changed". Columns and steps use `app-pathway__*` classes with NHS colours and spacing. |
+| Text equivalent | The steps are real list items. The arrows are `aria-hidden`. A "Text-only pathway description" details gives both pathways as sentences, with changes in brackets. |
+| Keyboard and focus | The only interactive element is the details summary. |
+| Reduced motion | No animation. The divider arrow rotates for small screens with a static transform. |
+| Forced colours | Columns and steps get a `CanvasText` border. The change is also stated in the tag text, so colour is not the only signal. |
+| Impact | Same information and order as before, in NHS type and colours. |
+
+## E6. Video embeds
+
+Phase 4, 17 November 2026.
+
+| | |
+| --- | --- |
+| What | `components/exceptions/ProductVideos.tsx`, on the Resources section of product pages. |
+| Why no component fits | Neither design system has a video component. |
+| Built from | A list of YouTube iframes, each with a title, and below each a link to the video on YouTube. Layout classes `app-video-list` and `app-video`. Two columns from tablet. |
+| Text equivalent | The iframe `title` is the video title. The link gives a route to the video outside the embed. |
+| Keyboard and focus | YouTube's own player controls inside the iframe. The link has the NHS focus style. |
+| Reduced motion | Videos do not autoplay. |
+| Forced colours | No custom colour is relied on. |
+| Impact | The previous custom card and thumbnail overlay are gone. Each video plays in place. |
+
+Not exceptions, after review: the "What it could be worth" figures are an NHS summary list (`components/product/PdpWorthTiles.tsx`). The catalogue loading skeleton is gone because the catalogue now renders on the server with its data, so there is no loading state to show.
+
 ## Related settings notes
 
 These are recorded so they are not lost. They are not a second colour exception.

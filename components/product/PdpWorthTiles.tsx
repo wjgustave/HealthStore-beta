@@ -1,36 +1,30 @@
 import type { ReactNode } from 'react'
 import { computeIllustrativeWorth, formatGbp } from '@/lib/pdpWorth'
 
-/** KPI tile used across the PDP local-value sections. NHS type: heading-s value, body-s label. */
-export function Tile({ value, label, sub, accent }: { value: string; label: string; sub?: string; accent?: string }) {
-  return (
-    <div className="hs-surface-card-sm bg-white border p-4 nhsuk-u-margin-bottom-3" style={{ borderColor: 'var(--border)' }}>
-      <p className="nhsuk-heading-s nhsuk-u-margin-bottom-1" style={{ color: accent ?? 'var(--text-primary)' }}>{value}</p>
-      <p className="nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-0" style={{ color: 'var(--text-secondary)' }}>{label}</p>
-      {sub && <p className="nhsuk-body-s nhsuk-u-margin-bottom-0" style={{ color: 'var(--text-secondary)' }}>{sub}</p>}
-    </div>
-  )
-}
+// Markup from nhsuk-frontend 10.7.2 components/summary-list/template.njk.
 
 /**
- * Lays tiles out on the NHS grid: one column per tile from tablet (one-third
- * for three, one-half for two), stacked on mobile.
- * [Provenance: NHS] grid row / grid columns.
+ * One figure as a summary list row: label as the key, the figure and its note
+ * as the value. Render it inside PdpTileRow.
  */
-export function PdpTileRow({ children, columns = 3 }: { children: ReactNode[]; columns?: 2 | 3 }) {
-  const col = columns === 2 ? 'nhsuk-grid-column-one-half' : 'nhsuk-grid-column-one-third'
+export function Tile({ value, label, sub }: { value: string; label: string; sub?: string }) {
   return (
-    <div className="nhsuk-grid-row">
-      {children.map((child, i) => (
-        <div key={i} className={col}>
-          {child}
-        </div>
-      ))}
+    <div className="nhsuk-summary-list__row">
+      <dt className="nhsuk-summary-list__key">{label}</dt>
+      <dd className="nhsuk-summary-list__value">
+        <p className="nhsuk-u-font-weight-bold">{value}</p>
+        {sub ? <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">{sub}</p> : null}
+      </dd>
     </div>
   )
 }
 
-/** The three "What it could be worth" cards: capacity, cash and net position. */
+/** The summary list that holds a set of Tile rows. */
+export function PdpTileRow({ children }: { children: ReactNode }) {
+  return <dl className="nhsuk-summary-list">{children}</dl>
+}
+
+/** The three "What it could be worth" figures: capacity, cash and net position. */
 export default function PdpWorthTiles() {
   const { capacity, cash, netLow, netHigh } = computeIllustrativeWorth()
   return (
@@ -41,7 +35,6 @@ export default function PdpWorthTiles() {
         value={`${formatGbp(netLow)} to ${formatGbp(netHigh)}`}
         label="Net position / yr*"
         sub="*across the indicative price band"
-        accent={netLow >= 0 ? '#007f3b' : 'var(--text-primary)'}
       />
     </PdpTileRow>
   )

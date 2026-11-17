@@ -78,3 +78,28 @@ Removed packages, from the lockfile before this phase:
 | --- | --- | --- |
 | `components/ActionLink.tsx` | unused | components/nhsuk/ActionLink.tsx |
 | `components/BackLink.tsx` | replaced | components/nhsuk/BackLink.tsx, now used by every back link |
+
+## Archived when the exceptions were rebuilt (phase 4)
+
+| Original path | Reason | What replaced it |
+| --- | --- | --- |
+| `app/apps/CatalogueSkeleton.tsx` | unused | nothing; the catalogue page reads its filter on the server and has no loading state |
+| `components/ProductVideosSection.tsx` | replaced | components/exceptions/ProductVideos.tsx (E6) |
+| `components/charts/BeforeAfterImpact.tsx` | replaced | components/exceptions/charts/BeforeAfterImpact.tsx (E4) |
+| `components/charts/HorizontalBarChart.tsx` | replaced | components/exceptions/charts/HorizontalBarChart.tsx (E4) |
+| `components/charts/BenchmarkRange.tsx` | unused | nothing; no imports were found |
+| `components/charts/CoverageFunnel.tsx` | unused | nothing; no imports were found |
+| `components/charts/CoverageSankey.tsx` | unused | nothing; no imports were found |
+| `components/charts/InsightCallout.tsx` | unused | nothing; no imports were found. Product pages use the NHS inset text |
+| `components/charts/MiniBarTrack.tsx` | unused | nothing; no imports were found |
+| `components/charts/RetentionCurve.tsx` | unused | nothing; no imports were found |
+| `components/charts/index.ts` | unused | nothing |
+| `components/charts/__tests__/charts.test.tsx` | replaced | tests/design-system/exceptions.test.tsx |
+| `components/product/LusciiImpactCharts.tsx` | replaced | components/exceptions/product/LusciiImpactCharts.tsx (E4) |
+| `components/product/MycopdImpactCharts.tsx` | replaced | components/exceptions/product/MycopdImpactCharts.tsx (E4) |
+| `components/product/PathwayDiagram.tsx` | replaced | components/exceptions/PathwayDiagram.tsx (E5) |
+| `components/product/PdpWorthTiles.tsx` | rewritten | components/product/PdpWorthTiles.tsx, now an NHS summary list |
+| `components/storytelling/ChartPanel.tsx` | unused | nothing; only exported from the storytelling index |
+| `components/storytelling/ImpactBar.tsx` | unused | nothing; only exported from the storytelling index |
+| `components/storytelling/KpiTile.tsx` | unused | nothing; only exported from the storytelling index |
+| `components/storytelling/PathwayVisual.tsx` | unused | nothing; only exported from the storytelling index |

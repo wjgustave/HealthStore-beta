@@ -7,6 +7,8 @@
 // and 700 so headings are not synthetically bolded.
 
 @use "nhsuk-frontend/dist/nhsuk/core/settings" as *;
+@use "nhsuk-frontend/dist/nhsuk/core/tools" as *;
+@use "nhsuk-frontend/dist/nhsuk/core/helpers" as *;
 
 @font-face {
   font-family: "Frutiger W01";
@@ -41,5 +43,291 @@ html {
 @media print {
   html {
     font-family: $nhsuk-font-family-print;
+  }
+}
+
+// Chart series colours. Exceptions pick a tone class; they never set a colour.
+$app-chart-tones: (
+  "blue": $nhsuk-brand-colour,
+  "dark-blue": nhsuk-colour("dark-blue"),
+  "blue-tint": nhsuk-tint(nhsuk-colour("blue"), 20%),
+  "pale-blue": nhsuk-colour("pale-blue"),
+  "green": nhsuk-colour("green"),
+  "aqua-green": nhsuk-colour("aqua-green"),
+  "grey": nhsuk-colour("grey-2"),
+  "warm-yellow": nhsuk-colour("warm-yellow"),
+  "red": nhsuk-colour("red")
+);
+
+$app-chart-stripes: repeating-linear-gradient(
+  -45deg,
+  nhsuk-colour("grey-4"),
+  nhsuk-colour("grey-4") nhsuk-spacing(1),
+  nhsuk-colour("grey-5") nhsuk-spacing(1),
+  nhsuk-colour("grey-5") nhsuk-spacing(2)
+);
+
+// Exception: charts (HTML bars, SVG graphics, legends)
+
+.app-chart {
+  margin-bottom: nhsuk-spacing(3);
+}
+
+.app-chart__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: nhsuk-spacing(2);
+  margin-bottom: nhsuk-spacing(2);
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(16);
+}
+
+.app-chart__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: nhsuk-spacing(1);
+  align-items: center;
+  margin-bottom: nhsuk-spacing(2);
+
+  @include nhsuk-media-query($from: tablet) {
+    grid-template-columns: 30% minmax(0, 1fr) auto;
+    gap: nhsuk-spacing(2);
+  }
+}
+
+.app-chart__row--track-only {
+  @include nhsuk-media-query($from: tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.app-chart__label {
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(16);
+}
+
+.app-chart__value {
+  color: $nhsuk-text-colour;
+  @include nhsuk-font(16, $weight: bold);
+
+  @include nhsuk-media-query($from: tablet) {
+    white-space: nowrap;
+    text-align: right;
+  }
+}
+
+.app-chart__track {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: nhsuk-spacing(5);
+  overflow: hidden;
+  border: thin solid $nhsuk-border-colour;
+  background-color: nhsuk-colour("grey-5");
+}
+
+.app-chart__bar {
+  height: 100%;
+  min-width: nhsuk-spacing(1);
+}
+
+.app-chart__bar--avoided {
+  background-image: $app-chart-stripes;
+}
+
+.app-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: nhsuk-spacing(1) nhsuk-spacing(3);
+  margin: nhsuk-spacing(2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(16);
+}
+
+.app-chart__swatch {
+  display: inline-block;
+  width: nhsuk-spacing(3);
+  height: nhsuk-spacing(3);
+  margin-right: nhsuk-spacing(2);
+  border: thin solid $nhsuk-border-colour;
+  vertical-align: middle;
+}
+
+.app-chart__swatch--avoided {
+  background-image: $app-chart-stripes;
+}
+
+.app-chart__hero-value {
+  margin-bottom: nhsuk-spacing(1);
+  color: $nhsuk-text-colour;
+  @include nhsuk-font(36, $weight: bold);
+}
+
+.app-chart__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: nhsuk-spacing(2);
+  align-items: center;
+  margin-bottom: nhsuk-spacing(3);
+}
+
+.app-chart__tile {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: nhsuk-spacing(3);
+  border: thin solid $nhsuk-border-colour;
+  background-color: nhsuk-colour("grey-5");
+}
+
+.app-chart__tile--with {
+  border-color: $nhsuk-brand-colour;
+  background-color: $nhsuk-card-background-colour;
+}
+
+.app-chart__connector {
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(26, $weight: bold);
+}
+
+@each $name, $colour in $app-chart-tones {
+  .app-chart__fill--#{$name} {
+    background-color: $colour;
+  }
+}
+
+// Exception: pathway diagrams
+
+.app-pathway {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: nhsuk-spacing(2);
+  align-items: start;
+  margin-bottom: nhsuk-spacing(4);
+
+  @include nhsuk-media-query($from: tablet) {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+
+.app-pathway--single {
+  @include nhsuk-media-query($from: tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.app-pathway__column {
+  padding: nhsuk-spacing(3);
+  border: thin solid $nhsuk-border-colour;
+  background-color: $nhsuk-card-background-colour;
+}
+
+.app-pathway__column--future {
+  border-top: nhsuk-spacing(1) solid $nhsuk-brand-colour;
+}
+
+.app-pathway__heading {
+  margin: 0 0 nhsuk-spacing(3);
+  color: $nhsuk-text-colour;
+  @include nhsuk-font(16, $weight: bold);
+}
+
+.app-pathway__heading--current {
+  color: $nhsuk-secondary-text-colour;
+}
+
+.app-pathway__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-pathway__step {
+  margin-bottom: nhsuk-spacing(2);
+  padding: nhsuk-spacing(2) nhsuk-spacing(3);
+  border-left: nhsuk-spacing(1) solid transparent;
+  background-color: nhsuk-colour("grey-5");
+  color: $nhsuk-text-colour;
+  @include nhsuk-font(16);
+}
+
+.app-pathway__step--added {
+  border-left-color: nhsuk-colour("green");
+  background-color: nhsuk-colour("pale-green");
+}
+
+.app-pathway__step--changed {
+  border-left-color: $nhsuk-brand-colour;
+  background-color: nhsuk-colour("pale-blue");
+}
+
+.app-pathway__tag {
+  margin-left: nhsuk-spacing(2);
+  vertical-align: middle;
+}
+
+.app-pathway__arrow {
+  padding: nhsuk-spacing(1) 0;
+  color: $nhsuk-secondary-text-colour;
+  text-align: center;
+  @include nhsuk-font(19);
+}
+
+.app-pathway__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(26, $weight: bold);
+  transform: rotate(90deg);
+
+  @include nhsuk-media-query($from: tablet) {
+    transform: none;
+  }
+}
+
+// Exception: video embeds
+
+.app-video-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: nhsuk-spacing(4);
+  margin: 0 0 nhsuk-spacing(4);
+  padding: 0;
+  list-style: none;
+
+  @include nhsuk-media-query($from: tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: nhsuk-spacing(2);
+  border: 0;
+  background-color: $nhsuk-text-colour;
+}
+
+// Forced colours: backgrounds are dropped, so every bar, swatch, tile and
+// step keeps a system-colour edge.
+
+@media (forced-colors: active) {
+  .app-chart__track,
+  .app-chart__bar,
+  .app-chart__swatch,
+  .app-chart__tile,
+  .app-pathway__column,
+  .app-pathway__step {
+    border: thin solid CanvasText;
+  }
+
+  .app-chart__bar--avoided,
+  .app-chart__swatch--avoided {
+    border-style: dashed;
   }
 }

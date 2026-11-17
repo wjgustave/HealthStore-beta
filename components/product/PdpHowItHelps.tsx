@@ -2,7 +2,7 @@ import type { App } from '@/lib/data'
 import type { ProductNarrative } from '@/lib/content/productModel'
 import { PdpSection } from '@/components/PdpSection'
 import { pdpSectionTitle } from '@/lib/pdpSections'
-import PathwayDiagram from './PathwayDiagram'
+import PathwayDiagram from '@/components/exceptions/PathwayDiagram'
 
 /** "How it helps" section — what the product does and how it changes the pathway. */
 export default function PdpHowItHelps({ app, narrative }: { app: App; narrative: ProductNarrative }) {

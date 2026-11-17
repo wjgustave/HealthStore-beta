@@ -1,7 +1,7 @@
 import type { App } from '@/lib/data'
 import { PdpSection } from '@/components/PdpSection'
 import { pdpSectionTitle } from '@/lib/pdpSections'
-import ProductVideosSection from '@/components/ProductVideosSection'
+import ProductVideos from '@/components/exceptions/ProductVideos'
 import { DemoAccessSection, shouldShowDemoAccess } from '@/components/AppDetailSections'
 import { STORE_ACCENT } from '@/lib/storeAccent'
 
@@ -21,7 +21,7 @@ export default function PdpResources({ app }: { app: App }) {
       description="Product videos, demo links and documentation."
     >
       {hasVideos && (
-        <ProductVideosSection
+        <ProductVideos
           videos={app.product_videos}
           embedded
           showHeading={showSubheads}

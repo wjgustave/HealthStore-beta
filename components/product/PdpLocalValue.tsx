@@ -5,8 +5,8 @@ import { pdpSectionTitle, pdpPatientCohortLabel, resolvePdpLocalArea } from '@/l
 import { computeMycopdImpactMetrics } from '@/lib/localData/mycopdImpact'
 import { getDtxImpactRanges } from '@/lib/localData/workspaceData'
 import { PdpSection } from '@/components/PdpSection'
-import MycopdImpactCharts from '@/components/product/MycopdImpactCharts'
-import LusciiImpactCharts from '@/components/product/LusciiImpactCharts'
+import MycopdImpactCharts from '@/components/exceptions/product/MycopdImpactCharts'
+import LusciiImpactCharts from '@/components/exceptions/product/LusciiImpactCharts'
 import PdpWorthTiles, { PdpTileRow, Tile } from '@/components/product/PdpWorthTiles'
 import { computeIllustrativeWorth, formatGbp, PRICE_HIGH, PRICE_LOW } from '@/lib/pdpWorth'
 
