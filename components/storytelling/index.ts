@@ -1,9 +1,6 @@
 /**
- * Storytelling component layer — the NHS-faithful "gap" components inferred where
- * NHS frontend ships no equivalent (KPI tiles, pathway visuals, impact bars,
- * numbered steps, chart panels, segmented toggle, removable pills, product hero
- * media). All render the `hs-*` classes defined in app/globals.css, built on NHS
- * tokens (flat surfaces, 4px corners, NHS colour/type/spacing).
+ * Storytelling component layer: KPI tiles, pathway visuals, impact bars, numbered
+ * steps, chart panels, view switcher, removable filters and product hero media.
  */
 export { KpiTile } from './KpiTile'
 export { ImpactBar } from './ImpactBar'

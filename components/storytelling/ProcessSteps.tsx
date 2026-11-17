@@ -2,18 +2,14 @@ import type { ReactNode } from 'react'
 
 export type ProcessStep = {
   title: ReactNode
+  /** A string is wrapped in a paragraph; other content is rendered as given. */
   description?: ReactNode
-  /** Optional media (image/placeholder) shown beside the text in the vertical variant. */
+  /** Optional media (image/placeholder) shown after the text. */
   media?: ReactNode
 }
 
 /**
- * Numbered process steps. [Provenance: Bespoke — no NHS component]
- *
- * The nearest NHS component (Task list) carries different "to-do" semantics, so
- * this is inferred: a responsive grid of centred cards, each led by the one
- * genuinely round element NHS allows here — a 40px NHS-blue number disc. Rendered
- * as an ordered list for correct reading order.
+ * Numbered process steps as an NHS numbered list with a heading per step.
  */
 export function ProcessSteps({
   steps,
@@ -23,15 +19,12 @@ export function ProcessSteps({
   className?: string
 }) {
   return (
-    <ol className={`hs-steps-grid list-none p-0${className ? ` ${className}` : ''}`}>
+    <ol className={`nhsuk-list nhsuk-list--number${className ? ` ${className}` : ''}`}>
       {steps.map((step, i) => (
-        <li key={i} className="hs-step">
-          <span className="hs-step-num" aria-hidden>
-            {i + 1}
-          </span>
-          <h3>{step.title}</h3>
-          {step.description ? <p>{step.description}</p> : null}
-          {step.media ? <div className="hs-step__media">{step.media}</div> : null}
+        <li key={i}>
+          <h3 className="nhsuk-heading-m nhsuk-u-margin-bottom-3">{step.title}</h3>
+          {typeof step.description === 'string' ? <p>{step.description}</p> : step.description}
+          {step.media ?? null}
         </li>
       ))}
     </ol>

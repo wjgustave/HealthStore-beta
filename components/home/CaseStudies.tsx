@@ -1,11 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ChevronRight } from 'lucide-react'
 import type { CaseStudy } from '@/lib/conceptHomeTypes'
-import { ChevronRightCircleCompact } from '@/components/ui/ClickableChevronCard'
-
-const fr: CSSProperties = { fontFamily: 'Frutiger, Arial, sans-serif' }
+import { Tag } from '@/components/nhsuk/Tag'
 
 function ExternalOrInternalLink({
   href,
@@ -32,60 +28,25 @@ function ExternalOrInternalLink({
 }
 
 /**
- * Reusable case study tile: photo + white title band.
- * Border uses NHS primary clickable card (`.app-card`).
+ * Reusable case study tile: NHS card with image (clickable when `href` is given).
  * When `href` is omitted the card renders static (used for non-interactive home previews).
  */
 export function CaseStudyCard({ study, href }: { study: CaseStudy; href?: string }) {
-  const Title = (
-    <span className="nhsuk-heading-s nhsuk-u-margin-bottom-0" style={{ ...fr, color: 'var(--text-primary)' }}>
-      {study.title}
-    </span>
-  )
-
-  const body = (
-    <>
-      <div className="relative min-h-[10rem] flex-1 overflow-hidden" style={{ position: 'relative', minHeight: '10rem', overflow: 'hidden' }}>
-        <Image
-          src={study.image}
-          alt={study.image_alt ?? ''}
-          fill
-          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(max-width: 1024px) 100vw, 30vw"
-        />
-      </div>
-      <div className="shrink-0 bg-white px-6 py-4">
-        {href ? (
-          <span className="flex items-end justify-between gap-4 text-left">
-            {Title}
-            <ChevronRight className="h-5 w-5 shrink-0" style={{ color: 'var(--nhs-blue)' }} aria-hidden />
-          </span>
-        ) : (
-          <div className="flex items-end justify-between gap-4">{Title}</div>
-        )}
-        {study.description ? (
-          <p className="nhsuk-body-m nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-0">
-            {study.description}
-          </p>
-        ) : null}
-      </div>
-    </>
-  )
-
-  if (href) {
-    return (
-      <ExternalOrInternalLink
-        href={href}
-        className="app-card group flex h-full min-h-[15rem] w-full min-w-0 flex-col overflow-hidden no-underline"
-      >
-        {body}
-      </ExternalOrInternalLink>
-    )
-  }
-
   return (
-    <div className="app-card group flex h-full min-h-[15rem] w-full min-w-0 flex-col overflow-hidden">
-      {body}
+    <div className={href ? 'nhsuk-card nhsuk-card--clickable' : 'nhsuk-card'}>
+      <img className="nhsuk-card__img" src={study.image} alt={study.image_alt ?? ''} />
+      <div className="nhsuk-card__content">
+        <h3 className="nhsuk-card__heading nhsuk-heading-s">
+          {href ? (
+            <ExternalOrInternalLink href={href} className="nhsuk-card__link">
+              {study.title}
+            </ExternalOrInternalLink>
+          ) : (
+            study.title
+          )}
+        </h3>
+        {study.description ? <p className="nhsuk-card__description">{study.description}</p> : null}
+      </div>
     </div>
   )
 }
@@ -96,44 +57,25 @@ export function CaseStudyCard({ study, href }: { study: CaseStudy; href?: string
  */
 function FeaturedCaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <div className="app-card flex h-full min-h-[22rem] w-full min-w-0 flex-col overflow-hidden">
-      <div className="relative min-h-[14rem] flex-1 overflow-hidden" style={{ position: 'relative', minHeight: '14rem', overflow: 'hidden' }}>
-        <Image
-          src={study.image}
-          alt={study.image_alt ?? ''}
-          fill
-          className="object-cover object-center"
-          sizes="(max-width: 1024px) 100vw, 55vw"
-          priority
-        />
-      </div>
-      <div className="shrink-0 bg-white px-6 py-6">
-        <span className="badge badge-blue mb-2 inline-block">Featured</span>
-        <h3 className="nhsuk-heading-m nhsuk-u-margin-bottom-2" style={{ ...fr, color: 'var(--text-primary)' }}>
-          {study.title}
-        </h3>
-        {study.description ? (
-          <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-            {study.description}
-          </p>
-        ) : null}
+    <div className="nhsuk-card">
+      <img className="nhsuk-card__img" src={study.image} alt={study.image_alt ?? ''} />
+      <div className="nhsuk-card__content">
+        <p className="nhsuk-u-margin-bottom-2">
+          <Tag text="Featured" colour="blue" />
+        </p>
+        <h3 className="nhsuk-card__heading nhsuk-heading-m">{study.title}</h3>
+        {study.description ? <p className="nhsuk-card__description">{study.description}</p> : null}
       </div>
     </div>
   )
 }
 
-/**
- * Compact case study card — same look as the NHS chevron card but static
- * (no link, no clickable affordance). Home case studies are non-interactive.
- */
+/** Compact, static case study card. Home case studies are non-interactive. */
 function CompactCaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <div className="nhsuk-card app-card hs-card-chevron">
-      <div className="nhsuk-card__content hs-card-chevron__content">
-        <h3 className="nhsuk-card__heading nhsuk-heading-s nhsuk-u-margin-bottom-0 hs-card-chevron__heading">
-          {study.title}
-        </h3>
-        <ChevronRightCircleCompact />
+    <div className="nhsuk-card">
+      <div className="nhsuk-card__content">
+        <h3 className="nhsuk-card__heading nhsuk-heading-s">{study.title}</h3>
       </div>
     </div>
   )
@@ -142,7 +84,7 @@ function CompactCaseStudyCard({ study }: { study: CaseStudy }) {
 /**
  * "Case studies" section for the public home — featured card in a two-thirds
  * column, compact previews in the one-third column. Sits inside the page's NHS
- * width container (no full-bleed band), with a heading-l title and a lede.
+ * width container (no full-bleed band), with a heading-l title and an intro.
  */
 export function HomeCaseStudiesBand({ caseStudies }: { caseStudies: CaseStudy[] }) {
   const featured = caseStudies.find((c) => c.id === 'featured-app') ?? caseStudies[0]
@@ -154,16 +96,16 @@ export function HomeCaseStudiesBand({ caseStudies }: { caseStudies: CaseStudy[] 
           <h2 id="case-studies-heading" className="nhsuk-heading-l">
             Case studies
           </h2>
-          <p className="nhsuk-body-m">
+          <p>
             Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
           </p>
-          <p className="nhsuk-body-m">
+          <p>
             <Link href="/resources">See all case studies</Link>
           </p>
         </div>
       </div>
       <div className="nhsuk-grid-row">
-        <div className="nhsuk-grid-column-two-thirds nhsuk-u-margin-bottom-4">
+        <div className="nhsuk-grid-column-two-thirds">
           <FeaturedCaseStudyCard study={featured} />
         </div>
         <div className="nhsuk-grid-column-one-third">

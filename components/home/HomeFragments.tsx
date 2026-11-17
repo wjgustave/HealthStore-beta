@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import type { HomeCampaignItem, HomeEvidenceSpotlight, HomeNewsItem } from '@/lib/homeContentTypes'
 
-const fr = { fontFamily: 'Frutiger, Arial, sans-serif' } as const
-
 /** Minimal app shape for the home dataset band / dashboard variant props. */
 export type HomeDashboardApp = {
   slug: string
@@ -42,47 +40,47 @@ export type HomeFragmentsProps = {
   campaigns: HomeCampaignItem[]
 }
 
+/** Impact metrics as NHS clickable cards in a card group, one card per app. */
 export function ImpactSection({ dash }: Pick<HomeFragmentsProps, 'dash'>) {
   const examples = dash.featured_impact?.examples ?? []
   return (
-    <section className="rounded-2xl p-6 md:p-8" style={{ background: 'linear-gradient(135deg,#003087,#00449E)' }} aria-labelledby="impact-heading">
-      <h2 id="impact-heading" className="hs-text-lede hs-font-bold" style={{ ...fr, color: '#fff', marginBottom: '0.5rem' }}>
+    <section aria-labelledby="impact-heading">
+      <h2 id="impact-heading" className="nhsuk-heading-l">
         Real-world impact, not just theory
       </h2>
-      <p style={{ fontSize: 'var(--text-body)', color: 'rgba(255,255,255,0.75)', marginBottom: '1.75rem', maxWidth: '36rem', lineHeight: 'var(--leading-body)' }}>
-        Key metrics from NHS deployments — caveats noted on each app page.
-      </p>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+      <p className="nhsuk-u-reading-width">Key metrics from NHS deployments — caveats noted on each app page.</p>
+      <ul className="nhsuk-grid-row nhsuk-card-group">
         {examples.map((ex) => (
-          <Link
-            key={ex.app_slug}
-            href={`/apps/${ex.app_slug}`}
-            className="block rounded-xl p-4 transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            style={{ background: 'rgba(255,255,255,0.1)', textDecoration: 'none' }}
-          >
-            <div className="hs-text-section-alt hs-font-bold" style={{ ...fr, color: '#fff' }}>{ex.metric}</div>
-            <div className="hs-text-label hs-font-bold text-white">{ex.unit}</div>
-            <div className="mt-1 hs-text-caption md:hs-text-label" style={{ color: 'rgba(255,255,255,0.72)', lineHeight: 'var(--leading-body)' }}>
-              {ex.detail}
+          <li key={ex.app_slug} className="nhsuk-grid-column-one-quarter nhsuk-card-group__item">
+            <div className="nhsuk-card nhsuk-card--clickable">
+              <div className="nhsuk-card__content">
+                <h3 className="nhsuk-card__heading nhsuk-heading-l nhsuk-u-margin-bottom-1">
+                  <Link className="nhsuk-card__link" href={`/apps/${ex.app_slug}`}>
+                    {ex.metric}
+                  </Link>
+                </h3>
+                <p className="nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-1">{ex.unit}</p>
+                <p className="nhsuk-card__description nhsuk-body-s">{ex.detail}</p>
+              </div>
             </div>
-          </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }
 
+/** Inset text markup from nhsuk-frontend inset-text template, inside a labelled aside. */
 export function PrototypeNoteSection({ dash }: Pick<HomeFragmentsProps, 'dash'>) {
   return (
-    <aside
-      className="rounded-xl border border-dashed p-6 md:p-6"
-      style={{ borderColor: '#94A3B8', background: '#F8FAFC' }}
-      aria-label="Prototype notice"
-    >
-      <p style={{ fontSize: 'var(--text-body)', color: 'var(--text-muted)', lineHeight: 1.65, margin: 0 }}>
-        <strong style={{ color: 'var(--text-secondary)' }}>About this prototype: </strong>
-        {dash.about_note}
-      </p>
+    <aside aria-label="Prototype notice">
+      <div className="nhsuk-inset-text">
+        <span className="nhsuk-u-visually-hidden">Information: </span>
+        <p>
+          <strong>About this prototype: </strong>
+          {dash.about_note}
+        </p>
+      </div>
     </aside>
   )
 }

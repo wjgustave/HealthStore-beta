@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { GuidanceArticle } from '@/components/resources/GuidanceArticle'
 import { PREPARING_SECTION } from '../section'
 
@@ -28,16 +27,13 @@ export default function UsingNhsHealthstorePage() {
         <li>digital therapeutic (DTx) app</li>
       </ul>
       <p>This diagram shows how the entities relate throughout the journey, from commissioning to prescribing.</p>
-      <figure style={{ margin: '0 0 var(--space-5)' }}>
-        <Image
+      <figure className="nhsuk-image nhsuk-u-width-full">
+        <img
+          className="nhsuk-image__img"
           src="/images/healthstore-workflow-simplified.png"
           alt="Six stages in order. Commissioning body: procures a digital therapeutic via HealthStore Service. Primary or secondary care: agrees or adopts a clinical pathway for administering the digital therapeutic. Primary or secondary care: prescribes the digital therapeutic via their electronic health record using a DM+D drop down. HealthStore Service: receives the prescription and triggers an NHS App message. Patient's NHS App: notifies the patient and invites them to onboard. Digital therapeutic app: the patient downloads it and creates an account via NHS Login."
-          width={901}
-          height={243}
-          sizes="(max-width: 40rem) 100vw, 40rem"
-          style={{ width: '100%', height: 'auto' }}
         />
-        <figcaption style={{ fontSize: 'var(--text-label)', color: 'var(--text-muted)', marginTop: 'var(--space-2)' }}>
+        <figcaption className="nhsuk-image__caption">
           Simplified workflow showing the different organisations involved in prescribing a DTx.
         </figcaption>
       </figure>

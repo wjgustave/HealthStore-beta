@@ -1,41 +1,34 @@
 'use client'
 
-import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /**
- * Removable / interactive chip. [Provenance: Bespoke — NHS Tag is static + square]
- *
- * The NHS Tag is a static, square status label, so a dismissible filter chip is
- * inferred from the pill token already in globals.css. When `onRemove` is given it
- * renders a labelled remove button (NHS focus ring inherited from :focus-visible).
+ * Filter label. With `onRemove` it is a small secondary NHS button reading
+ * "Remove filter: <label>"; without it, a static NHS tag.
  */
 export function RemovablePill({
   children,
   onRemove,
-  removeLabel,
   className = '',
 }: {
   children: ReactNode
   onRemove?: () => void
-  /** Accessible label for the remove control, e.g. "Remove COPD filter". */
+  /** Kept for existing callers; the visible text already names the action and filter. */
   removeLabel?: string
   className?: string
 }) {
+  if (!onRemove) {
+    return <strong className={`nhsuk-tag${className ? ` ${className}` : ''}`}>{children}</strong>
+  }
   return (
-    <span className={`pill${className ? ` ${className}` : ''}`}>
-      {children}
-      {onRemove ? (
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={removeLabel ?? 'Remove'}
-          className="-mr-1 inline-flex items-center justify-center rounded-full p-0.5 transition-colors hover:bg-[#E6F0FB]"
-        >
-          <X className="h-3.5 w-3.5" aria-hidden />
-        </button>
-      ) : null}
-    </span>
+    <button
+      type="button"
+      className={`nhsuk-button nhsuk-button--secondary nhsuk-button--small${className ? ` ${className}` : ''}`}
+      data-module="nhsuk-button"
+      onClick={onRemove}
+    >
+      Remove filter: {children}
+    </button>
   )
 }
 

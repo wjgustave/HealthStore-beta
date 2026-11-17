@@ -11,7 +11,7 @@ export default function WhatIsExpectedOfPatientsPage() {
       title="Make it clear what is expected of patients and keep it simple"
       section={DURING_APPOINTMENT_SECTION}
     >
-      <p style={{ fontSize: 'var(--text-body)', color: 'var(--text-muted)' }}>
+      <p className="nhsuk-u-secondary-text-colour">
         Using digital therapeutics (DTx) for remote monitoring.
       </p>
       <p>

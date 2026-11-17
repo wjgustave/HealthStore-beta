@@ -1,12 +1,8 @@
 import type { ReactNode } from 'react'
 
 /**
- * Product hero with split media. [Provenance: Bespoke — extends NHS Hero]
- *
- * NHS Hero is a single full-width band, not a two-column media layout, so this is
- * inferred from NHS tokens: identity/proposition on the left, media on the right,
- * collapsing to one column on small screens. Use the `hs-product-hero__*` element
- * classes (title, supplier, proposition, tags, actions) inside `identity`.
+ * Product hero with split media on the NHS grid: identity/proposition on the left,
+ * media on the right, collapsing to one column on small screens.
  */
 export function ProductHeroMedia({
   identity,
@@ -18,14 +14,14 @@ export function ProductHeroMedia({
   className?: string
 }) {
   return (
-    <div className={`hs-product-hero${className ? ` ${className}` : ''}`}>
-      <div className="min-w-0">{identity}</div>
-      <div className="min-w-0">{media}</div>
+    <div className={`nhsuk-grid-row${className ? ` ${className}` : ''}`}>
+      <div className="nhsuk-grid-column-one-half">{identity}</div>
+      <div className="nhsuk-grid-column-one-half">{media}</div>
     </div>
   )
 }
 
-/** 16:9 embedded video frame for the hero media slot. */
+/** Embedded video in the NHS images markup, full width of its column. */
 export function ProductHeroVideo({
   src,
   title,
@@ -36,16 +32,14 @@ export function ProductHeroVideo({
   caption?: ReactNode
 }) {
   return (
-    <div>
-      <div className="hs-product-hero__video">
-        <iframe src={src} title={title} allowFullScreen loading="lazy" />
-      </div>
-      {caption ? <p className="hs-product-hero__video-caption">{caption}</p> : null}
-    </div>
+    <figure className="nhsuk-image nhsuk-u-width-full">
+      <iframe className="nhsuk-image__img" src={src} title={title} height="315" allowFullScreen loading="lazy" />
+      {caption ? <figcaption className="nhsuk-image__caption">{caption}</figcaption> : null}
+    </figure>
   )
 }
 
-/** Tinted demo / call-to-action card for the hero media slot. */
+/** Demo / call-to-action card for the hero media slot (secondary card when a placeholder). */
 export function ProductHeroDemoCard({
   title,
   children,
@@ -58,10 +52,12 @@ export function ProductHeroDemoCard({
   placeholder?: boolean
 }) {
   return (
-    <div className={`hs-product-hero__demo-card${placeholder ? ' hs-product-hero__demo-card--placeholder' : ''}`}>
-      <h2>{title}</h2>
-      {children ? <p>{children}</p> : null}
-      {links ? <div className="hs-product-hero__demo-links">{links}</div> : null}
+    <div className={placeholder ? 'nhsuk-card nhsuk-card--secondary' : 'nhsuk-card'}>
+      <div className="nhsuk-card__content">
+        <h2 className="nhsuk-card__heading nhsuk-heading-m">{title}</h2>
+        {children ? <p className="nhsuk-card__description">{children}</p> : null}
+        {links ? <div className="nhsuk-u-margin-top-3">{links}</div> : null}
+      </div>
     </div>
   )
 }
