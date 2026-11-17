@@ -9,7 +9,7 @@ Session protocol for the design-system rebuild. Read the plan, this file and `RE
 - App: Next.js development server on http://localhost:3002 (`npm run dev -- -p 3002`, webpack).
 - Baseline environment (from `.env.local`, values only): `NEXT_PUBLIC_DISABLE_AUTH` unset so authentication is off, `NEXT_PUBLIC_ALPHA_LINE` unset so the cookie banner is on, `NEXT_PUBLIC_AI_ADVISOR_ENABLED` unset so the advisor is hidden.
 - Packages: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Removed `nhsuk-frontend-v10` (`npm:nhsuk-frontend@^10.6.1`), `tailwindcss` ^4 and `@tailwindcss/postcss` ^4. `lucide-react` and `clsx` stay for the AI advisor. `axe-core` and `html-validate` are development dependencies for the checks.
-- Exceptions: E1 to E8 in `EXCEPTIONS.md`. Decisions D1 to D13 unchanged; no new decisions.
+- Exceptions: E1 to E10 in `EXCEPTIONS.md`. Decisions D1 to D13 unchanged; no new decisions.
 
 ## Routes
 
@@ -31,7 +31,7 @@ Other product slugs and later question steps use the same templates. They are na
 All pass on 17 November 2026. Commands are in `RECORD.md` section 1.
 
 - `npm run test:ds` and `npm test`: 14 files, 123 tests, including the design-system static check (`scripts/ds-check.mjs`, clean over 315 files).
-- `npm run check:a11y`: 318 axe checks clean (four show only E7); 126 pages valid HTML. Two of four full runs reported contrast findings on white header links at 320px that did not reproduce; recorded in `RECORD.md` sections 9 and 11.
+- `npm run check:a11y`: 318 axe checks clean (four show only E7); 126 pages valid HTML. Earlier contrast findings on header links at 320px are explained as E9; the check now waits for the header script.
 - `npm run check:keyboard`: 17 checks pass.
 - `npm run check:visual`: 84 comparisons identical.
 - `npm run check:smoke`: 137 URLs pass at 1280 and 320.
@@ -42,7 +42,7 @@ All pass on 17 November 2026. Commands are in `RECORD.md` section 1.
 - Screen readers: NVDA with Firefox, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome.
 - Voice control and screen magnification.
 - Content review of the strings in `RECORD.md` section 10.
-- Design review of the decisions and exceptions E1 to E8.
+- Design review of the decisions and exceptions E1 to E10, including the home page bands (E10).
 - Frutiger licence for self-hosting on the deployment domains (D8).
 - Usability testing of confirm pages instead of modals (D4), banners instead of toasts (D5), and the compare control.
 

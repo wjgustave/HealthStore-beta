@@ -44,6 +44,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? ''
   const { ids, count } = useCompareBasket()
   const isPortal = isSupplierPortalPath(pathname)
+  const fullWidth = pathname === '/'
   const homeHref = isPortal ? PORTAL_PATHS.dashboard : '/'
   const compareHref =
     ids.length > 0 ? `/compare?ids=${ids.map((id) => encodeURIComponent(id)).join(',')}` : '/compare'
@@ -110,11 +111,16 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         tag={{ text: 'Alpha' }}
         text="This is a new service. Help us improve it and give your feedback."
       />
-      <div className="nhsuk-width-container">
-        <main className="nhsuk-main-wrapper" id="maincontent">
-          {children}
-        </main>
-      </div>
+      {fullWidth ? (
+        // The home page replaces the template's main block: each band holds its own width container.
+        <main id="maincontent">{children}</main>
+      ) : (
+        <div className="nhsuk-width-container">
+          <main className="nhsuk-main-wrapper" id="maincontent">
+            {children}
+          </main>
+        </div>
+      )}
       <Footer
         meta={{
           items: [

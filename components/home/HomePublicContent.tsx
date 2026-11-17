@@ -12,8 +12,8 @@ type HomePublicContentProps = {
 }
 
 /**
- * Everything below the hero sits in one NHS width container + main wrapper
- * (no further full-bleed bands), per the NHS page template.
+ * Everything below the hero, as full-width bands that alternate white and the page grey.
+ * Each band holds an NHS width container and main wrapper.
  */
 export default function HomePublicContent({
   dash: _dash,

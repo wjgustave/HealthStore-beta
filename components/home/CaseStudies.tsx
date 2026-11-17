@@ -83,35 +83,37 @@ function CompactCaseStudyCard({ study }: { study: CaseStudy }) {
 
 /**
  * "Case studies" section for the public home — featured card in a two-thirds
- * column, compact previews in the one-third column. Sits inside the page's NHS
- * width container (no full-bleed band), with a heading-l title and an intro.
+ * column, compact previews in the one-third column. A full-width band on the page grey,
+ * holding an NHS width container, with a heading-l title and an intro.
  */
 export function HomeCaseStudiesBand({ caseStudies }: { caseStudies: CaseStudy[] }) {
   const featured = caseStudies.find((c) => c.id === 'featured-app') ?? caseStudies[0]
   const others = caseStudies.filter((c) => c !== featured).slice(0, 3)
   return (
     <section aria-labelledby="case-studies-heading">
-      <div className="nhsuk-grid-row">
-        <div className="nhsuk-grid-column-two-thirds">
-          <h2 id="case-studies-heading" className="nhsuk-heading-l">
-            Case studies
-          </h2>
-          <p>
-            Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
-          </p>
-          <p>
-            <Link href="/resources">See all case studies</Link>
-          </p>
+      <div className="nhsuk-width-container nhsuk-main-wrapper">
+        <div className="nhsuk-grid-row">
+          <div className="nhsuk-grid-column-two-thirds">
+            <h2 id="case-studies-heading" className="nhsuk-heading-l">
+              Case studies
+            </h2>
+            <p>
+              Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
+            </p>
+            <p>
+              <Link href="/resources">See all case studies</Link>
+            </p>
+          </div>
         </div>
-      </div>
-      <div className="nhsuk-grid-row">
-        <div className="nhsuk-grid-column-two-thirds">
-          <FeaturedCaseStudyCard study={featured} />
-        </div>
-        <div className="nhsuk-grid-column-one-third">
-          {others.map((study) => (
-            <CompactCaseStudyCard key={study.id} study={study} />
-          ))}
+        <div className="nhsuk-grid-row">
+          <div className="nhsuk-grid-column-two-thirds">
+            <FeaturedCaseStudyCard study={featured} />
+          </div>
+          <div className="nhsuk-grid-column-one-third">
+            {others.map((study) => (
+              <CompactCaseStudyCard key={study.id} study={study} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

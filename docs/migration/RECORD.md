@@ -62,7 +62,7 @@ Agreed by the owner on 16 November 2026. These are not being reopened.
 | D12 | Figma capture script | The script tag in `app/layout.tsx` stays. It is a third-party script. |
 | D13 | GOV.UK palette black | Accepted by the owner on 16 November 2026. `#0b0c0c` stays where GOV.UK reads palette black, because `$govuk-palette` is not a setting. Logged as E1. |
 
-No new decisions. Eight exceptions are logged in `EXCEPTIONS.md`, each with its reason and impact:
+No new decisions. Ten exceptions are logged in `EXCEPTIONS.md`, each with its reason and impact:
 
 | # | Exception | Found |
 | --- | --- | --- |
@@ -74,6 +74,8 @@ No new decisions. Eight exceptions are logged in `EXCEPTIONS.md`, each with its 
 | E6 | Video embeds | Phase 4 |
 | E7 | NHS radios script sets `aria-expanded` on radios that reveal content; axe reports it | Phase 5 |
 | E8 | `npm run build` uses webpack, because Turbopack cannot parse the NHS `scroll-state()` container query | Phase 5 |
+| E9 | Header navigation runs past the viewport on narrow screens until the NHS header script runs | After phase 6 |
+| E10 | Full-width white bands on the home page, at the owner's request | After phase 6 |
 
 ## 3. Change log by screen
 
@@ -93,7 +95,7 @@ Every screen sits in the same shell, which changed for everyone:
 
 | Screen | Before | After: components used | What changed for the user |
 | --- | --- | --- | --- |
-| Home `/` | Custom hero, editorial pills, process steps, case-study tiles, KPI tiles | NHS hero with reverse button, action link, numbered list for steps, NHS cards with images for case studies, tags, inset text | Same content in NHS components. Editorial pills are tags. |
+| Home `/` | Custom hero, editorial pills, process steps, case-study tiles, KPI tiles | NHS hero with reverse button, action link, numbered list for steps, NHS cards with images for case studies, tags, inset text | Same content in NHS components. Editorial pills are tags. After phase 6, at the owner's request, the page became full-width bands after the NHS Notify home page: the hero spans the page, sections alternate white and the page grey, and each step's image sits beside its text from tablet width (E10). |
 | About, Cookies, Funding, Gate, Page not found | Custom headings, cards, buttons and forms | NHS cards, radios (cookie preferences), password input and error summary (gate), tags, buttons | NHS styles. Funding card headings no longer skip a level. |
 | Catalogue `/catalogue`, Digital therapeutics | Custom filter panel, pills, cards, loading skeleton | NHS details for filter groups, checkboxes and radios, brand "Apply filters" button, removable filters as buttons named "Remove filter: …", NHS cards, tags, inset text | Filters are grouped in details and named by condition. The skeleton is gone because the page renders on the server with its data. |
 | Comparison tool `/compare` | Custom comparison grid | NHS tables in the scroll container, tags, buttons | Same rows, readable as tables |
@@ -199,6 +201,7 @@ Every colour, size, spacing and type value in `app/styles/app.scss` comes from a
 | `thin` borders | Chart tracks, swatches, tiles, pathway columns | Edges against white | NHS border width tokens are for components | Product team | 17 May 2027 |
 | `CanvasText` | Forced-colours block | Edges when backgrounds are removed | System colour | Product team | 17 May 2027 |
 | `nhsuk-tint(nhsuk-colour("blue"), 20%)` | `$app-chart-tones` | A lighter chart series | Built from NHS functions; listed because it is a derived colour | Product team | 17 May 2027 |
+| `nhsuk-colour("white")` as a section background | `.app-band` | Full-width white bands on the home page (E10) | An NHS token; listed because NHS has no section background, so the rule is product code | Product team | 17 May 2027 |
 
 ## 9. Accessibility register
 
@@ -212,7 +215,7 @@ Automated results on 17 November 2026, development server, Chromium:
 | Visual comparison with package fixtures | 42 fixtures at 320 and 1280 | All 84 identical | `docs/migration/a11y/visual.json` |
 | Smoke | 137 URLs at 1280 and 320 | One h1, no skipped levels, no console errors, no sideways scroll, statuses as at baseline | `npm run check:smoke` |
 
-Seen and not fixed: in two of four full axe runs, a few `color-contrast` findings were reported on white header navigation links at 320px, on different pages each time (on 17 November: `/supplier-portal/company`, the EOI confirmation, the onboarding task list and one manage page). The latest full run is clean, and 44 targeted runs of the same pages at 320px, alone and three at a time, found nothing. Both affected runs ran while the development server was busy, so the likely cause is the check reading the header while the NHS header script was still moving items into its More list. The check now records axe's failure summary, with the colours it measured, so the next occurrence can be diagnosed. Impact if real: header link text could be hard to read for a moment while the page loads on small screens.
+Explained and logged as E9: some full runs reported `color-contrast` findings on white header navigation links at 320px. Until the NHS header script runs, the navigation sits on one line past the viewport, and axe measured the links past the edge against the page background (`#d8dde0`). Delaying the page scripts reproduces it every time, and the NHS header fixture behaves the same before its script runs. The check now waits for the script to mark the header as ready (`data-nhsuk-header-init`) and records axe's failure summary for any finding.
 
 Found and fixed during these checks: a crash at 320px when the compare basket had items (the NHS header script had moved a navigation item that React then replaced), sideways scroll on the statuses table at 320px, footer link spacing, heading skips on funding, the catalogue and three articles, and hydration mismatches on the catalogue, sign-in and three EOI steps.
 
@@ -233,7 +236,7 @@ Needs a human, and is not marked as passed:
 - Screen readers: NVDA with Firefox, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome.
 - Voice control and screen magnification.
 - Content review of the strings added during the rebuild (section 10).
-- Design review of the decisions and exceptions E1 to E8.
+- Design review of the decisions and exceptions E1 to E10, including the home page bands (E10).
 - Confirmation that the Frutiger licence covers self-hosting on the deployment domains (D8).
 - Usability testing of journeys whose interaction changed: confirm pages instead of modals (D4), banners instead of toasts (D5), and the compare control.
 
@@ -264,7 +267,9 @@ Existing strings that moved into NHS components keep their wording, for example 
 - Add another rows are edited in place on the published-page editors. The NHS pattern for longer lists is a separate page per item; review with users.
 - The signed-in organisation line is not in the NHS header, which has no slot for it.
 - Suggested NHS design system backlog items: a dismissible notification banner, a chart or data-visualisation pattern with a table equivalent, a pathway comparison pattern, and a cookie banner.
-- Intermittent axe `color-contrast` findings on header navigation links at 320px (section 9). Not reproduced on demand; check the failure summary in `docs/migration/a11y/axe.json` if they recur.
+- E9: check the header on a production deployment at 320px with a throttled connection, and suggest to the NHS design system that the navigation wraps until its script has run.
+- The home page captures in `docs/migration/after` predate the bands (E10). Re-run the after capture before the next review.
+- E10: remove the `app-band` rule if the NHS design system adds a section or band pattern. The Notify page also ends with a blue call-to-action band; the home page has no content for one yet, and content is out of scope.
 - Before and after captures are on the development server. The AI advisor open state has no after capture, because the advisor is not mounted (D6).
 
 ## Screen inventories

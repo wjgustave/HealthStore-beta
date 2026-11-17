@@ -19,7 +19,7 @@
           "tag": "main",
           "id": "maincontent",
           "type": null,
-          "classes": "nhsuk-main-wrapper nhsuk-skip-link-focused-element",
+          "classes": "nhsuk-skip-link-focused-element",
           "text": "Enabling the self-management of long-term health conditionsT",
           "expanded": null,
           "selected": null

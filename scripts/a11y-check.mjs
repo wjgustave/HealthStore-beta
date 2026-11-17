@@ -97,6 +97,9 @@ async function checkOnce({ route, state, width, contextOptions = {}, act }) {
   const page = await context.newPage()
   try {
     const res = await page.goto(baseURL + route, { waitUntil: 'domcontentloaded', timeout: 45_000 })
+    // Before the NHS header script runs, narrow screens show the navigation on one line past the
+    // viewport (E9), so the check waits until the script has marked the header as ready.
+    await page.waitForSelector('.nhsuk-header[data-nhsuk-header-init]', { state: 'attached', timeout: 30_000 }).catch(() => {})
     await page.waitForTimeout(1200)
     if (act) await act(page)
     const status = res?.status() ?? null

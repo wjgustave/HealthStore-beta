@@ -46,6 +46,11 @@ html {
   }
 }
 
+// Exception E10: full-width white page band. NHS Frontend has no section background.
+.app-band {
+  background-color: nhsuk-colour("white");
+}
+
 // Chart series colours. Exceptions pick a tone class; they never set a colour.
 $app-chart-tones: (
   "blue": $nhsuk-brand-colour,

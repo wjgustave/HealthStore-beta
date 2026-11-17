@@ -68,70 +68,77 @@ const PATHWAYS = [
 
 /**
  * Storytelling intro for the public home (what we do / how it works / pathways).
- * Laid out on the NHS grid: `.nhsuk-heading-l` section titles, intros in a
- * two-thirds column, `.nhsuk-card-group` one-third card columns and a numbered list.
+ * Each section is a full-width band (white `app-band`, or the page grey) holding an NHS width
+ * container. Inside: `.nhsuk-heading-l` titles, intros in a two-thirds column,
+ * `.nhsuk-card-group` one-third card columns and a numbered list.
  */
 export function HomeStorytelling() {
   return (
     <>
-      <section aria-labelledby="home-what-heading" className="nhsuk-u-margin-bottom-7">
-        <div className="nhsuk-grid-row">
-          <div className="nhsuk-grid-column-two-thirds">
-            <h2 id="home-what-heading" className="nhsuk-heading-l">What the NHS HealthStore addresses</h2>
-            <p>
-              It reduces the burden on local teams by bringing supplier evidence, NICE recommendations and commercial
-              support together in one place. Commissioners retain all commissioning, clinical safety, assurance and
-              deployment accountability.
-            </p>
+      <section aria-labelledby="home-what-heading" className="app-band">
+        <div className="nhsuk-width-container nhsuk-main-wrapper">
+          <div className="nhsuk-grid-row">
+            <div className="nhsuk-grid-column-two-thirds">
+              <h2 id="home-what-heading" className="nhsuk-heading-l">What the NHS HealthStore addresses</h2>
+              <p>
+                It reduces the burden on local teams by bringing supplier evidence, NICE recommendations and commercial
+                support together in one place. Commissioners retain all commissioning, clinical safety, assurance and
+                deployment accountability.
+              </p>
+            </div>
           </div>
+          <ul className="nhsuk-grid-row nhsuk-card-group">
+            {WHAT_WE_DO.map((item) => (
+              <li key={item.title} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
+                <Card heading={{ text: item.title, size: 'm' }} description={item.body} headingLevel={3} />
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="nhsuk-grid-row nhsuk-card-group">
-          {WHAT_WE_DO.map((item) => (
-            <li key={item.title} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
-              <Card heading={{ text: item.title, size: 'm' }} description={item.body} headingLevel={3} />
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section aria-labelledby="home-how-heading" className="nhsuk-u-margin-bottom-7">
-        <h2 id="home-how-heading" className="nhsuk-heading-l">How it works</h2>
-        <ProcessSteps steps={HOW_IT_WORKS} />
+      <section aria-labelledby="home-how-heading">
+        <div className="nhsuk-width-container nhsuk-main-wrapper">
+          <h2 id="home-how-heading" className="nhsuk-heading-l">How it works</h2>
+          <ProcessSteps steps={HOW_IT_WORKS} />
+        </div>
       </section>
 
-      <section aria-labelledby="home-pathways-heading" className="nhsuk-u-margin-bottom-7">
-        <div className="nhsuk-grid-row">
-          <div className="nhsuk-grid-column-two-thirds">
-            <h2 id="home-pathways-heading" className="nhsuk-heading-l">Conditions and pathways we currently support</h2>
-            <p>
-              Condition pathways with NICE Health Technology Guidance, verified supplier evidence and full local
-              opportunity data.
-            </p>
+      <section aria-labelledby="home-pathways-heading" className="app-band">
+        <div className="nhsuk-width-container nhsuk-main-wrapper">
+          <div className="nhsuk-grid-row">
+            <div className="nhsuk-grid-column-two-thirds">
+              <h2 id="home-pathways-heading" className="nhsuk-heading-l">Conditions and pathways we currently support</h2>
+              <p>
+                Condition pathways with NICE Health Technology Guidance, verified supplier evidence and full local
+                opportunity data.
+              </p>
+            </div>
           </div>
-        </div>
-        {/* Clickable card markup from nhsuk-frontend card template, with next/link and tags inside. */}
-        <ul className="nhsuk-grid-row nhsuk-card-group">
-          {PATHWAYS.map((p) => (
-            <li key={p.href} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
-              <div className="nhsuk-card nhsuk-card--clickable">
-                <div className="nhsuk-card__content">
-                  <h3 className="nhsuk-card__heading nhsuk-heading-m">
-                    <Link className="nhsuk-card__link" href={p.href}>{p.title}</Link>
-                  </h3>
-                  <p className="nhsuk-card__description">{p.detail}</p>
-                  <p className="nhsuk-u-margin-bottom-0">
-                    {p.tags.map((tag, i) => (
-                      <Fragment key={tag}>
-                        {i > 0 ? ' ' : null}
-                        <Tag text={tag} colour="blue" />
-                      </Fragment>
-                    ))}
-                  </p>
+          {/* Clickable card markup from nhsuk-frontend card template, with next/link and tags inside. */}
+          <ul className="nhsuk-grid-row nhsuk-card-group">
+            {PATHWAYS.map((p) => (
+              <li key={p.href} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
+                <div className="nhsuk-card nhsuk-card--clickable">
+                  <div className="nhsuk-card__content">
+                    <h3 className="nhsuk-card__heading nhsuk-heading-m">
+                      <Link className="nhsuk-card__link" href={p.href}>{p.title}</Link>
+                    </h3>
+                    <p className="nhsuk-card__description">{p.detail}</p>
+                    <p className="nhsuk-u-margin-bottom-0">
+                      {p.tags.map((tag, i) => (
+                        <Fragment key={tag}>
+                          {i > 0 ? ' ' : null}
+                          <Tag text={tag} colour="blue" />
+                        </Fragment>
+                      ))}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   )

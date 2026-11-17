@@ -105,6 +105,28 @@ Found 17 November 2026 while running the build check (plan section 13, item 9).
 | Impact | None for users: the same CSS and JavaScript ship. Builds take a few seconds longer. The NHS stylesheet is not edited and nothing is removed from it. The existing `dev:turbo` script stops on the same rule, so `dev` (webpack) is the development command. |
 | Review | Return to `next build` when Turbopack parses `scroll-state()`. Listed in the open items in `RECORD.md`. |
 
+## E9. Header navigation before the NHS header script runs
+
+Found 17 November 2026. It caused the intermittent axe `color-contrast` findings at 320px recorded on the same day.
+
+| | |
+| --- | --- |
+| What | On narrow screens, until the NHS header script runs, the header navigation sits on one line and runs past the right edge of the viewport. The page can scroll sideways, and the links past the edge have white text over the page background. Once the script runs, those links move into the More menu. |
+| Reason | NHS.UK Frontend 10.7.2 lays the navigation out for its script as soon as the body has the `nhsuk-frontend-supported` class. Its own header fixture behaves the same way before its script runs: axe reports three contrast findings and the page is 698px wide at a 320px viewport. In this product the script starts after React hydrates the page (`components/nhsuk/DesignSystemInit.tsx`), so the gap is longer than on a static NHS page, and longer again on a busy development server. Starting the script before hydration would change the header markup under React and bring back the crash fixed in phase 5. |
+| Impact | For a moment while a page loads on a small screen, some menu items are off the right edge and could be scrolled to. Keyboard and screen reader users can reach every link throughout. With JavaScript off, the navigation wraps on the blue header and passes. A production build hydrates quickly, so the gap is short. `scripts/a11y-check.mjs` now waits for the header script to mark the header as ready before it runs axe. |
+| Review | Check the gap on a production deployment at 320px with a throttled connection. Suggest to the NHS design system that the navigation wraps until its script has run. Listed in the open items in `RECORD.md`. |
+
+## E10. Full-width white bands on the home page
+
+Added 17 November 2026 at the owner's request, after the NHS Notify home page (notify.nhs.uk).
+
+| | |
+| --- | --- |
+| What | The home page is a run of full-width bands: the NHS hero in blue, then sections that alternate white and the page grey. `app/styles/app.scss` has one rule, `.app-band { background-color: nhsuk-colour("white"); }`. Each band holds an NHS width container and main wrapper. |
+| Reason | NHS.UK Frontend has no full-width section background. The plan allows `app.scss` rules for exceptions only, so the white band is recorded here. The blue band is the NHS hero, which is built to span the page, and the grey bands are the NHS page background, so neither needs a rule. The home page replaces the template's `main` block so the bands can reach the edges, which the NHS template allows (`components/app/SiteShell.tsx`). |
+| Impact | One `app-` class with one NHS colour. No NHS or GOV.UK class is restyled. The cards on white bands keep their NHS border, so they stay distinct. Every other page keeps the standard template. |
+| Review | Remove if the NHS design system adds a section or band pattern. |
+
 Not exceptions, after review: the "What it could be worth" figures are an NHS summary list (`components/product/PdpWorthTiles.tsx`). The catalogue loading skeleton is gone because the catalogue now renders on the server with its data, so there is no loading state to show.
 
 ## Related settings notes

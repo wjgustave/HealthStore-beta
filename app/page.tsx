@@ -14,9 +14,9 @@ export default async function HomePage() {
   const caseStudies = getHomeCaseStudies()
 
   return (
-    <div>
+    <>
       {/* Markup from nhsuk-frontend 10.7.2 components/hero/template.njk with two content columns. */}
-      <section className="nhsuk-hero nhsuk-hero--border nhsuk-u-margin-bottom-7">
+      <section className="nhsuk-hero">
         <div className="nhsuk-width-container">
           <div className="nhsuk-grid-row">
             <div className="nhsuk-grid-column-two-thirds">
@@ -47,6 +47,6 @@ export default async function HomePage() {
         campaigns={campaigns}
         caseStudies={caseStudies}
       />
-    </div>
+    </>
   )
 }
