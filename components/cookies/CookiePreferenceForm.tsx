@@ -1,21 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useMounted } from '@/components/app/useMounted'
 import { Button } from '@/components/nhsuk/Button'
 import { Radios } from '@/components/nhsuk/Radios'
 import { getStoredConsent, setStoredConsent, type AnalyticsConsent } from '@/lib/cookieConsentStorage'
 
+/** The stored choice lives in the browser, so the form renders once the client has taken over. */
 export function CookiePreferenceForm() {
-  const [choice, setChoice] = useState<AnalyticsConsent>('rejected')
-  const [ready, setReady] = useState(false)
+  return useMounted() ? <PreferenceForm /> : null
+}
 
-  useEffect(() => {
-    const stored = getStoredConsent()
-    if (stored) setChoice(stored)
-    setReady(true)
-  }, [])
-
-  if (!ready) return null
+function PreferenceForm() {
+  const [choice, setChoice] = useState<AnalyticsConsent>(() => getStoredConsent() ?? 'rejected')
 
   return (
     <form

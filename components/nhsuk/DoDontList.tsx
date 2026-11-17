@@ -23,18 +23,21 @@ function Icon({ name }: { name: 'tick' | 'cross' }) {
 
 export function DoDontList({
   heading,
+  headingLevel = 3,
   icon = 'tick',
   items = [],
 }: {
   heading?: { text?: string } | string
+  headingLevel?: 2 | 3 | 4
   icon?: 'tick' | 'cross'
   items?: { text: string }[]
 }) {
   const headingText = typeof heading === 'string' ? heading : heading?.text
+  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4'
   return (
     <div className="nhsuk-card nhsuk-card--feature">
       <div className="nhsuk-card__content">
-        <h3 className="nhsuk-card__heading">{headingText}</h3>
+        <Heading className="nhsuk-card__heading">{headingText}</Heading>
         <ul className={`nhsuk-list nhsuk-list--${icon}`} role="list">
           {items.map((item) => (
             <li key={item.text}>

@@ -32,6 +32,7 @@ export default function TargetedHumanSupportPage() {
       </p>
 
       <DoDontList
+        headingLevel={2}
         title="Do"
         type="tick"
         items={[
@@ -42,6 +43,7 @@ export default function TargetedHumanSupportPage() {
       />
 
       <DoDontList
+        headingLevel={2}
         title="Don't"
         type="cross"
         items={[

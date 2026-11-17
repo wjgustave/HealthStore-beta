@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tables — HealthStore Design System</title>
+  <link rel="stylesheet" href="/DS/assets/ds.css">
+</head>
+<body>
+  <div id="ds-root" data-ds-page="tables" data-ds-provenance="NHS">
+    <div class="ds-page-header">
+      <p class="ds-eyebrow">Components</p>
+      <h1 class="ds-page-title">Tables</h1>
+      <p class="ds-lede">
+        All tables use the NHS <code>nhsuk-table</code> component. Two variants are in use: the plain table (deployment register,
+        supplier portal status list) and the responsive table (<code>nhsuk-table-responsive</code>) for the comparison tool, which stacks cells under their column heading on small screens.
+      </p>
+    </div>
+
+    <div class="ds-meta-grid">
+      <div class="ds-meta"><div class="ds-meta__k">CSS</div><div class="ds-meta__v"><code>nhsuk-table</code>, <code>nhsuk-table-responsive</code>, <code>nhsuk-table__caption</code>, <code>nhsuk-table__head</code>, <code>nhsuk-table__row</code>, <code>nhsuk-table__header</code>, <code>nhsuk-table__cell</code></div></div>
+      <div class="ds-meta"><div class="ds-meta__k">Used in</div><div class="ds-meta__v">Comparison tool (6 tables), deployment register on the PDP, supplier portal statuses, funding tables</div></div>
+      <div class="ds-meta"><div class="ds-meta__k">Not used</div><div class="ds-meta__v">Horizontal-scroll grids, sticky headers, expandable rows (retired with the compare workspace)</div></div>
+    </div>
+
+    <h2>Deployment register (PDP &mdash; NHS experience)</h2>
+    <p><code>DeploymentRegisterTable</code>: a short stats row (live sites, ICBs, pilots) above a plain <code>nhsuk-table</code>. The caption is visually hidden because the section heading already names the table. Status is carried by an <code>nhsuk-tag</code>, never colour alone.</p>
+    <div class="ds-example ds-example--surface">
+      <table class="ds-table" style="margin:0">
+        <thead><tr><th>Site / service</th><th>ICB</th><th>Care setting</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Example NHS FT &mdash; respiratory service</td><td>NHS Example ICB</td><td>Secondary care</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Sample Community Trust</td><td>NHS Sample ICB</td><td>Community</td><td><span class="badge badge-amber">Pilot</span></td></tr>
+          <tr><td>Historic deployment</td><td>NHS Legacy ICB</td><td>Primary care</td><td><span class="badge badge-grey">Historic</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+<pre class="ds-code"><code>&lt;table class="nhsuk-table"&gt;
+  &lt;caption class="nhsuk-table__caption nhsuk-u-visually-hidden"&gt;Where Luscii is live&lt;/caption&gt;
+  &lt;thead class="nhsuk-table__head"&gt;
+    &lt;tr class="nhsuk-table__row"&gt;
+      &lt;th scope="col" class="nhsuk-table__header"&gt;Site / service&lt;/th&gt;
+      …
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody class="nhsuk-table__body"&gt;…&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+    <h2>Responsive comparison table</h2>
+    <p><code>CompareNarrativeTables</code>: products as columns, dimensions as row headers. Each data cell carries a hidden <code>nhsuk-table-responsive__heading</code> so that, below 769px, every cell is labelled when the table stacks. The first column is fixed at 18% so dimension labels align across the six tables.</p>
+<pre class="ds-code"><code>&lt;table class="nhsuk-table-responsive" role="table"&gt;
+  &lt;caption class="nhsuk-table__caption nhsuk-table__caption--m"&gt;Evidence and expected impact&lt;/caption&gt;
+  &lt;thead class="nhsuk-table__head" role="rowgroup"&gt;
+    &lt;tr class="nhsuk-table__row" role="row"&gt;
+      &lt;th scope="col" class="nhsuk-table__header" role="columnheader"&gt;
+        &lt;span class="nhsuk-u-visually-hidden"&gt;Comparison dimension&lt;/span&gt;
+      &lt;/th&gt;
+      &lt;th scope="col" class="nhsuk-table__header" role="columnheader"&gt;Luscii&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody class="nhsuk-table__body"&gt;
+    &lt;tr class="nhsuk-table__row" role="row"&gt;
+      &lt;th scope="row" class="nhsuk-table__header" role="rowheader"&gt;Evidence strength&lt;/th&gt;
+      &lt;td class="nhsuk-table__cell" role="cell"&gt;
+        &lt;span class="nhsuk-table-responsive__heading" aria-hidden="true"&gt;Luscii &lt;/span&gt;
+        Strong
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+    <h2>Conventions</h2>
+    <table class="ds-table">
+      <thead><tr><th>Aspect</th><th>Convention</th></tr></thead>
+      <tbody>
+        <tr><td>Caption</td><td>Always present; <code>nhsuk-table__caption--m</code> when visible, <code>nhsuk-u-visually-hidden</code> when the section heading already names the table</td></tr>
+        <tr><td>Row headers</td><td><code>&lt;th scope="row"&gt;</code> for the first column</td></tr>
+        <tr><td>Missing values</td><td>&ldquo;Check with supplier&rdquo; in <code>nhsuk-u-secondary-text-colour</code>; never an empty cell or a dash</td></tr>
+        <tr><td>Status</td><td><code>nhsuk-tag</code> with text, not colour alone</td></tr>
+        <tr><td>Overflow</td><td>Use <code>nhsuk-table-responsive</code> to stack; do not scroll horizontally</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ds-note ds-note--source">Source: <code>components/DeploymentRegisterTable.tsx</code>, <code>components/compare/CompareNarrativeTables.tsx</code>, <code>app/supplier-portal/statuses/page.tsx</code>.</div>
+  </div>
+  <script src="/DS/assets/ds.js" defer></script>
+</body>
+</html>

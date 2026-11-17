@@ -1,14 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { useEoiJourney, type FieldError } from '../EoiJourneyProvider'
 import { BackLink, ErrorSummary, TextInputField, useStepHeadingFocus } from '../shared'
 import { Button } from '@/components/nhsuk/Button'
 
-export default function DetailsStep() {
+export default function DetailsStep({ returnToCheck }: { returnToCheck: boolean }) {
   const router = useRouter()
-  const returnToCheck = useSearchParams().get('from') === 'check'
   const { basePath, data, update } = useEoiJourney()
   const headingRef = useStepHeadingFocus()
   const [errors, setErrors] = useState<FieldError[]>([])

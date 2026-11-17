@@ -46,6 +46,7 @@ const files = (
     : [
         ...walk(join(root, 'app'), (n) => /\.tsx?$/.test(n)),
         ...walk(join(root, 'components'), (n) => /\.tsx?$/.test(n)),
+        ...walk(join(root, 'lib'), (n) => /\.tsx?$/.test(n)),
       ].map((file) => relative(root, file))
 ).filter((file) => !excluded.some((pattern) => pattern.test(file)) && !/__tests__/.test(file))
 
@@ -67,6 +68,7 @@ for (const file of files) {
     }
   }
   for (const match of source.matchAll(/["'`]([^"'`]*\b(?:nhsuk|govuk|app)-[^"'`]*)["'`]/g)) {
+    if (!/^[a-z0-9_\s${}-]+$/.test(match[1])) continue
     for (const token of match[1].split(/\s+/)) {
       if (!/^(?:nhsuk|govuk|app)-[A-Za-z0-9_-]+$/.test(token)) continue
       if (token.endsWith('-frontend') || token === 'govuk-components') continue

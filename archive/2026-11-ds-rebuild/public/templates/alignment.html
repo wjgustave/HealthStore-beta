@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>What changed in the templates — HealthStore Design System</title>
+  <link rel="stylesheet" href="/DS/assets/ds.css">
+</head>
+<body>
+  <div id="ds-root" data-ds-page="templates">
+    <div class="ds-page-header">
+      <p class="ds-eyebrow">Templates</p>
+      <h1 class="ds-page-title">What changed in the templates</h1>
+      <p class="ds-lede">
+        There are still eight templates. Every public page now uses the same NHS layout.
+        A few pages were missing from the August map.
+      </p>
+    </div>
+
+    <p>
+      The <a href="/templates/index.html">template overview</a> and each template page have been updated.
+    </p>
+
+    <h2>What stayed the same</h2>
+    <ul>
+      <li>Eight templates: Home, Content page, Hub, Directory, Product listing, Product detail, Expression of interest, Comparison tool.</li>
+      <li>Five are edited in the CMS: Home, Content page, Hub, Directory, Product detail. Three are built from product data or site code: Product listing, Expression of interest, Comparison tool.</li>
+      <li>The supplier portal is not a CMS template. It uses the same question pages as the expression of interest. See the <a href="/DS/patterns/supplier-portal.html">Supplier portal</a> pattern.</li>
+    </ul>
+
+    <h2>Layout used by every template</h2>
+    <ul>
+      <li>The page is <strong>960 pixels</strong> wide, the same width as the header, the navigation and the &ldquo;Alpha&rdquo; banner.</li>
+      <li>The breadcrumb, or the back link on a form, sits <strong>above</strong> the main content.</li>
+      <li>The page title is the large NHS heading. The sentence under it is the larger NHS intro, in sentence case.</li>
+      <li>Body text, forms and the funding list sit in a <strong>two-thirds column</strong>. Pages with a side column use a one-third column next to it.</li>
+    </ul>
+
+    <h2>Each template</h2>
+
+    <h3><a href="/templates/home.html">T1 &middot; Home</a></h3>
+    <p>The hero sits inside the 960px width. The headline is in the two-thirds column, with the picture beside it. The cards for what the service addresses, how it works, and the pathways are equal height, in three columns, and stack on a phone. Case studies are still to be confirmed.</p>
+
+    <h3><a href="/templates/content-page.html">T2 &middot; Content page</a></h3>
+    <p>About and Cookies are a title, an intro, then sections of text, in the two-thirds column.</p>
+    <p>Resource pages use the same template:</p>
+    <ul>
+      <li>Section pages: Training and guidance, Preparing to recommend a DTx, Prior to patient appointment, During the appointment, After a patient appointment. Each is a title, an intro, and a list of links.</li>
+      <li>Articles are a title and text in the two-thirds column.</li>
+    </ul>
+    <p>&ldquo;Long-term management of a DTx&rdquo; is a card on the resource library. It has no page yet.</p>
+
+    <h3><a href="/templates/hub.html">T3 &middot; Hub</a></h3>
+    <p>The catalogue and the resource library have a title and intro in the two-thirds column, then equal-height cards. Catalogue pathways that are not live yet are quieter cards in the same group. The resource library has six cards.</p>
+
+    <h3><a href="/templates/directory.html">T4 &middot; Directory</a></h3>
+    <p>Funding is a list of cards in the two-thirds column. Open, upcoming and periodic items share one list. Closed items sit under &ldquo;Closed (confirm current status)&rdquo;. Editors still update each record on its own.</p>
+
+    <h3><a href="/templates/product-listing.html">T5 &middot; Product listing</a></h3>
+    <p>Filters sit in a one-third column: condition (pick one), supervision model (pick any), then Apply. Results are stacked cards in the two-thirds column, each with &ldquo;View product details&rdquo; and &ldquo;Add to compare&rdquo;. If nothing matches, the page says &ldquo;No apps match your filters&rdquo;. The filters are the side column.</p>
+
+    <h3><a href="/templates/product-detail.html">T6 &middot; Product detail</a></h3>
+    <p>A product is a set of pages, not one long page:</p>
+    <ul>
+      <li>An overview at <code>/apps/[slug]</code>.</li>
+      <li>One page for each section at <code>/apps/[slug]/[section]</code>: the problem, how it helps, local impact, what it could be worth, funding levers, assurance, implementation, NHS experience, how to buy, and resources.</li>
+    </ul>
+    <p>The left column is a contents list. The current page is bold. The others are links. The supplier name sits in the product title. &ldquo;Add to compare&rdquo; sits with the title. &ldquo;Express interest&rdquo; stays at the bottom. Section titles come from one list, so the contents list and the headings stay in step. The local-value model is site code, not CMS copy.</p>
+
+    <h3><a href="/templates/eoi-form.html">T7 &middot; Expression of interest</a></h3>
+    <p>Each step is its own page: a back link, the question as the title, form fields, and a two-thirds column. If an answer fails a check, the errors are listed at the top and the field is marked. Check your answers is a summary list. Confirmation is the green panel. Question wording can be edited. The steps stay in site code. Supplier onboarding uses the same question pages and is not part of this set.</p>
+
+    <h3><a href="/templates/utility.html">T8 &middot; Comparison tool</a></h3>
+    <p>The title and a short intro sit in the two-thirds column. Below that, up to six tables compare the chosen products, with products as columns. On a phone each cell is labelled with the product name. With nothing selected, the page shows a sentence and a link to the catalogue. There is no &ldquo;compare by&rdquo; switch and no &ldquo;only differences&rdquo; checkbox.</p>
+
+    <h2>Where to read more</h2>
+    <p>Each template page describes its layout. The design system pages for <a href="/DS/styles/spacing.html">spacing and layout</a>, <a href="/DS/styles/typography.html">typography</a>, <a href="/DS/patterns/product-detail.html">product detail</a>, <a href="/DS/patterns/discovery.html">discovery</a> and <a href="/DS/patterns/compare.html">comparison</a> show the same patterns.</p>
+  </div>
+  <script src="/DS/assets/ds.js" defer></script>
+</body>
+</html>

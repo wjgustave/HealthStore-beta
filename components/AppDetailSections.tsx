@@ -155,7 +155,7 @@ export function hasWhatItTakesContent(app: any) {
   )
 }
 
-export function WhatItTakesLocallySection({ app }: { app: any; accent: string }) {
+export function WhatItTakesLocallySection({ app }: { app: any }) {
   if (!hasWhatItTakesContent(app)) return null
 
   return (
@@ -292,7 +292,6 @@ export function PeerReviewedEvaluationCard({
   headingLevel = 3,
 }: {
   study: any
-  accent: string
   headingLevel?: CardHeadingLevel
 }) {
   const meta = [study.authors, study.journal, study.year].filter(Boolean).join(' · ')
@@ -357,13 +356,11 @@ export function PeerReviewedEvaluationCard({
 export function CaseStudyCards({
   caseStudies,
   studies = [],
-  accent = 'var(--nhs-blue)',
   plainCards = false,
 }: {
   caseStudies: any[]
   /** Peer-reviewed studies to surface alongside case studies (rendered first). */
   studies?: any[]
-  accent?: string
   /** Flat cards: type and sample size as plain caption text instead of tags. */
   plainCards?: boolean
 }) {
@@ -371,7 +368,7 @@ export function CaseStudyCards({
     <ul className="nhsuk-grid-row nhsuk-card-group">
       {studies.map((s: any, i: number) => (
         <li key={`study-${s.id ?? i}`} className="nhsuk-grid-column-one-half nhsuk-card-group__item">
-          <PeerReviewedEvaluationCard study={s} accent={accent} headingLevel={4} />
+          <PeerReviewedEvaluationCard study={s} headingLevel={4} />
         </li>
       ))}
       {caseStudies.map((cs: any, i: number) => (
@@ -432,7 +429,7 @@ const SUPPLIER_STUDIES_LINKS: Record<string, { href: string; label: string }> = 
   },
 }
 
-export function DemoAccessSection({ app }: { app: any; accent: string }) {
+export function DemoAccessSection({ app }: { app: any }) {
   const hasDemo = (app.demo_variants?.length > 0) || !!(app.demo_notes && String(app.demo_notes).trim())
   const studiesLink = SUPPLIER_STUDIES_LINKS[app.slug]
   if (!hasDemo && !studiesLink) return null

@@ -3,7 +3,7 @@
  * (PdpLocalValue) and the product overview teaser. All figures are prototype
  * data labelled as illustrative; no verified price is published.
  *
- * R2-3 / R2-4 (see /DS/Audits/Luscii-Content-Mig-3): ROI runs on a fixed
+ * R2-3 / R2-4 (see archive/2026-11-ds-rebuild/public/DS/Audits/Luscii-Content-Mig-3): ROI runs on a fixed
  * 500-patient cohort and the net position spans an unreconciled price band.
  */
 

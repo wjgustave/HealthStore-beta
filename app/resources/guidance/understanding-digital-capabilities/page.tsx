@@ -26,6 +26,7 @@ export default function UnderstandingDigitalCapabilitiesPage() {
       </p>
 
       <DoDontList
+        headingLevel={2}
         title="Do"
         type="tick"
         items={[
@@ -36,6 +37,7 @@ export default function UnderstandingDigitalCapabilitiesPage() {
       />
 
       <DoDontList
+        headingLevel={2}
         title="Do not"
         type="cross"
         items={[

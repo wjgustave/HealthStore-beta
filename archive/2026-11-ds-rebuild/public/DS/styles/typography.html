@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Typography — HealthStore Design System</title>
+  <link rel="stylesheet" href="/DS/assets/ds.css">
+</head>
+<body>
+  <div id="ds-root" data-ds-page="typography" data-ds-provenance="NHS">
+    <div class="ds-page-header">
+      <p class="ds-eyebrow">Styles</p>
+      <h1 class="ds-page-title">Typography</h1>
+    </div>
+
+    <div class="ds-note">
+      Text is set with the <strong>NHS type styles</strong> from <code>nhsuk-frontend</code> (<code>nhsuk-heading-*</code>, <code>nhsuk-body-*</code>,
+      <code>nhsuk-lede-text</code>, <code>nhsuk-caption-*</code>). Round 10 removed the hand-rolled heading classes
+      (<code>.page-title-h1</code>, <code>.hs-section-title</code>), the retired 24px lede, uppercase letter-spaced labels and the Frutiger Light face.
+    </div>
+
+    <h2>Typeface</h2>
+    <div class="ds-meta-grid">
+      <div class="ds-meta"><div class="ds-meta__k">Family</div><div class="ds-meta__v">Frutiger, Arial, sans-serif</div></div>
+      <div class="ds-meta"><div class="ds-meta__k">Weights</div><div class="ds-meta__v">400 (Regular) and 600 (Bold) only &mdash; no Light, no 500/700</div></div>
+      <div class="ds-meta"><div class="ds-meta__k">Case</div><div class="ds-meta__v">Sentence case everywhere; no <code>text-transform: uppercase</code> or letter-spacing</div></div>
+      <div class="ds-meta"><div class="ds-meta__k">Tokens</div><div class="ds-meta__v">--font-display, --font-body</div></div>
+    </div>
+
+    <h2>Type styles</h2>
+    <p>Use the NHS classes directly. Sizes step up at the NHS tablet breakpoint (641px); the specimen shows the current viewport step.</p>
+    <div class="ds-example">
+      <div class="ds-specimen"><span class="nhsuk-heading-xl" style="margin:0">Page title</span><span class="ds-specimen__meta">nhsuk-heading-xl &middot; 32→48px &middot; 600 &middot; one per page</span></div>
+      <div class="ds-specimen"><span class="nhsuk-caption-xl" style="margin:0">Supplier name</span><span class="ds-specimen__meta">nhsuk-caption-xl &middot; 22→26px &middot; 400 &middot; context above a title, inside the h1</span></div>
+      <div class="ds-specimen"><span class="nhsuk-heading-l" style="margin:0">Section heading</span><span class="ds-specimen__meta">nhsuk-heading-l &middot; 27→36px &middot; 600 &middot; h2</span></div>
+      <div class="ds-specimen"><span class="nhsuk-heading-m" style="margin:0">Sub-section heading</span><span class="ds-specimen__meta">nhsuk-heading-m &middot; 22→26px &middot; 600 &middot; h3, card titles</span></div>
+      <div class="ds-specimen"><span class="nhsuk-heading-s" style="margin:0">Small heading</span><span class="ds-specimen__meta">nhsuk-heading-s &middot; 19→22px &middot; 600 &middot; h4, summary-list group titles</span></div>
+      <div class="ds-specimen"><span class="nhsuk-lede-text" style="margin:0">Intro text under a page title</span><span class="ds-specimen__meta">nhsuk-lede-text &middot; 22→26px &middot; 400 &middot; one paragraph, directly after the h1</span></div>
+      <div class="ds-specimen"><span class="nhsuk-body-l" style="margin:0">Large body</span><span class="ds-specimen__meta">nhsuk-body-l &middot; 20→24px &middot; 400 &middot; portal intros, compare intro</span></div>
+      <div class="ds-specimen"><span style="font-size:var(--text-body);font-weight:400">Body text (default)</span><span class="ds-specimen__meta">nhsuk-body-m / default &middot; 16→19px &middot; 400</span></div>
+      <div class="ds-specimen"><span class="nhsuk-body-s" style="margin:0">Small body &mdash; the smallest running text</span><span class="ds-specimen__meta">nhsuk-body-s &middot; 14→16px &middot; 400 &middot; meta, hints, table notes</span></div>
+      <div class="ds-specimen"><span style="font-size:var(--text-badge);font-weight:600">Tag text</span><span class="ds-specimen__meta">nhsuk-tag &middot; 14→16px &middot; 600</span></div>
+    </div>
+
+    <h2>Page title with caption</h2>
+    <p>Where a title needs context (the supplier on a product page, the product on a portal edit page) the caption sits <em>inside</em> the <code>&lt;h1&gt;</code> so screen readers announce it with the title.</p>
+    <div class="ds-example">
+      <h1 class="nhsuk-heading-xl" style="margin:0"><span class="nhsuk-caption-xl">Luscii Healthtech</span>Luscii</h1>
+    </div>
+<pre class="ds-code"><code>&lt;h1 class="nhsuk-heading-xl"&gt;
+  &lt;span class="nhsuk-caption-xl"&gt;Luscii Healthtech&lt;/span&gt;
+  Luscii
+&lt;/h1&gt;
+&lt;p class="nhsuk-lede-text"&gt;Remote monitoring for long-term conditions&hellip;&lt;/p&gt;</code></pre>
+
+    <h2>Heading colour</h2>
+    <p>All heading levels default to <code>--text-primary</code> (NHS black, <code>#212B32</code>). NHS blue is not a heading accent &mdash; reserve it for links and interactive controls.</p>
+
+    <h2>Links</h2>
+    <p>Links are underlined at rest and lose the underline on hover (<code>nhsuk-link</code> behaviour). The previous <code>hover:underline</code> pattern is retired.</p>
+
+    <h2>Token utilities still in use</h2>
+    <p>A small set of <code>.hs-text-*</code> utilities from <code>globals.css</code> remains for places where a bare token is clearer than an NHS class (badge internals, chart labels). They bind to the same responsive NHS scale.</p>
+    <table class="ds-table">
+      <thead><tr><th>Class</th><th>Token</th><th>Size</th><th>NHS equivalent</th></tr></thead>
+      <tbody>
+        <tr><td><code>.hs-text-caption</code></td><td><code>--text-caption</code></td><td>12→14px</td><td>Smallest NHS size; chart axis labels only</td></tr>
+        <tr><td><code>.hs-text-label</code></td><td><code>--text-label</code></td><td>14→16px</td><td><code>nhsuk-body-s</code></td></tr>
+        <tr><td><code>.hs-text-body</code></td><td><code>--text-body</code></td><td>16→19px</td><td><code>nhsuk-body-m</code></td></tr>
+        <tr><td><code>.hs-text-lede</code></td><td><code>--text-lede</code></td><td>22→26px</td><td><code>nhsuk-lede-text</code></td></tr>
+        <tr><td><code>.hs-text-card-title-sm</code></td><td><code>--text-card-title-sm</code></td><td>16→19px</td><td><code>nhsuk-heading-xs</code></td></tr>
+        <tr><td><code>.hs-text-card-title</code></td><td><code>--text-card-title</code></td><td>19→22px</td><td><code>nhsuk-heading-s</code></td></tr>
+        <tr><td><code>.hs-text-section-alt</code></td><td><code>--text-section-alt</code></td><td>22→26px</td><td><code>nhsuk-heading-m</code></td></tr>
+        <tr><td><code>.hs-text-section</code></td><td><code>--text-section</code></td><td>27→36px</td><td><code>nhsuk-heading-l</code></td></tr>
+        <tr><td><code>.hs-font-bold</code> / <code>.hs-font-normal</code></td><td>&mdash;</td><td>600 / 400</td><td>NHS bold / regular</td></tr>
+      </tbody>
+    </table>
+    <p class="ds-note ds-note--source"><code>.hs-text-hero</code> and <code>.hs-text-page-title</code> are no longer used by any component and are listed on the Archived page as candidates for removal from <code>globals.css</code>.</p>
+
+    <h2>Tokens</h2>
+    <p>Each token maps to an NHS scale point and is responsive (mobile → tablet/desktop at 641px).</p>
+    <table class="ds-table">
+      <thead><tr><th>Token</th><th>Size (mobile → desktop)</th><th>NHS point</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--text-page-title</code></td><td>32 → 48px</td><td>48 (heading-xl)</td><td>Page h1</td></tr>
+        <tr><td><code>--text-section</code></td><td>27 → 36px</td><td>36 (heading-l)</td><td>Section h2</td></tr>
+        <tr><td><code>--text-section-alt</code></td><td>22 → 26px</td><td>26 (heading-m)</td><td>Sub-section h3, lede, caption-xl</td></tr>
+        <tr><td><code>--text-lede</code></td><td>22 → 26px</td><td>26 (lede-text)</td><td>Intro paragraph</td></tr>
+        <tr><td><code>--text-card-title</code></td><td>19 → 22px</td><td>22 (heading-s)</td><td>Card titles, h4</td></tr>
+        <tr><td><code>--text-body</code></td><td>16 → 19px</td><td>19 (body-m)</td><td>Body copy</td></tr>
+        <tr><td><code>--text-xs</code> / <code>--text-label</code></td><td>14 → 16px</td><td>16 (body-s)</td><td>Meta, hints, small print</td></tr>
+        <tr><td><code>--text-caption</code></td><td>12 → 14px</td><td>14</td><td>Chart labels only</td></tr>
+        <tr><td><code>--text-badge</code></td><td>14 → 16px</td><td>16</td><td>Tags</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ds-dosdonts">
+      <div class="ds-panel ds-panel--do">
+        <p class="ds-panel__head">Do</p>
+        <ul>
+          <li>Use <code>nhsuk-heading-*</code> / <code>nhsuk-body-*</code> classes; keep one <code>nhsuk-heading-xl</code> per page.</li>
+          <li>Put context in a <code>nhsuk-caption-xl</code> inside the h1, not in a separate grey line above it.</li>
+          <li>Use body size (<code>nhsuk-body-m</code>, 19px) for anything a person reads. Use <code>nhsuk-body-s</code> only for hints, captions, dates, file sizes, tags and short labels.</li>
+          <li>Keep reading copy in NHS black. Use grey (<code>#4c6272</code>) only on that smaller metadata.</li>
+        </ul>
+      </div>
+      <div class="ds-panel ds-panel--dont">
+        <p class="ds-panel__head">Don't</p>
+        <ul>
+          <li>Use Tailwind <code>text-xs</code>/<code>text-sm</code> for labels or meta &mdash; they fall below the NHS scale.</li>
+          <li>Use uppercase + letter-spacing for labels or eyebrows.</li>
+          <li>Use weights other than 400 and 600.</li>
+          <li>Grey out a sentence someone needs to read. Grey is for hints and metadata, not body copy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ds-note ds-note--source">Source: <code>nhsuk-frontend</code> 9.6 <code>core/settings/_typography.scss</code>, <code>core/styles/_typography.scss</code>; <code>app/globals.css</code> (<code>@font-face</code>, scale tokens).</div>
+  </div>
+  <script src="/DS/assets/ds.js" defer></script>
+</body>
+</html>

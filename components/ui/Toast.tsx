@@ -12,6 +12,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
+import { useMounted } from '@/components/app/useMounted'
 
 /**
  * Page-level messages. Success and information use the NHS notification banner.
@@ -86,8 +87,7 @@ export function useToast() {
 }
 
 function BannerList({ toasts, onDismiss }: { toasts: ToastItem[]; onDismiss: (id: number) => void }) {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  const mounted = useMounted()
   if (!mounted || toasts.length === 0) return null
   const main = document.getElementById('maincontent')
   const banners = toasts.map((toast) => <MessageBanner key={toast.id} toast={toast} onDismiss={onDismiss} />)

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type FormEvent } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { initAll } from 'nhsuk-frontend'
 import { ErrorSummary } from '@/components/eoi/journey/shared'
 import type { FieldError } from '@/components/eoi/journey/EoiJourneyProvider'
@@ -10,6 +10,7 @@ import { Input } from '@/components/nhsuk/Input'
 import { PasswordInput } from '@/components/nhsuk/PasswordInput'
 import { PORTAL_BASE_PATH, PORTAL_PATHS } from '@/lib/supplierPortal'
 import { useSupplierPortal } from './useSupplierPortal'
+import { useMounted } from '@/components/app/useMounted'
 
 /** Demo credentials for Brandson Sanderson (sample Aurora Health contact). Any values still work. */
 const DEMO_EMAIL = 'brandson.sanderson@aurora-health.example'
@@ -22,24 +23,18 @@ const DEMO_PASSWORD = 'Password1!'
  * checks the fields are filled in (NHS error summary plus inline errors).
  * Fields are prefilled with the sample supplier contact for demos.
  */
-export default function SupplierSignInForm() {
+export default function SupplierSignInForm({ nextParam }: { nextParam: string }) {
   const router = useRouter()
-  const params = useSearchParams()
   const { hydrated, signedIn, signIn } = useSupplierPortal()
   const [email, setEmail] = useState(DEMO_EMAIL)
   const [password, setPassword] = useState(DEMO_PASSWORD)
   const [errors, setErrors] = useState<FieldError[]>([])
-  const [passwordReady, setPasswordReady] = useState(false)
-
-  useEffect(() => {
-    setPasswordReady(true)
-  }, [])
+  const passwordReady = useMounted()
 
   useEffect(() => {
     if (passwordReady) initAll()
   }, [passwordReady])
 
-  const nextParam = params.get('next') ?? ''
   const next = nextParam.startsWith(PORTAL_BASE_PATH) && nextParam !== PORTAL_PATHS.signIn ? nextParam : PORTAL_PATHS.dashboard
 
   useEffect(() => {

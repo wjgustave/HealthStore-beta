@@ -1,12 +1,6 @@
-'use client'
-
-import { Suspense } from 'react'
 import TimingStep from '@/components/eoi/journey/steps/TimingStep'
 
-export default function ExpressInterestTimingPage() {
-  return (
-    <Suspense fallback={null}>
-      <TimingStep />
-    </Suspense>
-  )
+export default async function ExpressInterestTimingPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
+  const { from } = await searchParams
+  return <TimingStep returnToCheck={from === 'check'} />
 }

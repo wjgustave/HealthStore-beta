@@ -3,7 +3,6 @@ import { PdpSection } from '@/components/PdpSection'
 import { pdpSectionTitle } from '@/lib/pdpSections'
 import ProductVideos from '@/components/exceptions/ProductVideos'
 import { DemoAccessSection, shouldShowDemoAccess } from '@/components/AppDetailSections'
-import { STORE_ACCENT } from '@/lib/storeAccent'
 
 /** Narrative spine — product videos and demo links. This section is the page H1 on its own route. */
 export default function PdpResources({ app }: { app: App }) {
@@ -39,7 +38,7 @@ export default function PdpResources({ app }: { app: App }) {
               </p>
             </>
           )}
-          <DemoAccessSection app={app} accent={STORE_ACCENT} />
+          <DemoAccessSection app={app} />
         </div>
       )}
     </PdpSection>

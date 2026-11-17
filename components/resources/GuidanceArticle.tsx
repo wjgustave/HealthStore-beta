@@ -36,14 +36,18 @@ export function DoDontList({
   title,
   type,
   items,
+  headingLevel,
 }: {
   title: string
+  /** 2 when the list sits directly under the page heading. */
+  headingLevel?: 2 | 3
   type: 'tick' | 'cross'
   items: string[]
 }) {
   return (
     <NhsDoDontList
       heading={title}
+      headingLevel={headingLevel}
       icon={type === 'tick' ? 'tick' : 'cross'}
       items={items.map((text) => ({ text }))}
     />

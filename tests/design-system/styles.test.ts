@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import * as sass from 'sass'
@@ -120,4 +121,10 @@ describe('forbidden patterns in the new layer', () => {
     }
     expect(problems).toEqual([])
   })
+
+  it('passes the section 13 checks across app, components and lib', () => {
+    const result = spawnSync(process.execPath, ['scripts/ds-check.mjs'], { cwd: root, encoding: 'utf8' })
+    expect(result.stdout).toMatch(/^clean \(\d+ files\)/m)
+    expect(result.status).toBe(0)
+  }, 30000)
 })

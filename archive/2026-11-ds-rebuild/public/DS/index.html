@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>HealthStore Design System</title>
+  <link rel="stylesheet" href="/DS/assets/ds.css">
+</head>
+<body>
+  <div id="ds-root" data-ds-page="home">
+    <div class="ds-page-header">
+      <p class="ds-eyebrow">Internal reference</p>
+      <h1 class="ds-page-title">HealthStore Design System</h1>
+      <p class="ds-lede">
+        Browser-readable record of the components, styles and patterns used across the
+        HealthStore (NHS commissioner DTx store) product. HealthStore is built on the
+        <strong>NHS Design System</strong> (<code>nhsuk-frontend</code>), with
+        <strong>GOV.UK Frontend</strong> recoloured to NHS where the NHS DS has gaps, and a
+        small set of bespoke components built to NHS principles. Since Round 10 every page uses the NHS
+        960px width container, grid and type styles. Tokens mirror <code>app/globals.css</code>.
+      </p>
+    </div>
+
+    <h2>Provenance</h2>
+    <p>Each page is labelled with where its component comes from:</p>
+    <dl class="ds-provenance-legend">
+      <div><dt><span class="ds-provenance ds-provenance--nhs">NHS Design System</span></dt>
+        <dd>Official nhsuk-frontend markup + CSS.</dd></div>
+      <div><dt><span class="ds-provenance ds-provenance--govuk">GOV.UK &mdash; recoloured to NHS</span></dt>
+        <dd>GOV.UK Frontend, brand/link/focus tokens overridden to NHS.</dd></div>
+      <div><dt><span class="ds-provenance ds-provenance--bespoke">Bespoke &mdash; no DS equivalent</span></dt>
+        <dd>Built in-house to NHS principles; proposed for the NHS backlog.</dd></div>
+    </dl>
+
+    <h2>Browse</h2>
+    <div class="ds-cardgrid">
+      <a class="ds-navcard" href="/DS/whats-new/index.html">
+        <p class="ds-navcard__title">What&rsquo;s changed</p>
+        <p class="ds-navcard__desc">Visual record of the latest design changes shipped into the prototype, shown before &amp; after with live DS styling.</p>
+        <p class="ds-navcard__links">Round 10 &middot; NHS layout &amp; typography alignment</p>
+      </a>
+      <a class="ds-navcard" href="/sitemap/index.html">
+        <p class="ds-navcard__title">Sitemap</p>
+        <p class="ds-navcard__desc">Interactive map of every Commissioning Store route: what is on each page, where it links, and who can reach it. Supplier portal excluded.</p>
+        <p class="ds-navcard__links">Tree &middot; search &middot; page contents &middot; access rules</p>
+      </a>
+      <a class="ds-navcard" href="/DS/styles/colour.html">
+        <p class="ds-navcard__title">Styles</p>
+        <p class="ds-navcard__desc">The foundations: colour, typography, spacing, elevation, iconography and accessibility tokens.</p>
+        <p class="ds-navcard__links">Colour &middot; Typography &middot; Spacing &middot; Elevation &middot; Accessibility</p>
+      </a>
+      <a class="ds-navcard" href="/DS/components/badges-tags.html">
+        <p class="ds-navcard__title">Components</p>
+        <p class="ds-navcard__desc">Reusable building blocks: badges, buttons, cards, alerts, navigation, forms, tables, summary lists, modals and more.</p>
+        <p class="ds-navcard__links">15 component pages</p>
+      </a>
+      <a class="ds-navcard" href="/DS/patterns/product-detail.html">
+        <p class="ds-navcard__title">Patterns</p>
+        <p class="ds-navcard__desc">How components combine into product surfaces: PDP, discovery, comparison, multi-step journeys, supplier portal, consent, AI advisor.</p>
+        <p class="ds-navcard__links">7 pattern pages</p>
+      </a>
+      <a class="ds-navcard" href="/templates/index.html">
+        <p class="ds-navcard__title">Templates</p>
+        <p class="ds-navcard__desc">Wagtail CMS rebuild analysis: public pages mapped to eight page templates, updated for the NHS 960px layouts, with a note of what changed since August.</p>
+        <p class="ds-navcard__links">8 templates &middot; NHS frame &middot; what changed</p>
+      </a>
+      <a class="ds-navcard" href="/DS/Audits/index.html">
+        <p class="ds-navcard__title">Audits</p>
+        <p class="ds-navcard__desc">Three UX audits (v1, v2, v3) and the Round 2&ndash;7 implementation records: findings, decisions and what shipped. The Round 10 layout &amp; typography audit is a separate artefact under <code>public/nhs-audit/</code>.</p>
+        <p class="ds-navcard__links">8 reports &middot; expandable in the side nav</p>
+      </a>
+      <a class="ds-navcard" href="/DS/archived.html">
+        <p class="ds-navcard__title">Archived</p>
+        <p class="ds-navcard__desc">Everything retired from the product or superseded: Round 10 layout and typography inventions, orphaned components, unused CSS families, and older removals.</p>
+        <p class="ds-navcard__links">Traceability only &middot; do not use in new work</p>
+      </a>
+    </div>
+  </div>
+  <script src="/DS/assets/ds.js" defer></script>
+</body>
+</html>

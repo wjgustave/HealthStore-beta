@@ -89,11 +89,15 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
           current: pathname === '/resources' || pathname.startsWith('/resources/'),
         },
       ]
+  // The NHS header script moves navigation items into its "More" list on narrow screens,
+  // so React must replace the whole header, never single items, when the navigation changes.
+  const navigationKey = items.map((item) => `${item.href}|${item.text}|${item.current ? 1 : 0}`).join(';')
 
   return (
     <>
       <SkipLink />
       <Header
+        key={navigationKey}
         service={{
           text: isPortal ? PORTAL_SERVICE_NAME : 'NHS Commissioning Store',
           href: homeHref,
@@ -121,7 +125,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         }}
         copyright={{ text: COPYRIGHT }}
       />
-      <DesignSystemInit />
+      <DesignSystemInit refreshKey={navigationKey} />
     </>
   )
 }

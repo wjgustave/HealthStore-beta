@@ -1,14 +1,13 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { TIMELINE_OPTIONS, useEoiJourney } from '../EoiJourneyProvider'
 import { BackLink, TextareaField, TextInputField, useStepHeadingFocus } from '../shared'
 import { Button } from '@/components/nhsuk/Button'
 
-export default function TimingStep() {
+export default function TimingStep({ returnToCheck }: { returnToCheck: boolean }) {
   const router = useRouter()
-  const returnToCheck = useSearchParams().get('from') === 'check'
   const { basePath, data, update, hydrated, detailsComplete } = useEoiJourney()
   const headingRef = useStepHeadingFocus()
 

@@ -103,3 +103,207 @@ Removed packages, from the lockfile before this phase:
 | `components/storytelling/ImpactBar.tsx` | unused | nothing; only exported from the storytelling index |
 | `components/storytelling/KpiTile.tsx` | unused | nothing; only exported from the storytelling index |
 | `components/storytelling/PathwayVisual.tsx` | unused | nothing; only exported from the storytelling index |
+
+## Archived in the whole-repository sweep (phase 5)
+
+| Original path | Reason | What replaced it |
+| --- | --- | --- |
+| `components/Collapsible.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/ExpressInterestWhiteButton.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/ProductPageExpander.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/home/EditorialImage.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/home/EditorialPills.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/home/formatDate.ts` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/product/EvidenceLabel.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/ui/ClickableChevronCard.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `components/ui/FormField.tsx` | unused | nothing; no imports were found after the screens were rebuilt |
+| `lib/homeLayoutStorage.ts` | unused | nothing; no imports were found after the screens were rebuilt |
+| `lib/liveSiteContact.ts` | unused | nothing; no imports were found after the screens were rebuilt |
+| `lib/storeAccent.ts` | unused | nothing; components no longer take an accent colour |
+| `public/fonts/Frutiger-Light.ttf` | unused | nothing; D8 keeps Regular and Bold only |
+| `public/images/home-hero-illustration-v2.png` | unused | nothing; not referenced by code, content or config |
+| `public/images/home-hero-illustration-v3.png` | unused | nothing; not referenced by code, content or config |
+| `public/images/home-hero-illustration.png` | unused | nothing; not referenced by code, content or config |
+| `public/images/home-hero.jpg` | unused | nothing; not referenced by code, content or config |
+| `public/images/home/concept-dtx-ready.svg` | unused | nothing; not referenced by code, content or config |
+| `public/images/home/concept-featured-therapeutic.svg` | unused | nothing; not referenced by code, content or config |
+| `public/images/home/concept-patient-story.svg` | unused | nothing; not referenced by code, content or config |
+| `public/images/home/concept-west-yorkshire.svg` | unused | nothing; not referenced by code, content or config |
+| `public/images/home/promo-icb-dtx-ready.png` | unused | nothing; not referenced by code, content or config |
+| `public/logos/clinitouch.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/copdhub.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/d-reach-hf.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/digital-heart-manual.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/gro-health-heartbuddy.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/kiactiv.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/luscii.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/mycopd.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/myheart.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/next.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-app.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-blue-alt.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-login.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-logo-blue-alt.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-logo.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhs-notify.svg` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhsapp.png` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhslogin.png` | unused | nothing; not referenced by code, content or config |
+| `public/logos/nhsnotify.png` | unused | nothing; not referenced by code, content or config |
+| `public/logos/pumping-marvellous.svg` | unused | nothing; not referenced by code, content or config |
+| `docs/NHS_DESIGN_SYSTEM_MIGRATION.md` | removed | docs/migration/RECORD.md, which describes the rebuilt system |
+| `docs/NHS_DS_ACCESSIBILITY_AUDIT.md` | removed | docs/migration/RECORD.md, which describes the rebuilt system |
+| `docs/TYPOGRAPHY.md` | removed | docs/migration/RECORD.md, which describes the rebuilt system |
+| `docs/component-decision-log.md` | removed | the exclusions register in docs/migration/RECORD.md and docs/migration/EXCEPTIONS.md |
+| `public/file.svg` | unused | nothing; Next.js starter image, not referenced |
+| `public/globe.svg` | unused | nothing; Next.js starter image, not referenced |
+| `public/vercel.svg` | unused | nothing; Next.js starter image, not referenced |
+| `public/window.svg` | unused | nothing; Next.js starter image, not referenced |
+| `public/DS/` (50 files, including `Audits/` and `assets/ds.css`) | replaced | `public/DS`, generated from the product code by `scripts/reference/build.tsx`; the old audit reports stay here only |
+| `public/templates/` (10 files) | replaced | `public/templates`, generated by `scripts/reference/build.tsx` |
+| `public/sitemap/index.html` | replaced | `public/sitemap/index.html`, generated from `scripts/baseline-routes.mjs` by `scripts/reference/build.tsx` |
+| `public/nhs-audit/` (51 files) | removed | nothing; a dated audit of the old system, archived and not rebuilt. Its `/nhs-audit` rewrite and the `/DS/Audits` rewrites and redirects were removed from `next.config.ts` |
+
+## Baseline forms of files changed in place
+
+Each file below still exists at its original path in a rebuilt form. The copy here is the file as it was at `813e42a`, written with `git show 813e42a:<path>`, so the before and after can be read side by side. `package-lock.json` is not copied: the removed and replaced packages are listed at the top of this index, and the full file is in history at `813e42a`.
+
+Files archived above after being edited during the rebuild also hold their `813e42a` form.
+
+| Original path | Reason | What replaced it |
+| --- | --- | --- |
+| `app/about/page.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/AppsDiscoveryClient.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/CatalogueClient.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/[slug]/[section]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/[slug]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/catalogue/digital-therapeutics/page.tsx` | changed | the rebuilt file at the same path |
+| `app/compare/CompareClient.tsx` | changed | the rebuilt file at the same path |
+| `app/compare/page.tsx` | changed | the rebuilt file at the same path |
+| `app/cookies/page.tsx` | changed | the rebuilt file at the same path |
+| `app/funding/page.tsx` | changed | the rebuilt file at the same path |
+| `app/gate/page.tsx` | changed | the rebuilt file at the same path |
+| `app/layout.tsx` | changed | the rebuilt file at the same path |
+| `app/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/after-appointment/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/during-appointment/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/during-appointment/what-is-expected-of-patients/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/guidance/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/preparing-to-recommend/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/preparing-to-recommend/using-nhs-healthstore/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/prior-to-appointment/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/products/manage/[productId]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/products/manage/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/products/onboard/[formId]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/products/onboard/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/products/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/products/[productId]/[section]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/products/[productId]/check-answers/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/products/[productId]/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/products/[productId]/preview/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/published/supplier/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/statuses/page.tsx` | changed | the rebuilt file at the same path |
+| `components/AppDetailSections.tsx` | changed | the rebuilt file at the same path |
+| `components/Badges.tsx` | changed | the rebuilt file at the same path |
+| `components/CompareToggleButton.tsx` | changed | the rebuilt file at the same path |
+| `components/CookieConsentRoot.tsx` | changed | the rebuilt file at the same path |
+| `components/DeploymentRegisterTable.tsx` | changed | the rebuilt file at the same path |
+| `components/DeviceClassDetails.tsx` | changed | the rebuilt file at the same path |
+| `components/FundingDirectoryCard.tsx` | changed | the rebuilt file at the same path |
+| `components/NotFoundContent.tsx` | changed | the rebuilt file at the same path |
+| `components/PageBreadcrumb.tsx` | changed | the rebuilt file at the same path |
+| `components/PdpCommissioningSnapshot.tsx` | changed | the rebuilt file at the same path |
+| `components/PdpSection.tsx` | changed | the rebuilt file at the same path |
+| `components/PdpSectionNav.tsx` | changed | the rebuilt file at the same path |
+| `components/PdpWhereLive.tsx` | changed | the rebuilt file at the same path |
+| `components/ResetCookieConsentButton.tsx` | changed | the rebuilt file at the same path |
+| `components/compare/CompareNarrativeTables.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/shared.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/CheckAnswersStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/ConfirmationStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/DetailsStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/StartStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/SupportStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/TimingStep.tsx` | changed | the rebuilt file at the same path |
+| `components/eoi/journey/steps/VerifyStep.tsx` | changed | the rebuilt file at the same path |
+| `components/home/CaseStudies.tsx` | changed | the rebuilt file at the same path |
+| `components/home/HomeFragments.tsx` | changed | the rebuilt file at the same path |
+| `components/home/HomePublicContent.tsx` | changed | the rebuilt file at the same path |
+| `components/home/HomeStorytelling.tsx` | changed | the rebuilt file at the same path |
+| `components/nhs/CountryAutocomplete.tsx` | changed | the rebuilt file at the same path |
+| `components/nhs/NhsCharacterCount.tsx` | changed | the rebuilt file at the same path |
+| `components/nhs/NhsFileUpload.tsx` | changed | the rebuilt file at the same path |
+| `components/nhs/NhsRadios.tsx` | changed | the rebuilt file at the same path |
+| `components/product/AssurancePassport.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpAssurancePassport.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpClinicalPublications.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpExpressInterestCallout.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpFrame.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpFundingLevers.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpGetInTouch.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpHowItHelps.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpHowToBuy.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpImplementation.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpInteroperability.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpLocalValue.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpNhsExperience.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpOverviewSummary.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpProblem.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpRegulatoryPosition.tsx` | changed | the rebuilt file at the same path |
+| `components/product/PdpResources.tsx` | changed | the rebuilt file at the same path |
+| `components/resources/GuidanceArticle.tsx` | changed | the rebuilt file at the same path |
+| `components/storytelling/ProcessSteps.tsx` | changed | the rebuilt file at the same path |
+| `components/storytelling/ProductHeroMedia.tsx` | changed | the rebuilt file at the same path |
+| `components/storytelling/RemovablePill.tsx` | changed | the rebuilt file at the same path |
+| `components/storytelling/SegmentedToggle.tsx` | changed | the rebuilt file at the same path |
+| `components/storytelling/index.ts` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/AnswerSummaryList.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/CheckAnswersPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/OnboardingConfirmationPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/SupplierOnboardingTaskList.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/TaskQuestionPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-onboard/TaskStubPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/AddAnotherList.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/CompanyCheckAnswers.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/CompanyConfirmation.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/CompanyInformationPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/CompanyQuestionPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/DashboardAttentionList.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ManagedProductView.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ManagedQuestionPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/OnboardingFormsTable.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PathwayStepsEditor.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PortalCardGrid.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PortalGuard.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PortalSkeletonPage.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PortalStatusTag.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductCheckAnswers.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductPageCheckAnswers.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductPageOverview.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductPagePreview.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductPageSectionEditor.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductPageSummary.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/ProductSubmissionConfirmation.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PublishedPageCheckAnswers.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PublishedPageConfirmation.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/PublishedPageEditor.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/StatusTable.tsx` | changed | the rebuilt file at the same path |
+| `components/supplier-portal/SupplierSignInForm.tsx` | changed | the rebuilt file at the same path |
+| `components/ui/Button.tsx` | changed | the rebuilt file at the same path |
+| `components/ui/Toast.tsx` | changed | the rebuilt file at the same path |
+| `eslint.config.mjs` | changed | the rebuilt file at the same path |
+| `lib/deploymentRegister.ts` | changed | the rebuilt file at the same path |
+| `package.json` | changed | the rebuilt file at the same path |
+| `tsconfig.json` | changed | the rebuilt file at the same path |
+| `vitest.config.ts` | changed | the rebuilt file at the same path |
+| `app/apps/[slug]/express-interest/details/page.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/[slug]/express-interest/support/page.tsx` | changed | the rebuilt file at the same path |
+| `app/apps/[slug]/express-interest/timing/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/guidance/targeted-human-support/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/guidance/understanding-digital-capabilities/page.tsx` | changed | the rebuilt file at the same path |
+| `app/resources/preparing-to-recommend/embedding-dtx-into-a-pathway/page.tsx` | changed | the rebuilt file at the same path |
+| `app/supplier-portal/sign-in/page.tsx` | changed | the rebuilt file at the same path |
+| `lib/pdpWorth.ts` | changed | the rebuilt file at the same path |
+| `next.config.ts` | changed | the rebuilt file at the same path |

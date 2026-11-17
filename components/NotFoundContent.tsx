@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PORTAL_BASE_PATH, PORTAL_PATHS } from '@/lib/supplierPortal'
 
@@ -30,9 +31,9 @@ export default function NotFoundContent() {
           ) : (
             <>
               Why not browse the{' '}
-              <a className="nhsuk-link" href="/">
+              <Link className="nhsuk-link" href="/">
                 Commissioning Store homepage
-              </a>{' '}
+              </Link>{' '}
               to find products and information?
             </>
           )}

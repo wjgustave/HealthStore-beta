@@ -9,7 +9,7 @@ import PdpRegulatoryPosition from '@/components/product/PdpRegulatoryPosition'
 /**
  * Round 3 content migration — assurance passport for the hybrid PDP.
  *
- * Decisions (see /DS/Audits/Luscii-Content-Mig-4):
+ * Decisions (see archive/2026-11-ds-rebuild/public/DS/Audits/Luscii-Content-Mig-4):
  *  - R3-1 A: rendered as an "Assurance" section in the narrative spine, after How-to-buy.
  *  - R3-2 D: NHS task list for domain status with domain-by-domain detail in the list hints.
  *  - R3-3 C: domains default to deriveAssuranceDomains(app) from granular JSON. When a

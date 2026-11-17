@@ -33,6 +33,7 @@ export default function EmbeddingDtxIntoAPathwayPage() {
       </p>
 
       <DoDontList
+        headingLevel={2}
         title="Do"
         type="tick"
         items={[
@@ -43,6 +44,7 @@ export default function EmbeddingDtxIntoAPathwayPage() {
       />
 
       <DoDontList
+        headingLevel={2}
         title="Do not"
         type="cross"
         items={[

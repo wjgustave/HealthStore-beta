@@ -45,7 +45,7 @@ export default function PortalStatusesPage() {
                     const colour = tag.modifier.replace('nhsuk-tag--', '')
                     return (
                       <tr key={`${group.title}-${status}`} className="nhsuk-table__row">
-                        <td className="nhsuk-table__cell">
+                        <td className="nhsuk-table__cell nhsuk-u-text-break-word">
                           <code>{status}</code>
                         </td>
                         <td className="nhsuk-table__cell">

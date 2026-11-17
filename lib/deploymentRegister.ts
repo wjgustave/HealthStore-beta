@@ -27,19 +27,15 @@ export type DeploymentRow = {
 
 type StatusMeta = {
   label: string
-  /** Foreground / background / border for the status badge. */
-  fg: string
-  bg: string
-  border: string
 }
 
 export const DEPLOYMENT_STATUS_META: Record<DeploymentStatus, StatusMeta> = {
-  live: { label: 'Live', fg: '#00582A', bg: '#E6F5EC', border: '#9AD3B0' },
-  pilot: { label: 'Pilot', fg: '#003B7A', bg: '#E6F0FB', border: '#A2C8E8' },
-  research: { label: 'Research', fg: '#3A1D7A', bg: '#EEE9FB', border: '#C3B5EA' },
-  historic: { label: 'Historic / de-procured', fg: '#7A1210', bg: '#FBEAE8', border: '#E3A9A4' },
-  undocumented: { label: 'Vendor claim (unverified)', fg: '#7A4800', bg: '#FEF5E6', border: '#EBC78A' },
-  unknown: { label: 'Status unknown', fg: '#4B5563', bg: '#F1F3F6', border: '#D5DBE3' },
+  live: { label: 'Live' },
+  pilot: { label: 'Pilot' },
+  research: { label: 'Research' },
+  historic: { label: 'Historic / de-procured' },
+  undocumented: { label: 'Vendor claim (unverified)' },
+  unknown: { label: 'Status unknown' },
 }
 
 export const DEPLOYMENT_CONFIDENCE_LABEL: Record<DeploymentConfidence, string> = {

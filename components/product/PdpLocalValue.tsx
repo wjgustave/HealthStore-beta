@@ -13,7 +13,7 @@ import { computeIllustrativeWorth, formatGbp, PRICE_HIGH, PRICE_LOW } from '@/li
 /**
  * Round 2 content migration (quantified value) — Luscii pilot.
  *
- * Confirmed decisions (see /DS/Audits/Luscii-Content-Mig-3):
+ * Confirmed decisions (see archive/2026-11-ds-rebuild/public/DS/Audits/Luscii-Content-Mig-3):
  *  - R2-1: personalisation via the guided-start context (cookie/URL) + a "Change area" line.
  *  - R2-2: projected impact = high-risk monitored cohort x a conservative->evidence-led range.
  *  - R2-3: ROI runs on a labelled illustrative 500-patient default (not yet funnel-derived).

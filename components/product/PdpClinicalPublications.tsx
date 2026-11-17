@@ -1,3 +1,22 @@
+type Publication = {
+  id?: string
+  ref?: string
+  authors?: string
+  journal?: string
+  year?: string | number
+  url_doi?: string
+  url_pubmed?: string
+  url_pmc?: string
+  url_full_text?: string
+  source_label?: string
+  type?: string
+  type_label?: string
+  peer_reviewed?: boolean
+  setting?: string
+  n?: number
+  key_results?: string
+}
+
 /** "Clinical publications and evaluations" card grid — shared by Peer and patient experience (narrative) and the Evidence tab (non-narrative). */
 export default function PdpClinicalPublications({
   publications,
@@ -24,7 +43,7 @@ export default function PdpClinicalPublications({
   )
 }
 
-function PublicationCard({ study, headingLevel }: { study: any; headingLevel: 3 | 4 }) {
+function PublicationCard({ study, headingLevel }: { study: Publication; headingLevel: 3 | 4 }) {
   const meta = [study.authors, study.journal, study.year].filter(Boolean).join(' · ')
   const links = [
     study.url_doi && !study.url_pubmed && { href: study.url_doi, label: 'DOI (opens in a new tab)' },
