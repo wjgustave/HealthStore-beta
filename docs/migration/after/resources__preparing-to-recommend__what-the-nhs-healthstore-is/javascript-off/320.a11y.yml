@@ -1,0 +1,77 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+          - strong: Resource library
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - link "Back to Preparing to recommend a DTx":
+        - /url: /resources/preparing-to-recommend
+    - heading "What The NHS HealthStore is" [level=1]
+    - paragraph: The NHS HealthStore is an upcoming digital service being developed by NHS England. It aligns with the NHS 10-Year Plan and enables NHS patients to easily access NHS-funded therapy through National Institute for Health and Care Excellence (NICE)-approved apps. These apps are sometimes called digital therapeutics (DTx), and they can help prevent, manage, or treat specific long-term health conditions.
+    - paragraph: The NHS HealthStore makes clinically assured DTx easier to find. It ensures clinicians, commissioners and patients are well supported at every stage of their journey.
+    - heading "For commissioners" [level=2]
+    - paragraph: The NHS HealthStore connects suppliers of NICE-approved digital therapeutics (DTx) with commissioners such as staff at Integrated Care Boards (ICBs).
+    - paragraph: "The HealthStore helps commissioners to:"
+    - list:
+      - listitem: view a catalogue of DTxs evaluated for clinical and cost-effectiveness by the National Institute for Health and Care Excellence (NICE)
+      - listitem: safely procure and roll out clinically effective digital health technologies at scale
+      - listitem: standardise funding and pricing, protecting NHS budgets
+      - listitem: reduce health inequalities by providing patients with access to the same high-quality, NICE-approved DTxs regardless of their location
+    - heading "For clinicians" [level=2]
+    - paragraph: When a commissioner begins using the NHS HealthStore, clinicians within their area can recommend digital therapeutics (DTx) to their patients.
+    - paragraph: "The NHS HealthStore helps clinicians by:"
+    - list:
+      - listitem: providing a suite of clinically validated apps, wearables, and remote monitoring tools
+      - listitem: enabling clinicians to deliver first-line treatments and support for long-term health conditions while patients wait for appointments
+      - listitem: promoting patient self-management of minor symptoms and health tracking, enabling clinicians to focus their time and resources on complex cases that require direct, face-to-face intervention
+      - listitem: enabling them to track real-time health data (such as blood pressure or oxygen levels) self-reported by patients through their devices
+    - heading "For patients" [level=2]
+    - paragraph: The NHS HealthStore houses NHS-approved health apps recommended by clinicians. These apps help people manage long-term health conditions on their own, including mental health conditions, cardiac rehabilitation, and insomnia. The apps are sometimes referred to as digital therapeutics (DTx).
+    - paragraph: "The NHS HealthStore helps patients by:"
+    - list:
+      - listitem: only providing apps that are safe and checked by the National Institute for Health and Care Excellence (NICE)
+      - listitem: enabling patients to manage their health without always needing to visit a doctor
+      - listitem: enabling patients who are waiting for medical care to use these approved apps to help track and ease symptoms
+    - heading "For suppliers" [level=2]
+    - paragraph: The NHS HealthStore helps suppliers by acting as a single, centralised digital marketplace. It allows software and app developers to offer verified health products to patients and NHS staff.
+    - paragraph: "The HealthStore benefits suppliers by:"
+    - list:
+      - listitem: providing developers with direct access to a huge market of patients and health care workers
+      - listitem: enabling a single route to market, meaning they do not need to contact individual hospitals or clinics to sell their apps
+      - listitem: proving their product is safe, private, and effective by the fact that it has official NHS backing
+      - listitem: making it easier for suppliers to test and launch new digital health tools
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

@@ -1,0 +1,4 @@
+{
+  "path": "/",
+  "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'AI Advisor' })\n"
+}

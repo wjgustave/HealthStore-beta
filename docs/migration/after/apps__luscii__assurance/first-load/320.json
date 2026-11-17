@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii/assurance",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/luscii/assurance",
+  "finalUrl": "http://localhost:3002/apps/luscii/assurance",
+  "status": 200,
+  "title": "Assurance — Luscii — NHS HealthStore",
+  "h1": "Assurance",
+  "state": "first-load",
+  "width": 320
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/resources/preparing-to-recommend/using-nhs-healthstore",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/preparing-to-recommend/using-nhs-healthstore",
+  "finalUrl": "http://localhost:3002/resources/preparing-to-recommend/using-nhs-healthstore",
+  "status": 200,
+  "title": "Using NHS HealthStore — NHS HealthStore",
+  "h1": "Using NHS HealthStore",
+  "state": "first-load",
+  "width": 320
+}

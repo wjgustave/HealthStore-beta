@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/account",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/account",
+  "finalUrl": "http://localhost:3002/supplier-portal/account",
+  "status": 200,
+  "title": "Account management — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

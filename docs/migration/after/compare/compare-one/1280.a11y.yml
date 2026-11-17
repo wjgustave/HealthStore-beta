@@ -1,0 +1,184 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool, 1 selected":
+          - /url: /compare?ids=mycopd
+          - strong: Comparison tool, 1 selected
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Comparison tool" [level=1]
+  - paragraph: Select up to four digital therapeutics from the same condition area in the catalogue, then choose ‘add to compare’. The NHS HealthStore compares your selection side by side — what each product is, the evidence behind it, assurance, what it takes to work locally, NHS experience, and cost.
+  - 'heading "Compared conditions: COPD, Pulmonary rehab" [level=2]'
+  - button "Clear all"
+  - region "Product details":
+    - table "Product details":
+      - caption: Product details
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Name myCOPD Remove myCOPD from the comparison":
+          - rowheader "Name"
+          - cell "myCOPD Remove myCOPD from the comparison":
+            - text: myCOPD
+            - button "Remove myCOPD from the comparison": Remove
+        - row "Supplier my mhealth Limited":
+          - rowheader "Supplier"
+          - cell "my mhealth Limited"
+  - region "What it is and who it's for":
+    - table "What it is and who it's for":
+      - caption: What it is and who it's for
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Therapeutic type Self-management digital therapeutic":
+          - rowheader "Therapeutic type"
+          - cell "Self-management digital therapeutic"
+        - row "What it does A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app.":
+          - rowheader "What it does"
+          - cell "A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app."
+        - row "Problem it addresses One in four COPD patients are readmitted within 30 days of discharge.":
+          - rowheader "Problem it addresses"
+          - cell "One in four COPD patients are readmitted within 30 days of discharge."
+        - row "Conditions and pathways COPD, Pulmonary rehab":
+          - rowheader "Conditions and pathways"
+          - cell "COPD, Pulmonary rehab"
+  - region "Evidence and expected impact":
+    - table "Evidence and expected impact":
+      - caption: Evidence and expected impact
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "NICE guidance NICE HTG736 EVA recommendations.":
+          - rowheader "NICE guidance"
+          - cell "NICE HTG736 EVA recommendations."
+        - row "Expected economic value Crossing the discharge bundle tariff gateway is worth approximately £94,500 cash per year for 500 admissions.":
+          - rowheader "Expected economic value"
+          - cell "Crossing the discharge bundle tariff gateway is worth approximately £94,500 cash per year for 500 admissions."
+  - region "Assurance":
+    - table "Assurance":
+      - caption: Assurance
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Clinical safety DCB0129 clinical safety case on file; local DCB0160 template provided.":
+          - rowheader "Clinical safety"
+          - cell "DCB0129 clinical safety case on file; local DCB0160 template provided."
+        - row "Data protection DTAC data protection section complete; DPA and DPIA template available.":
+          - rowheader "Data protection"
+          - cell "DTAC data protection section complete; DPA and DPIA template available."
+        - row "Technical security Security certifications and penetration testing evidence held.":
+          - rowheader "Technical security"
+          - cell "Security certifications and penetration testing evidence held."
+        - row "Interoperability FHIR, EMIS, NHS Notify, API.":
+          - rowheader "Interoperability"
+          - cell "FHIR, EMIS, NHS Notify, API."
+        - row "Usability and accessibility User journeys and accessibility evidence held.":
+          - rowheader "Usability and accessibility"
+          - cell "User journeys and accessibility evidence held."
+        - row "NICE recommendation NICE HTG736 EVA recommendations.":
+          - rowheader "NICE recommendation"
+          - cell "NICE HTG736 EVA recommendations."
+        - row "Completed DTAC form Central DTAC completion is over 3 years old. Updated DTAC form (February 2026) applies from April 2026 — request the current form from the supplier.":
+          - rowheader "Completed DTAC form"
+          - cell "Central DTAC completion is over 3 years old. Updated DTAC form (February 2026) applies from April 2026 — request the current form from the supplier."
+  - region "What it takes to work locally":
+    - table "What it takes to work locally":
+      - caption: What it takes to work locally
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Clinical model Primarily a patient-facing self-management tool — the clinical wrapper is lighter than Luscii.":
+          - rowheader "Clinical model"
+          - cell "Primarily a patient-facing self-management tool — the clinical wrapper is lighter than Luscii."
+        - row "Workforce Ward staff time for introduction at discharge (2–3 minutes per patient during existing discharge conversation).":
+          - rowheader "Workforce"
+          - cell "Ward staff time for introduction at discharge (2–3 minutes per patient during existing discharge conversation)."
+        - row "Time to deploy 6–12 weeks.":
+          - rowheader "Time to deploy"
+          - cell "6–12 weeks."
+        - row "Service wrap included Yes":
+          - rowheader "Service wrap included"
+          - cell "Yes"
+  - region "NHS experience":
+    - table "NHS experience":
+      - caption: NHS experience
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Where it's live 5 Sites. Norfolk & Norwich University Hospital NHS, Southend University Hospital, University Hospital of North Midlands NHS, University Hospital Southampton NHS, Cornwall Partnership NHS":
+          - rowheader "Where it's live"
+          - cell "5 Sites. Norfolk & Norwich University Hospital NHS, Southend University Hospital, University Hospital of North Midlands NHS, University Hospital Southampton NHS, Cornwall Partnership NHS"
+  - region "Cost and commercial route":
+    - table "Cost and commercial route":
+      - caption: Cost and commercial route
+      - rowgroup:
+        - row "Comparison dimension myCOPD":
+          - columnheader "Comparison dimension"
+          - columnheader "myCOPD"
+      - rowgroup:
+        - row "Indicative cost Indicative £120,000 annual licence (provider footprint)":
+          - rowheader "Indicative cost"
+          - cell "Indicative £120,000 annual licence (provider footprint)"
+        - row "Commercial model Software-led with optional clinical dashboard":
+          - rowheader "Commercial model"
+          - cell "Software-led with optional clinical dashboard"
+        - row "Procurement route PA23 / software procurement route — NHS HealthStore buyer pack attached":
+          - rowheader "Procurement route"
+          - cell "PA23 / software procurement route — NHS HealthStore buyer pack attached"
+        - row "Funding levers COPD Best Practice Tariff · QOF — COPD007 · QOF — COPD003":
+          - rowheader "Funding levers"
+          - cell "COPD Best Practice Tariff · QOF — COPD007 · QOF — COPD003"
+        - row "Product page View myCOPD page":
+          - rowheader "Product page"
+          - cell "View myCOPD page":
+            - link "View myCOPD page":
+              - /url: /apps/mycopd
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

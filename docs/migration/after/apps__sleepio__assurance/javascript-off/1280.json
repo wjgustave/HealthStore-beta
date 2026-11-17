@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio/assurance",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/sleepio/assurance",
+  "finalUrl": "http://localhost:3002/apps/sleepio/assurance",
+  "status": 404,
+  "title": "Page not found — NHS HealthStore",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

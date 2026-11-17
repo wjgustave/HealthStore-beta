@@ -1,0 +1,13 @@
+{
+  "path": "/manage-data/clear-eoi",
+  "group": "public",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/manage-data/clear-eoi",
+  "finalUrl": "http://localhost:3002/manage-data/clear-eoi",
+  "status": 200,
+  "title": "Clear EOI record – NHS HealthStore",
+  "h1": "Clear EOI record?",
+  "state": "first-load",
+  "width": 320
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/luscii/procurement",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/luscii/procurement",
+  "finalUrl": "http://localhost:3002/apps/luscii/procurement",
+  "status": 200,
+  "title": "Procurement — Luscii — NHS HealthStore",
+  "h1": "Procurement",
+  "state": "javascript-off",
+  "width": 320
+}

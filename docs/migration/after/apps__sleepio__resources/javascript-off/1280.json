@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio/resources",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/sleepio/resources",
+  "finalUrl": "http://localhost:3002/apps/sleepio/resources",
+  "status": 404,
+  "title": "Page not found — NHS HealthStore",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

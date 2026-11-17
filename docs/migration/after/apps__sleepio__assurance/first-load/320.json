@@ -1,0 +1,13 @@
+{
+  "path": "/apps/sleepio/assurance",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/sleepio/assurance",
+  "finalUrl": "http://localhost:3002/apps/sleepio/assurance",
+  "status": 404,
+  "title": "Not found",
+  "h1": "Page not found",
+  "state": "first-load",
+  "width": 320
+}

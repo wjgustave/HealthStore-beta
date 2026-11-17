@@ -1,0 +1,53 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS HealthStore Supplier portal homepage":
+    - /url: /supplier-portal
+    - img "NHS"
+    - text: HealthStore Supplier portal
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "Dashboard":
+          - /url: /supplier-portal
+      - listitem:
+        - link "Product management":
+          - /url: /supplier-portal/products
+      - listitem:
+        - link "Published pages":
+          - /url: /supplier-portal/published
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - alert:
+    - heading "There is a problem" [level=2]
+    - list:
+      - listitem:
+        - link "Enter your email address":
+          - /url: "#email"
+      - listitem:
+        - link "Enter your password":
+          - /url: "#password"
+  - heading "Sign in to the Supplier portal" [level=1]
+  - paragraph: Use the email address and password the NHS HealthStore team sent you. This prototype accepts any email address and password.
+  - text: "Email address Error: Enter your email address"
+  - textbox "Email address"
+  - text: "Password Error: Enter your password"
+  - textbox "Password"
+  - button "Show password": Show
+  - button "Sign in"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+    - listitem:
+      - link "Clear data":
+        - /url: /supplier-portal/clear-data
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

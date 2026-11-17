@@ -1,0 +1,13 @@
+{
+  "path": "/resources/guidance/local-partners-digital-inclusion",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/guidance/local-partners-digital-inclusion",
+  "finalUrl": "http://localhost:3002/resources/guidance/local-partners-digital-inclusion",
+  "status": 200,
+  "title": "Utilising local partners and third-sector organisations to help deliver digital inclusion work — NHS HealthStore",
+  "h1": "Utilising local partners and third-sector organisations to help deliver digital inclusion work",
+  "state": "first-load",
+  "width": 1280
+}

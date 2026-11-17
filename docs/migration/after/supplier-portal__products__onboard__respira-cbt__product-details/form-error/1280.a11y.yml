@@ -1,0 +1,54 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS HealthStore Supplier portal homepage":
+    - /url: /supplier-portal
+    - img "NHS"
+    - text: HealthStore Supplier portal
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "Dashboard":
+          - /url: /supplier-portal
+      - listitem:
+        - link "Product management":
+          - /url: /supplier-portal/products
+          - strong: Product management
+      - listitem:
+        - link "Published pages":
+          - /url: /supplier-portal/published
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - link "Back":
+    - /url: /supplier-portal/products/onboard/respira-cbt
+  - alert:
+    - heading "There is a problem" [level=2]
+    - list:
+      - listitem:
+        - link "Enter the name of your product":
+          - /url: "#a2-product-name"
+  - heading "Product details What is the name of your product?" [level=1]
+  - paragraph: Each listed product has its own onboarding form. Answers you provide to questions within the form will be saved until you choose to submit them.
+  - text: "Error: Enter the name of your product"
+  - textbox "Product details What is the name of your product?"
+  - paragraph:
+    - button "Fill with sample"
+  - button "Save and Next"
+  - button "Save and Exit"
+  - button "Cancel"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+    - listitem:
+      - link "Clear data":
+        - /url: /supplier-portal/clear-data
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

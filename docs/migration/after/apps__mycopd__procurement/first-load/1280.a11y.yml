@@ -1,0 +1,101 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myCOPD":
+          - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem: Procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "Procurement" [level=1]
+  - text: "myCOPD Information:"
+  - paragraph: The NHS HealthStore’s role in procurement
+  - paragraph: The NHS HealthStore provides your buyer pack, pricing transparency, contract templates and hands-on support through the purchase process. We make assurance easier and faster by providing access to source documents in your workspace once verified for your local assurance purposes.
+  - term: Proposition type
+  - definition: Software-led with optional clinical dashboard
+  - term: Recommended route
+  - definition: PA23 / software procurement route — NHS HealthStore buyer pack attached
+  - term: Buyer pack
+  - definition: Core pack with route note, assurance passport and price schedule
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

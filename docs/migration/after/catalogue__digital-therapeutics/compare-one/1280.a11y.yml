@@ -1,0 +1,95 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool, 1 selected":
+          - /url: /compare?ids=mycopd
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+  - heading "Digital therapeutics" [level=1]
+  - group:
+    - group: Condition
+    - group: Supervision model
+    - button "Apply filters"
+  - paragraph:
+    - strong: 3 results
+  - text: Showing 3 of 3 apps
+  - list:
+    - listitem:
+      - article "Luscii":
+        - heading "Luscii" [level=2]:
+          - link "Luscii":
+            - /url: /apps/luscii
+        - paragraph: Luscii Healthtech B.V. (OMRON Healthcare service)
+        - paragraph: Luscii is a remote monitoring service for adults with chronic obstructive pulmonary disease (COPD).
+        - strong: COPD
+        - strong: Remote management
+        - link "View product details":
+          - /url: /apps/luscii
+        - button "Add to compare"
+    - listitem:
+      - article "myCOPD":
+        - heading "myCOPD" [level=2]:
+          - link "myCOPD":
+            - /url: /apps/mycopd
+        - paragraph: my mhealth Limited
+        - paragraph: A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app.
+        - strong: COPD
+        - strong: Pulmonary rehab
+        - strong: Self-management
+        - link "View product details":
+          - /url: /apps/mycopd
+        - button "Remove from compare"
+    - listitem:
+      - article "myHeart":
+        - heading "myHeart" [level=2]:
+          - link "myHeart":
+            - /url: /apps/myheart
+        - paragraph: my mhealth Limited
+        - paragraph: A home-based cardiac rehabilitation app — patients complete Phase III and IV rehab from home with exercise prescription, and the clinical team monitors progress remotely.
+        - strong: Cardiac rehab
+        - strong: Self-management
+        - link "View product details":
+          - /url: /apps/myheart
+        - button "Add to compare"
+        - paragraph: The comparison tool is currently being used to compare COPD, Pulmonary rehab apps. Clear the comparison tool to use it for an alternative condition.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

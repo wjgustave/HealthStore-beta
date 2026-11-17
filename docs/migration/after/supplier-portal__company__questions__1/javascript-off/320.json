@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/company/questions/1",
+  "group": "supplier-portal",
+  "kind": "company-question",
+  "note": "First company question. Later steps share this template.",
+  "requestedUrl": "http://localhost:3002/supplier-portal/company/questions/1",
+  "finalUrl": "http://localhost:3002/supplier-portal/company/questions/1",
+  "status": 200,
+  "title": "What is the name of your company? — Company information — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

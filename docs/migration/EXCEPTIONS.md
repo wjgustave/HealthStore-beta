@@ -111,6 +111,7 @@ Not exceptions, after review: the "What it could be worth" figures are an NHS su
 
 These are recorded so they are not lost. They are not a second colour exception.
 
+- The cookie banner buttons are GOV.UK buttons. Their background is GOV.UK green `#0f7a52` with the `#083d29` shadow, read from the GOV.UK palette, which is not a setting. The owner chose to keep the GOV.UK cookie banner with its green buttons. Main actions in the product use the NHS brand button (D1).
 - NHS has no surface colour. GOV.UK surface background uses the NHS template background, surface text uses the NHS text colour, and surface border uses the NHS border colour.
 - GOV.UK components ask for type points 24, 27 and 80. Those names are not on the NHS scale. They use the NHS sizes for 22, 26 and 64 so the stylesheet compiles.
 - `$govuk-spacing-points` is the NHS scale. `$govuk-spacing-responsive-scale` is a separate `!default` map and still has the GOV.UK pixel values.

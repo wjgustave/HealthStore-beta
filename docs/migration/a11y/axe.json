@@ -2294,7 +2294,8 @@
           "nodes": [
             {
               "target": "#b1-intended-use-other",
-              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">"
+              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">",
+              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
             }
           ]
         }
@@ -2315,7 +2316,8 @@
           "nodes": [
             {
               "target": "#b1-intended-use-other",
-              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">"
+              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">",
+              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
             }
           ]
         }
@@ -2534,7 +2536,8 @@
           "nodes": [
             {
               "target": "#b1-intended-use-other",
-              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">"
+              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">",
+              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
             }
           ]
         }
@@ -2555,7 +2558,8 @@
           "nodes": [
             {
               "target": "#b1-intended-use-other",
-              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">"
+              "html": "<input class=\"nhsuk-radios__input\" id=\"b1-intended-use-other\" type=\"radio\" value=\"other\" name=\"b1-intended-use\" aria-controls=\"conditional-b1-intended-use-other\" aria-expanded=\"false\">",
+              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
             }
           ]
         }

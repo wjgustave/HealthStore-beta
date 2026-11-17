@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products/manage",
+  "finalUrl": "http://localhost:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fproducts%2Fmanage",
+  "status": 200,
+  "title": "Sign in — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 320
+}

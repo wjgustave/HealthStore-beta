@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd",
+  "group": "product",
+  "kind": "product-overview",
+  "note": "rich product",
+  "requestedUrl": "http://localhost:3002/apps/mycopd",
+  "finalUrl": "http://localhost:3002/apps/mycopd",
+  "status": 200,
+  "title": "myCOPD — NHS HealthStore",
+  "h1": "myCOPD",
+  "state": "compare-one",
+  "width": 1280
+}

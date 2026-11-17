@@ -2,17 +2,45 @@
 
 Record of the rebuild onto `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Written for designers, accessibility specialists and assessors.
 
-Baseline commit: `813e42a` (16 November 2026), branch `beta_v1`. Rebuild branch: `ds-rebuild`.
-
-Phase 0 recorded the baseline. Phase 1 has replaced the page shell. The screens inside it have not been rebuilt yet.
+Baseline commit: `813e42a` (16 November 2026), branch `beta_v1`. Rebuild branch: `ds-rebuild`. Exceptions are in [`EXCEPTIONS.md`](EXCEPTIONS.md). The archive index is [`archive/2026-11-ds-rebuild/INDEX.md`](../../archive/2026-11-ds-rebuild/INDEX.md).
 
 ## 1. Summary
 
-The Commissioning Store is being rebuilt so every screen uses NHS.UK frontend, and GOV.UK Frontend only where NHS has no component.
+Every screen of the Commissioning Store and the Supplier portal now uses NHS.UK frontend 10.7.2 components and styles. GOV.UK Frontend 6.6.0 is used only for the cookie banner and the phase banner, restyled to NHS through its settings. Charts, the pathway diagram and video embeds have no component in either system and are recorded exceptions with text equivalents.
 
-Installed for the rebuild: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Next.js 16.1.7 and React 19.2.3 are unchanged.
+| | |
+| --- | --- |
+| Dates | 16 and 17 November 2026 |
+| Packages | `nhsuk-frontend` 10.7.2, `govuk-frontend` 6.6.0. Next.js 16.1.7, React 19.2.3 and TypeScript are unchanged. |
+| Removed | `nhsuk-frontend` 9.6.4, `nhsuk-frontend-v10` (10.6.1), `govuk-frontend` 6.3.0, Tailwind CSS 4 and `@tailwindcss/postcss` |
+| Added for checks | `axe-core` and `html-validate` (development only) |
+| Commit range | `0336498` to the head of `ds-rebuild`, from `813e42a`. Not pushed. |
+| Routes | 134 URLs plus 7 redirects, as listed by `scripts/baseline-routes.mjs`. Routes, content, data, API and authentication are unchanged. |
+| Reference sites | `public/DS`, `public/templates` and `public/sitemap` are generated from the product code by `npm run reference`. |
+| Before and after | [`before-after/index.html`](before-after/index.html), from `docs/migration/baseline` and `docs/migration/after` |
 
-The baseline, before that package change, used `nhsuk-frontend` 9.6.4, `nhsuk-frontend` 10.6.1 under the name `nhsuk-frontend-v10`, `govuk-frontend` 6.3.0 and Tailwind CSS 4. Those are no longer installed. The old files are in `archive/2026-11-ds-rebuild/`.
+Commits:
+
+| Commit | What |
+| --- | --- |
+| `0336498`, `31e09f5`, `3e5f182`, `aade22e`, `761f1fc` | Phase 0: record, inventories, baseline captures and accessibility trees |
+| `dc8ac22`, `e4cfdec` | Phase 1: NHS page shell, stylesheets, archive of the old styles |
+| `aa9416f`, `7ba9c27`, `fef44bd`, `04f8495`, `8914be7` | Phase 2 and the first screens: wrappers with golden tests, E1, E2 |
+| `0631277`, `32ef7e0`, `0da5ab5`, `be6b23b`, `64c4b86`, `18efc45`, `f77918b`, `ac216a3` | Phase 3: every screen, E3 |
+| `28c6ce5` | Phase 4: exceptions E4, E5 and E6 |
+| `d469db3`, `41b32c5`, `9e902a0` | Phase 5: sweep, archive, reference sites, section 13 checks, E7 and E8 |
+| Last commit on the branch | Phase 6: this record, before and after captures, focus after client navigation |
+
+How to check the result (development server on port 3002 for the browser checks):
+
+| Command | Plan section 13 item |
+| --- | --- |
+| `npm run test:ds` | 1 golden markup tests, 2 class existence, 3 and 4 forbidden patterns (runs `scripts/ds-check.mjs`) |
+| `npm run check:a11y` | 5 axe-core at 320 and 1280 on every route and state, 8 HTML validation |
+| `npm run check:keyboard` | 6 keyboard tests |
+| `npm run check:visual` | 7 visual comparison with the package fixtures |
+| `npm run build`, `npm run lint`, `npm test` | 9 build, lint, unit tests |
+| `npm run check:smoke` | One h1, no skipped heading level, no console errors, no sideways scroll, status as at baseline |
 
 ## 2. Decisions
 
@@ -32,77 +60,216 @@ Agreed by the owner on 16 November 2026. These are not being reopened.
 | D10 | React components | Thin wrappers in `components/nhsuk` and `components/govuk`, one per component, checked against the package fixtures. |
 | D11 | Charts and diagrams | Kept as exceptions, redrawn with NHS colour, type and spacing, each with a table or text equivalent. |
 | D12 | Figma capture script | The script tag in `app/layout.tsx` stays. It is a third-party script. |
-| D13 | GOV.UK palette black | Accepted by the owner on 16 November 2026. `#0b0c0c` stays where GOV.UK reads palette black, because `$govuk-palette` is not a setting. Logged as E1 in `docs/migration/EXCEPTIONS.md`. |
+| D13 | GOV.UK palette black | Accepted by the owner on 16 November 2026. `#0b0c0c` stays where GOV.UK reads palette black, because `$govuk-palette` is not a setting. Logged as E1. |
 
-No new decisions yet.
+No new decisions. Eight exceptions are logged in `EXCEPTIONS.md`, each with its reason and impact:
+
+| # | Exception | Found |
+| --- | --- | --- |
+| E1 | GOV.UK palette black in three GOV.UK places (D13) | Phase 1 |
+| E2 | Dismiss button on the notification banner (D5) | Phase 3 |
+| E3 | Page font family set in `app.scss`, because D8 turns off the NHS font-face rules that also set it | Phase 3 |
+| E4 | Impact charts (D11) | Phase 4 |
+| E5 | Pathway diagram (D11) | Phase 4 |
+| E6 | Video embeds | Phase 4 |
+| E7 | NHS radios script sets `aria-expanded` on radios that reveal content; axe reports it | Phase 5 |
+| E8 | `npm run build` uses webpack, because Turbopack cannot parse the NHS `scroll-state()` container query | Phase 5 |
 
 ## 3. Change log by screen
 
-No screen has been rebuilt. The inventories below are the "before" list.
+Every screen sits in the same shell, which changed for everyone:
+
+| Before | After | What changed for the user |
+| --- | --- | --- |
+| Custom header and navigation (`AppShell`, `Nav`) with Tailwind | NHS header with service name and navigation; "More" menu on narrow screens | NHS look and behaviour. The compare count stays in the navigation link text. |
+| Skip link to `#main-content` | NHS skip link to `#maincontent` on `main.nhsuk-main-wrapper` | Same purpose, NHS styling |
+| Custom phase banner | GOV.UK phase banner restyled to NHS | Same text |
+| Custom cookie banner | GOV.UK cookie banner restyled to NHS; buttons are GOV.UK buttons in NHS colours | Same choices and storage |
+| Custom footer with a Clear data button on portal pages | NHS footer; Clear data is a link to a confirm page (D4) | Clearing data asks first on its own page |
+| Floating back-to-top button | Removed (D7) | Use the browser or the skip link |
+| Toast pop-ups | NHS notification banner in the page with "Dismiss this message" (D5, E2) | Messages stay until dismissed or the page changes; focus moves to the heading on dismiss |
+| Focus stayed on the clicked link after a client navigation | Focus moves to the new page's h1 (`components/app/RouteFocus.tsx`) | Keyboard and screen reader users start at the new content |
+| Custom type sizes; Frutiger Light also shipped | Frutiger Regular and Bold, NHS type scale (D8, E3) | NHS typography |
+
+| Screen | Before | After: components used | What changed for the user |
+| --- | --- | --- | --- |
+| Home `/` | Custom hero, editorial pills, process steps, case-study tiles, KPI tiles | NHS hero with reverse button, action link, numbered list for steps, NHS cards with images for case studies, tags, inset text | Same content in NHS components. Editorial pills are tags. |
+| About, Cookies, Funding, Gate, Page not found | Custom headings, cards, buttons and forms | NHS cards, radios (cookie preferences), password input and error summary (gate), tags, buttons | NHS styles. Funding card headings no longer skip a level. |
+| Catalogue `/catalogue`, Digital therapeutics | Custom filter panel, pills, cards, loading skeleton | NHS details for filter groups, checkboxes and radios, brand "Apply filters" button, removable filters as buttons named "Remove filter: …", NHS cards, tags, inset text | Filters are grouped in details and named by condition. The skeleton is gone because the page renders on the server with its data. |
+| Comparison tool `/compare` | Custom comparison grid | NHS tables in the scroll container, tags, buttons | Same rows, readable as tables |
+| Resource library and 28 articles | Custom section cards and article styles | NHS cards, contents, tables, images, do and don't lists, inset text, warning callouts | Three articles had heading skips; heading levels now follow the outline |
+| Product pages (overview and 10 sections) | Custom frame with product accent colours, tabs, badges, KPI tiles, charts, videos | NHS grid, contents list with `aria-current`, cards, details, summary lists, tables, inset text, warning callout, tags (D2), compare button with hint; charts, pathway and videos as E4, E5, E6 | Product accent colours are gone. Badges are NHS tags with the same text. Charts have "View as table". The worth figures are a summary list. |
+| Compare control on product pages and cards | Custom toggle with a tooltip when blocked | NHS secondary button; when a product cannot be added, the reason is NHS hint text linked by `aria-describedby` and pressing does nothing | The reason is visible to everyone, not only on hover |
+| Expression of interest (7 steps) | Custom fields, buttons and error display | NHS input, textarea, checkboxes with a conditional reveal, radios, summary list, panel, error summary, back link, brand button; "Error: " added to the page title on errors | NHS form patterns and error handling |
+| Supplier portal dashboard, product management, published pages, company | Custom cards, status chips, task lists | NHS task list, tags for statuses, cards, summary lists, panels, tables, back link | NHS task-list pattern; statuses keep their words |
+| Supplier questions (onboarding, manage, company) | Custom fields, file drop zone, add-another rows | NHS input, textarea, character count, radios and checkboxes with conditional reveals, date input, file upload, select with accessible-autocomplete for country, fieldsets; add-another built from NHS fieldsets and buttons | Same questions in NHS fields. Add another keeps its focus handling: the new item's first field, or the neighbouring item after Remove. |
+| Supplier sign-in | Custom form | NHS input and password input with show-password, error summary | Show-password is the NHS control |
+| Manage data and Clear data | `ClearDataModal` and `ui/Modal` dialogs | Confirm pages: `/manage-data`, `/manage-data/clear-eoi`, `/supplier-portal/clear-data`, each with a warning button and a panel on success (D4) | No dialog. Each action asks first on its own page. |
+| Portal statuses `/supplier-portal/statuses` | Custom table | NHS table; long status keys wrap | No sideways scroll at 320px |
+
+Screenshots of every route and state, before and after, are in [`before-after/index.html`](before-after/index.html).
 
 ## 4. Change log by file
 
-No files archived yet. The archive will be `archive/2026-11-ds-rebuild/`.
+Compared with `813e42a`, leaving out the archive, captures and generated reference sites: 82 files created, 137 changed and 176 removed from their original paths. Every removed file is in `archive/2026-11-ds-rebuild/` at its original path. Every changed file also has its `813e42a` form there. Each has a row in [the archive index](../../archive/2026-11-ds-rebuild/INDEX.md) with the reason and what replaced it.
+
+| Area | Created | Rewritten or changed | Archived |
+| --- | --- | --- | --- |
+| Styles | `app/styles/nhsuk.scss`, `govuk.scss`, `app.scss` | `app/layout.tsx` loads them in that order | `app/globals.css`, the old `app/styles/*`, PostCSS config, the v9 type shim |
+| Shell | `components/app/SiteShell.tsx`, `RouteFocus.tsx`, `useMounted.ts`, `components/nhsuk/DesignSystemInit.tsx` | | `AppShell`, `Nav`, `BackToTop`, `PhaseBanner`, `CookieBanner` |
+| Component layer | 39 wrappers in `components/nhsuk`, 2 in `components/govuk`, each with a golden test | | `components/ui/*` except `Button`, `Modal` and `Toast`, which the AI advisor and the banner use |
+| Exceptions | `components/exceptions/*` (E4, E5, E6) | | `components/charts/*`, the storytelling chart files, `ProductVideosSection`, `CatalogueSkeleton` |
+| Screens | Confirm pages for manage data and clear data | Every page and screen component that drew UI | `ClearDataModal`, old back and action links, unused components found in the sweep |
+| Assets | | | Frutiger Light, 29 unused images and logos, Next.js starter images |
+| Documents | `docs/migration/*` | | Four documents about the old system, Finder duplicates |
+| Reference sites | Generated `public/DS`, `public/templates`, `public/sitemap` | | The hand-written `public/DS` (with its audit reports), `public/templates`, `public/sitemap` and `public/nhs-audit` |
+| Tooling | `scripts/ds-check.mjs`, `smoke-routes.mjs`, `a11y-check.mjs`, `keyboard-check.mjs`, `before-after.mjs`, `scripts/reference/*`, `tests/design-system/*` | `package.json` (packages, `build` uses webpack (E8), check scripts), `next.config.ts` (rewrites for the archived audit pages removed), `scripts/capture-baseline.mjs` (`CAPTURE_DIR`, `CAPTURE_WIDTHS`) | |
 
 ## 5. Provenance register
 
-| Wrapper | Package | Fixture the test uses |
-| --- | --- | --- |
-| Skip link, Header, Footer | nhsuk-frontend 10.7.2 | default, and the header and footer fixtures named in `shell.test.tsx` |
-| Button, Tag, Inset text, Warning callout, Details, Back link, Action link, Breadcrumb, Contents list, Error summary, Notification banner, Panel, Do and don't list | nhsuk-frontend 10.7.2 | default |
-| Input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
-| Password input | nhsuk-frontend 10.7.2 | default, and "with error message, without heading" |
-| Radios, Checkboxes | nhsuk-frontend 10.7.2 | default |
-| Hint, Fieldset, Textarea, Select, Date input, Character count, File upload, Search input | nhsuk-frontend 10.7.2 | default |
-| Summary list | nhsuk-frontend 10.7.2 | default, and "with actions" |
-| Table, Tabs, Task list, Pagination, Hero, Images | nhsuk-frontend 10.7.2 | default |
-| Card | nhsuk-frontend 10.7.2 | clickable, secondary |
-| Phase banner, Cookie banner | govuk-frontend 6.6.0 | default. Cookie banner also uses "client-side implementation" |
+Every wrapper renders the 10.7.2 (or GOV.UK 6.6.0) template markup and has a golden test in `tests/design-system/wrappers.test.tsx` or `shell.test.tsx`. Screens also write the same markup directly with the same classes; `scripts/ds-check.mjs` confirms every `nhsuk-*` and `govuk-*` class exists in the compiled package CSS. `public/DS/components/*.html` lists every file that uses each component.
 
-Screens rebuilt onto these wrappers so far: cookies, page not found, gate, about, the resource library, funding, and the shared frames for the catalogue, home, product pages, compare, expression of interest and the supplier portal. The shell supplies the width container and `<main>`, so those screens no longer add a second one. Breadcrumbs stay inside `<main>` because the App Router renders the page as the shell's children. Catalogue filters, product section bodies, compare tables, and the expression-of-interest and portal form controls are still the previous components.
+| Element | Source | Component and variant | Main places used | Golden test fixture |
+| --- | --- | --- | --- | --- |
+| Skip link, header, footer | NHS | Skip link; header with service name and navigation; footer with meta links | Shell | default; "with navigation"; "with meta links" |
+| Main actions | NHS | Button, brand variant (D1) | Every form and call to action | default, secondary |
+| Secondary and destructive actions | NHS | Button, secondary, reverse (on the hero) and warning | Compare control, filters, add another, clear data | default, secondary |
+| Links to next steps | NHS | Action link; back link (through Next Link) | Home, product overview; question pages | default |
+| Breadcrumb | NHS | Breadcrumb | Every page below the home page | default |
+| Cards | NHS | Card: clickable, secondary, with image | Catalogue, funding, resources, home, product sections | clickable, secondary |
+| Product section navigation | NHS | Contents list with `aria-current` | Product pages, portal preview | default |
+| Form fields | NHS | Input, textarea, character count, password input, date input, select, file upload, radios, checkboxes, fieldset, hint, error message | EOI, sign-in, gate, supplier questions, cookie preferences, catalogue filters | default; input and password input "with error message" |
+| Errors | NHS | Error summary | Gate, EOI, sign-in, supplier questions, clear data | default |
+| Disclosure | NHS | Details | Catalogue filters, chart tables, pathway text, supplier guidance | default |
+| Summaries | NHS | Summary list, with and without actions | Check answers pages, product facts, worth figures | default, "with actions" |
+| Tables | NHS | Table, in the scroll container where wide | Compare, articles, assurance, statuses, deployment register | default |
+| Status labels | NHS | Tag, no colour override (D2) | Catalogue, product badges, portal statuses, pathway changes | default |
+| Progress | NHS | Task list | Onboarding, company information, dashboard, assurance passport | default |
+| Messages | NHS | Inset text, warning callout, notification banner (E2 adds the dismiss button), panel | Throughout; confirmations | default |
+| Hero | NHS | Hero with reverse button | Home | default |
+| Images | NHS | Images with caption | Home, articles, product hero | default |
+| Guidance lists | NHS | Do and don't list | Guidance articles | default |
+| Component layer, not used by a screen | NHS | Pagination, search input, tabs | Kept for future screens and shown in `public/DS` | default |
+| Cookie banner | GOV.UK restyled | Cookie banner, client-side implementation | Every page until a choice is stored | default, "client-side implementation" |
+| Phase banner | GOV.UK restyled | Phase banner with an Alpha tag | Every page | default |
+| Country search | Third party | `accessible-autocomplete` (GOV.UK) progressively enhancing an NHS select | Company question for country | not a design-system component |
+| Impact charts | Exception E4 | `components/exceptions/charts/*` | Local impact and value | `tests/design-system/exceptions.test.tsx` |
+| Pathway diagram | Exception E5 | `components/exceptions/PathwayDiagram.tsx` | How it helps, portal pathway editor | `exceptions.test.tsx` |
+| Video embeds | Exception E6 | `components/exceptions/ProductVideos.tsx` | Product resources | `exceptions.test.tsx` |
+| Figma capture script | Third party | Script tag (D12) | Layout | not UI |
 
 ## 6. GOV.UK register
 
-| Component | Why NHS is not used | Settings |
-| --- | --- | --- |
-| Phase banner | The NHS environment banner names a deployment environment, such as development or test. This service is showing that it is in alpha. | Colours, type and spacing from `app/styles/govuk.scss`. Palette black is exception E1. |
-| Cookie banner | NHS has no cookie banner. | Same stylesheet. The product uses the question message, then the accepted or rejected confirmation, with the existing local-storage choice. |
+| Component | NHS alternatives considered | Settings applied | Residual differences |
+| --- | --- | --- | --- |
+| Phase banner | NHS environment banner: it names a deployment environment, such as development or test, not a service phase | `app/styles/govuk.scss`: functional colours set to NHS applied colours, NHS font family with GOV.UK font-face off, NHS type scale (24, 27 and 80 mapped to NHS 22, 26 and 64), NHS spacing points, NHS gutter and focus width | The tag uses GOV.UK palette black where GOV.UK reads it (E1) |
+| Cookie banner | None: NHS has no cookie banner | Same settings. The template needs GOV.UK core links and typography and the width-container, grid and button-group objects; these emit only `govuk-` classes | The buttons are GOV.UK buttons and keep GOV.UK green `#0f7a52` with the `#083d29` shadow, from the GOV.UK palette, which is not a setting. The owner chose to keep the GOV.UK cookie banner with its green buttons. The secondary button text is GOV.UK black (E1). `$govuk-spacing-responsive-scale` keeps GOV.UK pixel values. |
 
 ## 7. Exclusions register
 
 | Element | Was | Now | Reason | User impact | Decision |
 | --- | --- | --- | --- | --- | --- |
-| GOV.UK palette black | `#0b0c0c` from `govuk-colour("black")` | Still `#0b0c0c` on accordion hover, secondary GOV.UK button text and the grey tag | `$govuk-palette` is not `!default` | Those three stay GOV.UK black. Focus, links and brand are NHS colours. | D13, E1 |
-| Notification banner dismiss | A button after the banner message | `nhsuk-button nhsuk-button--secondary nhsuk-button--small`, text "Dismiss this message" | Neither package ships a dismiss control | Focus moves to the page heading. The banner is not on a timer. | D5, E2 |
+| Data dialogs | `ClearDataModal` and `ui/Modal` | Confirm pages, then the action | Neither system has a modal | Each action asks first on its own page; no focus trap | D4 |
+| Toasts | Pop-up messages that disappeared | Notification banner in the page with a dismiss button | Neither system has a toast | Messages stay until dismissed or the page changes | D5, E2 |
+| Back to top | Floating button | Removed | Not in either system | Use the browser or the skip link | D7 |
+| Charts | Product-coloured SVG and canvas charts | HTML bars with NHS colours, figures as text and a table in details | No chart component | Same figures, readable as a table | D11, E4 |
+| Pathway diagram | Product-styled flow | Two ordered lists with tags and a text version | No component | Same steps and order | D11, E5 |
+| Video embeds | Custom card and thumbnail overlay | Titled iframes and a link to each video | No component | Videos play in place | E6 |
+| Catalogue loading skeleton | Animated placeholder | Removed | The page renders on the server with its data, so there is no loading state | No placeholder flash | none |
+| Product accent colours | Each product had its own accent | NHS colours only | Not a design-system value | Products look alike; logos and names identify them | none |
+| Compare control when blocked | Disabled-looking toggle with a hover tooltip | Secondary button with the reason as hint text; pressing does nothing | Tooltips are not in either system and hide the reason | The reason is visible and announced | none |
+| Back links | Custom back link | NHS back link rendered through Next Link | Wrapper | Client navigation keeps journey state | D10 |
+| Footer Clear data | Button that wiped storage at once | Link to the clear-data confirm page | Modals are pages | One more step before clearing | D4 |
+| AI advisor | Header button and panel when its flag was on | Not mounted | Out of scope | Not available until rebuilt | D6 |
+| GOV.UK palette black | `#0b0c0c` | Still `#0b0c0c` in three GOV.UK places | `$govuk-palette` is not a setting | Black text stays black | D13, E1 |
 
 ## 8. Custom values register
 
-Empty until `app.scss` exists. The baseline `app/globals.css` is the source of the values that must disappear or be registered.
+Every colour, size, spacing and type value in `app/styles/app.scss` comes from an NHS function, mixin or variable. Outside `components/exceptions`, product code has no inline styles, hex colours or length literals (`scripts/ds-check.mjs`). The values below are the ones that are not NHS tokens. All serve the exceptions.
+
+| Value | Location | Preserves | Why no token fits | Owner | Review date |
+| --- | --- | --- | --- | --- | --- |
+| `html { font-family: $nhsuk-font-family }` | `app.scss` | NHS typography | NHS sets it only with its CDN font-face rules (E3) | Product team | When NHS separates the two |
+| `@font-face` for `/fonts/Frutiger-*.ttf` | `app.scss` | Self-hosted Frutiger (D8) | NHS points at its CDN | Product team | With the licence check |
+| `30%` label column, `auto` value column | `.app-chart__row` | Chart label and value layout | No chart grid in NHS | Product team | 17 May 2027 |
+| `width: N%` inline style | `components/exceptions/charts/*` | Bar length, from the data | Data-driven | Product team | 17 May 2027 |
+| `-45deg` stripes | `$app-chart-stripes` | The "avoided" pattern, so colour is not the only signal | No pattern token | Product team | 17 May 2027 |
+| `rotate(90deg)` | `.app-pathway__divider` | Arrow direction on small screens | Layout only | Product team | 17 May 2027 |
+| `aspect-ratio: 16 / 9` | `.app-video` | Video frame shape | No media token | Product team | 17 May 2027 |
+| `thin` borders | Chart tracks, swatches, tiles, pathway columns | Edges against white | NHS border width tokens are for components | Product team | 17 May 2027 |
+| `CanvasText` | Forced-colours block | Edges when backgrounds are removed | System colour | Product team | 17 May 2027 |
+| `nhsuk-tint(nhsuk-colour("blue"), 20%)` | `$app-chart-tones` | A lighter chart series | Built from NHS functions; listed because it is a derived colour | Product team | 17 May 2027 |
 
 ## 9. Accessibility register
 
-No automated accessibility run on the rebuilt product yet. Baseline accessibility trees will be stored next to the screenshots in `docs/migration/baseline/`.
+Automated results on 17 November 2026, development server, Chromium:
+
+| Check | Scope | Result | Where the results are |
+| --- | --- | --- | --- |
+| axe-core 4.14, WCAG 2.0, 2.1 and 2.2 A and AA | 134 routes at 320 and 1280, plus cookies accepted, compare with one and four products, form errors and signed in: 318 checks | No violations. Four checks show only E7 (`aria-expanded` set on radios by the NHS script) on the two value-proposition question pages | `docs/migration/a11y/axe.json` |
+| html-validate, standard preset | Server HTML of 126 pages that return 200 | All valid | `docs/migration/a11y/html.json` |
+| Keyboard | 17 checks: skip link; tab order on five pages at 1280 and 320 (order, visible stops, visible focus, no positive tabindex); focus after client navigation on three pages; header More menu with Escape; tabs with arrow keys; details with Enter and Space; error summary focus and links on EOI and sign-in; conditional reveal by arrow keys; file upload opens the chooser; add another and remove | All pass | `docs/migration/a11y/keyboard.json` |
+| Visual comparison with package fixtures | 42 fixtures at 320 and 1280 | All 84 identical | `docs/migration/a11y/visual.json` |
+| Smoke | 137 URLs at 1280 and 320 | One h1, no skipped levels, no console errors, no sideways scroll, statuses as at baseline | `npm run check:smoke` |
+
+Seen and not fixed: in two of four full axe runs, a few `color-contrast` findings were reported on white header navigation links at 320px, on different pages each time (on 17 November: `/supplier-portal/company`, the EOI confirmation, the onboarding task list and one manage page). The latest full run is clean, and 44 targeted runs of the same pages at 320px, alone and three at a time, found nothing. Both affected runs ran while the development server was busy, so the likely cause is the check reading the header while the NHS header script was still moving items into its More list. The check now records axe's failure summary, with the colours it measured, so the next occurrence can be diagnosed. Impact if real: header link text could be hard to read for a moment while the page loads on small screens.
+
+Found and fixed during these checks: a crash at 320px when the compare basket had items (the NHS header script had moved a navigation item that React then replaced), sideways scroll on the statuses table at 320px, footer link spacing, heading skips on funding, the catalogue and three articles, and hydration mismatches on the catalogue, sign-in and three EOI steps.
+
+Per screen:
+
+| Screen group | Automated | Keyboard | Needs a human |
+| --- | --- | --- | --- |
+| Shell (header, footer, banners) | Clean | Skip link, tab order, More menu, focus after client navigation | Screen reader announcement of the route change and of the cookie banner |
+| Home, about, cookies, funding, gate, not found | Clean | Tab order (home); gate error summary covered by axe | Cookie banner flow with screen readers |
+| Catalogue and compare | Clean, including compare states | Details, tab order | Compare journey usability (changed interaction) |
+| Resources | Clean | Covered by tab order and smoke | Content review of headings changed for the outline |
+| Product pages | Clean | Tab order, client navigation | Chart tables and pathway text with screen readers (E4, E5) |
+| Expression of interest | Clean, including the error state | Error summary focus | Full journey with screen readers and voice control |
+| Supplier portal | Clean except E7 on two question pages | Tab order, conditional reveal, file upload, add another, sign-in errors | `aria-expanded` on radios with screen readers (E7); add-another focus with screen readers |
 
 Needs a human, and is not marked as passed:
 
 - Screen readers: NVDA with Firefox, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome.
 - Voice control and screen magnification.
-- Content review of any strings added during the rebuild.
-- Design review of the decisions and exceptions.
+- Content review of the strings added during the rebuild (section 10).
+- Design review of the decisions and exceptions E1 to E8.
 - Confirmation that the Frutiger licence covers self-hosting on the deployment domains (D8).
-- Usability testing of journeys whose interaction changes (modals to pages, toasts to banners, compare).
+- Usability testing of journeys whose interaction changed: confirm pages instead of modals (D4), banners instead of toasts (D5), and the compare control.
+
+Approach to client navigation (plan section 11): after a client navigation, `components/app/RouteFocus.tsx` moves focus to the page `h1`, or to `main` when the heading has not rendered, with `tabindex="-1"`. Next.js announces the new document title. Header links load a new document, so focus starts at the top as usual.
 
 ## 10. Content added
 
-None yet.
+| String | Where | Why |
+| --- | --- | --- |
+| "Remove filter: {filter name}" | Catalogue selected filters (`app/apps/CatalogueClient.tsx`, `components/storytelling/RemovablePill.tsx`) | Each removable filter is a button named for what it removes |
+| "Dismiss this message" | Notification banner (`components/ui/Toast.tsx`) | E2 |
+| "Clear data?" and "This signs you out and removes every portal edit and onboarding form saved in this browser. This action cannot be undone." | `/supplier-portal/clear-data` | Confirm page (D4) |
+| "Clear EOI record?" and page titles "Clear EOI record – NHS HealthStore", "Manage data – NHS HealthStore", "Clear data – NHS HealthStore" | Manage data and clear data pages | Confirm pages (D4). Other wording on these pages came from the old dialog. |
+| "Support links" (visually hidden) | Footer | NHS footer template default heading |
+| "Browse More" ("Browse" visually hidden) | Header on narrow screens | NHS header template |
+| Compare reason as hint text, for example "A maximum of 4 apps can be in the comparison tool." | Compare control | Existing wording, now visible below the button |
+
+Existing strings that moved into NHS components keep their wording, for example "View as table", "Text-only pathway description", "Apply filters", "Clear filters", "Add to compare" and "Error: " in page titles.
 
 ## 11. Open items
 
-- Review the dismissible notification banner when either design system ships a dismiss control (D5).
+- Review the dismissible notification banner when either design system ships a dismiss control (D5, E2).
+- E7: suggest to the NHS design system (and GOV.UK Frontend, which does the same) that `aria-expanded` is set on checkboxes only, or on an element radios allow.
+- E8: return `npm run build` to Turbopack when it parses `scroll-state()`; `npm run dev:turbo` stops on the same rule.
 - The AI advisor has no styles once Tailwind and `globals.css` are removed, and cannot be switched on until it is rebuilt (D6).
-- Form error states, the signed-in header, the alpha-line deployment and the AI advisor switched on are not in the first baseline capture. See `PROGRESS.md`.
+- `jose` and `zod` are installed and imported nowhere. They belong to authentication and API work, which is out of scope, so they stay.
+- The DTAC status "required but not confirmed" uses a green NHS tag, as at baseline. A content or design review may choose a different tag colour (D2 keeps tags as they are).
+- Add another rows are edited in place on the published-page editors. The NHS pattern for longer lists is a separate page per item; review with users.
+- The signed-in organisation line is not in the NHS header, which has no slot for it.
+- Suggested NHS design system backlog items: a dismissible notification banner, a chart or data-visualisation pattern with a table equivalent, a pathway comparison pattern, and a cookie banner.
+- Intermittent axe `color-contrast` findings on header navigation links at 320px (section 9). Not reproduced on demand; check the failure summary in `docs/migration/a11y/axe.json` if they recur.
+- Before and after captures are on the development server. The AI advisor open state has no after capture, because the advisor is not mounted (D6).
 
 ## Screen inventories
+
+These inventories were written in phase 0 and describe the product at `813e42a`, before the rebuild. Section 3 says what changed.
 
 Shared chrome, from `components/AppShell.tsx` and `components/Nav.tsx`, on every page except the gate:
 

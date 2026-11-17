@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/confirmation",
+  "group": "supplier-portal",
+  "kind": "onboard-confirmation",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products/onboard/respira-cbt/confirmation",
+  "finalUrl": "http://localhost:3002/supplier-portal/products/onboard/respira-cbt/confirmation",
+  "status": 200,
+  "title": "Respira CBT has been onboarded — HealthStore Onboarding",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

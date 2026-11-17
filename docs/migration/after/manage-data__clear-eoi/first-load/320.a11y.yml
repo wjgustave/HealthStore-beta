@@ -1,0 +1,51 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - link "Back to Manage data":
+      - /url: /manage-data
+  - heading "Clear EOI record?" [level=1]
+  - paragraph:
+    - text: This will permanently delete
+    - strong: eoi record
+    - text: for your entire organisation. This action cannot be undone.
+  - button "Yes, clear data"
+  - link "Cancel":
+    - /url: /manage-data
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

@@ -8,6 +8,9 @@
  *
  * The site gate cookie is set for every route except /gate, which middleware
  * redirects away from once the gate is unlocked.
+ *
+ * CAPTURE_DIR writes somewhere other than docs/migration/baseline, for example
+ * docs/migration/after. CAPTURE_WIDTHS (comma separated) replaces the first-load widths.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -18,12 +21,12 @@ import { chromium } from 'playwright'
 import { baselineRoutes, REDIRECT_PROBES, routeSlug } from './baseline-routes.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const outDir = path.join(root, 'docs', 'migration', 'baseline')
+const outDir = path.join(root, process.env.CAPTURE_DIR ?? path.join('docs', 'migration', 'baseline'))
 const baseURL = process.env.BASELINE_URL ?? 'http://127.0.0.1:3002'
 const GATE_COOKIE = 'hs-gate'
 const GATE_TOKEN = 'hs-gate-ok-9c4e2b71a8'
 
-const WIDTHS = [320, 641, 769, 1280]
+const WIDTHS = process.env.CAPTURE_WIDTHS ? process.env.CAPTURE_WIDTHS.split(',').map(Number) : [320, 641, 769, 1280]
 const JS_OFF_WIDTHS = [320, 1280]
 
 const COMPARE_ONE = ['mycopd']

@@ -1,0 +1,13 @@
+{
+  "path": "/apps/mycopd/procurement",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/mycopd/procurement",
+  "finalUrl": "http://localhost:3002/apps/mycopd/procurement",
+  "status": 200,
+  "title": "Procurement — myCOPD — NHS HealthStore",
+  "h1": "Procurement",
+  "state": "first-load",
+  "width": 320
+}

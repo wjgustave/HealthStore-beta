@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/local-impact-and-value",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/myheart/local-impact-and-value",
+  "finalUrl": "http://localhost:3002/apps/myheart/local-impact-and-value",
+  "status": 404,
+  "title": "Page not found — NHS HealthStore",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

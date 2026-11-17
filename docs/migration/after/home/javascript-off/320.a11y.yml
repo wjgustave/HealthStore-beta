@@ -1,0 +1,119 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - heading "Enabling the self-management of long-term health conditions" [level=1]
+  - paragraph: The NHS Commissioning store is part of the HealthStore service. It helps commissioners find NICE recommended apps they can recommend to their patients. It provides neutral, evidence-based intelligence on Digital Therapeutics (DTx), enabling commissioners to compare apps, decide on the best app for their patient, and commission with confidence.
+  - link "About the NHS HealthStore":
+    - /url: /about
+  - figure:
+    - img "Person using a health app at home with their dog"
+  - region "What the NHS HealthStore addresses":
+    - heading "What the NHS HealthStore addresses" [level=2]
+    - paragraph: It reduces the burden on local teams by bringing supplier evidence, NICE recommendations and commercial support together in one place. Commissioners retain all commissioning, clinical safety, assurance and deployment accountability.
+    - list:
+      - listitem:
+        - heading "Assurance support" [level=3]
+        - paragraph: We centrally hold supplier assurance evidence — completed DTAC, accessibility audit, security certifications and more - which are reviewed and monitored for expiry. We make assurance easier and faster by providing access to source documents in your workspace once verified for your local assurance purposes.
+      - listitem:
+        - heading "Opportunity identification" [level=3]
+        - paragraph: We learn of the local, unmet needs from published population data — QOF registers, secondary care activity and waiting lists — helping you address priority unmet needs.
+      - listitem:
+        - heading "Procurement and commercial support" [level=3]
+        - paragraph: We provide Buyer Packs and commercial route notes, and standard terms and pricing transparency reduces procurement lead time from months to weeks.
+      - listitem:
+        - heading "Deployment and implementation" [level=3]
+        - paragraph: Each product comes with an implementation manual that guides the integration process and offers supplier support.
+      - listitem:
+        - heading "Performance and benefit tracking" [level=3]
+        - paragraph: Once live, your workspace shows coverage, activation, retention and outcomes, benchmarked against peer deployments and categorised using an evidential basis.
+      - listitem:
+        - heading "Ongoing support to improve" [level=3]
+        - paragraph: Underperforming deployments are brought to your attention with actionable recommendations so that invitation, registration, and engagement continue to improve.
+  - region "How it works":
+    - heading "How it works" [level=2]
+    - list:
+      - listitem:
+        - heading "Discover the keys to success" [level=3]
+        - paragraph: Eligible cohorts, coverage gaps, admission volumes and modelled impact ranges — all sourced and dated.
+        - link "Deployment toolkit":
+          - /url: "#"
+        - figure
+      - listitem:
+        - heading "Explore and compare products" [level=3]
+        - paragraph: "Side-by-side comparison of products for your pathway: evidence, service model, cost, implementation burden and route to buy."
+        - figure
+      - listitem:
+        - heading "Get support to commission" [level=3]
+        - paragraph: We’ll manage buyer materials, supplier introductions and governance guidance.
+        - figure
+      - listitem:
+        - heading "Track outcomes and improve" [level=3]
+        - paragraph: We’ll ensure your workspace shows deployment performance, peer benchmarks and benefit accrual, with alerts when something needs attention.
+        - figure
+  - region "Conditions and pathways we currently support":
+    - heading "Conditions and pathways we currently support" [level=2]
+    - paragraph: Condition pathways with NICE Health Technology Guidance, verified supplier evidence and full local opportunity data.
+    - list:
+      - listitem:
+        - heading "COPD and pulmonary rehab" [level=3]:
+          - link "COPD and pulmonary rehab":
+            - /url: /catalogue/digital-therapeutics?condition=copd
+        - paragraph: Remote monitoring and self-management
+        - paragraph:
+          - strong: NICE HTG736
+          - strong: NICE HTG718
+      - listitem:
+        - heading "Cardiac rehabilitation" [level=3]:
+          - link "Cardiac rehabilitation":
+            - /url: /catalogue/digital-therapeutics?condition=cardiac_rehab
+        - paragraph: Digital post-event rehab programme
+        - paragraph:
+          - strong: NICE HTG761
+  - region "Case studies":
+    - heading "Case studies" [level=2]
+    - paragraph: Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
+    - paragraph:
+      - link "See all case studies":
+        - /url: /resources
+    - img "Person at home using a nebuliser and a tablet"
+    - paragraph:
+      - strong: Featured
+    - 'heading "myCOPD: Reduce face-to-face PR appointments and extend PR capacity" [level=3]'
+    - paragraph: Home-based pulmonary rehabilitation and structured COPD self-management can ease pressure on PR services while supporting NICE-aligned pathways. Review evidence, DTAC status and local deployment effort before commissioning.
+    - heading "How West Yorkshire reduced COPD admissions by over 67%" [level=3]
+    - heading "How digital therapeutics can help your patients" [level=3]
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

@@ -1,0 +1,96 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "Luscii":
+          - /url: /apps/luscii
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How Luscii helps":
+            - /url: /apps/luscii/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/luscii/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/luscii/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/luscii/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem: Resources
+  - heading "Resources" [level=1]
+  - text: Luscii
+  - paragraph: Product videos, demo links and documentation.
+  - paragraph: Contact Luscii via luscii.co.uk for a configured demonstration environment.
+  - list:
+    - listitem:
+      - link "Luscii UK website (opens in a new tab)":
+        - /url: https://luscii.co.uk
+    - listitem:
+      - link "Integration documentation (opens in a new tab)":
+        - /url: https://integrations.luscii.com
+    - listitem:
+      - link "Published Luscii studies (opens in a new tab)":
+        - /url: https://luscii.co.uk/evidence#:~:text=Published%20Luscii%20Studies
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

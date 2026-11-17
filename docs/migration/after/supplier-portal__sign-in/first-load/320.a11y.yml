@@ -1,0 +1,48 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS HealthStore Supplier portal homepage":
+    - /url: /supplier-portal
+    - img "NHS"
+    - text: HealthStore Supplier portal
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "Dashboard":
+          - /url: /supplier-portal
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - heading "Sign in to the Supplier portal" [level=1]
+  - paragraph: Use the email address and password the NHS HealthStore team sent you. This prototype accepts any email address and password.
+  - text: Email address
+  - textbox "Email address": brandson.sanderson@aurora-health.example
+  - text: Password
+  - textbox "Password": Password1!
+  - button "Show password": Show
+  - button "Sign in"
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+    - listitem:
+      - link "Clear data":
+        - /url: /supplier-portal/clear-data
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

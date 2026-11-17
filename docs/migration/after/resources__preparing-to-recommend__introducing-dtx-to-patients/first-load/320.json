@@ -1,0 +1,13 @@
+{
+  "path": "/resources/preparing-to-recommend/introducing-dtx-to-patients",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/preparing-to-recommend/introducing-dtx-to-patients",
+  "finalUrl": "http://localhost:3002/resources/preparing-to-recommend/introducing-dtx-to-patients",
+  "status": 200,
+  "title": "How to introduce digital therapeutics (DTx) to your patients — NHS HealthStore",
+  "h1": "How to introduce digital therapeutics (DTx) to your patients",
+  "state": "first-load",
+  "width": 320
+}

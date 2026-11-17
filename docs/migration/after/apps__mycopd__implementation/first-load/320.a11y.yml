@@ -1,0 +1,102 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - link "Back to myCOPD":
+      - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem: Implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "Implementation" [level=1]
+  - text: myCOPD
+  - heading "Making it work at your site" [level=2]
+  - paragraph: "Successful deployment depends on three things: clinical engagement, systematic patient invitation, and ongoing monitoring. Here is what the supplier provides and what your local team needs to organise."
+  - term: Clinical and human wrapper
+  - definition: Primarily a patient-facing self-management tool — the clinical wrapper is lighter than Luscii. Ward team introduces the app at discharge (takes 2–3 minutes per patient). Optional Pro tier adds a clinician dashboard for respiratory team oversight. The supplier handles all technical setup and provides training materials for ward staff.
+  - term: What you need locally
+  - definition: "Ward staff time for introduction at discharge (2–3 minutes per patient during existing discharge conversation). No ongoing clinical monitoring required at standard tier. Pro tier: respiratory nurse reviews dashboard weekly (approximately 0.1 WTE per 500 active patients). Admin support for initial embedding: 0.1 WTE band 4 for 6 weeks."
+  - term: Timeline to go-live
+  - definition: "6–12 weeks. Weeks 1–2: Trust IG approvals and licence agreement. Weeks 3–4: Ward staff training (2-hour session per ward) and process mapping. Weeks 5–8: Pilot on one respiratory ward. Weeks 9–12: Roll-out to remaining wards. Supplier provides on-site training, integration support and monthly review calls during embedding."
+  - heading "Local prerequisites" [level=3]
+  - list:
+    - listitem: Named discharge pathway owner (respiratory nurse or ward manager)
+    - listitem: Ward staff briefed on app introduction process
+    - listitem: Baseline BPT gateway performance documented (to measure improvement)
+    - listitem: IG/DPA executed
+    - listitem: Wi-Fi or 4G coverage in ward areas for patient activation
+  - heading "Supplier support included" [level=3]
+  - paragraph: The supplier provides onboarding, training materials, technical integration support and ongoing account management as part of the standard package. The NHS HealthStore brokers the introduction and tracks mobilisation milestones.
+  - heading "Ongoing support" [level=4]
+  - list:
+    - listitem: Infrastructure assessment
+    - listitem: Pathway embedding with clinical teams
+    - listitem: Patient invitation
+    - listitem: Staff training
+  - paragraph: Ongoing account management
+  - paragraph: Digital Health Advisors support patients throughout onboarding and ongoing use.
+  - heading "Interoperability" [level=2]
+  - paragraph: FHIR integration available. EMIS integration available. NHS Notify supported. API integration available. Outcome data exportable for commissioner reporting. Confirm local EPR integration requirements with supplier.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

@@ -1,0 +1,13 @@
+{
+  "path": "/resources/during-appointment",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/during-appointment",
+  "finalUrl": "http://localhost:3002/resources/during-appointment",
+  "status": 200,
+  "title": "During the appointment — NHS HealthStore",
+  "h1": "During the appointment",
+  "state": "first-load",
+  "width": 1280
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/technical-security",
+  "group": "supplier-portal",
+  "kind": "manage-question",
+  "note": "First question of the task.",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products/manage/breathewell-copd/technical-security",
+  "finalUrl": "http://localhost:3002/supplier-portal/products/manage/breathewell-copd/technical-security",
+  "status": 200,
+  "title": "Establishing that your product meets industry best practice security standards. — BreatheWell COPD — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

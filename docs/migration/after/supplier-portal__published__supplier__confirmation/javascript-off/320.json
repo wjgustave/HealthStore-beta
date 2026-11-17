@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/supplier/confirmation",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/published/supplier/confirmation",
+  "finalUrl": "http://localhost:3002/supplier-portal/published/supplier/confirmation",
+  "status": 200,
+  "title": "Changes submitted — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -122,6 +122,34 @@ for (const [route, width] of [
   }, { width })
 }
 
+// Links rendered with Next Link navigate on the client; header links load a new document.
+for (const [route, link] of [
+  ['/apps/mycopd', '.nhsuk-contents-list a[href="/apps/mycopd/how-it-helps"]'],
+  ['/resources/guidance', 'main a[href^="/resources/guidance/"]'],
+  ['/supplier-portal', 'main a[href^="/supplier-portal/"]'],
+]) {
+  await run('focus after route change', route, async (page) => {
+    const presses = await tabTo(page, link)
+    await page.evaluate(() => {
+      window.__sameDocument = true
+    })
+    await page.keyboard.press('Enter')
+    await page.waitForURL((url) => url.pathname !== route, { timeout: 10_000 })
+    await page.waitForTimeout(800)
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement
+      return {
+        clientNavigation: window.__sameDocument === true,
+        path: location.pathname,
+        tag: el?.tagName.toLowerCase(),
+        id: el?.id,
+        text: (el?.textContent ?? '').trim().slice(0, 50),
+      }
+    })
+    return { pass: presses > 0 && focused.clientNavigation && (focused.tag === 'h1' || focused.id === 'maincontent'), focused }
+  })
+}
+
 await run('header menu (320px)', '/', async (page) => {
   const toggle = page.locator('.nhsuk-header__menu-toggle')
   if (!(await toggle.isVisible())) return { pass: true, note: 'All navigation items fit at 320px, so the header shows no menu toggle.' }

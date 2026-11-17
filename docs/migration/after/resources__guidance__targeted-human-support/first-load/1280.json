@@ -1,0 +1,13 @@
+{
+  "path": "/resources/guidance/targeted-human-support",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/guidance/targeted-human-support",
+  "finalUrl": "http://localhost:3002/resources/guidance/targeted-human-support",
+  "status": 200,
+  "title": "Using targeted human support to enable digital inclusion — NHS HealthStore",
+  "h1": "Using targeted human support to enable digital inclusion",
+  "state": "first-load",
+  "width": 1280
+}

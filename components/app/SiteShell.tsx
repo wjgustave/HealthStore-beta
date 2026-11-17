@@ -9,6 +9,7 @@ import { Footer } from '@/components/nhsuk/Footer'
 import { Header } from '@/components/nhsuk/Header'
 import { SkipLink } from '@/components/nhsuk/SkipLink'
 import { DesignSystemInit } from '@/components/nhsuk/DesignSystemInit'
+import { RouteFocus } from '@/components/app/RouteFocus'
 import { PhaseBanner } from '@/components/govuk/PhaseBanner'
 import { AUTH_DISABLED } from '@/lib/authMode'
 import {
@@ -126,6 +127,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         copyright={{ text: COPYRIGHT }}
       />
       <DesignSystemInit refreshKey={navigationKey} />
+      <RouteFocus />
     </>
   )
 }

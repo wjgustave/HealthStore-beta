@@ -92,6 +92,51 @@
       }
     },
     {
+      "name": "focus after route change",
+      "route": "/apps/mycopd",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "focused": {
+          "clientNavigation": true,
+          "path": "/apps/mycopd/how-it-helps",
+          "tag": "h1",
+          "id": "",
+          "text": "How myCOPD helps"
+        }
+      }
+    },
+    {
+      "name": "focus after route change",
+      "route": "/resources/guidance",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "focused": {
+          "clientNavigation": true,
+          "path": "/resources/guidance/nhs-10-year-health-plan",
+          "tag": "h1",
+          "id": "",
+          "text": "Alignment with The NHS 10-Year Health Plan"
+        }
+      }
+    },
+    {
+      "name": "focus after route change",
+      "route": "/supplier-portal",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "focused": {
+          "clientNavigation": true,
+          "path": "/supplier-portal/company",
+          "tag": "h1",
+          "id": "",
+          "text": "Company information"
+        }
+      }
+    },
+    {
       "name": "header menu (320px)",
       "route": "/",
       "pass": true,
@@ -253,7 +298,7 @@
       "detail": {
         "pass": true,
         "button": "Save and Next",
-        "presses": 2,
+        "presses": 1,
         "field": {
           "tag": "button",
           "id": "b4-data-flow-upload-file",

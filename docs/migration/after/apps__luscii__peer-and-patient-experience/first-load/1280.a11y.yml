@@ -1,0 +1,194 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "Luscii":
+          - /url: /apps/luscii
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How Luscii helps":
+            - /url: /apps/luscii/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/luscii/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/luscii/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem: Peer and patient experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/luscii/resources
+  - heading "Peer and patient experience" [level=1]
+  - text: Luscii
+  - heading "NHS experience" [level=2]
+  - paragraph: Where this product is deployed across the NHS today, plus named case studies and evaluations.
+  - table "Where this product is deployed across NHS England, by site, ICB, care setting and status.":
+    - caption: Where this product is deployed across NHS England, by site, ICB, care setting and status.
+    - rowgroup:
+      - row "Site / service ICB / place Care setting Status":
+        - columnheader "Site / service"
+        - columnheader "ICB / place"
+        - columnheader "Care setting"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Airedale NHS FT — MyCare24 COPD service (Digital Care Hub) COPD remote monitoring NHS West Yorkshire ICB Bradford District & Craven place Community (secondary-led) Live":
+        - cell "Airedale NHS FT — MyCare24 COPD service (Digital Care Hub) COPD remote monitoring"
+        - cell "NHS West Yorkshire ICB Bradford District & Craven place"
+        - cell "Community (secondary-led)"
+        - cell "Live":
+          - strong: Live
+      - row "All Together Better, Sunderland — virtual COPD clinic (Recovery at Home) COPD remote monitoring NHS North East & North Cumbria ICB Sunderland place Community (multi-provider) Live":
+        - cell "All Together Better, Sunderland — virtual COPD clinic (Recovery at Home) COPD remote monitoring"
+        - cell "NHS North East & North Cumbria ICB Sunderland place"
+        - cell "Community (multi-provider)"
+        - cell "Live":
+          - strong: Live
+      - row "Frimley ICS — Graphnet Remote Monitoring powered by Luscii COPD remote monitoring NHS Frimley ICB ICB-wide (early adopter) Primary & Secondary Live":
+        - cell "Frimley ICS — Graphnet Remote Monitoring powered by Luscii COPD remote monitoring"
+        - cell "NHS Frimley ICB ICB-wide (early adopter)"
+        - cell "Primary & Secondary"
+        - cell "Live":
+          - strong: Live
+      - row "NHS Dorset — respiratory services COPD remote monitoring NHS Dorset ICB ICB-wide (system partnership) Primary & Secondary Live":
+        - cell "NHS Dorset — respiratory services COPD remote monitoring"
+        - cell "NHS Dorset ICB ICB-wide (system partnership)"
+        - cell "Primary & Secondary"
+        - cell "Live":
+          - strong: Live
+      - row "Stockport — Graphnet Remote Monitoring powered by Luscii Respiratory / COPD (via Graphnet RM) NHS Greater Manchester ICB Stockport locality Primary & Secondary Live":
+        - cell "Stockport — Graphnet Remote Monitoring powered by Luscii Respiratory / COPD (via Graphnet RM)"
+        - cell "NHS Greater Manchester ICB Stockport locality"
+        - cell "Primary & Secondary"
+        - cell "Live":
+          - strong: Live
+      - row "Leeds PCN pilot COPD remote monitoring NHS West Yorkshire ICB Leeds place (Leeds PCNs + Leeds City Council) Primary Pilot":
+        - cell "Leeds PCN pilot COPD remote monitoring"
+        - cell "NHS West Yorkshire ICB Leeds place (Leeds PCNs + Leeds City Council)"
+        - cell "Primary"
+        - cell "Pilot":
+          - strong: Pilot
+  - heading "Case studies and evaluations" [level=3]
+  - list:
+    - listitem:
+      - paragraph:
+        - strong: NHS programme case study
+      - 'heading "NWL ICS: UK''s largest COPD remote monitoring programme" [level=4]'
+      - paragraph:
+        - text: North West London ICS / Imperial College Healthcare NHS Trust, 2022–2023
+        - strong: n = 6,000
+      - paragraph: 6,000 COPD patient target met within 1 year — 12 months ahead of the 2-year programme target. MyCare24 24/7 monitoring hub operational.
+      - paragraph: "Source: Luscii G-Cloud 14 Service Definition (NHS Digital Marketplace, 2024)"
+    - listitem:
+      - paragraph:
+        - strong: NHS programme case study
+      - heading "Bradford District and Craven ICB, COPD scale-up" [level=4]
+      - paragraph:
+        - text: Bradford District and Craven ICB, 2021-2023
+        - strong: n = 6,000
+      - paragraph: 6,000 COPD patients enrolled over 2 years. £400,000+ NHSE investment. Commenced as 50-patient COVID-19 recovery pilot.
+      - paragraph: "Source: Luscii G-Cloud 14 Service Definition (NHS Digital Marketplace, 2024)"
+    - listitem:
+      - paragraph:
+        - strong: Real-world NHS programme data
+      - heading "Sunderland — All Together Better Alliance virtual COPD clinic" [level=4]
+      - paragraph: South Tyneside and Sunderland NHS FT, pilot commenced March 2020
+      - paragraph: 50% reduction in respiratory emergency admissions. 24/7 virtual COPD clinic. Socioeconomically deprived population; iPads provided to address digital inclusion.
+      - paragraph: "Source: All Together Better Alliance press release (March 2020)"
+    - listitem:
+      - paragraph:
+        - strong: NHS case study / interview
+      - heading "Maidstone and Tunbridge Wells NHS Trust virtual COPD ward" [level=4]
+      - paragraph: Maidstone and Tunbridge Wells NHS Trust, 2023 - 2024
+      - paragraph: Virtual COPD ward expanded from monitoring-only to include acute and A&E escalation pathways. Luscii Builder used to create bespoke escalation pathway.
+      - paragraph: "Source: HTN interview, 29 February 2024"
+  - heading "Clinical publications and evaluations" [level=2]
+  - list:
+    - listitem:
+      - paragraph: Observational study
+      - heading "Imperial College, Heart Failure retention study" [level=3]
+      - paragraph: Imperial College Healthcare NHS Trust, HFrEF patients, 3 months · n = 146
+      - paragraph: 2% drop-out rate at 3 months. Demonstrates strong patient retention in Luscii-enabled monitoring pathways.
+      - list:
+        - listitem:
+          - link "Luscii UK evidence page (opens in a new tab)":
+            - /url: https://luscii.co.uk/evidence
+    - listitem:
+      - paragraph: Peer-reviewed · Published academic studies (multiple)
+      - heading "SAFE@HOME, preeclampsia remote monitoring" [level=3]
+      - paragraph: Netherlands, pregnancy hypertension monitoring
+      - paragraph: Published peer-reviewed studies on Luscii in preeclampsia remote monitoring. Demonstrates platform evidence generation capability across conditions beyond COPD.
+      - list:
+        - listitem:
+          - link "Luscii evidence page (opens in a new tab)":
+            - /url: https://luscii.co.uk/evidence
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

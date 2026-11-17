@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/manage/breathewell-copd/check-answers",
+  "group": "supplier-portal",
+  "kind": "manage-check",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products/manage/breathewell-copd/check-answers",
+  "finalUrl": "http://localhost:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fproducts%2Fmanage%2Fbreathewell-copd%2Fcheck-answers",
+  "status": 200,
+  "title": "Sign in — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 1280
+}

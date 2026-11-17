@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published/products/breathewell-copd/how-it-helps",
+  "group": "supplier-portal",
+  "kind": "published-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/published/products/breathewell-copd/how-it-helps",
+  "finalUrl": "http://localhost:3002/supplier-portal/sign-in?next=%2Fsupplier-portal%2Fpublished%2Fproducts%2Fbreathewell-copd%2Fhow-it-helps",
+  "status": 200,
+  "title": "Sign in — HealthStore Supplier portal",
+  "h1": "Sign in to the Supplier portal",
+  "state": "first-load",
+  "width": 320
+}

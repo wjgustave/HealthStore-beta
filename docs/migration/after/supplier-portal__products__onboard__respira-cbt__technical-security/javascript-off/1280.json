@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products/onboard/respira-cbt/technical-security",
+  "group": "supplier-portal",
+  "kind": "onboard-question",
+  "note": "First question of the task. Later steps are the same one-question template.",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products/onboard/respira-cbt/technical-security",
+  "finalUrl": "http://localhost:3002/supplier-portal/products/onboard/respira-cbt/technical-security",
+  "status": 200,
+  "title": "Technical security — HealthStore Onboarding",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

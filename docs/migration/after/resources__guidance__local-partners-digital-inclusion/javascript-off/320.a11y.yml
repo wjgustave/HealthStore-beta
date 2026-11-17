@@ -1,0 +1,53 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+          - strong: Resource library
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - link "Back to Training and guidance":
+        - /url: /resources/guidance
+    - heading "Utilising local partners and third-sector organisations to help deliver digital inclusion work" [level=1]
+    - paragraph: When the Cornwall and Scilly Integrated Care Board (ICB) ran a 6-month campaign to get more patients onto COPD healthcare pathways using digital therapeutics (DTx), they took a multi-agency approach.
+    - paragraph: By working with the local council, charities, and primary and secondary care, the ICB were able to reach more patients, offering them tailored support. Some national charities also provide support for those less digitally confident.
+    - list:
+      - listitem:
+        - link "Good Things Foundation (opens in a new tab)":
+          - /url: https://www.goodthingsfoundation.org/
+      - listitem:
+        - link "Digital Poverty Alliance (opens in a new tab)":
+          - /url: https://digitalpovertyalliance.org/
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

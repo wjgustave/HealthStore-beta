@@ -1,0 +1,114 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "myCOPD":
+          - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem: How myCOPD helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "How myCOPD helps" [level=1]
+  - text: myCOPD
+  - heading "The problem myCOPD addresses" [level=2]
+  - paragraph: One in four COPD patients are readmitted within 30 days of discharge. The primary drivers are poor inhaler technique (up to 90% of patients use inhalers incorrectly), incomplete discharge bundles (many trusts fail to reach the 60% BPT gateway), and inaccessible pulmonary rehabilitation — national PR waiting lists mean only 16% of eligible patients complete a programme. These are addressable problems that persist because structured support ends at the hospital door.
+  - paragraph: "Directly addresses the three main readmission drivers: replaces the paper discharge checklist with a dependable digital bundle, provides in-app inhaler technique training with video feedback, and delivers a 6-week home-based PR programme that bypasses waiting lists. Helps hospitals cross the COPD best-practice tariff gateway (worth ~£94k/year for 500 admissions)."
+  - heading "How myCOPD changes a treatment pathway" [level=2]
+  - list:
+    - listitem: Replaces the paper discharge checklist with a digital bundle patients complete on their phone
+    - listitem: Delivers inhaler technique training and a 6-week home pulmonary rehabilitation programme
+    - listitem: Optional clinician dashboard (Pro tier) for remote review of patient progress
+  - heading "How it changes the pathway" [level=3]
+  - heading "Current pathway" [level=3]
+  - list "Current pathway":
+    - listitem: Hospital discharge with paper checklist
+    - listitem: Verbal inhaler training
+    - listitem: PR referral if capacity exists
+    - listitem: 90-day readmission risk
+  - heading "With myCOPD" [level=3]
+  - list "With myCOPD":
+    - listitem:
+      - text: Digital discharge bundle via app
+      - strong: Changed
+    - listitem:
+      - text: In-app inhaler training and PR programme
+      - strong: New
+    - listitem:
+      - text: Clinician dashboard review (Pro tier)
+      - strong: New
+    - listitem:
+      - text: Scheduled follow-up
+      - strong: Changed
+  - group: Text-only pathway description
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

@@ -1,0 +1,13 @@
+{
+  "path": "/manage-data",
+  "group": "public",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/manage-data",
+  "finalUrl": "http://localhost:3002/manage-data",
+  "status": 200,
+  "title": "Manage data – NHS HealthStore",
+  "h1": "Manage organisation data",
+  "state": "javascript-off",
+  "width": 1280
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/company/confirmation?section=company-details",
+  "group": "supplier-portal",
+  "kind": "company-confirmation",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/company/confirmation?section=company-details",
+  "finalUrl": "http://localhost:3002/supplier-portal/company/confirmation?section=company-details",
+  "status": 200,
+  "title": "Submitted — Company information — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 1280
+}

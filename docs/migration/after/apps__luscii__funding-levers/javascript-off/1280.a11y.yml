@@ -1,0 +1,115 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+      - listitem:
+        - link "Luscii":
+          - /url: /apps/luscii
+  - complementary:
+    - navigation "Luscii pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How Luscii helps":
+            - /url: /apps/luscii/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/luscii/local-impact-and-value
+        - listitem: Funding levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/luscii/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/luscii/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/luscii/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/luscii/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/luscii/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/luscii/resources
+  - heading "Funding levers" [level=1]
+  - text: Luscii
+  - heading "Funding levers and tariff alignment" [level=2]
+  - paragraph: Where cash, tariff and QOF incentives align with this pathway — plus linked commissioner funding schemes.
+  - text: "Information:"
+  - paragraph: Tariff and QOF implications
+  - paragraph: Emergency COPD admissions attract the emergency tariff (HRG DZ65A-F, approximately £2,500–£5,500 per spell). Avoided admissions reduce commissioner expenditure at tariff price, but provider income falls in parallel — model as a system benefit requiring aligned incentives. QOF indicator COPD007 rewards recording a review within 3 months of exacerbation — remote monitoring enables this at scale. The COPD Best Practice Tariff (BPT) rewards complete discharge bundles (see myCOPD). Virtual ward tariff applies where patients meet the NHSE virtual ward definition.
+  - list:
+    - listitem:
+      - heading "Emergency tariff avoidance" [level=3]
+      - paragraph:
+        - strong: Live
+      - paragraph: Each avoided admission saves £2,500–£5,500 at national tariff. Commissioner benefit where activity reduction is sustained.
+    - listitem:
+      - heading "Virtual ward tariff" [level=3]
+      - paragraph:
+        - strong: Live 2026/27
+      - paragraph: Remote monitoring patients meeting virtual ward criteria attract the VW tariff — creates cash income for the provider while reducing emergency admissions.
+    - listitem:
+      - heading "QOF — COPD007" [level=3]
+      - paragraph:
+        - strong: Supports achievement
+      - paragraph: Post-exacerbation review within 3 months is a QOF indicator. Remote monitoring makes this auditable and achievable at scale.
+    - listitem:
+      - heading "Elective recovery" [level=3]
+      - paragraph:
+        - strong: Live
+      - paragraph: Freed bed capacity can be converted to elective activity priced at 100% tariff — a direct cash bridge.
+    - listitem:
+      - heading "MedTech Funding Mandate" [level=3]
+      - paragraph:
+        - strong: Future
+      - paragraph: ICB-level funding obligation when NICE formally recommends. Luscii is positioned for this under HTG736.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

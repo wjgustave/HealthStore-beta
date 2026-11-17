@@ -1,0 +1,13 @@
+{
+  "path": "/resources/preparing-to-recommend",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/preparing-to-recommend",
+  "finalUrl": "http://localhost:3002/resources/preparing-to-recommend",
+  "status": 200,
+  "title": "Preparing to recommend a DTx — NHS HealthStore",
+  "h1": "Preparing to recommend a DTx",
+  "state": "javascript-off",
+  "width": 320
+}

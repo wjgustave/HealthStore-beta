@@ -1,0 +1,108 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Digital therapeutics":
+          - /url: /catalogue/digital-therapeutics
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem:
+          - link "Funding levers":
+            - /url: /apps/mycopd/funding-levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "myCOPD" [level=1]
+  - text: my mhealth Limited
+  - paragraph:
+    - strong: COPD
+    - strong: Pulmonary rehab
+    - strong: Self-management
+  - paragraph: A digital discharge bundle — patients get structured self-management, inhaler training and a 6-week home pulmonary rehab programme through the app.
+  - link "Get commissioning support":
+    - /url: /apps/mycopd/express-interest
+  - button "Add to compare"
+  - region "Commissioning snapshot":
+    - list:
+      - listitem:
+        - heading "Platform" [level=2]
+        - paragraph: iOS, Android, Web
+        - paragraph:
+          - link "Demo available":
+            - /url: /apps/mycopd/resources
+      - listitem:
+        - heading "Live NHSE sites" [level=2]:
+          - link "Live NHSE sites":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - paragraph: "5"
+  - region "Overview of myCOPD":
+    - heading "Overview of myCOPD" [level=2]
+    - paragraph: myCOPD is a self-management app for adults with chronic obstructive pulmonary disease (COPD). Patients use it to complete a digital discharge checklist, practise inhaler technique and follow a 6-week pulmonary rehabilitation programme at home. An optional Pro tier lets clinicians review patients' progress on a dashboard. It's used in primary care, community services and hospital outpatient clinics.
+    - paragraph: To use it, you'll need a respiratory clinical lead and an agreed place for it in your pathway. The Pro tier also needs clinician time to check the dashboard; it is not a 24-hour monitored service. NICE recommends myCOPD while more evidence is collected, and 2 randomised controlled trials and several NHS evaluations support it. It's live in several NHS areas, including Dorset and Grampian. Pricing is on a national framework. Its DTAC assessment needs refreshing, so ask the supplier for the current form.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

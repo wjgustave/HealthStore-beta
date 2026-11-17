@@ -1,0 +1,118 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+          - strong: Funding index
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Funding index" [level=1]
+  - paragraph: This Funding Index provides information on funding opportunities and integration support for NHS commissioners purchasing digital therapeutics (DTx). We encourage commissioners to confirm the availability of funding opportunities before submitting a business case applying for funding.
+  - region "Funding opportunities":
+    - article "NHSE ICB COPD Digital Technology Fund":
+      - heading "NHSE ICB COPD Digital Technology Fund" [level=2]
+      - paragraph: £125,000 per ICB
+      - paragraph: NHS England funding to support ICBs in commissioning digital COPD technology. Clinitouch explicitly named as eligible technology. Other HTE19 apps — confirm eligibility with NHSE.
+      - paragraph: NHS England · Confirm current application window and deadline with NHS England.
+      - strong: COPD
+      - paragraph: Spirit Health can support ICBs in applying. Contact clinitouch@spirit-health.com. Confirm current wave criteria and deadlines with NHS England.
+      - paragraph:
+        - link "NHS England":
+          - /url: https://www.england.nhs.uk
+    - article "Digital Health Technology Catalyst":
+      - heading "Digital Health Technology Catalyst" [level=2]
+      - paragraph: Up to £5m
+      - paragraph: NIHR-managed competitive funding programme supporting the evaluation and adoption of digital health technologies for respiratory and chronic lung conditions. Grants are available for NHS organisations and academic partners to conduct real-world evaluations, implementation studies, and health economic analyses of digital therapeutics that address unmet need in respiratory pathways. The programme prioritises technologies with existing evidence of efficacy that require further evaluation to support NHS adoption at scale.
+      - paragraph: National Institute for Health and Care Research (NIHR) · 30 June 2026
+      - strong: COPD
+      - paragraph: Confirm current call details, eligibility, and collaboration requirements with NIHR and your local research and development office.
+      - paragraph:
+        - link "NIHR":
+          - /url: https://www.nihr.ac.uk/
+    - article "NHS Innovation Fund for Long-term Conditions":
+      - heading "NHS Innovation Fund for Long-term Conditions" [level=2]
+      - paragraph: Up to £250k
+      - paragraph: NHS England programme funding the adoption and spread of proven digital health innovations for people living with long-term conditions. The fund supports ICBs and provider collaboratives to implement digital therapeutics and remote monitoring technologies that have demonstrated clinical effectiveness and can reduce unplanned hospital admissions, improve patient self-management, and deliver measurable improvements in population health outcomes.
+      - paragraph: NHS England · 31 August 2026
+      - strong: COPD
+      - strong: Cardiac rehab
+      - paragraph: Align bids with ICB long-term conditions and digital strategies; confirm wave criteria and match funding with NHS England and your Health Innovation Network.
+      - paragraph:
+        - link "NHS England":
+          - /url: https://www.england.nhs.uk/
+    - article "SBRI Healthcare / NHS Accelerated Access Collaborative":
+      - heading "SBRI Healthcare / NHS Accelerated Access Collaborative" [level=2]
+      - paragraph: Up to £12m
+      - paragraph: SBRI Healthcare funds NHS-embedded innovation contracts. Luscii holds an SBRI Phase 2 contract. Future SBRI calls may be relevant to other DTx in this catalogue.
+      - paragraph: NHS England / Innovate UK · Applications open June 2026
+      - strong: COPD
+      - paragraph: SBRI contracts typically involve NHS organisations co-developing and testing innovations. Check current open competitions.
+      - paragraph:
+        - link "SBRI Healthcare":
+          - /url: https://sbri.innovateuk.org
+    - article "Health Innovation Network adoption support":
+      - heading "Health Innovation Network adoption support" [level=2]
+      - paragraph: £1m
+      - paragraph: Regional teams across England support adoption of NICE-endorsed innovations. Contact your local Health Innovation Network for implementation support and to ask whether any adoption funding or facilitation is available for your system.
+      - paragraph: Health Innovation Networks (NHSE) · Ongoing — contact your regional Health Innovation Network.
+      - strong: COPD
+      - strong: Cardiac rehab
+      - paragraph: Contact your regional Health Innovation Network for current support offers relevant to DTx adoption in your area.
+      - paragraph:
+        - link "Health Innovation Network":
+          - /url: https://www.nhsx.nhs.uk
+    - article "NIHR Invention for Innovation (i4i) programme":
+      - heading "NIHR Invention for Innovation (i4i) programme" [level=2]
+      - paragraph: £500k
+      - paragraph: NIHR i4i funds the development and evaluation of medical devices and digital health technologies. May be relevant to commissioners wishing to co-fund evidence generation for HTE19 technologies or for early-stage DTx evaluation.
+      - paragraph: National Institute for Health and Care Research (NIHR) · Applications open January 2027
+      - strong: COPD
+      - paragraph: NIHR is one of several funding routes — not the only option. Check all routes listed in this directory.
+      - paragraph:
+        - link "NIHR i4i":
+          - /url: https://www.nihr.ac.uk/funding/invention-for-innovation-i4i/8215
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

@@ -1,0 +1,113 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Resource library":
+          - /url: /resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - link "Back to myCOPD":
+      - /url: /apps/mycopd
+  - complementary:
+    - navigation "myCOPD pages":
+      - heading "Contents" [level=2]
+      - list:
+        - listitem:
+          - link "How myCOPD helps":
+            - /url: /apps/mycopd/how-it-helps
+        - listitem:
+          - link "Local impact and value":
+            - /url: /apps/mycopd/local-impact-and-value
+        - listitem: Funding levers
+        - listitem:
+          - link "Assurance":
+            - /url: /apps/mycopd/assurance
+        - listitem:
+          - link "Implementation":
+            - /url: /apps/mycopd/implementation
+        - listitem:
+          - link "Peer and patient experience":
+            - /url: /apps/mycopd/peer-and-patient-experience
+        - listitem:
+          - link "Procurement":
+            - /url: /apps/mycopd/procurement
+        - listitem:
+          - link "Get commissioning support":
+            - /url: /apps/mycopd/get-in-touch
+        - listitem:
+          - link "Resources":
+            - /url: /apps/mycopd/resources
+  - heading "Funding levers" [level=1]
+  - text: myCOPD
+  - heading "Funding levers and tariff alignment" [level=2]
+  - paragraph: Where cash, tariff and QOF incentives align with this pathway — plus linked commissioner funding schemes.
+  - text: "Information:"
+  - paragraph: Tariff and QOF implications
+  - paragraph: The COPD Best Practice Tariff (BPT) pays a top-up of approximately £189 per eligible admission when at least 60% include a documented discharge bundle. The app makes that bundle dependable and auditable — often the difference between failing and passing the gateway. Separately, QOF indicator COPD007 rewards recording a post-exacerbation review — the app provides the evidence trail. QOF indicator COPD003 rewards spirometry recording which the self-management programme supports.
+  - list:
+    - listitem:
+      - heading "COPD Best Practice Tariff" [level=3]
+      - paragraph:
+        - strong: Live 2026/27
+      - paragraph: ~£189 per eligible admission when 60% discharge bundle gateway crossed. Worth £94.5k/year for a trust with 500 COPD admissions. Cash in the provider's hands.
+    - listitem:
+      - heading "QOF — COPD007" [level=3]
+      - paragraph:
+        - strong: Supports achievement
+      - paragraph: Post-exacerbation review within 3 months. The app provides structured evidence of self-management and review completion.
+    - listitem:
+      - heading "QOF — COPD003" [level=3]
+      - paragraph:
+        - strong: Supports achievement
+      - paragraph: Spirometry recording. The self-management programme supports ongoing monitoring and recording compliance.
+    - listitem:
+      - heading "CQUIN" [level=3]
+      - paragraph:
+        - strong: Live
+      - paragraph: Discharge bundle improvement can be structured as a CQUIN goal. Directly incentivises adoption without QOF cost pressure.
+    - listitem:
+      - heading "Central licence funding" [level=3]
+      - paragraph:
+        - strong: Proposed 2027/28
+      - paragraph: NHSE has signalled central funding for NICE-recommended COPD DTx. Would cover the £120k licence cost — making the BPT income pure surplus.
+  - heading "Linked funding schemes" [level=3]
+  - heading "NHSE ICB COPD Digital Technology Fund" [level=4]
+  - paragraph:
+    - strong: Live
+  - paragraph: NHS England funding to support ICBs in commissioning digital COPD technology. Clinitouch explicitly named as eligible technology. Other HTE19 apps — confirm eligibility with NHSE.
+  - paragraph: "Value: £125,000 per ICB"
+  - paragraph:
+    - link "NHS England (opens in a new tab)":
+      - /url: https://www.england.nhs.uk
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

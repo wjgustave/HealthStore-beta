@@ -1,0 +1,45 @@
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS HealthStore Supplier portal homepage":
+    - /url: /supplier-portal
+    - img "NHS"
+    - text: HealthStore Supplier portal
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "Dashboard":
+          - /url: /supplier-portal
+      - listitem:
+        - link "Product management":
+          - /url: /supplier-portal/products
+      - listitem:
+        - link "Published pages":
+          - /url: /supplier-portal/published
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+  - heading "Clear data?" [level=1]
+  - paragraph: This signs you out and removes every portal edit and onboarding form saved in this browser. This action cannot be undone.
+  - button "Yes, clear data"
+  - link "Cancel":
+    - /url: /supplier-portal
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+    - listitem:
+      - link "Clear data":
+        - /url: /supplier-portal/clear-data
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.

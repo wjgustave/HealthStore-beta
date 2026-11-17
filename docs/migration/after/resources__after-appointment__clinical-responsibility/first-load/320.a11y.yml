@@ -1,0 +1,49 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - link "Back to After a patient appointment":
+        - /url: /resources/after-appointment
+    - heading "Clinical responsibility" [level=1]
+    - paragraph: Over time, some patients will experience exacerbations of their condition, and others will report changes in how they feel or respond to treatment.
+    - paragraph: When patients access digital therapeutics (DTx) via the NHS HealthStore, the named supervising clinician retains ultimate clinical responsibility for managing a patient's condition.
+    - paragraph: If a DTx is integrated into a care pathway, the clinician who recommends it or links the patient to it retains the duty of care to monitor suitability.
+    - paragraph: During an exacerbation, if a patient ends up in secondary care, the secondary care team become responsible until the patient is discharged back into primary care.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

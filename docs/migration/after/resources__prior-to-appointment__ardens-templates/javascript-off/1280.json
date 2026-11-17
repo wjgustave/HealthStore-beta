@@ -1,0 +1,13 @@
+{
+  "path": "/resources/prior-to-appointment/ardens-templates",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/prior-to-appointment/ardens-templates",
+  "finalUrl": "http://localhost:3002/resources/prior-to-appointment/ardens-templates",
+  "status": 200,
+  "title": "Ensuring Ardens templates are updated to include digital therapeutics (DTx) — NHS HealthStore",
+  "h1": "Ensuring Ardens templates are updated to include digital therapeutics (DTx)",
+  "state": "javascript-off",
+  "width": 1280
+}

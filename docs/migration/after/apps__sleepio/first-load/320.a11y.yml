@@ -1,0 +1,65 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+          - strong: Product catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - link "Back to Digital therapeutics":
+      - /url: /catalogue/digital-therapeutics
+  - heading "Sleepio" [level=1]
+  - text: Big Health
+  - paragraph:
+    - strong: Insomnia
+    - strong: Guided self-help
+  - paragraph: Formally NICE-recommended digital CBT for insomnia — one of the most evidence-rich DTx in the NHS with multiple RCTs and a full NICE HTG recommendation.
+  - link "Get commissioning support":
+    - /url: /apps/sleepio/express-interest
+  - button "Add to compare"
+  - region "Commissioning snapshot":
+    - list:
+      - listitem:
+        - heading "Platform" [level=2]
+        - paragraph: iOS, Android, Web
+      - listitem:
+        - heading "Live NHSE sites" [level=2]
+        - paragraph: "2"
+  - heading "Want to find out more?" [level=2]
+  - paragraph: The NHS HealthStore can assess fit, build a business case, and support your local procurement route.
+  - link "Get commissioning support":
+    - /url: /apps/sleepio/express-interest
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

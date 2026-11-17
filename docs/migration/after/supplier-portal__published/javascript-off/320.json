@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/published",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/published",
+  "finalUrl": "http://localhost:3002/supplier-portal/published",
+  "status": 200,
+  "title": "Published pages — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/products",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/products",
+  "finalUrl": "http://localhost:3002/supplier-portal/products",
+  "status": 200,
+  "title": "Product management — HealthStore Supplier portal",
+  "h1": "",
+  "state": "javascript-off",
+  "width": 320
+}

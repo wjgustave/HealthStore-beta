@@ -1,0 +1,13 @@
+{
+  "path": "/resources/guidance",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/resources/guidance",
+  "finalUrl": "http://localhost:3002/resources/guidance",
+  "status": 200,
+  "title": "Training and guidance — NHS HealthStore",
+  "h1": "Training and guidance",
+  "state": "first-load",
+  "width": 1280
+}

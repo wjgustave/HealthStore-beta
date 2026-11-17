@@ -1,0 +1,13 @@
+{
+  "path": "/gate",
+  "group": "public",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/gate",
+  "finalUrl": "http://localhost:3002/gate",
+  "status": 200,
+  "title": "NHS HealthStore",
+  "h1": "This is a private prototype",
+  "state": "first-load",
+  "width": 320
+}

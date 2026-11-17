@@ -1,0 +1,13 @@
+{
+  "path": "/apps/myheart/how-it-helps",
+  "group": "product",
+  "kind": "product-section",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/apps/myheart/how-it-helps",
+  "finalUrl": "http://localhost:3002/apps/myheart/how-it-helps",
+  "status": 200,
+  "title": "How myHeart helps — myHeart — NHS HealthStore",
+  "h1": "How myHeart helps",
+  "state": "first-load",
+  "width": 1280
+}

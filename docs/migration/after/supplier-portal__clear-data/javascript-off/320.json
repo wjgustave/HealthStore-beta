@@ -1,0 +1,13 @@
+{
+  "path": "/supplier-portal/clear-data",
+  "group": "supplier-portal",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/supplier-portal/clear-data",
+  "finalUrl": "http://localhost:3002/supplier-portal/clear-data",
+  "status": 200,
+  "title": "Clear data – NHS HealthStore",
+  "h1": "Clear data?",
+  "state": "javascript-off",
+  "width": 320
+}
