@@ -88,7 +88,7 @@ export default function CheckAnswersStep() {
   }
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={`${basePath}/timing`} />
@@ -191,6 +191,6 @@ export default function CheckAnswersStep() {
           </Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -6,7 +6,7 @@ export const metadata = { title: `Product onboarding — ${PORTAL_SERVICE_NAME}`
 
 export default function ProductOnboardingPage() {
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: 'Product management', href: PORTAL_PATHS.products }, { label: 'Product onboarding' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
@@ -20,6 +20,6 @@ export default function ProductOnboardingPage() {
           <OnboardingFormsTable />
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -16,7 +16,7 @@ export const metadata = { title: `Supplier page — ${PORTAL_SERVICE_NAME}` }
 
 export default function PublishedSupplierPage() {
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: 'Supplier page' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
@@ -35,6 +35,6 @@ export default function PublishedSupplierPage() {
           />
         </div>
       </div>
-    </div>
+    </>
   )
 }

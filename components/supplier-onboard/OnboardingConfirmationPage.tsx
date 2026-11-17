@@ -40,7 +40,7 @@ export default function OnboardingConfirmationPage({
   if (!submission) return null
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
@@ -59,6 +59,6 @@ export default function OnboardingConfirmationPage({
           </p>
         </div>
       </div>
-    </div>
+    </>
   )
 }

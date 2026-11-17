@@ -18,8 +18,8 @@ export default async function ProductPagePreviewPage({ params }: { params: Param
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <ProductPagePreview productId={product.id} base={productPageBase(product)} />
-    </div>
+    </>
   )
 }

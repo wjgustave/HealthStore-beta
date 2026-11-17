@@ -238,7 +238,7 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
   const resultSummary = `Showing ${resultCount} of ${catalogueApps.length} apps`
 
   return (
-    <div className="nhsuk-width-container">
+    <>
       <PageBreadcrumb
         items={[
           { label: 'Product catalogue', href: '/catalogue' },
@@ -246,7 +246,6 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
         ]}
       />
 
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
         <h1 className="nhsuk-heading-xl">Digital therapeutics</h1>
 
         {/* NHS layout: filters in a one-third column, results in a two-thirds column. */}
@@ -375,8 +374,7 @@ export default function CatalogueClient({ apps }: { apps: App[] }) {
             )}
           </div>
         </div>
-      </div>
-    </div>
+    </>
   )
 
 }

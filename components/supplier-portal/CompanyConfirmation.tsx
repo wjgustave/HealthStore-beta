@@ -82,7 +82,7 @@ function Confirmation({ section }: { section: CompanySection }) {
   const outstanding = COMPANY_SECTIONS.filter((s) => !companySectionSubmitted(s.id, values))
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <div className="nhsuk-panel" style={{ textAlign: 'center' }}>
@@ -129,6 +129,6 @@ function Confirmation({ section }: { section: CompanySection }) {
           )}
         </div>
       </div>
-    </div>
+    </>
   )
 }

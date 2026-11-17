@@ -6,7 +6,7 @@ export const metadata = { title: `Published pages — ${PORTAL_SERVICE_NAME}` }
 
 export default function PublishedPagesPage() {
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: 'Published pages' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
@@ -20,6 +20,6 @@ export default function PublishedPagesPage() {
           <PublishedPagesTable />
         </div>
       </div>
-    </div>
+    </>
   )
 }

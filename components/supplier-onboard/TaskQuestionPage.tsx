@@ -181,7 +181,7 @@ export default function TaskQuestionPage({
   if (offRoute) return null
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={backHref} />
@@ -253,7 +253,7 @@ export default function TaskQuestionPage({
           </form>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 

@@ -21,7 +21,7 @@ export default function TimingStep() {
   }, [hydrated, detailsComplete, data.verified, basePath, router])
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={returnToCheck ? `${basePath}/check-answers` : `${basePath}/support`} />
@@ -94,6 +94,6 @@ export default function TimingStep() {
           </form>
         </div>
       </div>
-    </div>
+    </>
   )
 }

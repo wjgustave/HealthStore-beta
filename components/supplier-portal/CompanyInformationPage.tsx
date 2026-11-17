@@ -62,7 +62,7 @@ export default function CompanyInformationPage() {
   const submitted = COMPANY_SECTIONS.filter((s) => companySectionSubmitted(s.id, values))
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: COMPANY_TITLE }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
@@ -110,7 +110,7 @@ export default function CompanyInformationPage() {
           )}
         </div>
       </div>
-    </div>
+    </>
   )
 }
 

@@ -19,7 +19,7 @@ export default async function ManagedProductPage({ params }: { params: Params })
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb
         items={[
           { label: 'Product management', href: PORTAL_PATHS.products },
@@ -32,6 +32,6 @@ export default async function ManagedProductPage({ params }: { params: Params })
           <ManagedProductView productId={product.id} defaults={productDefaults(product)} />
         </div>
       </div>
-    </div>
+    </>
   )
 }

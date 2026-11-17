@@ -6,7 +6,7 @@ export const metadata = { title: `Manage products — ${PORTAL_SERVICE_NAME}` }
 
 export default function ManageProductsPage() {
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: 'Product management', href: PORTAL_PATHS.products }, { label: 'Manage products' }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
@@ -19,6 +19,6 @@ export default function ManageProductsPage() {
           <ManagedProductsTable />
         </div>
       </div>
-    </div>
+    </>
   )
 }

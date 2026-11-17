@@ -24,12 +24,12 @@ export default async function ProductPageSectionPage({ params }: { params: Param
   const section = findProductPageSection(sectionId)
   if (!product || !section) notFound()
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageSectionEditor productId={product.id} sectionId={section.id} base={productPageBase(product)} />
         </div>
       </div>
-    </div>
+    </>
   )
 }

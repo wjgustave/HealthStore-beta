@@ -7,7 +7,7 @@ export const metadata = { title: `Dashboard — ${PORTAL_SERVICE_NAME}` }
 /** Supplier portal dashboard — landing page after sign-in and entry point to every section. */
 export default function SupplierPortalDashboardPage() {
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="hs-section">
         <h1 className="nhsuk-heading-xl">
           <span className="nhsuk-caption-l">{SAMPLE_SUPPLIER.name}</span>
@@ -59,6 +59,6 @@ export default function SupplierPortalDashboardPage() {
           ]}
         />
       </section>
-    </div>
+    </>
   )
 }

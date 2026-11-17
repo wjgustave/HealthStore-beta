@@ -81,7 +81,7 @@ export default function ProductCheckAnswers({
   }
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={productHref} />
@@ -124,6 +124,6 @@ export default function ProductCheckAnswers({
           </Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -64,7 +64,7 @@ export default function CheckAnswersPage({ formId }: { formId: string }) {
   }
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={taskListHref} />
@@ -97,6 +97,6 @@ export default function CheckAnswersPage({ formId }: { formId: string }) {
           </Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

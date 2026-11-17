@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import Link from 'next/link'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
-import { ClickableChevronCard } from '@/components/ui/ClickableChevronCard'
+import { Card } from '@/components/nhsuk/Card'
 import { isMarketPreview } from '@/lib/marketPreview'
 
 type ConditionArea = { id: string; label: string; colour: string; count: number; icon: string }
@@ -69,9 +69,8 @@ export default function AppsDiscoveryClient({
   )
 
   return (
-    <div className="nhsuk-width-container">
+    <>
       <PageBreadcrumb items={[{ label: 'Product catalogue' }]} />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
         <div className="nhsuk-grid-row">
           <div className="nhsuk-grid-column-two-thirds">
             <h1 className="nhsuk-heading-xl">Product catalogue</h1>
@@ -87,23 +86,21 @@ export default function AppsDiscoveryClient({
           <ul className="nhsuk-grid-row nhsuk-card-group">
             {availableConditions.map(c => (
               <li key={c.id} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
-                <ClickableChevronCard
-                  variant="primary"
-                  href={`/catalogue/digital-therapeutics?condition=${encodeURIComponent(c.id)}`}
-                  title={c.label}
-                  description={`${c.count} ${c.count === 1 ? 'product' : 'products'}`}
+                <Card
+                  clickable
                   headingLevel={3}
-                  className="w-full"
+                  href={`/catalogue/digital-therapeutics?condition=${encodeURIComponent(c.id)}`}
+                  heading={{ text: c.label, size: 'm' }}
+                  description={`${c.count} ${c.count === 1 ? 'product' : 'products'}`}
                 />
               </li>
             ))}
           </ul>
           <p className="nhsuk-body-m">
-            <Link href="/catalogue/digital-therapeutics">See all products in the catalogue</Link>
-            <span className="hs-text-label" style={{ color: 'var(--text-secondary)' }}>
-              {' '}
-              · {catalogueCount} {catalogueCount === 1 ? 'product' : 'products'}
-            </span>
+            <Link className="nhsuk-link" href="/catalogue/digital-therapeutics">
+              See all products in the catalogue
+            </Link>
+            {` · ${catalogueCount} ${catalogueCount === 1 ? 'product' : 'products'}`}
           </p>
         </section>
 
@@ -134,7 +131,6 @@ export default function AppsDiscoveryClient({
             </ul>
           </section>
         ) : null}
-      </div>
-    </div>
+    </>
   )
 }

@@ -22,11 +22,9 @@ export default function HomePublicContent({
   caseStudies,
 }: HomePublicContentProps) {
   return (
-    <div className="nhsuk-width-container">
-      <div className="nhsuk-main-wrapper">
-        <HomeStorytelling />
-        <HomeCaseStudiesBand caseStudies={caseStudies} />
-      </div>
-    </div>
+    <>
+      <HomeStorytelling />
+      <HomeCaseStudiesBand caseStudies={caseStudies} />
+    </>
   )
 }

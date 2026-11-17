@@ -56,7 +56,7 @@ No files archived yet. The archive will be `archive/2026-11-ds-rebuild/`.
 | Card | nhsuk-frontend 10.7.2 | clickable, secondary |
 | Phase banner, Cookie banner | govuk-frontend 6.6.0 | default. Cookie banner also uses "client-side implementation" |
 
-Screens rebuilt onto these wrappers so far: cookies, page not found, gate, about, the resource library hub, its five section pages, and resource articles that use `GuidanceArticle`. The shell supplies the width container and `<main>`, so those screens no longer add a second one. Breadcrumbs stay inside `<main>` because the App Router renders the page as the shell's children.
+Screens rebuilt onto these wrappers so far: cookies, page not found, gate, about, the resource library, funding, and the shared frames for the catalogue, home, product pages, compare, expression of interest and the supplier portal. The shell supplies the width container and `<main>`, so those screens no longer add a second one. Breadcrumbs stay inside `<main>` because the App Router renders the page as the shell's children. Catalogue filters, product section bodies, compare tables, and the expression-of-interest and portal form controls are still the previous components.
 
 ## 6. GOV.UK register
 

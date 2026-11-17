@@ -9,23 +9,26 @@ export function Card({
   href,
   clickable,
   variant,
+  headingLevel = 2,
 }: {
   heading?: { text?: string; size?: string } | string
   description?: string
   href?: string
   clickable?: boolean
   variant?: 'secondary' | 'feature'
+  headingLevel?: 2 | 3
 }) {
   const text = typeof heading === 'string' ? heading : heading?.text
   const size = typeof heading === 'object' ? heading?.size : undefined
   const className = ['nhsuk-card', clickable ? 'nhsuk-card--clickable' : '', variant ? `nhsuk-card--${variant}` : '']
     .filter(Boolean)
     .join(' ')
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
 
   return (
     <div className={className}>
       <div className="nhsuk-card__content">
-        <h2 className={['nhsuk-card__heading', size ? `nhsuk-heading-${size}` : ''].filter(Boolean).join(' ')}>
+        <Heading className={['nhsuk-card__heading', size ? `nhsuk-heading-${size}` : ''].filter(Boolean).join(' ')}>
           {href ? (
             <a className="nhsuk-card__link" href={href}>
               {text}
@@ -33,7 +36,7 @@ export function Card({
           ) : (
             text
           )}
-        </h2>
+        </Heading>
         {description ? <p className="nhsuk-card__description">{description}</p> : null}
       </div>
     </div>

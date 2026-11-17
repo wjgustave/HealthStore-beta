@@ -25,7 +25,7 @@ export default async function SupplierOnboardFormPage({ params }: { params: Para
   if (!form) notFound()
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb
         items={[
           { label: 'Product management', href: PORTAL_PATHS.products },
@@ -55,6 +55,6 @@ export default async function SupplierOnboardFormPage({ params }: { params: Para
           <SupplierOnboardingTaskList formId={form.id} />
         </div>
       </div>
-    </div>
+    </>
   )
 }

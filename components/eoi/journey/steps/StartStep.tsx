@@ -11,7 +11,7 @@ export default function StartStep() {
   const headingRef = useStepHeadingFocus()
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={`/apps/${app.slug}`} />
@@ -32,6 +32,6 @@ export default function StartStep() {
           <Button onClick={() => router.push(`${basePath}/details`)}>Continue</Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

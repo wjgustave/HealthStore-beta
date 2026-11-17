@@ -48,7 +48,7 @@ export default function SupplierSignInForm() {
   const errorFor = (field: string) => errors.find((er) => er.field === field)?.message
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ErrorSummary errors={errors} />
@@ -89,6 +89,6 @@ export default function SupplierSignInForm() {
           </form>
         </div>
       </div>
-    </div>
+    </>
   )
 }

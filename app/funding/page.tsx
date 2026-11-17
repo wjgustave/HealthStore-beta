@@ -1,6 +1,7 @@
 import { getAllFunding } from '@/lib/data'
 import { FundingDirectoryCard } from '@/components/FundingDirectoryCard'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
+import { Tag } from '@/components/nhsuk/Tag'
 
 export const metadata = { title: 'Funding index — NHS HealthStore' }
 
@@ -14,11 +15,9 @@ export default function FundingPage() {
   const closed = funding.filter(f => f.status === 'closed' || f.status === 'closed_confirm')
 
   return (
-    <div className="nhsuk-width-container">
-      <PageBreadcrumb items={[{ label: 'Funding index' }]} />
-      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
         <div className="nhsuk-grid-row">
           <div className="nhsuk-grid-column-two-thirds">
+            <PageBreadcrumb items={[{ label: 'Funding index' }]} />
             <h1 className="nhsuk-heading-xl">Funding index</h1>
             <p className="nhsuk-lede-text">
               This Funding Index provides information on funding opportunities and integration support for NHS commissioners purchasing digital therapeutics (DTx). We encourage commissioners to confirm the availability of funding opportunities before submitting a business case applying for funding.
@@ -35,10 +34,7 @@ export default function FundingPage() {
             {closed.length > 0 && (
               <section aria-labelledby="funding-section-closed">
                 <h2 id="funding-section-closed" className="nhsuk-heading-m">
-                  Closed (confirm current status)
-                  <span className="badge nhsuk-u-margin-left-2" style={{ background: '#7A480022', color: '#7A4800', verticalAlign: 'middle' }}>
-                    {closed.length}
-                  </span>
+                  Closed (confirm current status) <Tag text={String(closed.length)} colour="grey" />
                 </h2>
                 {closed.map(f => (
                   <FundingDirectoryCard key={f.id} f={f} />
@@ -47,7 +43,5 @@ export default function FundingPage() {
             )}
           </div>
         </div>
-      </div>
-    </div>
   )
 }

@@ -30,7 +30,7 @@ export default function CompareClient({ allApps }: Props) {
   const sharedTags = useMemo(() => sharedConditionTags(selected), [selected])
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PageBreadcrumb items={[{ label: 'Comparison tool' }]} />
 
       <div className="nhsuk-grid-row">
@@ -59,20 +59,21 @@ export default function CompareClient({ allApps }: Props) {
       </div>
 
       {selected.length === 0 ? (
-        <div className="mt-8 border-t pt-8" style={{ borderColor: 'var(--border)' }}>
-          <p className="mb-4" style={{ color: 'var(--text-primary)' }}>
+        <div className="nhsuk-grid-row">
+          <div className="nhsuk-grid-column-two-thirds">
+          <p>
             No products selected for the comparison tool. Browse the catalogue and add products to compare them side by side.
           </p>
-          <Link
-            href="/catalogue"
-            className="nhsuk-link nhsuk-link--no-visited-state hs-text-body hs-font-bold"
-          >
-            Go to product catalogue
-          </Link>
+          <p>
+            <Link className="nhsuk-link" href="/catalogue">
+              Go to product catalogue
+            </Link>
+          </p>
+          </div>
         </div>
       ) : (
         <CompareNarrativeTables selected={selected} onRemove={remove} />
       )}
-    </div>
+    </>
   )
 }

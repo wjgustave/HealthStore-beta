@@ -155,7 +155,7 @@ function QuestionForm({
   const errors = error ? [{ field: questionErrorFieldId(question, merged), message: error }] : []
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={backHref} />
@@ -200,7 +200,7 @@ function QuestionForm({
           </form>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 

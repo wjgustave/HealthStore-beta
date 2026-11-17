@@ -1,6 +1,17 @@
-import { ConditionTag } from '@/components/Badges'
+import { Tag } from '@/components/nhsuk/Tag'
 import type { App } from '@/lib/data'
 import { isFundingCondition } from '@/lib/visibleConditions'
+
+const CONDITION_LABELS: Record<string, string> = {
+  copd: 'COPD',
+  insomnia: 'Insomnia',
+  weight_management: 'Weight management',
+  msk: 'MSK',
+  eating_disorders: 'Eating disorders',
+  cardiac_rehab: 'Cardiac rehab',
+  pulmonary_rehab: 'Pulmonary rehab',
+  anxiety: 'Anxiety',
+}
 
 /** Shape of rows in `content/funding/funding.json` used by the funding directory. */
 export type FundingDirectoryRecord = {
@@ -39,50 +50,32 @@ function formatClosingSummary(f: FundingDirectoryRecord): string {
 export function FundingDirectoryCard({ f }: { f: FundingDirectoryRecord; apps?: App[] }) {
   const titleId = `funding-title-${f.id}`
   const metaLine = `${f.sponsoring_body || 'Sponsor not stated'} · ${formatClosingSummary(f)}`
+  const conditions = f.condition_tags.filter(isFundingCondition)
 
   return (
-    // [Provenance: NHS] NHS Card.
-    <article aria-labelledby={titleId} className="nhsuk-card">
+    <article aria-labelledby={titleId} className="nhsuk-card nhsuk-u-margin-bottom-4">
       <div className="nhsuk-card__content">
         <h3 id={titleId} className="nhsuk-card__heading nhsuk-heading-m">
           {f.title}
         </h3>
-
-        {f.total_value ? (
-          <p className="nhsuk-body-m nhsuk-u-font-weight-bold" style={{ color: 'var(--text-primary)' }}>
-            {f.total_value}
-          </p>
-        ) : (
-          <p className="nhsuk-body-s" style={{ color: 'var(--text-secondary)' }}>
-            Amount not stated
-          </p>
-        )}
-
-        <p className="nhsuk-body-m">
-          {f.description}
-        </p>
-
-        <p className="nhsuk-body-s" style={{ color: 'var(--text-secondary)' }}>
-          {metaLine}
-        </p>
-
-        <div className="nhsuk-u-margin-bottom-3 flex flex-wrap gap-1">
-          {f.condition_tags
-            .filter(isFundingCondition)
-            .map(t => (
-              <ConditionTag key={t} tag={t} />
+        <p className="nhsuk-u-font-weight-bold">{f.total_value || 'Amount not stated'}</p>
+        <p className="nhsuk-card__description">{f.description}</p>
+        <p>{metaLine}</p>
+        {conditions.length > 0 ? (
+          <div>
+            {conditions.map((tag) => (
+              <span key={tag} className="nhsuk-u-margin-right-2">
+                <Tag text={CONDITION_LABELS[tag] ?? tag} colour="blue" />
+              </span>
             ))}
-        </div>
-
-        {f.notes ? (
-          <p className="nhsuk-body-m">
-            {f.notes}
-          </p>
+          </div>
         ) : null}
-
+        {f.notes ? <p>{f.notes}</p> : null}
         {f.external_url ? (
-          <p className="nhsuk-body-m nhsuk-u-margin-bottom-0">
-            <a href={f.external_url}>{f.external_url_label ?? `More information about ${f.title}`}</a>
+          <p className="nhsuk-u-margin-bottom-0">
+            <a className="nhsuk-link" href={f.external_url}>
+              {f.external_url_label ?? `More information about ${f.title}`}
+            </a>
           </p>
         ) : null}
       </div>

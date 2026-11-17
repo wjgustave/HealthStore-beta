@@ -19,13 +19,13 @@ export default async function PublishedProductPage({ params }: { params: Params 
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: product.name }]} />
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageOverview productId={product.id} base={productPageBase(product)} />
         </div>
       </div>
-    </div>
+    </>
   )
 }

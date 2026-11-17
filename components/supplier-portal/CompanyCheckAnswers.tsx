@@ -96,7 +96,7 @@ function SectionCheckAnswers({ section }: { section: CompanySection }) {
   const rows = companySectionQuestions(section.id, merged)
 
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <BackLink href={COMPANY_PATHS.page} />
@@ -126,6 +126,6 @@ function SectionCheckAnswers({ section }: { section: CompanySection }) {
           </Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }

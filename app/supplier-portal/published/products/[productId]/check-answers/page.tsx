@@ -18,12 +18,12 @@ export default async function PublishedProductCheckAnswersPage({ params }: { par
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <div className="nhsuk-width-container nhsuk-main-wrapper">
+    <>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageCheckAnswers productId={product.id} base={productPageBase(product)} />
         </div>
       </div>
-    </div>
+    </>
   )
 }
