@@ -3,7 +3,7 @@
  *
  * Static routes come from app/**\/page.tsx, skipping dynamic segments.
  * Dynamic routes are representative instances: the four products named in
- * the plan (mycopd, luscii, myheart, and sleepio as the sparse product),
+ * the plan (mycopd, luscii-copd, myheart, and sleepio as the sparse product),
  * the expression-of-interest journey on mycopd, and the supplier-portal
  * sample records in lib/supplierPortal.ts.
  */
@@ -14,11 +14,14 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const appDir = path.join(root, 'app')
 
-export const PRODUCTS = ['mycopd', 'luscii', 'myheart', 'sleepio']
+export const PRODUCTS = ['mycopd', 'luscii-copd', 'myheart', 'sleepio']
+
+/** Condition and pathway pages that have products (`lib/cataloguePathways.ts`). */
+export const CATALOGUE_PATHWAYS = ['copd-and-pulmonary-rehab', 'cardiac-rehabilitation']
 export const SPARSE_PRODUCT = 'sleepio'
 
+/** Section pages after the first. The first page, named after the product, is /apps/[slug]. */
 export const PDP_SECTIONS = [
-  'how-it-helps',
   'local-impact-and-value',
   'funding-levers',
   'assurance',
@@ -62,7 +65,7 @@ export const PUBLISHED_SECTIONS = [
 
 /** Legacy paths that next.config.ts must keep redirecting. */
 export const REDIRECT_PROBES = [
-  { from: '/apps/mycopd/the-problem', to: '/apps/mycopd/how-it-helps' },
+  { from: '/apps/mycopd/the-problem', to: '/apps/mycopd' },
   { from: '/apps/mycopd/local-impact', to: '/apps/mycopd/local-impact-and-value' },
   { from: '/apps/mycopd/local-value-worth', to: '/apps/mycopd/local-impact-and-value' },
   { from: '/apps/mycopd/nhs-experience', to: '/apps/mycopd/peer-and-patient-experience' },
@@ -100,7 +103,7 @@ function groupFor(url) {
   if (url.startsWith('/supplier-portal')) return 'supplier-portal'
   if (url.includes('/express-interest')) return 'expression-of-interest'
   if (url.startsWith('/apps/')) return 'product'
-  if (url.startsWith('/resources')) return 'resources'
+  if (url.startsWith('/guidance-and-resources')) return 'guidance-and-resources'
   if (url.startsWith('/catalogue') || url === '/compare') return 'catalogue-and-compare'
   return 'public'
 }
@@ -111,6 +114,10 @@ export function baselineRoutes() {
     group: groupFor(url),
     kind: url === '/this-page-does-not-exist' ? 'not-found' : 'static',
   }))
+
+  for (const pathway of CATALOGUE_PATHWAYS) {
+    routes.push({ path: `/catalogue/${pathway}`, group: 'catalogue-and-compare', kind: 'catalogue-pathway' })
+  }
 
   for (const slug of PRODUCTS) {
     routes.push({
@@ -127,6 +134,13 @@ export function baselineRoutes() {
       })
     }
   }
+
+  routes.push({
+    path: '/suppliers/my-mhealth-limited',
+    group: 'catalogue-and-compare',
+    kind: 'supplier',
+    note: 'Captured on my mhealth. The same page exists for every supplier with products in the catalogue.',
+  })
 
   for (const step of EOI_STEPS) {
     routes.push({

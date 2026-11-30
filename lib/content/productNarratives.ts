@@ -700,12 +700,170 @@ export const WELLINKS_NARRATIVE: ProductNarrative = {
   publishing: { content_owner: 'NHS HealthStore product team', review_date: '2026-10-19', next_review: '2027-01-19' },
 }
 
+/** Sources checked 30 November 2026: NICE HTG761 and committee papers, Rai et al. (JACC 2026), NACR 2025, DDM Health IFU (GRO-CR-USE-AUG26). */
+export const HEARTBUDDY_NARRATIVE: ProductNarrative = {
+  decision_summary: {
+    one_line_proposition:
+      'A 12-week app-based cardiac rehabilitation programme — patients exercise, learn and track their recovery at home, and the cardiac rehabilitation team reviews progress and alerts in a clinician dashboard.',
+    pathway_problem:
+      'Cardiac rehabilitation lowers the risk of further heart events and readmissions, but most people who could benefit never take part. In England in 2024, 44.5% of eligible people took up cardiac rehabilitation after an acute coronary syndrome and 16.4% after a heart failure diagnosis, against NHS Long Term Plan aims of 85% and 33% by 2028. Uptake is lowest among women, people in more deprived areas and people from ethnic minority groups. Group sessions at a set time and place do not suit people who work, care for others or live far from a clinic.',
+    intervention_class: 'Digital cardiac rehabilitation programme with clinician dashboard',
+    why_relevant: '',
+  },
+  what_it_does_bullets: [
+    'A 12-week programme of education, live and on-demand exercise classes from specialist cardiac exercise instructors, and diet and wellbeing content',
+    'Patients record blood pressure, heart rate, weight, activity and symptoms in the app or from a connected wearable',
+    'The cardiac rehabilitation team sets each programme, messages patients and reviews alerts on abnormal readings in the GroCARE clinician dashboard',
+    'Patients are activated by their team with a Provider ID, can sign in with NHS login and keep access after the 12 weeks',
+  ],
+  pathway_model: {
+    current_steps: [
+      { id: 'c1', label: 'Heart attack, stent, bypass surgery or heart failure diagnosis', role: 'Acute cardiology' },
+      { id: 'c2', label: 'Referral to cardiac rehabilitation at discharge', role: 'Ward or discharge team' },
+      { id: 'c3', label: 'Assessment, then group exercise and education sessions at a set time and place', role: 'Cardiac rehab team' },
+      { id: 'c4', label: 'Many eligible people never start or do not finish', role: 'Patient' },
+    ],
+    future_steps: [
+      { id: 'f1', label: 'Clinical assessment, with HeartBuddy offered alongside conventional rehabilitation', role: 'Cardiac rehab team', change: 'changed', notes: 'NICE requires a trained professional to assess suitability first' },
+      { id: 'f2', label: 'Patient activated with a Provider ID and starts the education content', role: 'Patient', change: 'added' },
+      { id: 'f3', label: 'Team unlocks exercise when it is safe, and the patient follows the 12-week programme at home', role: 'Cardiac rehab team', change: 'added', notes: 'In the London evaluation, exercise was unlocked 4 to 6 weeks after discharge' },
+      { id: 'f4', label: 'Team reviews progress and alerts in the clinician dashboard', role: 'Cardiac rehab team', change: 'changed' },
+      { id: 'f5', label: 'End-of-programme review, with continued access to the app', role: 'Cardiac rehab team', change: 'changed' },
+    ],
+    roles: ['Cardiac rehab team', 'Patient', 'DDM Health coaches'],
+    changed_resources: [
+      'A home-based option for people who cannot attend group sessions',
+      'Dashboard review replaces some face-to-face contact',
+      'Conventional rehabilitation stays available as an option',
+    ],
+  },
+  evidence_claims: [
+    {
+      claim_id: 'heartbuddy-enrolment',
+      claim_text: '92% of referred patients enrolled (66 of 72)',
+      metric: 'Enrolment',
+      unit: '%',
+      effect_central: 92,
+      basis: 'observed_operational',
+      evidence_strength: 'Single-arm service evaluation',
+      study_population: '72 referred patients, London tertiary cardiac centre',
+      source_reference: 'Rai et al., JACC 2026 (abstract); NICE HTG761 committee papers',
+      source_date: '2026',
+      limitations: 'NICE noted possible selection bias, because uptake and completion were much higher than in other studies',
+    },
+    {
+      claim_id: 'heartbuddy-sbp',
+      claim_text: '13 mmHg lower systolic blood pressure at 6 months',
+      metric: 'Systolic blood pressure',
+      unit: 'mmHg reduction',
+      effect_central: 13,
+      basis: 'evaluated_outcome',
+      evidence_strength: 'Single-arm service evaluation',
+      study_population: '61 patients followed up, London tertiary cardiac centre',
+      comparator: 'Baseline (no comparison group)',
+      source_reference: 'Rai et al., JACC 2026 (abstract)',
+      source_date: '2026',
+      benefit_category: 'health_gain',
+      limitations: 'Surrogate outcome over 6 months; no readmission or cardiac event data',
+    },
+    {
+      claim_id: 'heartbuddy-cost',
+      claim_text: 'About £42 less per person than conventional rehabilitation over 10 years, with the same QALYs',
+      basis: 'modelled_economic',
+      evidence_strength: 'NICE external assessment group model',
+      comparator: 'Conventional cardiac rehabilitation',
+      source_reference: 'NICE HTG761 committee papers (PenTAG assessment report)',
+      source_date: '2025',
+      benefit_category: 'cash_releasing',
+      limitations: 'Not cost-effective when lower in-person session costs are used; 73% probability of being cost-effective at £20,000 per QALY',
+    },
+  ],
+  regulatory_position: {
+    device_class: 'Class I medical device (CE marked), with EU MDR Class IIa certification in progress',
+    assurance_speed_note: ASSURANCE_SUPPORT_NOTE,
+    nice: { ...NICE_HTG761 },
+    dtac_complete: true,
+  },
+  assurance_domains: dtacPack({
+    deviceStatus:
+      'Medical device — Class I, CE marked (as recorded by NICE, 2025). The supplier is seeking EU MDR Class IIa certification and says to confirm current UK status with it. No public MHRA registration record found (November 2026)',
+    clinicalSafety: {
+      residual_action:
+        'Complete local DCB0160 clinical safety case before go-live, and confirm the current device certification and named Clinical Safety Officer with DDM Health.',
+    },
+    dataProtectionVerified: '2026-09',
+    ico: 'Z3613413, expires 24 March 2027',
+    cyberEssentials: 'Cyber Essentials Plus — supplier-reported, certificate not verified',
+    iso27001: 'ISO/IEC 27001:2022 — supplier-reported (certificate 217680, Amtivo), not verified',
+    interop: {
+      summary:
+        'NHS login at registration. Connects to Apple Health, Google Health Connect, Fitbit, Garmin and Withings. GroCARE clinician dashboard with data export. No GP system (IM1), GP Connect or FHIR integration found in public sources — confirm local integration needs with the supplier.',
+    },
+    nice: 'NICE HTG761 EVA recommendations.',
+    niceVerified: '2025-12',
+    niceReviewDue: '2028-12',
+    dtacForm: {
+      summary:
+        'Supplier reports a DTAC Final Report (version 2, September 2025) for the Gro Health platform. NHS England replaced the DTAC form in February 2026 — request the current form from the supplier.',
+      verified_date: '2025-09',
+    },
+  }),
+  commercial_readiness: {
+    proposition_type: 'Per-patient licence (app, clinician dashboard and health coaching)',
+    route_status: 'G-Cloud 15 supplier (Lot 2b) or direct contract with DDM Health — no public HeartBuddy service listing found',
+    commercial_status: 'Available',
+    buyer_pack_status: 'Available from the NHS HealthStore',
+    price_summary: '£250 per patient, excluding VAT (NICE HTG761)',
+    healthstore_role: `The NHS HealthStore provides the buyer pack, pricing, introductions and hands-on support through the purchase. ${LOCAL_ASSURANCE_SENTENCE}`,
+  },
+  commissioner_economics: {
+    headline:
+      'NICE’s assessment group modelled HeartBuddy at £4,529 per person over 10 years, against £4,571 for conventional cardiac rehabilitation — about £42 less, with the same health benefit. The saving is small and uncertain.',
+    cash_vs_capacity:
+      'Where cardiac rehabilitation is funded within a block contract, the main value is capacity: more people can complete rehabilitation without more group sessions. In NICE’s model, delivering rehabilitation with HeartBuddy cost £131.63 per person against £276.21 for conventional rehabilitation, before the licence. The result reverses if in-person sessions cost less than NICE assumed, so model it with your own session costs and uptake.',
+    tariff_note:
+      'NICE says the 7 HTG761 technologies can be paid for from core NHS funding during the 3-year evidence generation period. DDM Health must fund the evidence generation itself. NICE advises trusts to take the evidence generation period into account when agreeing contract length and licence costs, and to budget for implementation, staff and patient training, integration and smart devices for patients who need them.',
+    settings: [],
+    funding_levers: [
+      { label: 'Core NHS funding', status: 'Live', note: 'NICE HTG761 allows HeartBuddy to be paid for from core NHS funding during the evidence generation period, as long as evidence is being generated and DTAC approval is in place.' },
+      { label: 'Cardiac rehabilitation uptake ambition', status: 'Supports achievement', note: 'The NHS Long Term Plan aims for 85% of eligible people to access cardiac rehabilitation by 2028. A home-based option can reach people who do not take up group sessions.' },
+      { label: 'Contract length', status: 'Negotiate locally', note: 'NICE will review the guidance at the end of the 3-year evidence generation period, around December 2028, and the recommendation may change. Align contract length and licence terms with that review.' },
+      { label: 'Implementation and training costs', status: 'Negotiate locally', note: 'DDM Health told NICE that implementation costs £2,000 to £10,000 depending on integration, and staff training costs £750 per group of 15. Agree what is included before contract.' },
+    ],
+  },
+  engagement_signals: [
+    { metric: 'Enrolment', value: '92% (66 of 72 referred)', source: 'London service evaluation (Rai et al., 2026)', caveat: 'Single site; NICE noted possible selection bias' },
+    { metric: 'Follow-up completed', value: '92% at 6 months (61 of 66)', source: 'Rai et al., JACC 2026 abstract' },
+    { metric: 'App use', value: 'Median 208 minutes and 6.5 workouts a week', source: 'Rai et al., JACC 2026 abstract' },
+    { metric: 'UK services using it', value: '1 of 182 surveyed (autumn 2025)', source: 'National Audit of Cardiac Rehabilitation, 2025 report' },
+  ],
+  implementation: {
+    human_wrapper:
+      'HeartBuddy is staff-supported, not a stand-alone app. A trained professional must assess each patient before offering it, and patients stay under the care of the cardiac rehabilitation team. The team issues a Provider ID to activate the programme, sets the programme, unlocks exercise when it is safe and reviews progress and red, amber and green alerts in the GroCARE dashboard. DDM Health coaches also support patients. It is not a monitored emergency service.',
+    workforce:
+      'Your existing cardiac rehabilitation team does the assessment, activation, dashboard review and end-of-programme review. Staff training is for groups of up to 15 (£750 per group, as supplied to NICE). Plan support for patients without a smartphone or data — NICE costed a tablet at £80 and a SIM at £15 a month. Local staff time per patient is not published, so ask DDM Health.',
+    timescale:
+      'A contract-to-go-live timescale is not published. Implementation costs £2,000 to £10,000 depending on how much integration you need. Agree a mobilisation plan, clinical safety sign-off and data protection impact assessment with DDM Health before the first patients start.',
+    prerequisites: [
+      'Named cardiac rehabilitation lead',
+      'Clinical assessment step in the pathway before patients are offered HeartBuddy',
+      'Agreement to contribute outcome data to NICE evidence generation, ideally through the National Audit of Cardiac Rehabilitation',
+      'Local DCB0160 clinical safety case and data protection impact assessment',
+      'Current DTAC form and confirmed medical device status from DDM Health',
+      'Support for patients without a smartphone, data or digital confidence',
+    ],
+    owner: 'cardiac rehabilitation service lead',
+  },
+  publishing: { content_owner: 'NHS HealthStore product team', review_date: '2026-11-30', next_review: '2027-02-28' },
+}
+
 export function getProductNarrative(slug: string): ProductNarrative | null {
-  if (slug === 'luscii') return LUSCII_NARRATIVE
+  if (slug === 'luscii-copd') return LUSCII_NARRATIVE
   if (slug === 'mycopd') return MYCOPD_NARRATIVE
   if (slug === 'myheart') return MYHEART_NARRATIVE
   if (slug === 'joint-academy') return JOINT_ACADEMY_NARRATIVE
   if (slug === 'wellinks') return WELLINKS_NARRATIVE
+  if (slug === 'gro-health-heartbuddy') return HEARTBUDDY_NARRATIVE
   return null
 }
 

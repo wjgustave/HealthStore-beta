@@ -129,6 +129,73 @@ Added 17 November 2026 at the owner's request, after the NHS Notify home page (n
 
 Not exceptions, after review: the "What it could be worth" figures are an NHS summary list (`components/product/PdpWorthTiles.tsx`). The catalogue loading skeleton is gone because the catalogue now renders on the server with its data, so there is no loading state to show.
 
+## E11. Comparison count on the header link
+
+Added 17 November 2026 at the owner's request. The count had been written into the link as "Comparison tool, 2 selected".
+
+| | |
+| --- | --- |
+| What | When the comparison has products, the Comparison tool link shows the number in a dark blue circle. The words stay "Comparison tool". The link's accessible name is "Comparison tool, {count} selected", and the circle is hidden from assistive technology. |
+| Reason | NHS.UK Frontend navigation items are text. The circle is the indicator the product used before the rebuild. It is an `app-` element in `app/styles/app.scss`. The circle is NHS dark blue (`nhsuk-colour("dark-blue")`, `#003087`) with white text. One NHS selector is set: the link underline is removed when the circle is present, so the line does not run through it. The words keep their own underline. |
+| Impact | The header link shows a count again. No other navigation item changes. |
+| Review | Remove the circle if the NHS header gains a count or notification. |
+
+## E12. Hero illustration lined up with the introduction
+
+Added 17 November 2026 at the owner's request.
+
+| | |
+| --- | --- |
+| What | From the desktop breakpoint, the home page heading, introduction and button take two-thirds of the row and the illustration takes one-third. The bottom of the illustration lines up with the bottom of the button. Below that breakpoint the picture stays under the button. |
+| Reason | The NHS hero is one column of text. NHS grid columns are the same two-thirds and one-third split, and they line up at the top. `app-hero` in `app/styles/app.scss` is a grid from the desktop breakpoint, using the NHS gutter, so the illustration can sit at the bottom of the button. |
+| Impact | Full-width screens only. Narrow screens keep the same order: heading, introduction, button, picture. No NHS class is restyled. |
+| Review | Remove the `app-hero` rules if the NHS hero gains a way to align an image with a line of text. |
+
+## E13. "How it works" numbers in a circle
+
+Added 17 November 2026 at the owner's request, after the numbers on the NHS Notify home page (notify.nhs.uk).
+
+| | |
+| --- | --- |
+| What | Each step under "How it works" shows its number in an NHS blue circle with white text, beside the step heading. The step text lines up with the heading, not with the circle. |
+| Reason | The NHS numbered list is a plain decimal. Notify draws the number as a circle: `2em` by `2em`, NHS blue `#005eb8` (`nhsuk-colour("blue")`), white text, and a `50%` radius. The heading offset and the text indent use the same ems as Notify (`0.3em`, `1.5em`, `5.5em`, title width `85%`). The list's own marker is turned off on this list only, through an `app-` class, so the circle is the only number. No NHS class is restyled. |
+| Impact | The home page steps only. Other numbered lists stay as they are. |
+| Review | Remove the circles if the NHS numbered list gains a circle. |
+
+## E14. Featured case study photograph
+
+Added 17 November 2026 at the owner's request.
+
+| | |
+| --- | --- |
+| What | Each of the two home case study images is cropped to the same short band, three times as wide as it is tall. The face in the featured photograph stays in the frame. |
+| Reason | The two cards sit in one row, each in a one-half column, and they are the same size. The photographs are different shapes. An NHS card image shows the whole picture, so the portrait was much taller than the other. The crop is an `app-` rule on these images. |
+| Impact | The two cards share one image height. The pictures are cropped, not squashed. |
+| Review | Remove the crop if the photographs are replaced with images that already match. |
+
+## E15. Full-contrast hint on a disabled compare checkbox
+
+Added 25 November 2026 at the owner's request.
+
+| | |
+| --- | --- |
+| What | When the "Add to compare" checkbox is disabled, its item hint keeps full opacity. The label and the box keep the NHS disabled fading. The hint has the `app-disabled-hint` class, which the NHS checkboxes template accepts through `hint.classes`; the rule in `app.scss` sets `opacity: 1 !important`. |
+| Reason | NHS fades the hint of a disabled checkbox to half opacity. The hint is the only explanation of why the box is disabled ("All slots are in use, remove a DTx to add another" or "Comparison tool is being used by another condition. Clear Comparison tool to add to compare"). At half opacity the secondary text colour is about 2.5:1 against white, below the 4.5:1 WCAG AA asks for text. |
+| Impact | The reason reads in the standard hint colour. The markup is the NHS template markup. |
+| Review | Remove the rule if the NHS checkboxes stop fading the hint of a disabled item, or if the compare checkbox stops being disabled. |
+
+## E16. Side navigation on product section pages
+
+Added 27 November 2026 at the owner's request.
+
+| | |
+| --- | --- |
+| What | The menu of a product's section pages (`components/PdpSectionNav.tsx`) is a copy of the NHS service manual's own side navigation, with its markup and class names: an `app-side-nav` nav, an `h2` heading (`app-side-nav__heading`) with the product name, and an `nhsuk-list` of links (`app-side-nav__item`, `app-side-nav__link`). The current page keeps its link, in bold with a 4 pixel NHS blue bar on its left (`app-side-nav__item--current`). The rules in `app.scss` copy the service manual's values with NHS mixins and tokens: 16 then 19 pixel links that are underlined on hover from desktop width, a grey bold 16 then 19 pixel heading, no visited colour. It replaces the NHS contents list in the one-third column. |
+| Reason | No NHS.UK frontend, GOV.UK Frontend or NHS App frontend package publishes a side navigation. The NHS service manual (`app-side-nav`) and NHS Notify (`nhsnotify-side-nav`) each keep their own copy of this design. The owner chose the service manual's version because its heading is a real `h2`, which screen reader users can jump to; NHS Notify's section labels are list items. |
+| Differences from the service manual | The heading labels the nav (`aria-labelledby`) and the current link has `aria-current="page"`; the service manual has neither. The service manual hides its side bar below desktop width because it has a separate mobile menu. Here the nav stays at every size, above the content below desktop, because it is the only way between a product's section pages. The column is the NHS one-third grid column, not the service manual's fixed 252 pixel side bar. |
+| Impact | Section links read as a navigation list with a visible product heading, the same as on the service manual. Keyboard focus uses the NHS link focus style. In forced colours the links use system link colours and the current bar stays visible as a border. |
+| Review | Replace it with the published component if the NHS design system adds a side navigation, or return to the NHS contents list. |
+
 ## Related settings notes
 
 These are recorded so they are not lost. They are not a second colour exception.

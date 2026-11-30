@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
+  "status": 200,
+  "title": "Identifying suitable patients for digital therapeutics (DTx) inclusion — NHS HealthStore",
+  "h1": "Identifying suitable patients for digital therapeutics (DTx) inclusion",
+  "state": "javascript-off",
+  "width": 320
+}

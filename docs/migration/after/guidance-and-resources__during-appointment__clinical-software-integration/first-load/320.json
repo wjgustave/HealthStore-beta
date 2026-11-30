@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/during-appointment/clinical-software-integration",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/during-appointment/clinical-software-integration",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/during-appointment/clinical-software-integration",
+  "status": 200,
+  "title": "Integration with clinical software — NHS HealthStore",
+  "h1": "Integration with clinical software",
+  "state": "first-load",
+  "width": 320
+}

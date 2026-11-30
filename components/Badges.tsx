@@ -51,17 +51,22 @@ export function EffortBadge({ level }: { level: string }) {
   return <Tag colour={colour} text={label} />
 }
 
+/** A single condition or supervision label: small bold text in the main text colour. */
+function MetaText({ text }: { text: string }) {
+  return (
+    <span className="nhsuk-body-s nhsuk-u-font-weight-bold nhsuk-u-margin-bottom-0">
+      {text}
+    </span>
+  )
+}
+
 export function SupervisionBadge({ model }: { model: string }) {
-  const label = supervisionLabels[model] ?? model
-  const colour: TagColour = model === 'active_remote_management' ? 'purple'
-    : model === 'non_continuous_review' ? 'blue'
-    : model === 'self_management_only' ? 'aqua-green'
-    : 'grey'
-  return <Tag colour={colour} text={label} />
+  return <MetaText text={supervisionLabels[model] ?? model} />
 }
 
 export function NiceTypeBadge({ type }: { type: string }) {
-  const colour: TagColour = type === 'EVA' ? 'blue' : type === 'HTG' ? 'aqua-green' : type === 'MTG' ? 'purple' : 'grey'
+  if (type === 'HTG' || type === 'MTG') return type
+  const colour: TagColour = type === 'EVA' ? 'blue' : 'grey'
   return <Tag colour={colour} text={type} />
 }
 
@@ -75,8 +80,45 @@ const CONDITION_LABELS: Record<string, string> = {
   pulmonary_rehab: 'Pulmonary rehab', anxiety: 'Anxiety',
 }
 
+export function conditionLabel(tag: string) {
+  return CONDITION_LABELS[tag] ?? tag
+}
+
 export function ConditionTag({ tag }: { tag: string }) {
-  return <Tag colour="blue" text={CONDITION_LABELS[tag] ?? tag} />
+  return <MetaText text={conditionLabel(tag)} />
+}
+
+/** "A, B and C" */
+function listWithAnd(items: string[]) {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+}
+
+/** Mid-sentence form of a label: "Cardiac rehab" becomes "cardiac rehab"; acronyms such as COPD stay. */
+function inSentence(label: string) {
+  const first = label.split(' ')[0]
+  return first === first.toUpperCase() ? label : label.charAt(0).toLowerCase() + label.slice(1)
+}
+
+/**
+ * "{Supervision model} for {conditions}", for example "Self-management for COPD and pulmonary rehab".
+ * Without a supervision model, the conditions are listed on their own, separated by commas.
+ */
+export function ConditionSupervisionLine({
+  tags,
+  model,
+}: {
+  tags?: string[] | null
+  model?: string | null
+}) {
+  const conditions = (tags ?? []).map(conditionLabel)
+  const supervision = model ? supervisionLabels[model] ?? model : ''
+  const text = supervision
+    ? conditions.length
+      ? `${supervision} for ${listWithAnd(conditions.map(inSentence))}`
+      : supervision
+    : conditions.join(', ')
+  if (!text) return null
+  return <p className="nhsuk-body-s nhsuk-u-font-weight-bold">{text}</p>
 }
 
 /** Editorial tag rows (home news / campaigns / evidence). */

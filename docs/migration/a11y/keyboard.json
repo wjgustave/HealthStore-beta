@@ -108,13 +108,13 @@
     },
     {
       "name": "focus after route change",
-      "route": "/resources/guidance",
+      "route": "/guidance-and-resources/guidance",
       "pass": true,
       "detail": {
         "pass": true,
         "focused": {
           "clientNavigation": true,
-          "path": "/resources/guidance/nhs-10-year-health-plan",
+          "path": "/guidance-and-resources/guidance/nhs-10-year-health-plan",
           "tag": "h1",
           "id": "",
           "text": "Alignment with The NHS 10-Year Health Plan"

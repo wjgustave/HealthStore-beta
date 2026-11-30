@@ -1,0 +1,645 @@
+{
+  "/": [
+    "A blue banner: “Enabling the self-management of long-term health conditions”, with a short explanation and an illustration",
+    "“What the NHS HealthStore addresses”: one column covering reduce assurance duplication, shorter procurement lead times, deployment playbooks and guidance, and trackable benefits and performance",
+    "“How it works”: four illustrated steps — discover, explore and compare, get support, track outcomes",
+    "“Conditions and pathways we currently support”: buttons for each condition (COPD and cardiac rehabilitation today). The guidance numbers on those cards are plain text, not NHS tags",
+    "A “Case studies” section: two NHS clickable cards with images, in one row, each half of the row. An action link, See all case studies, sits below them. The cards and the action link do not open a page"
+  ],
+  "/about": [
+    "The page trail (“How it works”)",
+    "A heading and introduction",
+    "Sections on assurance support, local accountability, impact modelling, and the commercial route",
+    "A bullet list of what the store brokers on your behalf"
+  ],
+  "/catalogue": [
+    "The page trail",
+    "A heading",
+    "“Digital therapeutics”, then “Find digital therapeutics by condition and pathway.”, then a link card for each condition or pathway that has digital therapeutics. Each card opens that condition or pathway’s own page",
+    "“Pathways and conditions coming soon”: a Coming soon subheading, then a bulleted list of conditions on the roadmap"
+  ],
+  "/catalogue/[pathway]": [
+    "The page trail: Product catalogue, then the condition or pathway",
+    "The condition or pathway name as the heading, for example “COPD and pulmonary rehab”, with a one-sentence introduction",
+    "A card for each product on that pathway: logo, name, supplier in the secondary text colour, one line of bold small text that reads “{supervision model} for {conditions}”, for example “Self-management for COPD and pulmonary rehab”, then a one-line description, a maturity badge where shown, a button to view it, and a small “Add to compare” checkbox with a hint showing how many of the 4 compare slots are free; the checkbox is disabled, with the reason as its hint, when the comparison tool is full or in use for another condition",
+    "“Not on the Commissioning Store”: products on the pathway that are not available to commission, such as Wellinks on the COPD page. This section appears only when the pathway has such a product"
+  ],
+  "/apps/[slug]": [
+    "For a product with section pages (myCOPD, Luscii for COPD, Joint Academy, myHeart and Wellinks), the first of its pages, named after the product:",
+    "The page trail: Product catalogue, then the product’s condition or pathway page",
+    "A side menu headed with the product name, listing each page, with the current page in bold beside a blue bar",
+    "The product name as the heading, with the supplier’s name under it as a link to the supplier page, then one line of bold small text that reads “{supervision model} for {conditions}”",
+    "The product summary: one short paragraph saying what the product is, who it is for and where it is used (the same text as the product’s catalogue card)",
+    "The problem it addresses: A few sentences explaining the gap in care this product is trying to fix. For example: too many patients ending up in hospital, or long waits for a service. It also says why this matters to a buyer right now. Its job is to set the scene.",
+    "How it changes a treatment pathway: First, a simple bullet list of what the product does. Then a side-by-side picture: example steps a patient goes through today, next to example steps they could go through with this product in place. New or changed steps are highlighted so you can see exactly what’s different. For accessibility there is a text-only pathway description that describes both journeys in plain text.",
+    "A link to the next page at the end",
+    "For a product without section pages, the overview: the page trail, a header with the product’s logo, name, supplier, the “{supervision model} for {conditions}” line, maturity badges and a one-line description, a “Get commissioning support” button and an “Add to compare” checkbox, warnings where relevant, and a snapshot strip of platforms, NHS connections and where it is live"
+  ],
+  "/apps/[slug]/express-interest": [
+    "A link back to the product page",
+    "The heading “Express interest in {product}”",
+    "A highlighted note explaining this is not a purchase or commitment",
+    "A short list of what you will be asked: your details, the support you need, and timing (about 2 minutes)",
+    "A Continue button"
+  ],
+  "/apps/[slug]/express-interest/details": [
+    "A back link",
+    "An error message box if something needs fixing",
+    "The heading “Your details”",
+    "Fields: full name, NHS work email address, role, and organisation (all required), plus an optional phone number",
+    "A Continue button"
+  ],
+  "/apps/[slug]/express-interest/verify": [
+    "A back link",
+    "An error message box if the code is wrong",
+    "The heading “Verify your email”",
+    "A highlighted note showing the code to use",
+    "A field for the code",
+    "A Continue button",
+    "An “I did not receive an email” section with a resend option"
+  ],
+  "/apps/[slug]/express-interest/support": [
+    "A back link",
+    "An error message box if nothing is selected",
+    "The question “What support do you need?” with the hint “Select all that apply”",
+    "Tick boxes: assess pathway fit; build or review a business case; clarify assurance and local work; commercial route and buyer pack; implementation planning; other (with a box to give more detail)",
+    "A Continue button"
+  ],
+  "/apps/[slug]/express-interest/timing": [
+    "A back link",
+    "The heading “Timing and context”",
+    "An optional timeline choice: within 3 months; 3 to 6 months; 6 to 12 months; exploratory only",
+    "An optional estimated patient population",
+    "An optional free-text box for extra context (with a reminder not to include patient-identifiable information)",
+    "A Continue button"
+  ],
+  "/apps/[slug]/express-interest/check-answers": [
+    "A back link",
+    "An error message box if submission fails",
+    "The heading “Check your answers”",
+    "A summary of every answer — product, name, email, role, organisation, phone, support requested, timeline, patient population and extra context — each with a Change link",
+    "A short consent line",
+    "A Submit button"
+  ],
+  "/apps/[slug]/express-interest/confirmation": [
+    "A green confirmation panel with your reference number",
+    "A note that a confirmation email has been sent",
+    "“What happens next”: the team will be in touch within 5 working days",
+    "Links to the Guidance and resources and back to the product"
+  ],
+  "/compare": [
+    "The page trail",
+    "The heading “Comparison tool” and a short how-to",
+    "A toolbar showing which condition you are comparing, with a “Clear all” button",
+    "If you have not picked anything yet, a friendly prompt to go to the catalogue",
+    "Comparison tables covering: product details; what each product is and who it is for; evidence and expected impact; assurance; what it takes to run locally; NHS experience; and cost and commercial route"
+  ],
+  "/funding": [
+    "The page trail",
+    "The heading “Funding index” and an introduction, with a reminder to confirm each scheme is still available before building a business case",
+    "A card for each open, upcoming or recurring scheme: its name, total value where known, the conditions it covers on one line of bold small text separated by commas, a description, who runs it, when it closes, and a link to the official page"
+  ],
+  "/guidance-and-resources": [
+    "The page trail",
+    "The heading “Guidance and resources” and an introduction",
+    "A grid of link cards, one for each section below"
+  ],
+  "/guidance-and-resources/guidance": [
+    "The page trail",
+    "A heading and introduction",
+    "A list of article links"
+  ],
+  "/guidance-and-resources/guidance/nhs-10-year-health-plan": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction and a list of the three shifts (prevention, digital, community)",
+    "A short paragraph on each shift",
+    "A closing paragraph on productivity and the workforce"
+  ],
+  "/guidance-and-resources/guidance/dtx-evidence": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction",
+    "A table of UK trial evidence (weight management, Airedale COPD, Grampian COPD)",
+    "A paragraph on NICE-recommended products",
+    "A table of headline outcomes from live programmes (cardiac rehabilitation, COPD pulmonary rehabilitation)"
+  ],
+  "/guidance-and-resources/guidance/understanding-digital-capabilities": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The story",
+    "A “do” list",
+    "A “do not” list"
+  ],
+  "/guidance-and-resources/guidance/targeted-human-support": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The story",
+    "A “do” list",
+    "A “don’t” list"
+  ],
+  "/guidance-and-resources/guidance/local-partners-digital-inclusion": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The story",
+    "A list of charity links"
+  ],
+  "/guidance-and-resources/preparing-to-recommend": [
+    "The page trail",
+    "A heading and introduction",
+    "A list of article links"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction",
+    "What it means for commissioners",
+    "What it means for clinicians",
+    "What it means for patients",
+    "What it means for suppliers"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/using-nhs-healthstore": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "Getting started",
+    "A simplified workflow with a diagram",
+    "An example: the COPD annual review",
+    "An example: referral by patient group",
+    "Clinical and information governance"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "A single introductory paragraph"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "Two paragraphs"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The argument, in a few paragraphs",
+    "A pointer to a King’s Fund report",
+    "Do and do-not lists"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "A “patients must be” list",
+    "A “not suitable if” list",
+    "A closing note on local eligibility rules"
+  ],
+  "/guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The Ask / Advise / Act approach",
+    "Language to use",
+    "A table of suggested wording (“say this” / “avoid this”)",
+    "A follow-up prompt",
+    "Treating digital therapeutics as part of normal care"
+  ],
+  "/guidance-and-resources/prior-to-appointment": [
+    "The page trail",
+    "A heading and introduction",
+    "A list of article links"
+  ],
+  "/guidance-and-resources/prior-to-appointment/ardens-templates": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "The fields to capture: recommended DTx, its name, and whether the patient is actively using it",
+    "The COPD-linked templates to update"
+  ],
+  "/guidance-and-resources/prior-to-appointment/self-management-and-remote-care": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "Self-management",
+    "Remote management",
+    "Remote monitoring (the virtual ward)"
+  ],
+  "/guidance-and-resources/prior-to-appointment/patient-challenges": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction",
+    "How a clinician can support patients",
+    "How NHS England’s digital content helps"
+  ],
+  "/guidance-and-resources/during-appointment": [
+    "The page trail",
+    "A heading and introduction",
+    "A list of article links"
+  ],
+  "/guidance-and-resources/during-appointment/how-dtx-improve-outcomes": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction",
+    "Supporting behaviour change over time",
+    "Building confidence to self-manage",
+    "Extending the reach of a clinical programme",
+    "Reducing pressure on services"
+  ],
+  "/guidance-and-resources/during-appointment/why-nhs-england-advocates-dtx": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction and the benefits",
+    "A closing paragraph on data governance"
+  ],
+  "/guidance-and-resources/during-appointment/what-is-expected-of-patients": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "A one-line summary",
+    "The story of the case"
+  ],
+  "/guidance-and-resources/during-appointment/clinical-software-integration": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "Recommending through the prescribing system",
+    "What the patient receives through the NHS App, including reminders"
+  ],
+  "/guidance-and-resources/during-appointment/overcoming-barriers": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "An introduction",
+    "Assessing a patient’s digital capabilities, with further reading",
+    "Using in-person help to support adoption, with further reading",
+    "Working with local partners and community organisations"
+  ],
+  "/guidance-and-resources/after-appointment": [
+    "The page trail",
+    "A heading and introduction",
+    "A list of article links"
+  ],
+  "/guidance-and-resources/after-appointment/continued-access-to-alternative-care": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "A single paragraph"
+  ],
+  "/guidance-and-resources/after-appointment/clinical-responsibility": [
+    "A simple article layout: the page trail at the top, then the article heading and text in a single reading column.",
+    "Four paragraphs"
+  ],
+  "/gate": [
+    "A simple NHS header with no menu",
+    "A card with a heading, a short explanation, and an error message if the password is wrong",
+    "A password field and a Continue button",
+    "A short disclaimer explaining this is a prototype"
+  ],
+  "/cookies": [
+    "The page trail",
+    "A heading and introduction",
+    "How your cookie choice is stored",
+    "What accepting or rejecting analytics means",
+    "A control to bring the cookie banner back"
+  ],
+  "/supplier-portal": [
+    "Your company name above the heading “Dashboard”",
+    "“Needs your attention”: a work list showing company information that has never been submitted, an onboarding form that is incomplete, and any store page that is unpublished",
+    "Five cards: Company information, Product management, Published pages, Contact, and Account management"
+  ],
+  "/supplier-portal/sign-in": [
+    "The heading “Sign in to the Supplier portal”",
+    "A note that this prototype accepts any email address and password",
+    "Email address and password fields, with clear error messages if either is empty",
+    "A Sign in button"
+  ],
+  "/supplier-portal/company": [
+    "The heading and, once every chapter is submitted, a status and the date it was last updated",
+    "Three chapters: Company details (name, trading name, type of organisation, registration, address and website); Relationship manager (name, job title, email and phone); and Care Quality Commission (whether you must register, the date of the last assessment, and the latest report)",
+    "A chapter you have not submitted yet shows as a task-list row marked Incomplete",
+    "A submitted chapter shows as a read-only summary with a single Change button"
+  ],
+  "/supplier-portal/company/questions/[step]": [
+    "A back link",
+    "The question, any hint text, and its fields (text boxes, choices, an address, or a file upload)",
+    "Save and continue, or Save and exit to keep a draft and come back later"
+  ],
+  "/supplier-portal/company/check-answers": [
+    "A summary of the chapter’s answers, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/company/confirmation": [
+    "A green confirmation panel",
+    "A list of chapters still to complete, if any",
+    "A link back to Company information"
+  ],
+  "/supplier-portal/products": [
+    "The page trail",
+    "A heading and a short introduction",
+    "Two cards: Manage products and Product onboarding"
+  ],
+  "/supplier-portal/products/onboard": [
+    "The page trail",
+    "An introduction explaining that answers save as a draft until you submit the form",
+    "A table of onboarding forms: product name, the date it was started, and its status (Respira CBT in this prototype)"
+  ],
+  "/supplier-portal/products/onboard/[formId]": [
+    "The product name and the form status",
+    "A task list across four sections: Product details; Value proposition; Assessed standards (clinical safety, data protection, technical security, interoperability); and Usability and accessibility",
+    "Each task marked Completed or Incomplete",
+    "A Submit button that stays unavailable until every task is completed"
+  ],
+  "/supplier-portal/products/onboard/[formId]/[task]/[step]": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[formId]/check-answers": [
+    "Answers grouped by section and task, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/products/onboard/[formId]/confirmation": [
+    "A green confirmation panel with a reference number",
+    "“What happens next”: the product is onboarded and can be kept up to date from Manage products"
+  ],
+  "/supplier-portal/products/manage": [
+    "The page trail",
+    "A heading and a short introduction",
+    "A table of products with their status (Respira CBT in this prototype, which starts as Up to date)"
+  ],
+  "/supplier-portal/products/manage/[productId]": [
+    "The product name and its status",
+    "Content rows — product summary, who the product is for, and the support contact email — each with a Change link",
+    "Assurance documents in DTAC order (PAQ form, clinical safety case report and hazard log, ICO registration, Cyber Essentials, penetration test summary, WCAG 2.2 AA audit, completed DTAC form), each with a Change link",
+    "A Submit changes button, shown once there are draft changes"
+  ],
+  "/supplier-portal/products/manage/[productId]/[field]": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[productId]/check-answers": [
+    "The changed fields, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/products/manage/[productId]/confirmation": [
+    "A green confirmation panel",
+    "What happens next"
+  ],
+  "/supplier-portal/published": [
+    "The page trail",
+    "An introduction noting that some content comes from product onboarding and cannot be changed here",
+    "A table of pages: each product page and the supplier page, with a status"
+  ],
+  "/supplier-portal/published/products/[productId]": [
+    "The page status and when it was last updated",
+    "The fields you can edit — such as the overview and why it matters locally",
+    "“Information from product onboarding”: read-only rows that can only be changed through Manage products",
+    "Submit changes, Save and exit, and Cancel and exit buttons"
+  ],
+  "/supplier-portal/published/products/[productId]/check-answers": [
+    "The changed fields, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/published/products/[productId]/confirmation": [
+    "A green confirmation panel",
+    "What happens next"
+  ],
+  "/supplier-portal/published/supplier": [
+    "The page status and when it was last updated",
+    "The fields you can edit: about the company, website, and enquiries email",
+    "Read-only company information from supplier onboarding: company name, registered address, company number and products on the HealthStore",
+    "Submit changes, Save and exit, and Cancel and exit buttons"
+  ],
+  "/supplier-portal/published/supplier/check-answers": [
+    "The changed fields, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/published/supplier/confirmation": [
+    "A green confirmation panel",
+    "What happens next"
+  ],
+  "/supplier-portal/contact": [
+    "The page trail",
+    "A heading and a one-line description"
+  ],
+  "/supplier-portal/account": [
+    "The page trail",
+    "A heading and a one-line description"
+  ],
+  "/supplier-portal/statuses": [
+    "Tables of statuses grouped by where they appear: company information, onboarding forms, managed products, and published pages"
+  ],
+  "/apps/[slug]/local-impact-and-value": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "The product’s local impact and worth: Two parts on one page. What using the product could mean for patients, and what it could be worth (calculations in these sections and their origin are a work in progress: NICE, national data). The human and resource impact: an estimate of what the product could save in your area, roughly how many hospital admissions and A&E visits might be avoided, shown as a cautious-to-optimistic range. The monetary impact: a worked example of costs versus savings. The figures use information about an average population (local population is a future iteration). All information here is clearly labelled as illustrative only.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/funding-levers": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "Funding levers and tariff alignments: Where the money could come from. It covers how the product fits with existing NHS payment and incentive schemes, and lists any funding under the funding index that may be applicable to this product.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/assurance": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "Assurance and evidence: One part shows the official checks: NICE recommendation, medical device class, and DTAC status, which is listed as complete, pending, or incomplete (status requirements to be scoped). This is also where the safety and data-protection paperwork the supplier has provided is surfaced, under the assurance pack. The other part lists the published research and studies behind the product.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/implementation": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "Making it work at your site: An honest look at the effort involved to deploy: what clinical staff need to do, what your local team needs to set up, and how long it takes to get up and running. There’s a checklist of things you need in place first, and a note on what the supplier handles for you (training, set-up help, ongoing support).",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/peer-and-patient-experience": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "NHS experience: A table of NHS sites where the product is already deployed and in what care setting. There are also short case studies: where it was used, how many patients, what happened, and any caveats.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/procurement": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "How to commission and procure it: Information on how to actually buy it: what the buying route is and how to find out more or get support (express interest). It explains what the HealthStore does for you in the purchasing process. Pricing is by contact and in the buyer pack, which is stated here and available via the express interest journey.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/resources": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "Resources: Additional features that are helpful for the buyer, such as product videos and a way to try a demo.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/apps/[slug]/get-in-touch": [
+    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
+    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
+    "How to ask for commissioning support. This starts the express interest journey.",
+    "Links to the previous and next pages at the end, as in an NHS mini-hub"
+  ],
+  "/supplier-portal/products/onboard/[product]/product-details": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/value-proposition": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/clinical-safety": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/data-protection": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/technical-security": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/interoperability": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/onboard/[product]/usability-accessibility": [
+    "A back link",
+    "Which section and task you are in",
+    "The question, any hint text, and its fields (text boxes, choices, or a file upload)",
+    "Save and next — or Save and exit on the last question of the task"
+  ],
+  "/supplier-portal/products/manage/[product]/product-details": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/value-proposition": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/clinical-safety": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/data-protection": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/technical-security": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/interoperability": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/products/manage/[product]/usability-accessibility": [
+    "A back link",
+    "The field with its hint text, or a file upload",
+    "Save and exit, or Cancel"
+  ],
+  "/supplier-portal/published/products/[product]/the-problem": [
+    "The page trail back to this product’s published page",
+    "The wording for the problem this product addresses",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/how-it-helps": [
+    "The page trail back to this product’s published page",
+    "The wording for how the product changes a treatment pathway",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/publications": [
+    "The page trail back to this product’s published page",
+    "The publications and evaluations shown on the public page",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/implementation": [
+    "The page trail back to this product’s published page",
+    "The wording for what it takes to make the product work at a site",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/supplier-support": [
+    "The page trail back to this product’s published page",
+    "The wording for the support the supplier provides",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/nhs-experience": [
+    "The page trail back to this product’s published page",
+    "The NHS sites and experience shown on the public page",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/case-studies": [
+    "The page trail back to this product’s published page",
+    "The case studies shown on the public page",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/resources": [
+    "The page trail back to this product’s published page",
+    "The videos and other resources shown on the public page",
+    "Save and continue, which keeps a draft and returns to the product page"
+  ],
+  "/supplier-portal/published/products/[product]/preview": [
+    "The public product page as it would appear on the Commissioning Store",
+    "Each section, so the wording can be checked before publishing"
+  ],
+  "/supplier-portal/company/questions/1": [
+    "A back link",
+    "The question, any hint text, and its fields (text boxes, choices, an address, or a file upload)",
+    "Save and continue, or Save and exit to keep a draft and come back later"
+  ],
+  "/supplier-portal/products/onboard/[product]": [
+    "The product name and the form status",
+    "A task list across four sections: Product details; Value proposition; Assessed standards (clinical safety, data protection, technical security, interoperability); and Usability and accessibility",
+    "Each task marked Completed or Incomplete",
+    "A Submit button that stays unavailable until every task is completed"
+  ],
+  "/supplier-portal/products/onboard/[product]/check-answers": [
+    "Answers grouped by section and task, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/products/onboard/[product]/confirmation": [
+    "A green confirmation panel with a reference number",
+    "“What happens next”: the product is onboarded and can be kept up to date from Manage products"
+  ],
+  "/supplier-portal/products/manage/[product]": [
+    "The product name and its status",
+    "Content rows — product summary, who the product is for, and the support contact email — each with a Change link",
+    "Assurance documents in DTAC order (PAQ form, clinical safety case report and hazard log, ICO registration, Cyber Essentials, penetration test summary, WCAG 2.2 AA audit, completed DTAC form), each with a Change link",
+    "A Submit changes button, shown once there are draft changes"
+  ],
+  "/supplier-portal/products/manage/[product]/check-answers": [
+    "The changed fields, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/products/manage/[product]/confirmation": [
+    "A green confirmation panel",
+    "What happens next"
+  ],
+  "/supplier-portal/published/products/[product]": [
+    "The page status and when it was last updated",
+    "The fields you can edit — such as the overview and why it matters locally",
+    "“Information from product onboarding”: read-only rows that can only be changed through Manage products",
+    "Submit changes, Save and exit, and Cancel and exit buttons"
+  ],
+  "/supplier-portal/published/products/[product]/check-answers": [
+    "The changed fields, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/published/products/[product]/confirmation": [
+    "A green confirmation panel",
+    "What happens next"
+  ],
+  "/supplier-portal/company/check-answers?section=company-details": [
+    "A summary of the chapter’s answers, each with a Change link",
+    "A Confirm and submit button"
+  ],
+  "/supplier-portal/company/confirmation?section=company-details": [
+    "A green confirmation panel",
+    "A list of chapters still to complete, if any",
+    "A link back to Company information"
+  ],
+  "/supplier-portal/clear-data": [
+    "The page trail",
+    "The heading “Clear data?”",
+    "An explanation that this signs you out and removes every portal edit and onboarding form saved in this browser",
+    "A button to confirm. The action cannot be undone."
+  ],
+  "/this-page-does-not-exist": [
+    "The heading “Page not found”",
+    "A prompt to check the web address",
+    "A link back to the Commissioning Store homepage, or to the Supplier portal dashboard when the address was a portal one"
+  ],
+  "/suppliers/[supplier]": [
+    "The page trail: Product catalogue",
+    "The supplier’s name as the heading, captioned “Supplier”",
+    "Supplier details, where the supplier has given them: contact, email and website",
+    "The supplier’s products on the NHS HealthStore, as the same cards as the catalogue"
+  ]
+}

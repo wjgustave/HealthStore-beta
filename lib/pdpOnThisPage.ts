@@ -4,10 +4,10 @@ import { deriveAssuranceDomains } from '@/lib/content/assuranceDomains'
 import { getDeploymentRegister } from '@/lib/deploymentRegister'
 import { splitPdpEvidence } from '@/lib/pdpEvidence'
 import { isMarketPreview } from '@/lib/marketPreview'
-import { pdpPageTitle } from '@/lib/pdpSections'
+import { pdpPagePath, pdpPageTitle } from '@/lib/pdpSections'
 import type { PdpPageId } from '@/lib/pdpSections'
 
-/** A product page under /apps/[slug]/[id]. */
+/** A product page: the first at /apps/[slug], the rest at /apps/[slug]/[id]. */
 export type PdpSectionLink = { id: PdpPageId; label: string; href: string }
 
 /** True when the product's assurance domains include an Interoperability entry. */
@@ -21,7 +21,8 @@ export function hasInteroperabilityDomain(app: App, narrative: ProductNarrative 
 
 /**
  * Builds the list of pages for a product, in reading order. Each entry becomes
- * a route (/apps/[slug]/[id]) and a side-nav link labelled with the page name.
+ * a route (see pdpPagePath), a side-nav link labelled with the page name, and a
+ * step in the previous and next links at the end of each page.
  */
 export function buildPdpSectionLinks(input: {
   app: App
@@ -36,7 +37,7 @@ export function buildPdpSectionLinks(input: {
   const push = (id: PdpPageId) =>
     links.push({
       id,
-      href: `/apps/${app.slug}/${id}`,
+      href: pdpPagePath(app.slug, id),
       label: pdpPageTitle(id, { appName: app.app_name }),
     })
 

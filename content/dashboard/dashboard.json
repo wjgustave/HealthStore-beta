@@ -1,7 +1,7 @@
 {
   "hero": {
     "headline": "Enabling the self-management of long-term health conditions",
-    "subheadline": "The NHS Commissioning store is part of the HealthStore service. It helps commissioners find NICE recommended apps they can recommend to their patients. It provides neutral, evidence-based intelligence on Digital Therapeutics (DTx), enabling commissioners to compare apps, decide on the best app for their patient, and commission with confidence.",
+    "subheadline": "The NHS Commissioning Store is part of HealthStore service. It helps NHS buyers compare NICE-recommended digital therapeutics (DTx) using clear, evidence-based information to make informed commissioning decisions.",
     "cta_label": "Browse all apps",
     "cta_path": "/catalogue"
   },
@@ -19,7 +19,7 @@
   "featured_impact": {
     "headline": "Real-world impact, not just theory",
     "examples": [
-      { "metric": "6,000", "unit": "COPD patients", "detail": "enrolled in NWL ICS remote monitoring programme — 12 months ahead of target", "app_slug": "luscii" },
+      { "metric": "6,000", "unit": "COPD patients", "detail": "enrolled in NWL ICS remote monitoring programme — 12 months ahead of target", "app_slug": "luscii-copd" },
       { "metric": "100%", "unit": "of Welsh GP practices", "detail": "using COPDhub — 20,303 tonnes CO₂ reduction from inhaler prescribing shift", "app_slug": "copdhub" },
       { "metric": "67.5%", "unit": "admission reduction", "detail": "in Leicester COPD programme with Clinitouch (observational, Spirit Health affiliation declared)", "app_slug": "clinitouch" },
       { "metric": "£86k", "unit": "per-ICB saving modelled", "detail": "by NICE MTG68 EAG for myCOPD in AECOPD pathway (CCG-era model)", "app_slug": "mycopd" }

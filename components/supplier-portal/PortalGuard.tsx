@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import { Page } from '@/components/app/Page'
 import { PORTAL_PATHS } from '@/lib/supplierPortal'
 import { useSupplierPortal } from './useSupplierPortal'
 
@@ -25,6 +26,6 @@ export default function PortalGuard({ children }: { children: ReactNode }) {
   }, [hydrated, signedIn, isSignIn, isClearData, pathname, router])
 
   if (isSignIn || isClearData) return <>{children}</>
-  if (!hydrated || !signedIn) return null
+  if (!hydrated || !signedIn) return <Page />
   return <>{children}</>
 }

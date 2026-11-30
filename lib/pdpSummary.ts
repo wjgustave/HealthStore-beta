@@ -1,11 +1,10 @@
 import type { ProductNarrative } from '@/lib/content/productModel'
 
 /**
- * Products using the summary-style overview page (hero + per-section teasers,
- * no snapshot or action buttons). Luscii only for now; roll out to other
- * products in a future iteration.
+ * Products whose summary is the first plain-English overview paragraph, with
+ * its first sentence on catalogue cards.
  */
-const SUMMARY_OVERVIEW_SLUGS: ReadonlySet<string> = new Set(['luscii'])
+const SUMMARY_OVERVIEW_SLUGS: ReadonlySet<string> = new Set(['luscii-copd', 'gro-health-heartbuddy'])
 
 export function usesSummaryOverview(slug: string): boolean {
   return SUMMARY_OVERVIEW_SLUGS.has(slug)
@@ -23,8 +22,10 @@ export function overviewParagraphs(app: SummaryApp): string[] {
 }
 
 /**
- * The product summary shown in the overview hero. Summary-overview products use
- * the first overview paragraph; other products keep the narrative one-liner.
+ * The product summary: on a product's first page for products with section
+ * pages, and in the overview hero for the others. Summary-overview
+ * products use the first overview paragraph; other products keep the narrative
+ * one-liner.
  */
 export function productSummary(app: SummaryApp, narrative: ProductNarrative | null): string {
   if (usesSummaryOverview(app.slug)) {

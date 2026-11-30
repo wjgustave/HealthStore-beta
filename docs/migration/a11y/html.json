@@ -52,142 +52,142 @@
       "messages": []
     },
     {
-      "route": "/resources",
+      "route": "/guidance-and-resources",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/after-appointment",
+      "route": "/guidance-and-resources/after-appointment",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/after-appointment/clinical-responsibility",
+      "route": "/guidance-and-resources/after-appointment/clinical-responsibility",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/after-appointment/continued-access-to-alternative-care",
+      "route": "/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment",
+      "route": "/guidance-and-resources/during-appointment",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment/clinical-software-integration",
+      "route": "/guidance-and-resources/during-appointment/clinical-software-integration",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment/how-dtx-improve-outcomes",
+      "route": "/guidance-and-resources/during-appointment/how-dtx-improve-outcomes",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment/overcoming-barriers",
+      "route": "/guidance-and-resources/during-appointment/overcoming-barriers",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment/what-is-expected-of-patients",
+      "route": "/guidance-and-resources/during-appointment/what-is-expected-of-patients",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/during-appointment/why-nhs-england-advocates-dtx",
+      "route": "/guidance-and-resources/during-appointment/why-nhs-england-advocates-dtx",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance",
+      "route": "/guidance-and-resources/guidance",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance/dtx-evidence",
+      "route": "/guidance-and-resources/guidance/dtx-evidence",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance/local-partners-digital-inclusion",
+      "route": "/guidance-and-resources/guidance/local-partners-digital-inclusion",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance/nhs-10-year-health-plan",
+      "route": "/guidance-and-resources/guidance/nhs-10-year-health-plan",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance/targeted-human-support",
+      "route": "/guidance-and-resources/guidance/targeted-human-support",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/guidance/understanding-digital-capabilities",
+      "route": "/guidance-and-resources/guidance/understanding-digital-capabilities",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend",
+      "route": "/guidance-and-resources/preparing-to-recommend",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/case-studies-and-best-practice",
+      "route": "/guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/clinician-onboarding-guidance",
+      "route": "/guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
+      "route": "/guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/identifying-suitable-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/introducing-dtx-to-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/using-nhs-healthstore",
+      "route": "/guidance-and-resources/preparing-to-recommend/using-nhs-healthstore",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/preparing-to-recommend/what-the-nhs-healthstore-is",
+      "route": "/guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/prior-to-appointment",
+      "route": "/guidance-and-resources/prior-to-appointment",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/prior-to-appointment/ardens-templates",
+      "route": "/guidance-and-resources/prior-to-appointment/ardens-templates",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/prior-to-appointment/patient-challenges",
+      "route": "/guidance-and-resources/prior-to-appointment/patient-challenges",
       "valid": true,
       "messages": []
     },
     {
-      "route": "/resources/prior-to-appointment/self-management-and-remote-care",
+      "route": "/guidance-and-resources/prior-to-appointment/self-management-and-remote-care",
       "valid": true,
       "messages": []
     },

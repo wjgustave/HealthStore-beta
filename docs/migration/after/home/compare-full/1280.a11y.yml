@@ -20,8 +20,8 @@
         - link "Funding index":
           - /url: /funding
       - listitem:
-        - link "Resource library":
-          - /url: /resources
+        - link "Guidance and resources":
+          - /url: /guidance-and-resources
 - paragraph:
   - strong: Alpha
   - text: This is a new service. Help us improve it and give your feedback.
@@ -99,7 +99,7 @@
     - paragraph: Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
     - paragraph:
       - link "See all case studies":
-        - /url: /resources
+        - /url: /guidance-and-resources
     - img "Person at home using a nebuliser and a tablet"
     - paragraph:
       - strong: Featured

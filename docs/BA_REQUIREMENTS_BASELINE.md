@@ -58,7 +58,7 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 |----|------------------------|------------------|----------------------|
 | **IA-001** | **Home** route `/` presents dashboard-style content driven by JSON. | Server page composes home layouts. | [`app/page.tsx`](../app/page.tsx), [`components/home/`](../components/home/), [`content/dashboard/`](../content/dashboard/) |
 | **IA-002** | **Find apps** hub at `/apps` lets users search and jump to **condition catalogue**. | [`AppsDiscoveryClient`](../app/apps/AppsDiscoveryClient.tsx), redirects with query. | [`app/apps/page.tsx`](../app/apps/page.tsx) |
-| **IA-003** | **Condition catalogue** at `/apps/condition-catalogue` lists/filter catalogue (condition, supervision, maturity, etc.). | [`CatalogueClient`](../app/apps/CatalogueClient.tsx) |
+| **IA-003** | **Condition catalogue** at `/apps/condition-catalogue` lists/filter catalogue (condition, supervision, maturity, etc.). | Since 25 November 2026: one page per condition or pathway at `/catalogue/{pathway}`, reached from the cards on `/catalogue`. Each page lists that pathway's products, with no filters. See [`CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md). | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/cataloguePathways.ts`](../lib/cataloguePathways.ts) |
 | **IA-004** | Legacy **`/apps/browse`** URLs **redirect** to condition catalogue (query preserved). | Server redirect. | [`app/apps/browse/page.tsx`](../app/apps/browse/page.tsx) |
 | **IA-005** | **Product detail** at `/apps/[slug]` shows full PDP for a catalogue app. | Dynamic route; `notFound` if unknown slug. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx) |
 | **IA-006** | **Comparison tool** at `/compare` compares selected apps (basket constraints). | Client page with basket from URL/localStorage. | [`app/compare/`](../app/compare/), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
@@ -101,9 +101,9 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
 | **CAT-001** | Only apps in **visible condition areas** appear in filtered catalogue datasets used for home/charts/PDP list. | `VISIBLE_CONDITIONS` gates `getAllApps`. | [`lib/visibleConditions.ts`](../lib/visibleConditions.ts), [`ADDING_APPS.md`](../ADDING_APPS.md) |
-| **CAT-002** | Catalogue supports **text search** and filters (e.g. condition, supervision, maturity, demo-only). | Client state + URL sync patterns. | [`app/apps/CatalogueClient.tsx`](../app/apps/CatalogueClient.tsx), [`lib/catalogueSearch.ts`](../lib/catalogueSearch.ts) |
+| **CAT-002** | Catalogue supports **text search** and filters (e.g. condition, supervision, maturity, demo-only). | Since 25 November 2026 the condition is chosen by page: each condition or pathway has its own page, and the catalogue pages have no search box or filters. The text search in `lib/catalogueSearch.ts` serves the AI advisor. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/catalogueSearch.ts`](../lib/catalogueSearch.ts) |
 | **CAT-003** | **Compare basket** persists up to **four** app IDs in **localStorage** and enforces **shared condition tag** across selection. | `sanitizeIdsForCompare`, `canAddToSelection`. | [`lib/compareConditions.ts`](../lib/compareConditions.ts), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
-| **CAT-004** | Compare toggle communicates **max four** and **same condition** constraints to the user. | Tooltip / messaging. | [`components/CompareToggleButton.tsx`](../components/CompareToggleButton.tsx), [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx) |
+| **CAT-004** | Compare toggle communicates **max four** and **same condition** constraints to the user. | "Add to compare" checkbox hint; the checkbox is disabled with the reason as its hint when the product cannot be added. | [`components/CompareCheckbox.tsx`](../components/CompareCheckbox.tsx), [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx) |
 
 ---
 
@@ -136,7 +136,7 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **SAV-001** | User can **Save / Saved** toggle on PDP hero and catalogue cards. | Toggle mirrors compare styling; `wa-icon` bookmark. | [`components/SaveToggleButton.tsx`](../components/SaveToggleButton.tsx), [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx), [`app/apps/CatalogueClient.tsx`](../app/apps/CatalogueClient.tsx) |
+| **SAV-001** | User can **Save / Saved** toggle on PDP hero and catalogue cards. | Toggle mirrors compare styling; `wa-icon` bookmark. | [`components/SaveToggleButton.tsx`](../components/SaveToggleButton.tsx), [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx), [`components/catalogue/ProductCard.tsx`](../components/catalogue/ProductCard.tsx) |
 | **SAV-002** | **Saved apps** page at `/saved-apps` shows card grid, empty state, remove control, sorted by most recently saved. | Client page driven by bookmark provider. | [`app/saved-apps/SavedAppsClient.tsx`](../app/saved-apps/SavedAppsClient.tsx) |
 | **SAV-003** | **Nav** shows **Saved apps** link with count badge (desktop + mobile). | [`components/Nav.tsx`](../components/Nav.tsx) |
 | **SAV-004** | Bookmarks persist **per account** via server API (`GET`/`POST`/`DELETE` `/api/bookmarks`); prototype uses JSON file store keyed by `session.accountKey`. | [`lib/bookmarksStore.ts`](../lib/bookmarksStore.ts), [`app/api/bookmarks/`](../app/api/bookmarks/) |
@@ -281,7 +281,7 @@ Compact index for test / IG / Jira linking. Expand per ID in sections **§1–§
 | IA-* | Information architecture | `app/**/page.tsx`, Nav, AppShell, PageBreadcrumb |
 | AUTH-* | Authentication | session.ts, api/auth/*, middleware |
 | ORG-* | Organisation | commissioningEntities, commissioningContextDisplay |
-| CAT-* | Catalogue | visibleConditions, CatalogueClient, compareConditions, CompareBasketProvider |
+| CAT-* | Catalogue | visibleConditions, cataloguePathways, ProductCard, compareConditions, CompareBasketProvider |
 | PDP-* | Product detail | page.tsx App slug, AppDetailSections, Share docs, ExpressInterestModal |
 | CMP-* | Compare | CompareClient, compareFieldFormat, compare-page-acceptance |
 | FUND-* | Funding | funding page, funding.json, ADDING_APPS |

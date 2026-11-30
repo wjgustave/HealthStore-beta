@@ -6,7 +6,7 @@ export function normaliseHtml(html: string): string {
     .replace(/\s+/g, ' ')
     .replace(/>\s+/g, '>')
     .replace(/\s+</g, '<')
-    .replace(/ hidden=""/g, ' hidden')
+    .replace(/ (hidden|disabled|checked)=""/g, ' $1')
     .replace(/ data-nosnippet="true"/g, ' data-nosnippet')
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/><\/path>/g, '/>')

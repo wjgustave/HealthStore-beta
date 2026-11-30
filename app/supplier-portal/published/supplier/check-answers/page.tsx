@@ -8,19 +8,22 @@ import {
   SUPPLIER_PAGE_ID,
   publishedSupplierConfirmationHref,
 } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 export const metadata = { title: `Check your answers — ${PORTAL_SERVICE_NAME}` }
 
 export default function PublishedSupplierCheckAnswersPage() {
   return (
-    <PublishedPageCheckAnswers
-      pageId={SUPPLIER_PAGE_ID}
-      caption="Supplier page"
-      title={SAMPLE_SUPPLIER.name}
-      fields={SUPPLIER_PAGE_FIELDS}
-      defaults={SUPPLIER_PAGE_DEFAULTS}
-      editHref={PORTAL_PATHS.supplierPage}
-      confirmationHref={publishedSupplierConfirmationHref()}
-    />
+    <Page>
+      <PublishedPageCheckAnswers
+        pageId={SUPPLIER_PAGE_ID}
+        caption="Supplier page"
+        title={SAMPLE_SUPPLIER.name}
+        fields={SUPPLIER_PAGE_FIELDS}
+        defaults={SUPPLIER_PAGE_DEFAULTS}
+        editHref={PORTAL_PATHS.supplierPage}
+        confirmationHref={publishedSupplierConfirmationHref()}
+      />
+    </Page>
   )
 }

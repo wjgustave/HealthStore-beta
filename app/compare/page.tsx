@@ -1,12 +1,15 @@
 import { Suspense } from 'react'
 import { getAllApps } from '@/lib/data'
+import { Page } from '@/components/app/Page'
 import CompareClient from './CompareClient'
 
 export const metadata = { title: 'Comparison tool — NHS HealthStore' }
 
 function CompareSkeleton() {
   return (
-    <p role="status">Loading the comparison tool</p>
+    <Page>
+      <p role="status">Loading the comparison tool</p>
+    </Page>
   )
 }
 

@@ -2,6 +2,7 @@ import type { App } from '@/lib/data'
 import type { CommissionerContext } from '@/lib/context/types'
 import { getLocalReferenceData } from '@/lib/localData/referenceData'
 import type { IcbReferenceData } from '@/lib/content/productModel'
+import { productShortName } from '@/lib/productNames'
 
 /**
  * Single source of truth for PDP page and section titles.
@@ -23,7 +24,11 @@ export type PdpPageId =
   | 'get-in-touch'
   | 'resources'
 
-/** Every page id, in reading order. Also the set of valid /apps/[slug]/[section] segments. */
+/**
+ * Every page id, in reading order. The first page, how-it-helps, is named after
+ * the product and lives at the product's own address (/apps/[slug]); the others
+ * are the /apps/[slug]/[section] segments.
+ */
 export const PDP_PAGE_IDS: readonly PdpPageId[] = [
   'how-it-helps',
   'local-impact-and-value',
@@ -36,12 +41,17 @@ export const PDP_PAGE_IDS: readonly PdpPageId[] = [
   'resources',
 ]
 
+/** URL of a product page. The first page is the product's own address. */
+export function pdpPagePath(slug: string, id: PdpPageId): string {
+  return id === 'how-it-helps' ? `/apps/${slug}` : `/apps/${slug}/${id}`
+}
+
 /** Canonical name of a PDP page — used for the page H1, nav label and metadata. */
 export function pdpPageTitle(id: PdpPageId, ctx: { appName?: string } = {}): string {
   const appName = ctx.appName ?? 'this product'
   switch (id) {
     case 'how-it-helps':
-      return `How ${appName} helps`
+      return appName
     case 'local-impact-and-value':
       return 'Local impact and value'
     case 'funding-levers':
@@ -77,7 +87,7 @@ export type PdpSectionId =
   | 'resources'
 
 export type PdpSectionTitleContext = {
-  /** Product name, for titles that interpolate it (e.g. "How {app} changes a treatment pathway"). */
+  /** Product name, for titles that interpolate it (e.g. "How {app} changes a treatment pathway"). Shortened with productShortName. */
   appName?: string
   /** Resolved local-area label for the projected-impact section. */
   areaLabel?: string
@@ -105,7 +115,7 @@ export function pdpPatientCohortLabel(
  * section heading and its nav entry update together.
  */
 export function pdpSectionTitle(id: PdpSectionId, ctx: PdpSectionTitleContext = {}): string {
-  const appName = ctx.appName ?? 'this product'
+  const appName = ctx.appName ? productShortName(ctx.appName) : 'this product'
   switch (id) {
     case 'the-problem':
       return `The problem ${appName} addresses`

@@ -1398,7 +1398,7 @@
       "known": []
     },
     {
-      "route": "/resources",
+      "route": "/guidance-and-resources",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1407,7 +1407,7 @@
       "known": []
     },
     {
-      "route": "/resources",
+      "route": "/guidance-and-resources",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1416,7 +1416,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment",
+      "route": "/guidance-and-resources/after-appointment",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1425,7 +1425,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment",
+      "route": "/guidance-and-resources/after-appointment",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1434,7 +1434,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment/clinical-responsibility",
+      "route": "/guidance-and-resources/after-appointment/clinical-responsibility",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1443,7 +1443,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment/clinical-responsibility",
+      "route": "/guidance-and-resources/after-appointment/clinical-responsibility",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1452,7 +1452,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment/continued-access-to-alternative-care",
+      "route": "/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1461,7 +1461,7 @@
       "known": []
     },
     {
-      "route": "/resources/after-appointment/continued-access-to-alternative-care",
+      "route": "/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1470,7 +1470,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment",
+      "route": "/guidance-and-resources/during-appointment",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1479,7 +1479,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment",
+      "route": "/guidance-and-resources/during-appointment",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1488,7 +1488,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/clinical-software-integration",
+      "route": "/guidance-and-resources/during-appointment/clinical-software-integration",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1497,7 +1497,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/clinical-software-integration",
+      "route": "/guidance-and-resources/during-appointment/clinical-software-integration",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1506,7 +1506,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/how-dtx-improve-outcomes",
+      "route": "/guidance-and-resources/during-appointment/how-dtx-improve-outcomes",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1515,7 +1515,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/how-dtx-improve-outcomes",
+      "route": "/guidance-and-resources/during-appointment/how-dtx-improve-outcomes",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1524,7 +1524,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/overcoming-barriers",
+      "route": "/guidance-and-resources/during-appointment/overcoming-barriers",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1533,7 +1533,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/overcoming-barriers",
+      "route": "/guidance-and-resources/during-appointment/overcoming-barriers",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1542,7 +1542,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/what-is-expected-of-patients",
+      "route": "/guidance-and-resources/during-appointment/what-is-expected-of-patients",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1551,7 +1551,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/what-is-expected-of-patients",
+      "route": "/guidance-and-resources/during-appointment/what-is-expected-of-patients",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1560,7 +1560,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/why-nhs-england-advocates-dtx",
+      "route": "/guidance-and-resources/during-appointment/why-nhs-england-advocates-dtx",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1569,7 +1569,7 @@
       "known": []
     },
     {
-      "route": "/resources/during-appointment/why-nhs-england-advocates-dtx",
+      "route": "/guidance-and-resources/during-appointment/why-nhs-england-advocates-dtx",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1578,7 +1578,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance",
+      "route": "/guidance-and-resources/guidance",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1587,7 +1587,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance",
+      "route": "/guidance-and-resources/guidance",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1596,7 +1596,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/dtx-evidence",
+      "route": "/guidance-and-resources/guidance/dtx-evidence",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1605,7 +1605,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/dtx-evidence",
+      "route": "/guidance-and-resources/guidance/dtx-evidence",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1614,7 +1614,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/local-partners-digital-inclusion",
+      "route": "/guidance-and-resources/guidance/local-partners-digital-inclusion",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1623,7 +1623,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/local-partners-digital-inclusion",
+      "route": "/guidance-and-resources/guidance/local-partners-digital-inclusion",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1632,7 +1632,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/nhs-10-year-health-plan",
+      "route": "/guidance-and-resources/guidance/nhs-10-year-health-plan",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1641,7 +1641,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/nhs-10-year-health-plan",
+      "route": "/guidance-and-resources/guidance/nhs-10-year-health-plan",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1650,7 +1650,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/targeted-human-support",
+      "route": "/guidance-and-resources/guidance/targeted-human-support",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1659,7 +1659,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/targeted-human-support",
+      "route": "/guidance-and-resources/guidance/targeted-human-support",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1668,7 +1668,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/understanding-digital-capabilities",
+      "route": "/guidance-and-resources/guidance/understanding-digital-capabilities",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1677,7 +1677,7 @@
       "known": []
     },
     {
-      "route": "/resources/guidance/understanding-digital-capabilities",
+      "route": "/guidance-and-resources/guidance/understanding-digital-capabilities",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1686,7 +1686,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend",
+      "route": "/guidance-and-resources/preparing-to-recommend",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1695,7 +1695,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend",
+      "route": "/guidance-and-resources/preparing-to-recommend",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1704,7 +1704,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/case-studies-and-best-practice",
+      "route": "/guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1713,7 +1713,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/case-studies-and-best-practice",
+      "route": "/guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1722,7 +1722,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/clinician-onboarding-guidance",
+      "route": "/guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1731,7 +1731,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/clinician-onboarding-guidance",
+      "route": "/guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1740,7 +1740,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
+      "route": "/guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1749,7 +1749,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
+      "route": "/guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1758,7 +1758,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/identifying-suitable-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1767,7 +1767,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/identifying-suitable-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1776,7 +1776,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/introducing-dtx-to-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1785,7 +1785,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/introducing-dtx-to-patients",
+      "route": "/guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1794,7 +1794,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/using-nhs-healthstore",
+      "route": "/guidance-and-resources/preparing-to-recommend/using-nhs-healthstore",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1803,7 +1803,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/using-nhs-healthstore",
+      "route": "/guidance-and-resources/preparing-to-recommend/using-nhs-healthstore",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1812,7 +1812,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/what-the-nhs-healthstore-is",
+      "route": "/guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1821,7 +1821,7 @@
       "known": []
     },
     {
-      "route": "/resources/preparing-to-recommend/what-the-nhs-healthstore-is",
+      "route": "/guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1830,7 +1830,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment",
+      "route": "/guidance-and-resources/prior-to-appointment",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1839,7 +1839,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment",
+      "route": "/guidance-and-resources/prior-to-appointment",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1848,7 +1848,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/ardens-templates",
+      "route": "/guidance-and-resources/prior-to-appointment/ardens-templates",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1857,7 +1857,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/ardens-templates",
+      "route": "/guidance-and-resources/prior-to-appointment/ardens-templates",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1866,7 +1866,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/patient-challenges",
+      "route": "/guidance-and-resources/prior-to-appointment/patient-challenges",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1875,7 +1875,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/patient-challenges",
+      "route": "/guidance-and-resources/prior-to-appointment/patient-challenges",
       "state": "first-load",
       "width": 1280,
       "status": 200,
@@ -1884,7 +1884,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/self-management-and-remote-care",
+      "route": "/guidance-and-resources/prior-to-appointment/self-management-and-remote-care",
       "state": "first-load",
       "width": 320,
       "status": 200,
@@ -1893,7 +1893,7 @@
       "known": []
     },
     {
-      "route": "/resources/prior-to-appointment/self-management-and-remote-care",
+      "route": "/guidance-and-resources/prior-to-appointment/self-management-and-remote-care",
       "state": "first-load",
       "width": 1280,
       "status": 200,

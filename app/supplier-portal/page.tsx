@@ -1,13 +1,14 @@
 import DashboardAttentionList from '@/components/supplier-portal/DashboardAttentionList'
 import { PortalCardGrid } from '@/components/supplier-portal/PortalCardGrid'
 import { PORTAL_PATHS, PORTAL_SERVICE_NAME, SAMPLE_SUPPLIER } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 export const metadata = { title: `Dashboard — ${PORTAL_SERVICE_NAME}` }
 
 /** Supplier portal dashboard — landing page after sign-in and entry point to every section. */
 export default function SupplierPortalDashboardPage() {
   return (
-    <>
+    <Page>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <h1 className="nhsuk-heading-xl">
@@ -61,6 +62,6 @@ export default function SupplierPortalDashboardPage() {
           ]}
         />
       </section>
-    </>
+    </Page>
   )
 }

@@ -1,6 +1,7 @@
 import { PortalBreadcrumb } from '@/components/supplier-portal/PortalBreadcrumb'
 import { PORTAL_STATUS_GROUPS, PORTAL_STATUS_TAGS, PortalStatusTag } from '@/components/supplier-portal/PortalStatusTag'
 import { PORTAL_SERVICE_NAME } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 export const metadata = { title: `Statuses — ${PORTAL_SERVICE_NAME}` }
 
@@ -10,8 +11,7 @@ export const metadata = { title: `Statuses — ${PORTAL_SERVICE_NAME}` }
  */
 export default function PortalStatusesPage() {
   return (
-    <>
-      <PortalBreadcrumb items={[{ label: 'Statuses' }]} />
+    <Page beforeContent={<PortalBreadcrumb items={[{ label: 'Statuses' }]} />}>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <h1 className="nhsuk-heading-xl">Statuses</h1>
@@ -61,6 +61,6 @@ export default function PortalStatusesPage() {
           ))}
         </div>
       </div>
-    </>
+    </Page>
   )
 }

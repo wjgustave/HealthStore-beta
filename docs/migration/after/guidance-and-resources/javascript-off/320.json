@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources",
+  "finalUrl": "http://localhost:3002/guidance-and-resources",
+  "status": 200,
+  "title": "Guidance and resources — NHS HealthStore",
+  "h1": "Guidance and resources",
+  "state": "javascript-off",
+  "width": 320
+}

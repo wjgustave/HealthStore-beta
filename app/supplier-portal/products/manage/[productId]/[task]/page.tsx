@@ -3,6 +3,7 @@ import ManagedQuestionPage from '@/components/supplier-portal/ManagedQuestionPag
 import { ALL_TASKS, findTask } from '@/lib/supplierOnboarding'
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productDefaults } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string; task: string }>
 
@@ -26,12 +27,14 @@ export default async function ManagedProductTaskPage({ params }: { params: Param
   const match = findTask(task)
   if (!product || !match || match.task.questions.length === 0) notFound()
   return (
-    <ManagedQuestionPage
-      productId={product.id}
-      task={match.task}
-      section={match.section}
-      step={1}
-      defaults={productDefaults(product)}
-    />
+    <Page>
+      <ManagedQuestionPage
+        productId={product.id}
+        task={match.task}
+        section={match.section}
+        step={1}
+        defaults={productDefaults(product)}
+      />
+    </Page>
   )
 }

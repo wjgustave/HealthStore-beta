@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import TaskQuestionPage from '@/components/supplier-onboard/TaskQuestionPage'
 import { ALL_TASKS, SERVICE_NAME, findTask, taskHref } from '@/lib/supplierOnboarding'
 import { ONBOARDING_FORMS, findOnboardingForm } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ formId: string; task: string; step: string }>
 
@@ -38,5 +39,9 @@ export default async function SupplierOnboardTaskStepPage({ params }: { params: 
   const step = parseStep(rawStep)
   if (!step || !match.task.questions[step - 1]) notFound()
   if (step === 1) redirect(taskHref(formId, match.task))
-  return <TaskQuestionPage formId={formId} task={match.task} section={match.section} step={step} />
+  return (
+    <Page>
+      <TaskQuestionPage formId={formId} task={match.task} section={match.section} step={step} />
+    </Page>
+  )
 }

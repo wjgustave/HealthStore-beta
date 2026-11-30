@@ -105,7 +105,7 @@ flowchart LR
 | Step | Stage | Touchpoint | System / backstage |
 |------|--------|------------|-------------------|
 | 1 | Discover | **Global nav** → **Find apps** or home CTA → **`/apps`**. | [`components/Nav.tsx`](../components/Nav.tsx), [`app/apps/page.tsx`](../app/apps/page.tsx). |
-| 2 | Discover | Hub search / navigation → **`/apps/condition-catalogue`**. | [`CatalogueClient`](../app/apps/CatalogueClient.tsx); filters (condition, supervision, maturity, etc.). |
+| 2 | Discover | **Product catalogue** (`/catalogue`) → condition or pathway card → **`/catalogue/{pathway}`**, for example `/catalogue/copd-and-pulmonary-rehab`. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/cataloguePathways.ts`](../lib/cataloguePathways.ts); one page per pathway, no filters ([`CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md)). |
 | 3 | Appraise | User opens a card → **`/apps/[slug]`** PDP. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx); content from JSON ([`content/`](../content/), [`ADDING_APPS.md`](../ADDING_APPS.md)). |
 
 ### Emotional curve (hypothesis)

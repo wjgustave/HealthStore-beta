@@ -3,7 +3,7 @@
  *
  * Usage:
  *   node scripts/export-pdp-content-sweep.cjs
- *   node scripts/export-pdp-content-sweep.cjs --slug=luscii
+ *   node scripts/export-pdp-content-sweep.cjs --slug=luscii-copd
  *   node scripts/export-pdp-content-sweep.cjs --slug=mycopd --out=exports
  *
  * Writes (default out dir: exports/):
@@ -79,7 +79,7 @@ function getDeviceClassExplainer(deviceClass) {
 }
 
 function parseArgs(argv) {
-  let slug = 'luscii'
+  let slug = 'luscii-copd'
   let outDir = 'exports'
   for (const a of argv) {
     if (a.startsWith('--slug=')) slug = a.slice('--slug='.length).trim()

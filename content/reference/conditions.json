@@ -6,7 +6,7 @@
       "shortLabel": "COPD",
       "category": "long_term_condition",
       "contentStatus": "fully_populated",
-      "productSlugs": ["luscii", "mycopd"],
+      "productSlugs": ["luscii-copd", "mycopd"],
       "pathwayPosition": "Post-diagnosis self-management and remote monitoring",
       "niceRef": "HTG736",
       "colour": "#005eb8"
@@ -17,7 +17,7 @@
       "shortLabel": "Cardiac rehab",
       "category": "rehabilitation",
       "contentStatus": "fully_populated",
-      "productSlugs": ["myheart", "activate-your-heart"],
+      "productSlugs": ["myheart", "activate-your-heart", "gro-health-heartbuddy"],
       "pathwayPosition": "Post-event rehabilitation programme",
       "niceRef": "HTG7",
       "colour": "#7C2855"

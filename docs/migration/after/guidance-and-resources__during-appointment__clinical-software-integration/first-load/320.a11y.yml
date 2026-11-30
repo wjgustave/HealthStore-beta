@@ -1,0 +1,53 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - link "Back to During the appointment":
+        - /url: /guidance-and-resources/during-appointment
+    - heading "Integration with clinical software" [level=1]
+    - heading "Prescribing via DM+D" [level=2]
+    - paragraph: Conceptually, a digital therapeutic (DTx) recommendation is treated like a prescription. It's part of a care plan and clinical pathway, and, where applicable, should be discussed with the patient before it is recommended.
+    - paragraph: Electronic Patient Records (EPR) software (accessed via the DM+D dropdown) triggers the DTx onboarding journey.
+    - heading "Communications via the NHS App and onboarding journey" [level=2]
+    - paragraph: Once you have recommended a DTx to a patient, the NHS HealthStore service will trigger NHS Notify to send the patient a message via the NHS App.
+    - paragraph: The patient will then be prompted to download the relevant digital therapeutic and log in using their NHS Login details.
+    - paragraph: If the patient does not successfully onboard onto the app within 7 days of the initial prompt, they will receive an SMS reminder. This SMS may later be followed up with an email.
+    - paragraph: The recommendation remains valid for 12 months once recommended.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

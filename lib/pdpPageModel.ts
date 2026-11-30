@@ -9,12 +9,14 @@ import { getProductNarrative, resolveProductNarrative } from '@/lib/content/prod
 import { buildPdpSectionLinks, type PdpSectionLink } from '@/lib/pdpOnThisPage'
 import { isMarketPreview } from '@/lib/marketPreview'
 import { productSummary } from '@/lib/pdpSummary'
+import { pdpPagePath, type PdpPageId } from '@/lib/pdpSections'
 
 export type PdpSearchParams = Record<string, string | string[] | undefined>
 
 /**
  * Everything the PDP overview and section routes need to render a product,
- * resolved once so both routes agree on gating, links and context.
+ * resolved once so both routes agree on gating, links and context. Products
+ * with section pages have no overview; their first page is at the product's address.
  */
 export type PdpPageModel = {
   app: App
@@ -38,8 +40,8 @@ export function pdpBasePath(slug: string): string {
 }
 
 /** Path to a product section page. */
-export function pdpSectionPath(slug: string, sectionId: string): string {
-  return `${pdpBasePath(slug)}/${sectionId}`
+export function pdpSectionPath(slug: string, sectionId: PdpPageId): string {
+  return pdpPagePath(slug, sectionId)
 }
 
 /**

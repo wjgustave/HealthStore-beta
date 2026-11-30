@@ -1,8 +1,7 @@
 {
   "featured_app_slug": "mycopd",
-  "badge_label": "Featured therapeutic",
   "headline": "Reduce face-to-face PR appointments and extend PR capacity",
-  "body": "Home-based pulmonary rehabilitation and structured COPD self-management can ease pressure on PR services while supporting NICE-aligned pathways. Review evidence, DTAC status and local deployment effort before commissioning.",
+  "body": "Home-based pulmonary rehabilitation and structured COPD self-management can ease pressure on PR services while supporting NICE-aligned pathways.",
   "right_image": "/images/home/featured-therapeutic-nebulizer.png",
   "right_image_alt": "Person at home using a nebuliser and a tablet"
 }

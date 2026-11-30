@@ -7,7 +7,7 @@ const HOME_CRUMB: PageBreadcrumbItem = { label: 'Home', href: '/' }
 /**
  * Product breadcrumb. Ancestors only: the current page is the last item and is
  * omitted. The official NHS breadcrumb then uses that parent as its back link.
- * The App Router shell already opens <main>, so this sits inside main.
+ * Pass it to Page as beforeContent, so it sits before main as in the NHS template.
  */
 export function PageBreadcrumb({
   items,

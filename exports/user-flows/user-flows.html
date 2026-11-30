@@ -71,6 +71,10 @@
   .w-btn.hot{box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--nhs-blue);}
   .w-btn.hot-green{box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--nhs-green);}
   .w-btn.hot-red{box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--nhs-red);}
+  .w-chk{display:flex; align-items:flex-start; gap:5px; margin:5px 0; font-size:9.5px;}
+  .w-chk .box{flex:none; width:11px; height:11px; border:1.5px solid var(--text); background:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; line-height:1;}
+  .w-chk.hot .box{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--nhs-blue);}
+  .w-chk .h{display:block; font-size:8px; color:var(--muted);}
   .w-field{margin:5px 0;}
   .w-field label{display:block; font-size:8.5px; color:var(--muted); margin-bottom:2px;}
   .w-field .in{border:1px solid var(--border); border-radius:3px; background:#fff; font-size:10px; padding:3px 6px; min-height:18px; color:var(--text);}
@@ -169,6 +173,7 @@ const nav = (active, cnt) => {
 };
 const btn  = (label, cls="") => `<span class="w-btn ${cls}">${label}</span>`;
 const field= (label, val="") => `<div class="w-field"><label>${label}</label><div class="in">${val}</div></div>`;
+const chk  = (label, hint="", cls="", on=false) => `<div class="w-chk ${cls}"><span class="box">${on ? "✓" : ""}</span><span>${label}${hint ? `<span class="h">${hint}</span>` : ""}</span></div>`;
 const lines= () => `<div class="w-line"></div><div class="w-line m"></div><div class="w-line s"></div>`;
 
 /* ═══════════════ Flow data ═══════════════
@@ -183,17 +188,17 @@ const FLOWS = [
       html:`${nav()}<div style="background:var(--soft-blue);border-radius:4px;padding:8px;margin-bottom:6px">
         <div class="w-h1">HealthStore</div>${lines()}${btn("Find out more")}</div>
         <div class="w-h2">Pathways we support today</div>
-        <div class="w-card hl"><div class="t">COPD + pulmonary rehab</div><div class="d">NICE HTG736 · HTG718 — click card → catalogue</div></div>
+        <div class="w-card hl"><div class="t">COPD + pulmonary rehab</div><div class="d">NICE HTG736 · HTG718 — click card → pathway page</div></div>
         <div class="w-card"><div class="t">Cardiac rehabilitation</div><div class="d">NICE HTG761</div></div>`},
-    {id:"cat", x:460, y:120, kind:"screen", step:"2", title:"Catalogue", url:"/catalogue/digital-therapeutics?condition=copd",
-      html:`${nav("Catalogue")}<div class="w-h1">Digital therapeutics</div>
-        <div class="w-crumb">Filter: COPD</div>
-        <div class="w-card hl"><div class="t">myCOPD</div><div class="d">Assured · COPD</div>${btn("View","hot")}${btn("Add to compare","ghost")}</div>
-        <div class="w-card"><div class="t">Luscii</div><div class="d">Assured · COPD</div>${btn("View","ghost")}${btn("Add to compare","ghost")}</div>`},
+    {id:"cat", x:460, y:120, kind:"screen", step:"2", title:"COPD and pulmonary rehab", url:"/catalogue/copd-and-pulmonary-rehab",
+      html:`${nav("Catalogue")}<div class="w-crumb">Product catalogue</div>
+        <div class="w-h1">COPD and pulmonary rehab</div>
+        <div class="w-card hl"><div class="t">myCOPD</div><div class="d">Assured · COPD</div>${btn("View","hot")}${chk("Add to compare")}</div>
+        <div class="w-card"><div class="t">Luscii</div><div class="d">Assured · COPD</div>${btn("View","ghost")}${chk("Add to compare")}</div>`},
     {id:"pdp", x:860, y:120, kind:"screen", step:"3", title:"Product page", badge:"EOI CTA", url:"/apps/mycopd",
-      html:`${nav("Catalogue")}<div class="w-crumb">Catalogue › Digital therapeutics</div>
+      html:`${nav("Catalogue")}<div class="w-crumb">Product catalogue › COPD and pulmonary rehab</div>
         <div class="w-h1">myCOPD</div>${lines()}
-        ${btn("Express interest","hot")}${btn("Add to compare","ghost")}
+        ${btn("Express interest","hot")}${chk("Add to compare")}
         <div class="w-inset"><b style="color:var(--text)">Want to find out more?</b><br>Pathway fit · business case · procurement<br>${btn("Express interest")}</div>`},
     {id:"eoi", x:1260, y:120, kind:"screen", step:"4", title:"EOI journey start", badge:"START", badgeCls:"start", url:"/apps/mycopd/express-interest",
       html:`${nav()}<div class="w-crumb">‹ Back to myCOPD</div>
@@ -201,7 +206,7 @@ const FLOWS = [
         <div class="w-inset">• Not a purchase or procurement award<br>• Takes about 2 minutes<br>• The team will contact you</div>
         ${btn("Continue","hot-green")}`},
     {id:"n1", x:460, y:470, kind:"note", noteCls:"note-blue",
-      text:"Alt route: header nav “Product catalogue” goes straight to the hub, then a condition into the filtered list."}
+      text:"Alt route: header nav “Product catalogue” goes straight to the hub, then a condition or pathway card opens that pathway's page."}
   ],
   edges:[
     {from:"home", to:"cat", label:"Click COPD pathway card"},
@@ -331,19 +336,17 @@ const FLOWS = [
       html:`${nav()}<div style="background:var(--soft-blue);border-radius:4px;padding:8px;margin-bottom:6px">
         <div class="w-h1">HealthStore</div>${lines()}</div>
         <div class="w-h2">Pathways we support</div>
-        <div class="w-card hl"><div class="t">COPD + pulmonary rehab</div><div class="d">Click → filtered catalogue</div></div>`},
-    {id:"c2", x:390, y:110, kind:"screen", step:"2", title:"Catalogue", url:"/catalogue/digital-therapeutics?condition=copd",
-      html:`${nav("Catalogue")}<div class="w-h1">Digital therapeutics · COPD</div>
-        <div class="w-card hl"><div class="t">myCOPD</div>${btn("View","hot")}${btn("Add to compare","ghost")}</div>
-        <div class="w-card"><div class="t">Luscii</div>${btn("View","ghost")}${btn("Add to compare","ghost")}</div>`},
+        <div class="w-card hl"><div class="t">COPD + pulmonary rehab</div><div class="d">Click → COPD and pulmonary rehab page</div></div>`},
+    {id:"c2", x:390, y:110, kind:"screen", step:"2", title:"COPD and pulmonary rehab", url:"/catalogue/copd-and-pulmonary-rehab",
+      html:`${nav("Catalogue")}<div class="w-h1">COPD and pulmonary rehab</div>
+        <div class="w-card hl"><div class="t">myCOPD</div>${btn("View","hot")}${chk("Add to compare","4 of 4 compare slots available")}</div>
+        <div class="w-card"><div class="t">Luscii</div>${btn("View","ghost")}${chk("Add to compare","4 of 4 compare slots available")}</div>`},
     {id:"c3", x:740, y:110, kind:"screen", step:"3", title:"PDP · myCOPD", badge:"ADD 1", url:"/apps/mycopd",
       html:`${nav("Catalogue")}<div class="w-h1">myCOPD</div>${lines()}
-        ${btn("Add to compare","hot")}${btn("Express interest","ghost")}
-        <div class="w-toast">Added to the comparison tool (1/4)</div>`},
+        ${btn("Express interest","ghost")}${chk("Add to compare","3 of 4 compare slots available","hot",true)}`},
     {id:"c4", x:1090, y:110, kind:"screen", step:"4", title:"PDP · Luscii", badge:"ADD 2", url:"/apps/luscii",
       html:`${nav("Catalogue",1)}<div class="w-h1">Luscii</div>${lines()}
-        ${btn("Add to compare","hot")}${btn("Express interest","ghost")}
-        <div class="w-toast">Added to the comparison tool (2/4)</div>`},
+        ${btn("Express interest","ghost")}${chk("Add to compare","2 of 4 compare slots available","hot",true)}`},
     {id:"c5", x:1440, y:110, kind:"screen", step:"5", title:"Header nav", badge:"CTA", url:"(any page)",
       html:`${nav("Compare",2)}
         <div class="w-h2">User clicks “Comparison tool”</div>

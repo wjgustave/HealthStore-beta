@@ -29,9 +29,10 @@ describe('PDP pages', () => {
     expect(ids).not.toContain('nhs-experience')
     expect(ids).not.toContain('how-to-buy')
     expect(ids.indexOf('get-in-touch')).toBe(ids.indexOf('resources') - 1)
-    expect(links.find((l) => l.id === 'how-it-helps')?.label).toBe(`How ${BREATHEWELL_APP.app_name} helps`)
+    expect(links.find((l) => l.id === 'how-it-helps')?.label).toBe(BREATHEWELL_APP.app_name)
     expect(links.find((l) => l.id === 'local-impact-and-value')?.label).toBe('Local impact and value')
-    expect(links.every((l) => l.href === `/apps/${BREATHEWELL_APP.slug}/${l.id}`)).toBe(true)
+    expect(links[0].href).toBe(`/apps/${BREATHEWELL_APP.slug}`)
+    expect(links.slice(1).every((l) => l.href === `/apps/${BREATHEWELL_APP.slug}/${l.id}`)).toBe(true)
   })
 
   it('keeps market-preview products to the problem page', () => {

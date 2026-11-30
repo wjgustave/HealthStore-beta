@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/after-appointment/continued-access-to-alternative-care",
+  "status": 200,
+  "title": "Continued access to alternative care — NHS HealthStore",
+  "h1": "Continued access to alternative care",
+  "state": "first-load",
+  "width": 1280
+}

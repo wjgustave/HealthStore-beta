@@ -24,6 +24,7 @@ import { PortalStatusTag } from './PortalStatusTag'
 import { StatusSummary } from './StatusSummary'
 import { companyStatus } from './portalStatus'
 import { useSupplierPortal } from './useSupplierPortal'
+import { Page } from '@/components/app/Page'
 
 /**
  * Company information. [Provenance: NHS Complete multiple tasks / Summary list]
@@ -53,8 +54,7 @@ export default function CompanyInformationPage() {
   const submitted = COMPANY_SECTIONS.filter((s) => companySectionSubmitted(s.id, values))
 
   return (
-    <>
-      <PortalBreadcrumb items={[{ label: COMPANY_TITLE }]} />
+    <Page beforeContent={<PortalBreadcrumb items={[{ label: COMPANY_TITLE }]} />}>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <h1 className="nhsuk-heading-xl">{COMPANY_TITLE}</h1>
@@ -99,7 +99,7 @@ export default function CompanyInformationPage() {
           )}
         </div>
       </div>
-    </>
+    </Page>
   )
 }
 

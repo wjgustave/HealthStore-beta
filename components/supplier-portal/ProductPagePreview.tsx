@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { ConditionTag } from '@/components/Badges'
+import { ConditionSupervisionLine } from '@/components/Badges'
 import { PdpSharePrintProvider } from '@/components/PdpSharePrintContext'
 import PdpAssurancePassport from '@/components/product/PdpAssurancePassport'
 import PdpFundingLevers from '@/components/product/PdpFundingLevers'
@@ -91,14 +91,7 @@ function Preview({ productId, base }: { productId: string; base: PortalProductRe
           <span className="nhsuk-caption-xl">{app.supplier_name}</span>
           {app.app_name}
         </h1>
-        <p className="nhsuk-u-margin-bottom-4">
-          {(app.condition_tags ?? []).map((t: string, i: number) => (
-            <span key={t}>
-              {i > 0 ? ' ' : null}
-              <ConditionTag tag={t} />
-            </span>
-          ))}
-        </p>
+        <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
         {app.one_line_value_proposition && (
           <p className="nhsuk-body-l nhsuk-u-secondary-text-colour">{app.one_line_value_proposition}</p>
         )}

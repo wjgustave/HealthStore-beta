@@ -1,0 +1,74 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Guidance and resources":
+          - /url: /guidance-and-resources
+          - strong: Guidance and resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "Guidance and resources":
+          - /url: /guidance-and-resources
+  - heading "Training and guidance" [level=1]
+  - paragraph: Practical guidance to help clinicians and commissioners recommend digital therapeutics well — from national policy alignment and evidence, through to understanding patient digital capability and supporting digital inclusion.
+  - list:
+    - listitem:
+      - link "Alignment with The NHS 10-Year Health Plan":
+        - /url: /guidance-and-resources/guidance/nhs-10-year-health-plan
+    - listitem:
+      - link "Evidence of digital therapeutics (DTx) success":
+        - /url: /guidance-and-resources/guidance/dtx-evidence
+    - listitem:
+      - link "Find ways of understanding patients' digital capabilities":
+        - /url: /guidance-and-resources/guidance/understanding-digital-capabilities
+    - listitem:
+      - link "Using targeted human support to enable digital inclusion":
+        - /url: /guidance-and-resources/guidance/targeted-human-support
+    - listitem:
+      - link "Utilising local partners and third-sector organisations to help deliver digital inclusion work":
+        - /url: /guidance-and-resources/guidance/local-partners-digital-inclusion
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

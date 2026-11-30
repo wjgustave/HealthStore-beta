@@ -134,41 +134,42 @@ flowchart TD
 
 ## UF-03 — Searching and opening a product
 
-**Goal:** Move from hub to condition catalogue, refine with search/filters, open a product detail page.  
+**Goal:** Move from the product catalogue to a condition or pathway page, then open a product detail page.  
 **Preconditions:** User signed in (and entity selected if required).  
 **Primary persona:** Commissioner exploring the catalogue.
+
+Updated 25 November 2026: each condition or pathway has its own page. The plain-English description of the change is in [`CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md).
 
 ### Flow
 
 ```mermaid
 flowchart TD
-  startFlow[Signed_in_user]
-  startFlow --> navHub[Screen_/apps_Find_apps]
-  navHub --> goCatalogue[User_opens_condition_catalogue]
-  goCatalogue --> catPage[Screen_/apps/condition-catalogue]
-  catPage --> refine[User_search_and_or_filters]
-  refine --> hasResults{Matching_apps}
-  hasResults -->|yes| pickCard[User_opens_app_card]
-  hasResults -->|no| emptyState[Empty_results_state_in_UI]
-  pickCard --> slugCheck{Slug_exists_in_data}
-  slugCheck -->|yes| pdp[Screen_/apps/slug_PDP]
-  slugCheck -->|no| notFound[Next_notFound]
+  startFlow[User_on_any_page]
+  startFlow --> navHub["Screen /catalogue Product catalogue"]
+  startFlow --> homeCard["Home pathway card"]
+  navHub --> pickPathway[User_selects_condition_or_pathway_card]
+  pickPathway --> pathwayPage["Screen /catalogue/pathway"]
+  homeCard --> pathwayPage
+  pathwayPage --> pickCard[User_opens_product_card]
+  pickCard --> pdp["Screen /apps/slug product page"]
+  pdp -->|"Breadcrumb"| pathwayPage
 ```
 
 ### Screen index
 
-- **`/`** — Optional entry via CTAs to Find apps ([`app/page.tsx`](../app/page.tsx)).
-- **`/apps`** — [`app/apps/page.tsx`](../app/apps/page.tsx), [`AppsDiscoveryClient`](../app/apps/AppsDiscoveryClient.tsx).
-- **`/apps/condition-catalogue`** — [`CatalogueClient`](../app/apps/CatalogueClient.tsx): filters, search, cards, compare toggles.
-- **`/apps/[slug]`** — [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx): PDP sections, compare, share, express interest.
+- **`/`** — Home. The pathway cards open the condition or pathway pages ([`components/home/HomeStorytelling.tsx`](../components/home/HomeStorytelling.tsx)).
+- **`/catalogue`** — Product catalogue: one card per condition or pathway with products, then a Coming soon list ([`app/catalogue/page.tsx`](../app/catalogue/page.tsx), [`AppsDiscoveryClient`](../app/apps/AppsDiscoveryClient.tsx)).
+- **`/catalogue/{pathway}`** — Condition or pathway page, for example `/catalogue/copd-and-pulmonary-rehab`: product cards with an "Add to compare" checkbox, then "Not on the Commissioning Store" where relevant ([`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`ProductCard`](../components/catalogue/ProductCard.tsx)).
+- **`/apps/[slug]`** — [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx): PDP sections, compare, share, express interest. The breadcrumb is Product catalogue, then the product's condition or pathway page.
 
 ### Edge cases
 
 | Case | Behaviour |
 |------|-----------|
-| Legacy `/apps/browse` | Redirect to condition catalogue with query preserved ([`app/apps/browse/page.tsx`](../app/apps/browse/page.tsx)). |
+| Old list `/catalogue/digital-therapeutics`, with or without `?condition=` | Page not found. No redirect. |
+| Pathway with no products available to commission, for example `/catalogue/insomnia` | Page not found. The pathway is listed under Coming soon on `/catalogue`. |
 | Invalid or unknown slug | `notFound()` on PDP route. |
-| Condition visibility | Catalogue may hide some conditions per app visibility rules (see [`BA_REQUIREMENTS_BASELINE.md`](BA_REQUIREMENTS_BASELINE.md) catalogue section). |
+| Condition visibility | Pathways are defined in [`lib/cataloguePathways.ts`](../lib/cataloguePathways.ts) for the conditions in [`lib/visibleConditions.ts`](../lib/visibleConditions.ts). |
 
 ### Traceability
 
@@ -189,8 +190,8 @@ flowchart TD
   fromCat[From_catalogue_or_PDP]
   fromCat --> toggle[User_toggle_compare_on_app]
   toggle --> capCheck{Basket_size_and_compatibility}
-  capCheck -->|at_max_4| blockAdd[No_add_keep_4]
-  capCheck -->|no_shared_condition| blockIncompat[Tooltip_incompatibleCompareTooltip]
+  capCheck -->|at_max_4| blockAdd[Checkbox_disabled_with_full_hint]
+  capCheck -->|no_shared_condition| blockIncompat[Checkbox_disabled_with_condition_hint]
   capCheck -->|ok| addOrRemove[Add_or_remove_id]
   addOrRemove --> persist[localStorage_healthstore-compare-basket]
   persist --> openCompare[User_navigates_/compare]
@@ -202,7 +203,7 @@ flowchart TD
 
 ### Screen index
 
-- **Catalogue / PDP** — [`CompareToggleButton`](../components/CompareToggleButton.tsx) (and related controls).
+- **Catalogue and PDP** — [`CompareCheckbox`](../components/CompareCheckbox.tsx): an "Add to compare" checkbox on each product card and in the product page header.
 - **`/compare`** — [`app/compare/page.tsx`](../app/compare/page.tsx): matrix; URL/query sync per implementation.
 
 ### Edge cases
@@ -211,6 +212,9 @@ flowchart TD
 |------|-----------|
 | Hydrate from `localStorage` on load | IDs sanitized to valid apps and compatibility rule ([`sanitizeIdsForCompare`](../lib/compareConditions.ts)). |
 | `localStorage` quota / private mode | Writes ignored silently in provider catch. |
+| Add or remove a product | No notification banner. The checkbox, its "{n} of 4 compare slots available" hint and the header count update. |
+| Comparison tool full (product not added) | Checkbox disabled; hint "All slots are in use, remove a DTx to add another". No banner. |
+| Comparison tool in use for a different condition | Checkbox disabled; hint "Comparison tool is being used by another condition. Clear Comparison tool to add to compare". No banner. This takes priority over the full hint. |
 | Compare with fewer than 2 apps | Behaviour is defined in [`app/compare/page.tsx`](../app/compare/page.tsx) (empty state / guidance). |
 
 ### Traceability

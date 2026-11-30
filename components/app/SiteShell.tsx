@@ -11,7 +11,6 @@ import { SkipLink } from '@/components/nhsuk/SkipLink'
 import { DesignSystemInit } from '@/components/nhsuk/DesignSystemInit'
 import { RouteFocus } from '@/components/app/RouteFocus'
 import { PhaseBanner } from '@/components/govuk/PhaseBanner'
-import { AUTH_DISABLED } from '@/lib/authMode'
 import {
   PORTAL_NAME,
   PORTAL_PATHS,
@@ -81,19 +80,31 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         },
         {
           href: compareHref,
-          text: count > 0 ? `Comparison tool, ${count} selected` : 'Comparison tool',
+          text: 'Comparison tool',
+          ariaLabel: count > 0 ? `Comparison tool, ${count} selected` : undefined,
+          html:
+            count > 0 ? (
+              <>
+                <span className="app-nav-label">Comparison tool</span>
+                <span className="app-nav-count" aria-hidden="true">
+                  {count}
+                </span>
+              </>
+            ) : undefined,
           current: pathname === '/compare',
         },
         { href: '/funding', text: 'Funding index', current: pathname === '/funding' },
         {
-          href: '/resources',
-          text: 'Resource library',
-          current: pathname === '/resources' || pathname.startsWith('/resources/'),
+          href: '/guidance-and-resources',
+          text: 'Guidance and resources',
+          current: pathname === '/guidance-and-resources' || pathname.startsWith('/guidance-and-resources/'),
         },
       ]
   // The NHS header script moves navigation items into its "More" list on narrow screens,
   // so React must replace the whole header, never single items, when the navigation changes.
-  const navigationKey = items.map((item) => `${item.href}|${item.text}|${item.current ? 1 : 0}`).join(';')
+  const navigationKey = items
+    .map((item) => `${item.href}|${item.text}|${item.ariaLabel ?? ''}|${item.current ? 1 : 0}`)
+    .join(';')
 
   return (
     <>
@@ -113,20 +124,16 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
       />
       {fullWidth ? (
         // The home page replaces the template's main block: each band holds its own width container.
-        <main id="maincontent">{children}</main>
+        children
       ) : (
-        <div className="nhsuk-width-container">
-          <main className="nhsuk-main-wrapper" id="maincontent">
-            {children}
-          </main>
-        </div>
+        // Each page renders Page, which supplies beforeContent and the main wrapper.
+        <div className="nhsuk-width-container">{children}</div>
       )}
       <Footer
         meta={{
           items: [
             { href: '/cookies', text: 'Cookies' },
             { href: PORTAL_PATHS.dashboard, text: PORTAL_NAME },
-            ...(AUTH_DISABLED ? [] : [{ href: '/manage-data', text: 'Manage data' }]),
             ...(isPortal ? [{ href: '/supplier-portal/clear-data', text: 'Clear data' }] : []),
           ],
         }}

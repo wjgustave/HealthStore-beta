@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/after-appointment",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/after-appointment",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/after-appointment",
+  "status": 200,
+  "title": "After a patient appointment — NHS HealthStore",
+  "h1": "After a patient appointment",
+  "state": "javascript-off",
+  "width": 320
+}

@@ -1,35 +1,24 @@
-import { Fragment } from 'react'
 import Link from 'next/link'
 import { ActionLink } from '@/components/nhsuk/ActionLink'
-import { Card } from '@/components/nhsuk/Card'
 import { Images } from '@/components/nhsuk/Images'
-import { Tag } from '@/components/nhsuk/Tag'
 import { ProcessSteps } from '@/components/storytelling'
 
 const WHAT_WE_DO = [
   {
-    title: 'Assurance support',
-    body: 'We centrally hold supplier assurance evidence — completed DTAC, accessibility audit, security certifications and more - which are reviewed and monitored for expiry. We make assurance easier and faster by providing access to source documents in your workspace once verified for your local assurance purposes.',
+    title: 'Reduce assurance duplication',
+    body: 'We hold supplier-completed DTAC and assurance evidence centrally. We make assurance easier and faster by providing access to source documents to support your local assurance processes.',
   },
   {
-    title: 'Opportunity identification',
-    body: 'We learn of the local, unmet needs from published population data — QOF registers, secondary care activity and waiting lists — helping you address priority unmet needs.',
+    title: 'Shorter procurement lead times',
+    body: 'Each product comes with a buyer pack: route notes, standard terms and pricing for verified NHS buyers. It’s designed to cut procurement lead time from months to weeks.',
   },
   {
-    title: 'Procurement and commercial support',
-    body: 'We provide Buyer Packs and commercial route notes, and standard terms and pricing transparency reduces procurement lead time from months to weeks.',
+    title: 'Deployment playbooks and guidance',
+    body: 'Each product has implementation guidance for the integration process. From staffing needs to go-live timelines and offers supplier support.',
   },
   {
-    title: 'Deployment and implementation',
-    body: 'Each product comes with an implementation manual that guides the integration process and offers supplier support.',
-  },
-  {
-    title: 'Performance and benefit tracking',
-    body: 'Once live, your workspace shows coverage, activation, retention and outcomes, benchmarked against peer deployments and categorised using an evidential basis.',
-  },
-  {
-    title: 'Ongoing support to improve',
-    body: 'Underperforming deployments are brought to your attention with actionable recommendations so that invitation, registration, and engagement continue to improve.',
+    title: 'Trackable benefits and performance',
+    body: 'Once a product is commissioned and live, the HealthStore Reporting Service will show activation, retention and outcomes, benchmarked against peer deployments.',
   },
 ]
 
@@ -62,15 +51,16 @@ const HOW_IT_WORKS = [
 ]
 
 const PATHWAYS = [
-  { href: '/catalogue/digital-therapeutics?condition=copd', title: 'COPD and pulmonary rehab', detail: 'Remote monitoring and self-management', tags: ['NICE HTG736', 'NICE HTG718'] },
-  { href: '/catalogue/digital-therapeutics?condition=cardiac_rehab', title: 'Cardiac rehabilitation', detail: 'Digital post-event rehab programme', tags: ['NICE HTG761'] },
+  { href: '/catalogue/copd-and-pulmonary-rehab', title: 'COPD and pulmonary rehab', tags: ['HTG736', 'HTG718'] },
+  { href: '/catalogue/cardiac-rehabilitation', title: 'Cardiac rehabilitation', tags: ['HTG761'] },
 ]
 
 /**
  * Storytelling intro for the public home (what we do / how it works / pathways).
  * Each section is a full-width band (white `app-band`, or the page grey) holding an NHS width
  * container. Inside: `.nhsuk-heading-l` titles, intros in a two-thirds column,
- * `.nhsuk-card-group` one-third card columns and a numbered list.
+ * a single full-width column for each heading and paragraph,
+ * and steps whose numbers are blue circles.
  */
 export function HomeStorytelling() {
   return (
@@ -80,20 +70,16 @@ export function HomeStorytelling() {
           <div className="nhsuk-grid-row">
             <div className="nhsuk-grid-column-two-thirds">
               <h2 id="home-what-heading" className="nhsuk-heading-l">What the NHS HealthStore addresses</h2>
-              <p>
-                It reduces the burden on local teams by bringing supplier evidence, NICE recommendations and commercial
-                support together in one place. Commissioners retain all commissioning, clinical safety, assurance and
-                deployment accountability.
-              </p>
             </div>
           </div>
-          <ul className="nhsuk-grid-row nhsuk-card-group">
+          <div className="nhsuk-grid-row">
             {WHAT_WE_DO.map((item) => (
-              <li key={item.title} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
-                <Card heading={{ text: item.title, size: 'm' }} description={item.body} headingLevel={3} />
-              </li>
+              <div key={item.title} className="nhsuk-grid-column-full">
+                <h3 className="nhsuk-heading-m">{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -115,7 +101,7 @@ export function HomeStorytelling() {
               </p>
             </div>
           </div>
-          {/* Clickable card markup from nhsuk-frontend card template, with next/link and tags inside. */}
+          {/* Clickable card markup from nhsuk-frontend card template, with next/link inside. */}
           <ul className="nhsuk-grid-row nhsuk-card-group">
             {PATHWAYS.map((p) => (
               <li key={p.href} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
@@ -124,15 +110,7 @@ export function HomeStorytelling() {
                     <h3 className="nhsuk-card__heading nhsuk-heading-m">
                       <Link className="nhsuk-card__link" href={p.href}>{p.title}</Link>
                     </h3>
-                    <p className="nhsuk-card__description">{p.detail}</p>
-                    <p className="nhsuk-u-margin-bottom-0">
-                      {p.tags.map((tag, i) => (
-                        <Fragment key={tag}>
-                          {i > 0 ? ' ' : null}
-                          <Tag text={tag} colour="blue" />
-                        </Fragment>
-                      ))}
-                    </p>
+                    <p className="nhsuk-body-s nhsuk-u-margin-bottom-0">{p.tags.join(', ')}</p>
                   </div>
                 </div>
               </li>

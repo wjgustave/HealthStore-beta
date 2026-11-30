@@ -384,7 +384,7 @@
             <div class="node hub"><span class="nm">Product catalogue</span><span class="url">/catalogue</span></div>
             <ul>
               <li>
-                <div class="node hub"><span class="nm">Digital therapeutics (filterable list)</span><span class="url">/catalogue/digital-therapeutics</span></div>
+                <div class="node hub"><span class="nm">Condition or pathway page (one per pathway)</span><span class="url">/catalogue/[pathway]</span></div>
                 <ul>
                   <li>
                     <div class="node detail"><span class="nm">Product detail page</span><span class="url">/apps/[slug]</span></div>
@@ -405,12 +405,12 @@
             <div class="node"><span class="nm">Funding index</span><span class="url">/funding</span></div>
           </li>
           <li>
-            <div class="node hub"><span class="nm">Resource library</span><span class="url">/resources</span></div>
+            <div class="node hub"><span class="nm">Guidance and resources</span><span class="url">/guidance-and-resources</span></div>
             <ul>
-              <li><div class="node"><span class="nm">Guidance</span><span class="url">/resources/guidance</span></div></li>
-              <li><div class="node"><span class="nm">News</span><span class="url">/resources/news</span></div></li>
-              <li><div class="node"><span class="nm">Campaigns</span><span class="url">/resources/campaigns</span></div></li>
-              <li><div class="node"><span class="nm">Case studies</span><span class="url">/resources/case-studies</span></div></li>
+              <li><div class="node"><span class="nm">Guidance</span><span class="url">/guidance-and-resources/guidance</span></div></li>
+              <li><div class="node"><span class="nm">News</span><span class="url">/guidance-and-resources/news</span></div></li>
+              <li><div class="node"><span class="nm">Campaigns</span><span class="url">/guidance-and-resources/campaigns</span></div></li>
+              <li><div class="node"><span class="nm">Case studies</span><span class="url">/guidance-and-resources/case-studies</span></div></li>
             </ul>
           </li>
           <li>
@@ -450,7 +450,7 @@
           <span class="item">Product catalogue</span>
           <span class="item">Comparison tool <span style="background:var(--white);color:var(--nhs-blue);border-radius:999px;padding:0 1.4mm;font-size:6.5pt;font-weight:800;">2</span></span>
           <span class="item">Funding index</span>
-          <span class="item">Resource library</span>
+          <span class="item">Guidance and resources</span>
         </div>
         <div class="phase"><b>ALPHA</b> This is a new service — your feedback will help us improve it.</div>
         <div class="body">page content</div>
@@ -468,7 +468,7 @@
         <tr><td>Product catalogue</td><td><code>/catalogue</code></td><td>Always visible</td></tr>
         <tr><td>Comparison tool</td><td><code>/compare</code></td><td>Shows a count badge when products are in the compare basket</td></tr>
         <tr><td>Funding index</td><td><code>/funding</code></td><td>Always visible</td></tr>
-        <tr><td>Resource library</td><td><code>/resources</code></td><td>Always visible</td></tr>
+        <tr><td>Guidance and resources</td><td><code>/guidance-and-resources</code></td><td>Always visible</td></tr>
       </table>
       <h3>Persistent furniture</h3>
       <ul class="plain" style="font-size:8.5pt;">
@@ -506,7 +506,7 @@
     <tr>
       <td><strong>Home</strong></td><td><code>/</code></td><td><span class="tag public">Content</span></td>
       <td>Landing page: value proposition hero, “how HealthStore works” storytelling, supported pathways, case-study highlights.</td>
-      <td>Find out more → About · pathway chips → filtered catalogue · see all case studies</td>
+      <td>Find out more → About · pathway chips → condition or pathway page · see all case studies</td>
     </tr>
     <tr>
       <td><strong>About / How it helps</strong></td><td><code>/about</code></td><td><span class="tag public">Content</span></td>
@@ -515,13 +515,13 @@
     </tr>
     <tr>
       <td><strong>Product catalogue</strong></td><td><code>/catalogue</code></td><td><span class="tag public">Content</span></td>
-      <td>Catalogue hub: browse digital therapeutics by care pathway (condition cards with product counts) plus a “coming soon” roadmap strip.</td>
-      <td>Pick a condition → filtered list · Browse all products</td>
+      <td>Catalogue hub: browse digital therapeutics by care pathway (one card per condition or pathway) plus a “coming soon” roadmap list.</td>
+      <td>Pick a condition or pathway → its own page</td>
     </tr>
     <tr>
-      <td><strong>Digital therapeutics list</strong></td><td><code>/catalogue/digital-therapeutics</code></td><td><span class="tag public">Content</span></td>
-      <td>Search and filter the assured product list; product cards summarise each offer; related-content links in the sidebar.</td>
-      <td>Filter/search · View product details · Add to compare</td>
+      <td><strong>Condition or pathway page</strong></td><td><code>/catalogue/[pathway]</code><br>e.g. <code>/catalogue/copd-and-pulmonary-rehab</code>, <code>/catalogue/cardiac-rehabilitation</code></td><td><span class="tag public">Content</span></td>
+      <td>The assured products for one condition or pathway, as product cards; products not available to commission are listed under “Not on the Commissioning Store”.</td>
+      <td>View product details · Add to compare</td>
     </tr>
     <tr>
       <td><strong>Product detail page</strong></td><td><code>/apps/[slug]</code></td><td><span class="tag cta">Action</span></td>
@@ -544,12 +544,12 @@
       <td>Open external funding links · jump to related product pages</td>
     </tr>
     <tr>
-      <td><strong>Resource library</strong></td><td><code>/resources</code></td><td><span class="tag public">Content</span></td>
+      <td><strong>Guidance and resources</strong></td><td><code>/guidance-and-resources</code></td><td><span class="tag public">Content</span></td>
       <td>Hub for supporting content, fanning out to four collections.</td>
       <td>Choose a collection (guidance / news / campaigns / case studies)</td>
     </tr>
     <tr>
-      <td><strong>Guidance · News · Campaigns · Case studies</strong></td><td><code>/resources/…</code> (4 pages)</td><td><span class="tag public">Content</span></td>
+      <td><strong>Guidance · News · Campaigns · Case studies</strong></td><td><code>/guidance-and-resources/…</code> (4 pages)</td><td><span class="tag public">Content</span></td>
       <td>Collection pages: commissioning guidance, service news, active campaigns, and real-world case studies referenced from the home page.</td>
       <td>Read · cross-links between collections and back to home</td>
     </tr>
@@ -580,7 +580,7 @@
     <div class="arrow"><span>→</span></div>
     <div class="step"><span class="st-title">2 · Browse</span><span class="st-url">/catalogue</span><span class="st-desc">Chooses a condition / pathway from the hub cards.</span></div>
     <div class="arrow"><span>→</span></div>
-    <div class="step"><span class="st-title">3 · Filter</span><span class="st-url">/catalogue/digital-therapeutics</span><span class="st-desc">Searches and filters the assured list; scans product cards.</span></div>
+    <div class="step"><span class="st-title">3 · Choose a pathway</span><span class="st-url">/catalogue/[pathway]</span><span class="st-desc">Opens the condition or pathway page; scans its product cards.</span></div>
     <div class="arrow"><span>→</span></div>
     <div class="step"><span class="st-title">4 · Assess</span><span class="st-url">/apps/[slug]</span><span class="st-desc">Reviews the product profile: evidence, commercial terms, implementation and NHS experience.</span></div>
     <div class="arrow"><span>→</span></div>
@@ -631,7 +631,7 @@
 
   <div class="flow-label">A — Compare shortlisted products (entered from catalogue, product pages, or header)</div>
   <div class="flow">
-    <div class="step start"><span class="st-title">Catalogue or product page</span><span class="st-url">/catalogue/… or /apps/[slug]</span><span class="st-desc">Taps “Add to compare” on up to 4 products; header badge counts the basket.</span></div>
+    <div class="step start"><span class="st-title">Catalogue or product page</span><span class="st-url">/catalogue/… or /apps/[slug]</span><span class="st-desc">Ticks “Add to compare” on up to 4 products; header badge counts the basket.</span></div>
     <div class="arrow"><span>→</span></div>
     <div class="step"><span class="st-title">Comparison tool</span><span class="st-url">/compare</span><span class="st-desc">Reviews products side by side; removes items or clears all.</span></div>
     <div class="arrow"><span>→</span></div>
@@ -649,13 +649,13 @@
     <div class="step end"><span class="st-title">Related product</span><span class="st-url">/apps/[slug]</span><span class="st-desc">Or jumps straight to a product the funding applies to.</span></div>
   </div>
 
-  <div class="flow-label" style="margin-top:5mm;">C — Learn and build confidence (entered from header, home, or catalogue sidebar)</div>
+  <div class="flow-label" style="margin-top:5mm;">C — Learn and build confidence (entered from header or home)</div>
   <div class="flow">
-    <div class="step start"><span class="st-title">Resource library</span><span class="st-url">/resources</span><span class="st-desc">Chooses a collection from the hub.</span></div>
+    <div class="step start"><span class="st-title">Guidance and resources</span><span class="st-url">/guidance-and-resources</span><span class="st-desc">Chooses a collection from the hub.</span></div>
     <div class="arrow"><span>→</span></div>
-    <div class="step"><span class="st-title">Guidance</span><span class="st-url">/resources/guidance</span><span class="st-desc">Commissioning guidance; cross-links to case studies and news.</span></div>
+    <div class="step"><span class="st-title">Guidance</span><span class="st-url">/guidance-and-resources/guidance</span><span class="st-desc">Commissioning guidance; cross-links to case studies and news.</span></div>
     <div class="arrow"><span>→</span></div>
-    <div class="step"><span class="st-title">Case studies</span><span class="st-url">/resources/case-studies</span><span class="st-desc">Real-world proof points (also surfaced on the home page).</span></div>
+    <div class="step"><span class="st-title">Case studies</span><span class="st-url">/guidance-and-resources/case-studies</span><span class="st-desc">Real-world proof points (also surfaced on the home page).</span></div>
     <div class="arrow"><span>→</span></div>
     <div class="step end"><span class="st-title">Catalogue</span><span class="st-url">/catalogue</span><span class="st-desc">Confidence built, moves into the primary flow.</span></div>
   </div>
@@ -679,7 +679,7 @@
   <h2>07 · Product detail page anatomy <span style="font-size:10pt; color:var(--grey-1); font-weight:400;">— the service's key template (<code style="font-size:9pt;">/apps/[slug]</code>), as live on myCOPD and Luscii</span></h2>
   <div class="anatomy">
     <div class="page-wire" style="flex: 0 0 118mm;">
-      <div class="zone" style="padding:1.4mm 3mm; background:var(--grey-4); color:var(--grey-1);">Breadcrumb: Product catalogue → Digital therapeutics → {product}</div>
+      <div class="zone" style="padding:1.4mm 3mm; background:var(--grey-4); color:var(--grey-1);">Breadcrumb: Product catalogue → {condition or pathway} → {product}</div>
       <div class="zone" style="background:var(--nhs-blue); color:var(--white);"><span class="z-label" style="background:var(--white); color:var(--nhs-blue);">1</span><b style="color:var(--white);">Hero &amp; proposition</b><br>Product name, supplier, pathway tags, proposition, quick facts (NICE reference · assurance status)</div>
       <div class="zone" style="background:#fff0f0;"><span class="z-label">2</span><b>Primary actions</b><br>Express interest (primary CTA) · Add to compare</div>
       <div class="zone"><span class="z-label">3</span><b>Commissioning snapshot</b><br>Platform · Indicative cost · Technical integration · Live NHSE sites — each tile deep-links into the page</div>

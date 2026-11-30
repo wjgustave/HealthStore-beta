@@ -1,16 +1,17 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { getAllAppsUnfiltered, getAppBySlug } from '@/lib/data'
+import { getAllApps, getAllAppsUnfiltered, getAppBySlug } from '@/lib/data'
+import { catalogueTrailForApp } from '@/lib/cataloguePathways'
 import { getPdpPageModel, pdpSectionPath, type PdpSearchParams } from '@/lib/pdpPageModel'
 import PdpFrame from '@/components/product/PdpFrame'
+import PdpSectionPage from '@/components/product/PdpSectionPage'
 import PdpExpressInterestCallout from '@/components/product/PdpExpressInterestCallout'
-import PdpOverviewSummary from '@/components/product/PdpOverviewSummary'
 import { PdpCommissioningSnapshot } from '@/components/PdpCommissioningSnapshot'
-import { overviewParagraphs, usesSummaryOverview } from '@/lib/pdpSummary'
-import { MaturityBadge, SupervisionBadge, ConditionTag, AlertBox } from '@/components/Badges'
+import { overviewParagraphs } from '@/lib/pdpSummary'
+import { ConditionSupervisionLine, MaturityBadge, AlertBox } from '@/components/Badges'
 import { Tag } from '@/components/nhsuk/Tag'
-import { CompareToggleButton } from '@/components/CompareToggleButton'
+import { CompareCheckbox } from '@/components/CompareCheckbox'
 import { isMarketPreview } from '@/lib/marketPreview'
 import { PdpShareRegion } from '@/components/PdpSharePrintContext'
 
@@ -25,9 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /**
- * Product overview — hero, alerts and commissioning snapshot. The narrative
- * sections each live on their own page under /apps/[slug]/[section] and are
- * reached from the side nav (see app/apps/[slug]/[section]/page.tsx).
+ * A product's address. A product with section pages shows its first page here,
+ * named after the product (see components/product/PdpSectionPage.tsx). A
+ * product without section pages shows the overview: hero, alerts and
+ * commissioning snapshot.
  */
 export default async function AppPage({
   params,
@@ -40,20 +42,19 @@ export default async function AppPage({
   const model = await getPdpPageModel(slug, await searchParams)
   if (!model) notFound()
 
-  const { app, narrative, commissioningCards, hasNhsExperience, hasPdpAlerts, heroProposition, showNarrativeSpine, sections } = model
+  const firstPage = model.sections.find((s) => s.id === 'how-it-helps')
+  if (firstPage) return <PdpSectionPage model={model} current={firstPage} />
+
+  const { app, commissioningCards, hasNhsExperience, hasPdpAlerts, heroProposition } = model
   const marketPreview = isMarketPreview(app)
-  // Summary-style overview (Luscii only for now): no action buttons or snapshot;
-  // one short block per section page instead of the plain-English overview.
-  const summaryOverview = usesSummaryOverview(app.slug) && showNarrativeSpine
   // Plain-English overview paragraphs from content/apps/{slug}.json (optional).
-  const overview = summaryOverview ? [] : overviewParagraphs(app)
+  const overview = overviewParagraphs(app)
 
   return (
     <PdpFrame
       model={model}
       breadcrumb={[
-        { label: 'Product catalogue', href: '/catalogue' },
-        { label: 'Digital therapeutics', href: '/catalogue/digital-therapeutics' },
+        ...catalogueTrailForApp(app, getAllApps()),
         { label: app.app_name },
       ]}
     >
@@ -74,37 +75,29 @@ export default async function AppPage({
         )}
         <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
         <span className="nhsuk-caption-xl nhsuk-caption--bottom">{app.supplier_name}</span>
-        <p className="nhsuk-u-margin-bottom-4">
-          {(app.condition_tags ?? []).map((t: string) => (
-            <span key={t}>
-              <ConditionTag tag={t} />{' '}
-            </span>
-          ))}
-          {app.supervision_model ? <><SupervisionBadge model={app.supervision_model} />{' '}</> : null}
-          {app.maturity_level ? <><MaturityBadge level={app.maturity_level} hideEstablished />{' '}</> : null}
-          {app.content_confidence && app.content_confidence !== 'Confirmed' && (
-            <Tag
-              text={app.content_confidence}
-              colour={app.content_confidence === 'Supplier-reported' ? 'blue' : 'orange'}
-            />
-          )}
-        </p>
+        <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
+        {app.maturity_level && !app.hide_maturity_tag ? <MaturityBadge level={app.maturity_level} hideEstablished /> : null}
+        {app.maturity_level && app.content_confidence && app.content_confidence !== 'Confirmed' ? ' ' : null}
+        {app.content_confidence && app.content_confidence !== 'Confirmed' ? (
+          <Tag
+            text={app.content_confidence}
+            colour={app.content_confidence === 'Supplier-reported' ? 'blue' : 'orange'}
+          />
+        ) : null}
         <p>{heroProposition}</p>
-        {!summaryOverview && (
-          <div className="nhsuk-button-group nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-4">
-            {!marketPreview && (
-              <Link
-                href={`/apps/${app.slug}/express-interest`}
-                className="nhsuk-button nhsuk-button--brand"
-                data-module="nhsuk-button"
-                draggable={false}
-              >
-                Get commissioning support
-              </Link>
-            )}
-            <CompareToggleButton appId={app.id} />
-          </div>
-        )}
+        <div className="nhsuk-u-margin-top-5">
+          {!marketPreview && (
+            <Link
+              href={`/apps/${app.slug}/express-interest`}
+              className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-4"
+              data-module="nhsuk-button"
+              draggable={false}
+            >
+              Get commissioning support
+            </Link>
+          )}
+          <CompareCheckbox appId={app.id} appName={app.app_name} />
+        </div>
       </PdpShareRegion>
 
       {hasPdpAlerts ? (
@@ -114,9 +107,7 @@ export default async function AppPage({
         </PdpShareRegion>
       ) : null}
 
-      {summaryOverview ? (
-        <PdpOverviewSummary app={app} narrative={narrative} sections={sections} />
-      ) : marketPreview ? null : (
+      {marketPreview ? null : (
         <PdpShareRegion
           shareKey="commissioning-snapshot"
           label="Commissioning snapshot"
@@ -151,11 +142,9 @@ export default async function AppPage({
         </PdpShareRegion>
       )}
 
-      {!showNarrativeSpine && (
-        <PdpShareRegion shareKey="express-interest" label="Express interest callout" excludeFromShareUi>
-          <PdpExpressInterestCallout slug={app.slug} />
-        </PdpShareRegion>
-      )}
+      <PdpShareRegion shareKey="express-interest" label="Express interest callout" excludeFromShareUi>
+        <PdpExpressInterestCallout slug={app.slug} />
+      </PdpShareRegion>
     </PdpFrame>
   )
 }

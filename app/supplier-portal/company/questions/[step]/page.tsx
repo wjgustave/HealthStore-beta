@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import CompanyQuestionPage from '@/components/supplier-portal/CompanyQuestionPage'
 import { COMPANY_TASK, COMPANY_TITLE } from '@/lib/supplierCompany'
 import { PORTAL_SERVICE_NAME } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ step: string }>
 
@@ -27,5 +28,9 @@ export default async function CompanyQuestionRoute({ params }: { params: Params 
   const { step: raw } = await params
   const step = parseStep(raw)
   if (!step) notFound()
-  return <CompanyQuestionPage step={step} />
+  return (
+    <Page>
+      <CompanyQuestionPage step={step} />
+    </Page>
+  )
 }

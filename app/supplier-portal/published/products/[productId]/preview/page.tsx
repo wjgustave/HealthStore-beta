@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import ProductPagePreview from '@/components/supplier-portal/ProductPagePreview'
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productPageBase } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -18,8 +19,8 @@ export default async function ProductPagePreviewPage({ params }: { params: Param
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <>
+    <Page>
       <ProductPagePreview productId={product.id} base={productPageBase(product)} />
-    </>
+    </Page>
   )
 }

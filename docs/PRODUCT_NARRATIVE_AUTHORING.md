@@ -87,7 +87,7 @@ Values matching "not confirmed / unknown / pending" resolve to weaker statuses; 
 const ACME_NARRATIVE: ProductNarrative = { /* ... */ }
 
 export function getProductNarrative(slug: string): ProductNarrative | null {
-  if (slug === 'luscii') return LUSCII_NARRATIVE
+  if (slug === 'luscii-copd') return LUSCII_NARRATIVE
   // ...
   if (slug === 'acme') return ACME_NARRATIVE
   return null

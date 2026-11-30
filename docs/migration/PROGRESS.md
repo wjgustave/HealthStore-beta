@@ -9,7 +9,7 @@ Session protocol for the design-system rebuild. Read the plan, this file and `RE
 - App: Next.js development server on http://localhost:3002 (`npm run dev -- -p 3002`, webpack).
 - Baseline environment (from `.env.local`, values only): `NEXT_PUBLIC_DISABLE_AUTH` unset so authentication is off, `NEXT_PUBLIC_ALPHA_LINE` unset so the cookie banner is on, `NEXT_PUBLIC_AI_ADVISOR_ENABLED` unset so the advisor is hidden.
 - Packages: `nhsuk-frontend` 10.7.2 and `govuk-frontend` 6.6.0. Removed `nhsuk-frontend-v10` (`npm:nhsuk-frontend@^10.6.1`), `tailwindcss` ^4 and `@tailwindcss/postcss` ^4. `lucide-react` and `clsx` stay for the AI advisor. `axe-core` and `html-validate` are development dependencies for the checks.
-- Exceptions: E1 to E10 in `EXCEPTIONS.md`. Decisions D1 to D13 unchanged; no new decisions.
+- Exceptions: E1 to E16 in `EXCEPTIONS.md`. Decisions D1 to D13 unchanged; no new decisions.
 
 ## Routes
 
@@ -42,7 +42,7 @@ All pass on 17 November 2026. Commands are in `RECORD.md` section 1.
 - Screen readers: NVDA with Firefox, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome.
 - Voice control and screen magnification.
 - Content review of the strings in `RECORD.md` section 10.
-- Design review of the decisions and exceptions E1 to E10, including the home page bands (E10).
+- Design review of the decisions and exceptions E1 to E16, including the home page bands (E10), the comparison count (E11), the hero illustration (E12), the step numbers (E13), the case study images (E14), the disabled compare hint (E15) and the product side navigation (E16).
 - Frutiger licence for self-hosting on the deployment domains (D8).
 - Usability testing of confirm pages instead of modals (D4), banners instead of toasts (D5), and the compare control.
 
@@ -91,7 +91,7 @@ D1 to D12 stay as agreed. These are notes, not new decisions:
 - `$govuk-spacing-points` is the NHS scale. `$govuk-spacing-responsive-scale` is a separate `!default` map and still has the GOV.UK pixel values.
 - Manage data and Clear data are not in the new footer. Their confirm pages are phase 3 (D4).
 - The signed-in organisation line is not in the header. The header has no slot for it yet.
-- When the compare basket has items, the count is part of the navigation link text.
+- When the compare basket has items, the count is a number in a circle on the Comparison tool link (E11). The link's accessible name says how many are selected.
 - The section 13 sweep of the whole repository is phase 5. The harness currently checks the new shell and `app.scss`.
 
 ## Phases 2 to 6

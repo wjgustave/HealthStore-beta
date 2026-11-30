@@ -4,6 +4,7 @@ import SupplierOnboardingTaskList from '@/components/supplier-onboard/SupplierOn
 import { PortalBreadcrumb } from '@/components/supplier-portal/PortalBreadcrumb'
 import { ONBOARDING_NOTICE, SERVICE_NAME } from '@/lib/supplierOnboarding'
 import { ONBOARDING_FORMS, PORTAL_PATHS, findOnboardingForm } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ formId: string }>
 
@@ -26,14 +27,17 @@ export default async function SupplierOnboardFormPage({ params }: { params: Para
   if (!form) notFound()
 
   return (
-    <>
-      <PortalBreadcrumb
-        items={[
-          { label: 'Product management', href: PORTAL_PATHS.products },
-          { label: 'Product onboarding', href: PORTAL_PATHS.onboard },
-          { label: form.productName },
-        ]}
-      />
+    <Page
+      beforeContent={
+        <PortalBreadcrumb
+          items={[
+            { label: 'Product management', href: PORTAL_PATHS.products },
+            { label: 'Product onboarding', href: PORTAL_PATHS.onboard },
+            { label: form.productName },
+          ]}
+        />
+      }
+    >
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <h1 className="nhsuk-heading-xl">
@@ -48,6 +52,6 @@ export default async function SupplierOnboardFormPage({ params }: { params: Para
           <SupplierOnboardingTaskList formId={form.id} />
         </div>
       </div>
-    </>
+    </Page>
   )
 }

@@ -43,7 +43,7 @@ export default function ConfirmationStep() {
           <h2 className="nhsuk-heading-m nhsuk-u-margin-top-6">Support for success</h2>
           <p>
             Our{' '}
-            <Link href="/resources" className="nhsuk-link nhsuk-link--no-visited-state">
+            <Link href="/guidance-and-resources" className="nhsuk-link nhsuk-link--no-visited-state">
               commissioning toolkits
             </Link>{' '}
             offer best practice and guidance for making the most of a commissioned DTx.

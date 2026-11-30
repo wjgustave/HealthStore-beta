@@ -9,7 +9,9 @@ export type ProcessStep = {
 }
 
 /**
- * Numbered process steps as an NHS numbered list with a heading per step.
+ * Numbered process steps. The number is an NHS blue circle (E13), the same
+ * treatment as the NHS Notify home page. The list marker is hidden so the
+ * circle is the only number.
  */
 export function ProcessSteps({
   steps,
@@ -19,13 +21,18 @@ export function ProcessSteps({
   className?: string
 }) {
   return (
-    <ol className={`nhsuk-list nhsuk-list--number${className ? ` ${className}` : ''}`}>
+    <ol className={`app-steps${className ? ` ${className}` : ''}`}>
       {steps.map((step, i) => (
         <li key={i}>
           <div className="nhsuk-grid-row">
             <div className={step.media ? 'nhsuk-grid-column-one-half' : 'nhsuk-grid-column-full'}>
-              <h3 className="nhsuk-heading-m nhsuk-u-margin-bottom-3">{step.title}</h3>
-              {typeof step.description === 'string' ? <p>{step.description}</p> : step.description}
+              <h3 className="nhsuk-heading-m nhsuk-u-margin-bottom-3 app-step__heading">
+                <span className="app-step__number">{i + 1}</span>
+                <span className="app-step__title">{step.title}</span>
+              </h3>
+              <div className="app-step__body">
+                {typeof step.description === 'string' ? <p>{step.description}</p> : step.description}
+              </div>
             </div>
             {step.media ? <div className="nhsuk-grid-column-one-half">{step.media}</div> : null}
           </div>

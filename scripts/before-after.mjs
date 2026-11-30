@@ -37,7 +37,16 @@ const beforeRows = new Map(before.results.map((row) => [key(row), row]))
 const afterRows = new Map(after.results.map((row) => [key(row), row]))
 const exists = (dir, slug, state, width) => fs.existsSync(path.join(root, 'docs/migration', dir, slug, state, `${width}.png`))
 
-const routes = baselineRoutes()
+/** Pages captured earlier that no longer exist. Their captures stay as history. */
+const REMOVED = {
+  '/catalogue/digital-therapeutics':
+    'Removed on 25 November 2026. Each condition or pathway now has its own page at /catalogue/{pathway}, and this URL shows the page not found page. See docs/CATALOGUE_CONDITION_PAGES.md.',
+}
+
+const routes = [
+  ...baselineRoutes(),
+  ...Object.keys(REMOVED).map((p) => ({ path: p, group: 'removed', kind: 'removed' })),
+]
 const groups = [...new Set(routes.map((r) => r.group))]
 const states = Object.keys(STATE_LABELS)
 
@@ -57,7 +66,12 @@ function section(route) {
   const rows = states
     .map((state) => ({ state, before: beforeRows.get(`${state} ${route.path}`), after: afterRows.get(`${state} ${route.path}`) }))
     .filter((r) => r.before || r.after)
-  if (!rows.length) return ''
+  if (!rows.length) {
+    return `<section class="nhsuk-u-margin-bottom-7" id="${escape(slug)}">
+<h2 class="nhsuk-heading-m"><code>${escape(route.path)}</code></h2>
+<p class="nhsuk-body">No captures yet. This page was added after the last capture run.</p>
+</section>`
+  }
   const heading = rows.find((r) => r.after?.h1)?.after.h1 ?? rows.find((r) => r.before?.h1)?.before.h1 ?? ''
   const blocks = rows
     .map(({ state, before: b, after: a }) => {
@@ -82,6 +96,7 @@ ${widths
   return `<section class="nhsuk-u-margin-bottom-7" id="${escape(slug)}">
 <h2 class="nhsuk-heading-m"><code>${escape(route.path)}</code></h2>
 ${heading ? `<p class="nhsuk-body">Heading: ${escape(heading)}</p>` : ''}
+${REMOVED[route.path] ? `<p class="nhsuk-body">${escape(REMOVED[route.path])}</p>` : ''}
 ${blocks}
 </section>`
 }

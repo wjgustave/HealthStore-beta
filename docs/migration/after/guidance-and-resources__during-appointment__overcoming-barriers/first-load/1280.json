@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/during-appointment/overcoming-barriers",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/during-appointment/overcoming-barriers",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/during-appointment/overcoming-barriers",
+  "status": 200,
+  "title": "Overcoming barriers to using digital therapeutics (DTx) — NHS HealthStore",
+  "h1": "Overcoming barriers to using digital therapeutics (DTx)",
+  "state": "first-load",
+  "width": 1280
+}

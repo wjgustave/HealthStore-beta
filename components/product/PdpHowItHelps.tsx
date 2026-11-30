@@ -3,6 +3,7 @@ import type { ProductNarrative } from '@/lib/content/productModel'
 import { PdpSection } from '@/components/PdpSection'
 import { pdpSectionTitle } from '@/lib/pdpSections'
 import PathwayDiagram from '@/components/exceptions/PathwayDiagram'
+import { productShortName } from '@/lib/productNames'
 
 /** "How it helps" section — what the product does and how it changes the pathway. */
 export default function PdpHowItHelps({ app, narrative }: { app: App; narrative: ProductNarrative }) {
@@ -28,7 +29,7 @@ export default function PdpHowItHelps({ app, narrative }: { app: App; narrative:
         <div>
           <h3 className="nhsuk-heading-s">How it changes the pathway</h3>
           <PathwayDiagram
-            productName={app.app_name}
+            productName={productShortName(app.app_name)}
             currentSteps={pathway.current_steps}
             futureSteps={pathway.future_steps}
           />

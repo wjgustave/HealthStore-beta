@@ -6,6 +6,7 @@ import {
   findManagedProduct,
   publishedProductHref,
 } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -22,10 +23,12 @@ export default async function PublishedProductConfirmationPage({ params }: { par
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <PublishedPageConfirmation
-      pageId={product.id}
-      title={product.name}
-      editHref={publishedProductHref(product.id)}
-    />
+    <Page>
+      <PublishedPageConfirmation
+        pageId={product.id}
+        title={product.name}
+        editHref={publishedProductHref(product.id)}
+      />
+    </Page>
   )
 }

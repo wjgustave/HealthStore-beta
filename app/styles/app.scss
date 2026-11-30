@@ -46,9 +46,135 @@ html {
   }
 }
 
+// Exception E14: the home case study photographs are different shapes. An NHS card
+// image shows the whole picture, so the two one-half cards would be different
+// heights. Crop every one to the same short band. The featured face sits in the
+// upper part of its photograph.
+.app-case-study__img {
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
 // Exception E10: full-width white page band. NHS Frontend has no section background.
 .app-band {
   background-color: nhsuk-colour("white");
+}
+
+// Exception E12: on a full-width screen the text takes two-thirds and the
+// illustration one-third, and the illustration lines up with the bottom of the
+// button. Below the desktop breakpoint it stays in source order, under the button.
+.app-hero {
+  @include nhsuk-media-query($from: desktop) {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: $nhsuk-gutter;
+  }
+}
+
+.app-hero__heading,
+.app-hero__lede,
+.app-hero__action {
+  @include nhsuk-media-query($from: desktop) {
+    grid-column: 1;
+  }
+}
+
+.app-hero__lede {
+  @include nhsuk-media-query($from: desktop) {
+    margin-bottom: 0;
+  }
+}
+
+.app-hero__action {
+  @include nhsuk-media-query($from: desktop) {
+    margin-top: nhsuk-spacing(5);
+  }
+}
+
+// Exception E13: "How it works" numbers, matching the circles on the NHS Notify
+// home page. NHS numbered lists are plain decimals. The sizes are ems, as Notify
+// sizes them, so the circle stays in proportion to the heading.
+.app-steps {
+  list-style: none;
+  padding-left: 0;
+}
+
+.app-step__heading {
+  display: flex;
+}
+
+.app-step__number {
+  flex-shrink: 0;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background-color: nhsuk-colour("blue");
+  color: nhsuk-colour("white");
+  line-height: 2em;
+  text-align: center;
+}
+
+.app-step__title {
+  width: 85%;
+  padding: 0.3em 0 0 1.5em;
+}
+
+.app-step__body {
+  padding-left: 5.5em;
+}
+
+.app-hero .app-hero__figure {
+  @include nhsuk-media-query($from: desktop) {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: end;
+    width: auto;
+    max-width: none;
+    margin-top: 0;
+    // The button's own bottom margin sits under the button face. Matching it
+    // here puts the illustration on the button, not in that margin.
+    margin-bottom: nhsuk-spacing(5) + $nhsuk-button-shadow-size;
+  }
+}
+
+.app-hero .app-hero__figure .nhsuk-image__img {
+  @include nhsuk-media-query($from: desktop) {
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Exception E11: the number of products in the comparison tool, shown in a circle
+// beside the header link. NHS navigation items have no count. The link's own
+// underline is turned off here so it does not run through the circle; the words
+// keep an underline, which goes on hover and focus as the other header links do.
+.nhsuk-header__navigation-link:has(.app-nav-count) {
+  text-decoration: none;
+}
+
+.app-nav-label {
+  text-decoration: underline;
+}
+
+.nhsuk-header__navigation-link:hover .app-nav-label,
+.nhsuk-header__navigation-link:focus .app-nav-label {
+  text-decoration: none;
+}
+
+.app-nav-count {
+  display: inline-block;
+  min-width: nhsuk-spacing(4);
+  margin-left: nhsuk-spacing(2);
+  padding: 0 nhsuk-spacing(1);
+  border-radius: 50%;
+  background-color: nhsuk-colour("dark-blue");
+  color: nhsuk-colour("white");
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  @include nhsuk-font(16, $weight: bold);
+  line-height: nhsuk-spacing(4);
 }
 
 // Chart series colours. Exceptions pick a tone class; they never set a colour.
@@ -327,12 +453,86 @@ $app-chart-stripes: repeating-linear-gradient(
   .app-chart__swatch,
   .app-chart__tile,
   .app-pathway__column,
-  .app-pathway__step {
+  .app-pathway__step,
+  .app-nav-count,
+  .app-step__number {
     border: thin solid CanvasText;
+  }
+
+  .app-nav-count,
+  .app-step__number {
+    background-color: Canvas;
+    color: CanvasText;
   }
 
   .app-chart__bar--avoided,
   .app-chart__swatch--avoided {
     border-style: dashed;
   }
+}
+
+// Exception E15: NHS fades the hint of a disabled checkbox to half opacity. The compare
+// checkbox hint is the only explanation of why the box is disabled, so it keeps full
+// contrast. The NHS rule has three classes, so this one needs !important.
+.app-disabled-hint {
+  opacity: 1 !important;
+}
+
+// Exception E16: product section side navigation, copied from the NHS service
+// manual's own `app-side-nav` (NHS Notify uses the same design). No NHS, GOV.UK or
+// NHS App package publishes a side navigation. The service manual hides it below
+// desktop because it has a separate mobile menu; here it stays at every size,
+// because it is the only way between a product's section pages. Below desktop the
+// heading is larger and darker, and the links are always underlined.
+.app-side-nav {
+  @include nhsuk-responsive-margin(6, "bottom");
+}
+
+.app-side-nav__heading {
+  margin-top: 0;
+  margin-bottom: nhsuk-spacing(2) + nhsuk-spacing(1);
+  padding-top: nhsuk-spacing(1);
+  color: $nhsuk-secondary-text-colour;
+  @include nhsuk-font(19, $weight: bold, $line-height: 1.25);
+
+  @include nhsuk-media-query($until: desktop) {
+    color: $nhsuk-text-colour;
+    @include nhsuk-font-size(26, $line-height: 1.25);
+  }
+}
+
+.app-side-nav__list {
+  margin-bottom: 0;
+  @include nhsuk-font(16, $line-height: 1.3);
+
+  @include nhsuk-media-query($until: desktop) {
+    margin-bottom: nhsuk-spacing(2);
+    @include nhsuk-font-size(19, $line-height: 1.3);
+  }
+}
+
+.app-side-nav__item {
+  margin-bottom: 0;
+  padding-top: nhsuk-spacing(1);
+  padding-bottom: nhsuk-spacing(1);
+}
+
+// The bar sits in the gutter, so the current link lines up with the others.
+.app-side-nav__item--current {
+  margin-left: -(nhsuk-spacing(2) + nhsuk-spacing(1));
+  padding-left: nhsuk-spacing(2);
+  border-left: nhsuk-spacing(1) solid $nhsuk-brand-colour;
+}
+
+.app-side-nav__link {
+  @include nhsuk-link-style-default;
+  @include nhsuk-link-style-no-visited-state;
+
+  @include nhsuk-media-query($from: desktop) {
+    @include nhsuk-link-style-no-underline;
+  }
+}
+
+.app-side-nav__item--current .app-side-nav__link {
+  @include nhsuk-font-weight-bold;
 }

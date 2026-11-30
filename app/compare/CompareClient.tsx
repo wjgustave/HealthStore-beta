@@ -10,6 +10,7 @@ import {
 } from '@/lib/compareConditions'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
 import CompareNarrativeTables from '@/components/compare/CompareNarrativeTables'
+import { Page } from '@/components/app/Page'
 
 type Props = { allApps: App[] }
 
@@ -30,9 +31,7 @@ export default function CompareClient({ allApps }: Props) {
   const sharedTags = useMemo(() => sharedConditionTags(selected), [selected])
 
   return (
-    <>
-      <PageBreadcrumb items={[{ label: 'Comparison tool' }]} />
-
+    <Page beforeContent={<PageBreadcrumb items={[{ label: 'Comparison tool' }]} />}>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
         <h1 className="nhsuk-heading-xl">Comparison tool</h1>
@@ -67,6 +66,6 @@ export default function CompareClient({ allApps }: Props) {
       ) : (
         <CompareNarrativeTables selected={selected} onRemove={remove} />
       )}
-    </>
+    </Page>
   )
 }

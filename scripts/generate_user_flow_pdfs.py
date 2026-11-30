@@ -208,6 +208,22 @@ def field(c, x, y, w, h, label, value=""):
         c.drawString(x + 3, y + h / 2 - 1.5, value)
 
 
+def checkbox(c, x, y, label, hint="", checked=False, size=7):
+    rrect(c, x, y, size, size, r=0, fill=WHITE, stroke=TEXT, sw=0.8)
+    if checked:
+        c.setStrokeColor(TEXT)
+        c.setLineWidth(1)
+        c.line(x + size * 0.2, y + size * 0.5, x + size * 0.42, y + size * 0.25)
+        c.line(x + size * 0.42, y + size * 0.25, x + size * 0.82, y + size * 0.78)
+    c.setFillColor(TEXT)
+    c.setFont("Helvetica", 5)
+    c.drawString(x + size + 3, y + size - 5, label)
+    if hint:
+        c.setFillColor(MUTED)
+        c.setFont("Helvetica", 4)
+        c.drawString(x + size + 3, y + size - 11, hint)
+
+
 def ring(c, x, y, w, h, color=NHS_BLUE):
     c.setStrokeColor(color)
     c.setLineWidth(1.3)
@@ -247,7 +263,7 @@ def flow1():
             c.drawString(x + 8, y + h - 82 - i * 28, t)
             c.setFillColor(MUTED)
             c.setFont("Helvetica", 4)
-            c.drawString(x + 8, y + h - 90 - i * 28, "Click card → catalogue")
+            c.drawString(x + 8, y + h - 90 - i * 28, "Click card → pathway page")
             if i == 0:
                 ring(c, x + 4, y + h - 95, w - 8, 24)
 
@@ -255,17 +271,11 @@ def flow1():
         nav_bar(c, x, y + h - 10, w, active="Catalogue")
         c.setFillColor(TEXT)
         c.setFont("Helvetica-Bold", 6)
-        c.drawString(x + 4, y + h - 24, "Digital therapeutics")
+        c.drawString(x + 4, y + h - 24, "COPD and pulmonary rehab")
         c.setFillColor(MUTED)
         c.setFont("Helvetica", 4.5)
-        c.drawString(x + 4, y + h - 32, "Filter: COPD")
-        for i, t in enumerate(["COPD", "All"]):
-            rrect(c, x + 4 + i * 32, y + h - 46, 28, 8, r=2,
-                  fill=NHS_BLUE if i == 0 else WHITE, stroke=NHS_BLUE, sw=0.6)
-            c.setFillColor(WHITE if i == 0 else NHS_BLUE)
-            c.setFont("Helvetica", 4)
-            c.drawCentredString(x + 18 + i * 32, y + h - 43, t)
-        for i, (name, highlight) in enumerate([("myCOPD", True), ("Luscii", False), ("COPDHub", False)]):
+        c.drawString(x + 4, y + h - 32, "Product catalogue › COPD and pulmonary rehab")
+        for i, (name, highlight) in enumerate([("Luscii", False), ("myCOPD", True)]):
             yy = y + h - 70 - i * 32
             rrect(c, x + 4, yy, w - 8, 28, r=2,
                   fill=SOFT_BLUE if highlight else WHITE,
@@ -285,7 +295,7 @@ def flow1():
         nav_bar(c, x, y + h - 10, w, active="Catalogue")
         c.setFillColor(MUTED)
         c.setFont("Helvetica", 4)
-        c.drawString(x + 4, y + h - 20, "Catalogue › Digital therapeutics › myCOPD")
+        c.drawString(x + 4, y + h - 20, "Product catalogue › COPD and pulmonary rehab › myCOPD")
         c.setFillColor(TEXT)
         c.setFont("Helvetica-Bold", 7)
         c.drawString(x + 4, y + h - 34, "myCOPD")
@@ -293,7 +303,7 @@ def flow1():
         text_line(c, x + 4, y + h - 48, w * 0.6, 2, LINE)
         btn(c, x + 4, y + h - 66, 62, 12, "Express interest")
         ring(c, x + 3, y + h - 67, 64, 14)
-        btn(c, x + 70, y + h - 66, 58, 12, "Add to compare", primary=False)
+        checkbox(c, x + 70, y + h - 63, "Add to compare")
         rrect(c, x + 4, y + h - 110, w - 8, 32, r=2, fill=SOFT_BLUE, stroke=BORDER, sw=0.6)
         c.setFillColor(TEXT)
         c.setFont("Helvetica-Bold", 5)
@@ -328,7 +338,7 @@ def flow1():
     screens = []
     paints = [
         (1, "Home", "/", paint_home, None),
-        (2, "Catalogue", "/catalogue/digital-therapeutics?condition=copd", paint_catalogue, None),
+        (2, "COPD and pulmonary rehab", "/catalogue/copd-and-pulmonary-rehab", paint_catalogue, None),
         (3, "Product page", "/apps/mycopd", paint_pdp, "EOI CTA"),
         (4, "EOI start", "/apps/mycopd/express-interest", paint_eoi_start, "START"),
     ]
@@ -724,9 +734,9 @@ def flow4():
         nav_bar(c, x, y + h - 10, w, active="Catalogue")
         c.setFillColor(TEXT)
         c.setFont("Helvetica-Bold", 5)
-        c.drawString(x + 3, y + h - 22, "Digital therapeutics · COPD")
+        c.drawString(x + 3, y + h - 22, "COPD and pulmonary rehab")
         for i, (n, hl) in enumerate([("myCOPD", True), ("Luscii", False)]):
-            yy = y + h - 50 - i * 34
+            yy = y + h - 60 - i * 70
             rrect(c, x + 3, yy, w - 6, 30, r=2,
                   fill=SOFT_BLUE if hl else WHITE,
                   stroke=NHS_BLUE if hl else BORDER,
@@ -735,7 +745,7 @@ def flow4():
             c.setFont("Helvetica-Bold", 5)
             c.drawString(x + 6, yy + 16, n)
             btn(c, x + 6, yy + 4, 28, 8, "View", primary=hl)
-            btn(c, x + 38, yy + 4, 50, 8, "Add to compare", primary=False)
+            checkbox(c, x + 38, yy + 5, "Add to compare", size=6)
             if hl:
                 ring(c, x + 5, yy + 3, 30, 10)
 
@@ -745,13 +755,9 @@ def flow4():
         c.setFont("Helvetica-Bold", 6)
         c.drawString(x + 3, y + h - 24, "myCOPD")
         text_line(c, x + 3, y + h - 32, w * 0.7, 2, MUTED)
-        btn(c, x + 3, y + h - 52, 55, 11, "Add to compare")
-        ring(c, x + 2, y + h - 53, 57, 13)
-        btn(c, x + 62, y + h - 52, 48, 11, "Express interest", primary=False)
-        rrect(c, x + 3, y + h - 72, w - 6, 14, r=2, fill=SOFT_GREEN, stroke=NHS_GREEN, sw=0.6)
-        c.setFillColor(NHS_GREEN)
-        c.setFont("Helvetica", 4)
-        c.drawString(x + 6, y + h - 66, "Added to comparison (1/4)")
+        btn(c, x + 3, y + h - 46, 48, 11, "Express interest", primary=False)
+        checkbox(c, x + 3, y + h - 58, "Add to compare", "3 of 4 compare slots available", checked=True)
+        ring(c, x + 2, y + h - 59, 9, 9)
 
     def paint_pdp2(c, x, y, w, h):
         nav_bar(c, x, y + h - 10, w, active="Catalogue", compare_count=1)
@@ -759,12 +765,9 @@ def flow4():
         c.setFont("Helvetica-Bold", 6)
         c.drawString(x + 3, y + h - 24, "Luscii")
         text_line(c, x + 3, y + h - 32, w * 0.7, 2, MUTED)
-        btn(c, x + 3, y + h - 52, 55, 11, "Add to compare")
-        ring(c, x + 2, y + h - 53, 57, 13)
-        rrect(c, x + 3, y + h - 72, w - 6, 14, r=2, fill=SOFT_GREEN, stroke=NHS_GREEN, sw=0.6)
-        c.setFillColor(NHS_GREEN)
-        c.setFont("Helvetica", 4)
-        c.drawString(x + 6, y + h - 66, "Added to comparison (2/4)")
+        btn(c, x + 3, y + h - 46, 48, 11, "Express interest", primary=False)
+        checkbox(c, x + 3, y + h - 58, "Add to compare", "2 of 4 compare slots available", checked=True)
+        ring(c, x + 2, y + h - 59, 9, 9)
 
     def paint_nav_click(c, x, y, w, h):
         nav_bar(c, x, y + h - 10, w, active="Compare", compare_count=2)
@@ -801,11 +804,11 @@ def flow4():
 
     specs = [
         (1, "Home", "/", paint_home, None, NHS_BLUE),
-        (2, "Catalogue", "/catalogue/…?condition=copd", paint_cat, None, NHS_BLUE),
+        (2, "COPD and pulmonary rehab", "/catalogue/copd-and-pulmonary-rehab", paint_cat, None, NHS_BLUE),
         (3, "PDP · myCOPD", "/apps/mycopd", paint_pdp1, "Add 1", NHS_BLUE),
-        (4, "PDP · Luscii", "/apps/luscii", paint_pdp2, "Add 2", NHS_BLUE),
+        (4, "PDP · Luscii", "/apps/luscii-copd", paint_pdp2, "Add 2", NHS_BLUE),
         (5, "Header nav", "(any page)", paint_nav_click, "CTA", NHS_BLUE),
-        (6, "Compare view", "/compare?ids=mycopd,luscii", paint_compare, "END", NHS_GREEN),
+        (6, "Compare view", "/compare?ids=mycopd,luscii-copd", paint_compare, "END", NHS_GREEN),
     ]
     screens = []
     for i, (n, title, url, pfn, badge, col) in enumerate(specs):
@@ -822,7 +825,7 @@ def flow4():
     c.drawString(20, 56, "Rules visible in the journey")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7)
-    c.drawString(20, 42, "Same condition only · Max 4 · Toast confirms each add · Nav badge updates · Alt: add from catalogue cards")
+    c.drawString(20, 42, "Same condition only · Max 4 · Checkbox hint shows free slots · Nav badge updates · Alt: add from catalogue cards")
 
     c.showPage()
     c.save()

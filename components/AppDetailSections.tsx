@@ -415,7 +415,7 @@ export function shouldShowDemoAccess(app: any) {
 }
 
 const SUPPLIER_STUDIES_LINKS: Record<string, { href: string; label: string }> = {
-  luscii: {
+  'luscii-copd': {
     href: 'https://luscii.co.uk/evidence#:~:text=Published%20Luscii%20Studies',
     label: 'Published Luscii studies',
   },

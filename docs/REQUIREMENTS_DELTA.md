@@ -79,7 +79,7 @@
 
 | ID | Status | Baseline behaviour | New / changed behaviour | Traceability |
 |----|--------|--------------------|--------------------------|--------------|
-| **CAT-005** | New/Changed | Catalogue card signals. | Catalogue card funding signal relabelled from "Funding opportunities" to **"Related funding"** (applies to Find apps results and condition catalogue). | [`app/apps/CatalogueClient.tsx`](../app/apps/CatalogueClient.tsx) |
+| **CAT-005** | New/Changed | Catalogue card signals. | Catalogue card funding signal relabelled from "Funding opportunities" to **"Related funding"** (applies to Find apps results and condition catalogue). | [`components/catalogue/ProductCard.tsx`](../components/catalogue/ProductCard.tsx) |
 | **CMP-001** | Changed | Summary strip + grouped matrix (three groups). | Comparison now renders a **decision workspace** of fixed task groups with **persona lenses** (All, Clinical safety, Finance & procurement, IG & assurance) that emphasise — but do not reorder — matching groups. The legacy matrix view is built but not surfaced. | [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx), [`components/compare/CompareWorkspaceView.tsx`](../components/compare/CompareWorkspaceView.tsx), [`lib/compareConfig.ts`](../lib/compareConfig.ts) |
 | **CMP-002** | Changed | Formatting helpers with "Not stated" fallbacks. | Empty values now fall back to **"Check with supplier"**; where-it's-live cells reuse the structured summary. | [`lib/compareFieldFormat.ts`](../lib/compareFieldFormat.ts) |
 

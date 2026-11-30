@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getAllAppsUnfiltered } from '@/lib/data'
 import { getSession } from '@/lib/session'
 import { requireEoiSession } from '@/lib/eoiAuth'
-import { addExpressionOfInterest, clearAllExpressionsOfInterest, getExpressionsOfInterest } from '@/lib/eoiStore'
+import { addExpressionOfInterest, getExpressionsOfInterest } from '@/lib/eoiStore'
 import { getCommissioningContextLabel } from '@/lib/commissioningContextDisplay'
 import { getExpressionOfInterestPrefill } from '@/lib/expressionOfInterestPrefill'
 
@@ -71,11 +71,4 @@ export async function POST(req: Request) {
   })
 
   return NextResponse.json({ ok: true, expressionsOfInterest })
-}
-
-export async function DELETE() {
-  const auth = await requireEoiSession()
-  if ('error' in auth) return auth.error
-  await clearAllExpressionsOfInterest(auth.organizationId)
-  return NextResponse.json({ ok: true, expressionsOfInterest: [] })
 }

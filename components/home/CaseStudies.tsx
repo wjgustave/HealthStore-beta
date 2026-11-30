@@ -1,7 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { CaseStudy } from '@/lib/conceptHomeTypes'
-import { Tag } from '@/components/nhsuk/Tag'
+import { ActionLink } from '@/components/nhsuk/ActionLink'
 
 function ExternalOrInternalLink({
   href,
@@ -52,43 +54,53 @@ export function CaseStudyCard({ study, href }: { study: CaseStudy; href?: string
 }
 
 /**
- * Large, prominent case study card used for the featured app on the home band.
- * Static (no link) — home case studies are non-interactive in the prototype.
+ * The NHS clickable card is an anchor. These home cards use that markup and do
+ * not open a page.
  */
-function FeaturedCaseStudyCard({ study }: { study: CaseStudy }) {
+function CardLink({ children }: { children: ReactNode }) {
   return (
-    <div className="nhsuk-card">
-      <img className="nhsuk-card__img" src={study.image} alt={study.image_alt ?? ''} />
+    <a
+      className="nhsuk-card__link"
+      href="#"
+      onClick={(event) => {
+        event.preventDefault()
+      }}
+    >
+      {children}
+    </a>
+  )
+}
+
+/**
+ * NHS clickable card with an image (card fixture "with image", clickable).
+ * The short crop is E14, shared so the two cards are the same height.
+ */
+function ImageCaseStudyCard({ study }: { study: CaseStudy }) {
+  return (
+    <div className="nhsuk-card nhsuk-card--clickable">
+      <img
+        className="nhsuk-card__img app-case-study__img"
+        src={study.image}
+        alt={study.image_alt ?? ''}
+      />
       <div className="nhsuk-card__content">
-        <p className="nhsuk-u-margin-bottom-2">
-          <Tag text="Featured" colour="blue" />
-        </p>
-        <h3 className="nhsuk-card__heading nhsuk-heading-m">{study.title}</h3>
+        <h3 className="nhsuk-card__heading nhsuk-heading-m">
+          <CardLink>{study.title}</CardLink>
+        </h3>
         {study.description ? <p className="nhsuk-card__description">{study.description}</p> : null}
       </div>
     </div>
   )
 }
 
-/** Compact, static case study card. Home case studies are non-interactive. */
-function CompactCaseStudyCard({ study }: { study: CaseStudy }) {
-  return (
-    <div className="nhsuk-card">
-      <div className="nhsuk-card__content">
-        <h3 className="nhsuk-card__heading nhsuk-heading-s">{study.title}</h3>
-      </div>
-    </div>
-  )
-}
-
 /**
- * "Case studies" section for the public home — featured card in a two-thirds
- * column, compact previews in the one-third column. A full-width band on the page grey,
+ * "Case studies" section for the public home — two image cards in an NHS card
+ * group, each in a one-half column, with an action link underneath. A full-width band on the page grey,
  * holding an NHS width container, with a heading-l title and an intro.
  */
 export function HomeCaseStudiesBand({ caseStudies }: { caseStudies: CaseStudy[] }) {
   const featured = caseStudies.find((c) => c.id === 'featured-app') ?? caseStudies[0]
-  const others = caseStudies.filter((c) => c !== featured).slice(0, 3)
+  const studies = [featured, ...caseStudies.filter((c) => c !== featured)].slice(0, 2)
   return (
     <section aria-labelledby="case-studies-heading">
       <div className="nhsuk-width-container nhsuk-main-wrapper">
@@ -100,21 +112,21 @@ export function HomeCaseStudiesBand({ caseStudies }: { caseStudies: CaseStudy[] 
             <p>
               Real-world examples of how NHS systems are commissioning and scaling digital therapeutics.
             </p>
-            <p>
-              <Link href="/resources">See all case studies</Link>
-            </p>
           </div>
         </div>
-        <div className="nhsuk-grid-row">
-          <div className="nhsuk-grid-column-two-thirds">
-            <FeaturedCaseStudyCard study={featured} />
-          </div>
-          <div className="nhsuk-grid-column-one-third">
-            {others.map((study) => (
-              <CompactCaseStudyCard key={study.id} study={study} />
-            ))}
-          </div>
-        </div>
+        <ul className="nhsuk-grid-row nhsuk-card-group">
+          {studies.map((study) => (
+            <li className="nhsuk-grid-column-one-half nhsuk-card-group__item" key={study.id}>
+              <ImageCaseStudyCard study={study} />
+            </li>
+          ))}
+        </ul>
+        <ActionLink
+          text="See all case studies"
+          onClick={(event) => {
+            event.preventDefault()
+          }}
+        />
       </div>
     </section>
   )

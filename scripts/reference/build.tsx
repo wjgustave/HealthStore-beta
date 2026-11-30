@@ -12,7 +12,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import * as sass from 'sass'
-import { baselineRoutes } from '../baseline-routes.mjs'
+import { baselineRoutes, CATALOGUE_PATHWAYS, PRODUCTS } from '../baseline-routes.mjs'
+import { COMPANY_SECTIONS, COMPANY_TASK } from '@/lib/supplierCompany'
+import { ALL_TASKS, SERVICE_NAME } from '@/lib/supplierOnboarding'
+import { PRODUCT_PAGE_SECTIONS } from '@/lib/supplierProductPage'
 import { ActionLink } from '@/components/nhsuk/ActionLink'
 import { BackLink } from '@/components/nhsuk/BackLink'
 import { Breadcrumb } from '@/components/nhsuk/Breadcrumb'
@@ -37,6 +40,7 @@ import { Input } from '@/components/nhsuk/Input'
 import { InsetText } from '@/components/nhsuk/InsetText'
 import { NotificationBanner } from '@/components/nhsuk/NotificationBanner'
 import { Pagination } from '@/components/nhsuk/Pagination'
+import PdpSectionNav from '@/components/PdpSectionNav'
 import { Panel } from '@/components/nhsuk/Panel'
 import { PasswordInput } from '@/components/nhsuk/PasswordInput'
 import { Radios } from '@/components/nhsuk/Radios'
@@ -142,10 +146,10 @@ const components: Entry[] = [
   },
   nhs('Card', 'card', 'components/nhsuk/Card', Card, ['clickable', 'secondary'], 'Product cards, case studies and grouped content.'),
   nhs('Character count', 'character-count', 'components/nhsuk/CharacterCount', CharacterCount, ['default'], 'Long answers with a limit.'),
-  nhs('Checkboxes', 'checkboxes', 'components/nhsuk/Checkboxes', Checkboxes, ['default'], 'Catalogue filters and multiple-answer questions.'),
-  nhs('Contents list', 'contents-list', 'components/nhsuk/ContentsList', ContentsList, ['default'], 'Product section navigation.'),
+  nhs('Checkboxes', 'checkboxes', 'components/nhsuk/Checkboxes', Checkboxes, ['default'], 'Multiple-answer questions.'),
+  nhs('Contents list', 'contents-list', 'components/nhsuk/ContentsList', ContentsList, ['default'], 'Contents of the supplier product page preview.'),
   nhs('Date input', 'date-input', 'components/nhsuk/DateInput', DateInput, ['default'], 'Dates in supplier questions.'),
-  nhs('Details', 'details', 'components/nhsuk/Details', Details, ['default'], 'Filter groups, chart tables and optional detail.'),
+  nhs('Details', 'details', 'components/nhsuk/Details', Details, ['default'], 'Chart tables, text-only descriptions and optional detail.'),
   nhs('Do and don\u2019t list', 'do-dont-list', 'components/nhsuk/DoDontList', DoDontList, ['default'], 'Guidance articles.'),
   nhs('Error message', 'error-message', 'components/nhsuk/ErrorMessage', ErrorMessage, ['default'], 'Field-level errors.'),
   nhs('Error summary', 'error-summary', 'components/nhsuk/ErrorSummary', ErrorSummary, ['default'], 'Every form with errors. The page title gains "Error: ".'),
@@ -159,7 +163,7 @@ const components: Entry[] = [
   nhs('Pagination', 'pagination', 'components/nhsuk/Pagination', Pagination, ['default'], 'Previous and next pages.'),
   nhs('Panel', 'panel', 'components/nhsuk/Panel', Panel, ['default'], 'Confirmation pages.'),
   nhs('Password input', 'password-input', 'components/nhsuk/PasswordInput', PasswordInput, ['default'], 'Supplier sign-in.'),
-  nhs('Radios', 'radios', 'components/nhsuk/Radios', Radios, ['default'], 'Single-answer questions and the condition filter.'),
+  nhs('Radios', 'radios', 'components/nhsuk/Radios', Radios, ['default'], 'Single-answer questions.'),
   nhs('Search input', 'search-input', 'components/nhsuk/SearchInput', SearchInput, ['default'], 'Search fields.'),
   nhs('Select', 'select', 'components/nhsuk/Select', Select, ['default'], 'Country, enhanced with accessible-autocomplete.'),
   nhs('Summary list', 'summary-list', 'components/nhsuk/SummaryList', SummaryList, ['default', 'with actions'], 'Check answers pages and product facts.'),
@@ -245,6 +249,30 @@ const exceptions: Entry[] = [
     examples: [{ variant: 'default', node: <PathwayDiagram productName="myCOPD" currentSteps={steps.current} futureSteps={steps.future} /> }],
   },
   {
+    name: 'Side navigation (E16)',
+    slug: 'side-navigation',
+    source: 'Exception',
+    module: 'components/PdpSectionNav',
+    description:
+      "A copy of the NHS service manual's side navigation for a product's section pages. No package publishes one. The heading labels the nav and the current link has aria-current.",
+    examples: [
+      {
+        variant: 'current page',
+        node: (
+          <PdpSectionNav
+            title="myCOPD"
+            currentHref="/apps/mycopd/assurance"
+            sections={[
+              { id: 'how-it-helps', label: 'myCOPD', href: '/apps/mycopd' },
+              { id: 'assurance', label: 'Assurance', href: '/apps/mycopd/assurance' },
+              { id: 'implementation', label: 'Implementation', href: '/apps/mycopd/implementation' },
+            ]}
+          />
+        ),
+      },
+    ],
+  },
+  {
     name: 'Video embeds (E6)',
     slug: 'video-embeds',
     source: 'Exception',
@@ -259,7 +287,18 @@ const exceptions: Entry[] = [
   },
 ]
 
-function page({ title, body, section }: { title: string; body: string; section: string }) {
+function page({
+  title,
+  body,
+  section,
+  beforeContent = '',
+}: {
+  title: string
+  body: string
+  section: string
+  /** The NHS template's beforeContent block: a breadcrumb or back link, before main. */
+  beforeContent?: string
+}) {
   const shell = html(
     <>
       <SkipLink />
@@ -276,7 +315,7 @@ function page({ title, body, section }: { title: string; body: string; section: 
       />
     </>,
   )
-  const footer = html(<Footer copyright={{ text: 'NHS HealthStore — generated from the product code' }} />)
+  const footer = html(<Footer copyright={{ text: 'NHS HealthStore reference' }} />)
   return `<!DOCTYPE html>
 <html lang="en" class="nhsuk-template">
 <head>
@@ -291,6 +330,7 @@ function page({ title, body, section }: { title: string; body: string; section: 
 <script>document.body.className += ' js-enabled nhsuk-frontend-supported govuk-frontend-supported'</script>
 ${shell}
 <div class="nhsuk-width-container">
+${beforeContent}
 <main class="nhsuk-main-wrapper" id="maincontent">
 ${body}
 </main>
@@ -469,14 +509,14 @@ function buildTemplates() {
       <div className="nhsuk-grid-column-two-thirds">{node}</div>
     </div>
   )
-  const templates: { slug: string; title: string; pattern: string; node: ReactNode }[] = [
+  const templates: { slug: string; title: string; pattern: string; beforeContent?: ReactNode; node: ReactNode }[] = [
     {
       slug: 'content-page',
       title: 'Content page',
       pattern: 'Resource articles, about and cookies',
+      beforeContent: <Breadcrumb {...fixture('nhsuk', 'breadcrumb', 'default')} />,
       node: twoThirds(
         <>
-          <Breadcrumb {...fixture('nhsuk', 'breadcrumb', 'default')} />
           <h1 className="nhsuk-heading-xl">Embedding digital therapeutics into a pathway</h1>
           <p className="nhsuk-lede-text">How to plan a pathway change before you commission a product.</p>
           <InsetText {...fixture('nhsuk', 'inset-text', 'default')} />
@@ -539,10 +579,10 @@ function buildTemplates() {
     {
       slug: 'hub',
       title: 'Hub',
-      pattern: 'Resource library, catalogue landing and supplier dashboard',
+      pattern: 'Guidance and resources, catalogue landing and supplier dashboard',
       node: (
         <>
-          <h1 className="nhsuk-heading-xl">Resource library</h1>
+          <h1 className="nhsuk-heading-xl">Guidance and resources</h1>
           <ul className="nhsuk-grid-row nhsuk-card-group">
             {['Preparing to recommend', 'During the appointment', 'Training and guidance'].map((title) => (
               <li className="nhsuk-grid-column-one-third nhsuk-card-group__item" key={title}>
@@ -556,7 +596,15 @@ function buildTemplates() {
   ]
 
   for (const template of templates) {
-    write(join(TEMPLATES, `${template.slug}.html`), page({ title: template.title, section: 'templates', body: html(template.node) }))
+    write(
+      join(TEMPLATES, `${template.slug}.html`),
+      page({
+        title: template.title,
+        section: 'templates',
+        beforeContent: template.beforeContent ? html(template.beforeContent) : '',
+        body: html(template.node),
+      }),
+    )
   }
   write(
     join(TEMPLATES, 'index.html'),
@@ -590,7 +638,166 @@ function buildSitemap() {
       .map((r) => [r.path, r.h1 ?? '']),
   )
   const routes = baselineRoutes() as { path: string; group: string; note?: string }[]
-  const groups = [...new Set(routes.map((r) => r.group))]
+  const pageNotes = JSON.parse(readFileSync(join(root, 'scripts/reference/sitemap-on.json'), 'utf8')) as Record<string, string[]>
+  const heading = (name: string) => name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
+
+  // Product pages are the same for every product. Show the pattern once, as the old sitemap did
+  // with [slug], and link it to one real example. [product] does the same for supplier product pages.
+  const patternFor = (path: string) => {
+    const app = path.match(/^\/apps\/([^/?]+)(.*)$/)
+    if (app && (PRODUCTS as string[]).includes(app[1])) {
+      return { key: `/apps/[slug]${app[2]}`, href: `/apps/${PRODUCTS[0]}${app[2]}` }
+    }
+    const portal = path.match(/^(\/supplier-portal\/(?:products\/onboard|products\/manage|published\/products)\/)([^/?]+)(.*)$/)
+    if (portal) return { key: `${portal[1]}[product]${portal[3]}`, href: path }
+    if (path.startsWith('/suppliers/')) return { key: '/suppliers/[supplier]', href: path }
+    if ((CATALOGUE_PATHWAYS as string[]).some((slug) => path === `/catalogue/${slug}`)) {
+      return { key: '/catalogue/[pathway]', href: `/catalogue/${CATALOGUE_PATHWAYS[0]}` }
+    }
+    return { key: path, href: path }
+  }
+  const genericCaption = (text: string) =>
+    ['myCOPD', 'Luscii for COPD', 'Luscii', 'myHeart', 'Sleepio'].reduce((caption, name) => caption.replaceAll(name, '{product}'), text)
+
+  // Signed-out captures show the sign-in heading on every portal page. Use the heading the page
+  // shows once someone is signed in, with {product} standing in for a product name.
+  const portalHeading = (key: string): string | undefined => {
+    const fixed: Record<string, string> = {
+      '/supplier-portal': 'Dashboard',
+      '/supplier-portal/sign-in': 'Sign in to the Supplier portal',
+      '/supplier-portal/account': 'Account management',
+      '/supplier-portal/clear-data': 'Clear data?',
+      '/supplier-portal/company': 'Company information',
+      '/supplier-portal/contact': 'Contact',
+      '/supplier-portal/products': 'Product management',
+      '/supplier-portal/products/manage': 'Manage products',
+      '/supplier-portal/products/onboard': 'Product onboarding',
+      '/supplier-portal/published': 'Published pages',
+      '/supplier-portal/published/supplier': 'Supplier page',
+      '/supplier-portal/published/supplier/check-answers': 'Check your answers before submitting',
+      '/supplier-portal/published/supplier/confirmation': 'Page published',
+      '/supplier-portal/statuses': 'Statuses',
+      '/supplier-portal/products/onboard/[product]': SERVICE_NAME,
+      '/supplier-portal/products/onboard/[product]/check-answers': 'Check your answers before submitting',
+      '/supplier-portal/products/onboard/[product]/confirmation': '{product} has been onboarded',
+      '/supplier-portal/products/manage/[product]': 'Product information',
+      '/supplier-portal/products/manage/[product]/check-answers': 'Check your answers before submitting',
+      '/supplier-portal/products/manage/[product]/confirmation': 'Changes submitted',
+      '/supplier-portal/published/products/[product]': 'Product page',
+      '/supplier-portal/published/products/[product]/preview': 'Preview product page',
+      '/supplier-portal/published/products/[product]/check-answers': 'Check your answers before publishing',
+      '/supplier-portal/published/products/[product]/confirmation': 'Page published',
+    }
+    if (fixed[key]) return fixed[key]
+    const companyQuestion = key.match(/^\/supplier-portal\/company\/questions\/(\d+)$/)
+    if (companyQuestion) return COMPANY_TASK.questions[Number(companyQuestion[1]) - 1]?.label
+    if (key.startsWith('/supplier-portal/company/check-answers')) return 'Check your answers before submitting'
+    if (key.startsWith('/supplier-portal/company/confirmation')) {
+      const section = new URL(key, 'http://local').searchParams.get('section')
+      const title = COMPANY_SECTIONS.find((item) => item.id === section)?.title ?? 'Company information'
+      return `${title} completed`
+    }
+    const task = key.match(/^\/supplier-portal\/products\/(?:onboard|manage)\/\[product\]\/([^/]+)$/)
+    if (task && task[1] !== 'check-answers' && task[1] !== 'confirmation') {
+      return ALL_TASKS.find((item) => item.slug === task[1])?.questions[0]?.label
+    }
+    const section = key.match(/^\/supplier-portal\/published\/products\/\[product\]\/([^/]+)$/)
+    if (section && !['preview', 'check-answers', 'confirmation'].includes(section[1])) {
+      return PRODUCT_PAGE_SECTIONS.find((item) => item.id === section[1])?.title('{product}')
+    }
+    return undefined
+  }
+  type SitemapEntry = { key: string; href: string; text: string; caption?: string }
+  const entriesFor = (list: typeof routes): SitemapEntry[] => {
+    const seen = new Map<string, SitemapEntry>()
+    for (const route of list) {
+      const pattern = patternFor(route.path)
+      if (seen.has(pattern.key)) continue
+      const h1 = baseline.get(pattern.href) || baseline.get(route.path)
+      const portal = pattern.key.startsWith('/supplier-portal') ? portalHeading(pattern.key) : undefined
+      if (pattern.key.startsWith('/supplier-portal') && !portal) {
+        throw new Error(`Sitemap entry has no portal heading: ${pattern.key}`)
+      }
+      const caption =
+        portal ?? (pattern.key === '/catalogue/[pathway]' ? 'Condition or pathway page' : h1 ? genericCaption(h1) : undefined)
+      const home = pattern.key === '/'
+      seen.set(pattern.key, {
+        key: pattern.key,
+        href: pattern.href,
+        text: home ? '/index' : pattern.key,
+        caption: home ? 'Home' : caption === '{product}' ? 'Product overview' : caption,
+      })
+    }
+    return [...seen.values()]
+  }
+
+  // The supplier portal is one route group. Split it by area so the tab has sections to link to.
+  const portalArea = (path: string) => {
+    if (path.startsWith('/supplier-portal/company')) return 'company'
+    if (path.includes('/products/onboard')) return 'product-onboarding'
+    if (path.includes('/products/manage')) return 'manage-products'
+    if (path.startsWith('/supplier-portal/published')) return 'published-pages'
+    if (path.startsWith('/supplier-portal/products')) return 'products'
+    return 'portal'
+  }
+  const portalHeadings: Record<string, string> = {
+    portal: 'Sign in and account',
+    company: 'Company',
+    products: 'Products',
+    'product-onboarding': 'Product onboarding',
+    'manage-products': 'Manage products',
+    'published-pages': 'Published pages',
+  }
+
+  const storeGroups = ['public', 'catalogue-and-compare', 'guidance-and-resources', 'product', 'expression-of-interest', 'not-found']
+  const sectionsFor = (items: { id: string; title: string; entries: SitemapEntry[] }[]) => (
+    <>
+      {items.map((section) => (
+        <section key={section.id} aria-labelledby={section.id}>
+          <h2 className="nhsuk-heading-l" id={section.id}>
+            {section.title}
+          </h2>
+          <ul className="nhsuk-list">
+            {section.entries.map((entry) => {
+              const notes = pageNotes[entry.key]
+              if (!notes) throw new Error(`Sitemap entry has no "What's on this page": ${entry.key}`)
+              return (
+                <li className="nhsuk-u-margin-bottom-7" key={entry.key}>
+                  <a className="nhsuk-link" href={entry.href}>
+                    {entry.text}
+                  </a>
+                  {entry.caption ? ` — ${entry.caption}` : ''}
+                  <Details summary="What's on this page">
+                    <ul className="nhsuk-list nhsuk-list--bullet">
+                      {notes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </Details>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ))}
+    </>
+  )
+
+  const storeSections = storeGroups
+    .map((group) => ({
+      id: `sitemap-${group}`,
+      title: heading(group),
+      entries: entriesFor(routes.filter((route) => route.group === group)),
+    }))
+    .filter((section) => section.entries.length)
+  const portalSections = Object.keys(portalHeadings)
+    .map((area) => ({
+      id: `sitemap-${area}`,
+      title: portalHeadings[area],
+      entries: entriesFor(routes.filter((route) => route.group === 'supplier-portal' && portalArea(route.path) === area)),
+    }))
+    .filter((section) => section.entries.length)
+
   write(
     join(SITEMAP, 'index.html'),
     page({
@@ -600,26 +807,19 @@ function buildSitemap() {
         <>
           <h1 className="nhsuk-heading-xl">Sitemap</h1>
           <p className="nhsuk-lede-text">
-            {routes.length} URLs from the route inventory (<code>scripts/baseline-routes.mjs</code>). Dynamic routes show
-            representative products and records.
+            Pages from the route inventory (<code>scripts/baseline-routes.mjs</code>).
           </p>
-          {groups.map((name) => (
-            <section key={name}>
-              <h2 className="nhsuk-heading-l">{name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())}</h2>
-              <ul className="nhsuk-list">
-                {routes
-                  .filter((r) => r.group === name)
-                  .map((r) => (
-                    <li key={r.path}>
-                      <a className="nhsuk-link" href={r.path}>
-                        {r.path}
-                      </a>
-                      {baseline.get(r.path) ? ` — ${baseline.get(r.path)}` : ''}
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          ))}
+          <p>
+            Note: [slug] and [product] stand in for a product name for product specific pages, and [pathway] stands in
+            for a condition or pathway name. Their links open an example.
+          </p>
+          <Tabs
+            idPrefix="sitemap"
+            items={[
+              { label: 'Commissioning Store', panel: html(sectionsFor(storeSections)) },
+              { label: 'Supplier Portal', panel: html(sectionsFor(portalSections)) },
+            ]}
+          />
         </>,
       ),
     }),

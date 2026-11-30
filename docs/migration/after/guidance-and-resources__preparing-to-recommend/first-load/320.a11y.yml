@@ -1,0 +1,67 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - button "Browse More"
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - navigation "Breadcrumb":
+    - link "Back to Guidance and resources":
+      - /url: /guidance-and-resources
+  - heading "Preparing to recommend a DTx" [level=1]
+  - paragraph: What to understand before recommending a digital therapeutic — how The NHS HealthStore works, how to embed a DTx in a pathway, which patients are suitable, and how to introduce it in the consultation.
+  - list:
+    - listitem:
+      - link "What The NHS HealthStore is":
+        - /url: /guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is
+    - listitem:
+      - link "Using NHS HealthStore":
+        - /url: /guidance-and-resources/preparing-to-recommend/using-nhs-healthstore
+    - listitem:
+      - link "Clinician onboarding guidance":
+        - /url: /guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance
+    - listitem:
+      - link "Case studies and best practice":
+        - /url: /guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice
+    - listitem:
+      - link "Embedding digital therapeutics (DTx) into a service or pathway":
+        - /url: /guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway
+    - listitem:
+      - link "Identifying suitable patients for digital therapeutics (DTx) inclusion":
+        - /url: /guidance-and-resources/preparing-to-recommend/identifying-suitable-patients
+    - listitem:
+      - link "How to introduce digital therapeutics (DTx) to your patients":
+        - /url: /guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { DoDontList as NhsDoDontList } from '@/components/nhsuk/DoDontList'
 import { PageBreadcrumb } from '@/components/PageBreadcrumb'
+import { Page } from '@/components/app/Page'
 
-const TRAINING_AND_GUIDANCE = { label: 'Training and guidance', href: '/resources/guidance' }
+const TRAINING_AND_GUIDANCE = { label: 'Training and guidance', href: '/guidance-and-resources/guidance' }
 
 export function GuidanceArticle({
   title,
@@ -15,19 +16,24 @@ export function GuidanceArticle({
   children: ReactNode
 }) {
   return (
-    <div className="nhsuk-grid-row">
-      <article className="nhsuk-grid-column-two-thirds">
+    <Page
+      beforeContent={
         <PageBreadcrumb
           items={[
-            { label: 'Resource library', href: '/resources' },
+            { label: 'Guidance and resources', href: '/guidance-and-resources' },
             { label: section.label, href: section.href },
             { label: title },
           ]}
         />
-        <h1 className="nhsuk-heading-xl">{title}</h1>
-        {children}
-      </article>
-    </div>
+      }
+    >
+      <div className="nhsuk-grid-row">
+        <article className="nhsuk-grid-column-two-thirds">
+          <h1 className="nhsuk-heading-xl">{title}</h1>
+          {children}
+        </article>
+      </div>
+    </Page>
   )
 }
 

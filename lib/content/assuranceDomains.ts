@@ -108,6 +108,8 @@ export interface DtacPackInput {
   clinicalSafety?: Partial<Pick<AssuranceDomain, 'status' | 'summary' | 'verified_date' | 'review_due' | 'residual_action'>>
   dataProtectionStatus?: AssuranceDomainStatus
   dataProtectionVerified?: string
+  /** ICO registration from the public register; the illustrative placeholder is used when omitted. */
+  ico?: string
   /** Cyber Essentials position (from app data, or illustrative demo value). */
   cyberEssentials: string
   cyberEssentialsPlaceholder?: boolean
@@ -151,7 +153,7 @@ export function dtacPack(input: DtacPackInput): AssuranceDomain[] {
       summary: DATA_PROTECTION_SUMMARY,
       verified_date: input.dataProtectionVerified,
       residual_action: 'Complete a local DPIA before go-live.',
-      items: [PLACEHOLDER_ITEMS.ico, DPA_ITEM, DPIA_ITEM],
+      items: [input.ico ? { label: PLACEHOLDER_ITEMS.ico.label, value: input.ico } : PLACEHOLDER_ITEMS.ico, DPA_ITEM, DPIA_ITEM],
     },
     {
       domain: DTAC_DOMAIN.technicalSecurity,

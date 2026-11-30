@@ -80,7 +80,7 @@ await run('skip link', '/', async (page) => {
 for (const [route, width] of [
   ['/', 1280],
   ['/', 320],
-  ['/catalogue/digital-therapeutics', 1280],
+  ['/catalogue/copd-and-pulmonary-rehab', 1280],
   ['/apps/mycopd', 1280],
   ['/supplier-portal', 1280],
 ]) {
@@ -125,7 +125,7 @@ for (const [route, width] of [
 // Links rendered with Next Link navigate on the client; header links load a new document.
 for (const [route, link] of [
   ['/apps/mycopd', '.nhsuk-contents-list a[href="/apps/mycopd/how-it-helps"]'],
-  ['/resources/guidance', 'main a[href^="/resources/guidance/"]'],
+  ['/guidance-and-resources/guidance', 'main a[href^="/guidance-and-resources/guidance/"]'],
   ['/supplier-portal', 'main a[href^="/supplier-portal/"]'],
 ]) {
   await run('focus after route change', route, async (page) => {
@@ -181,7 +181,7 @@ await run('tabs', '/DS/components/tabs.html', async (page) => {
   return { pass: presses > 0 && first.selected === 'true' && second.selected === 'true' && second.text !== first.text && panelShown, first, second, panelShown }
 })
 
-await run('details', '/catalogue/digital-therapeutics', async (page) => {
+await run('details', '/apps/mycopd/how-it-helps', async (page) => {
   const presses = await tabTo(page, '.nhsuk-details__summary')
   const isOpen = () => page.evaluate(() => document.activeElement.closest('details').open)
   const before = await isOpen()

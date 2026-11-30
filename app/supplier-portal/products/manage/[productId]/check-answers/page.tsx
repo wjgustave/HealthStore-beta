@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import ProductCheckAnswers from '@/components/supplier-portal/ProductCheckAnswers'
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productDefaults } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -17,5 +18,9 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function ProductCheckAnswersPage({ params }: { params: Params }) {
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
-  return <ProductCheckAnswers productId={product.id} defaults={productDefaults(product)} />
+  return (
+    <Page>
+      <ProductCheckAnswers productId={product.id} defaults={productDefaults(product)} />
+    </Page>
+  )
 }

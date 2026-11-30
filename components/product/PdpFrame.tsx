@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Page } from '@/components/app/Page'
 import { PdpSharePrintProvider, PdpShareRegion } from '@/components/PdpSharePrintContext'
 import { PageBreadcrumb, type PageBreadcrumbItem } from '@/components/PageBreadcrumb'
 import { WarningCallout } from '@/components/nhsuk/WarningCallout'
@@ -7,8 +8,8 @@ import type { PdpPageModel } from '@/lib/pdpPageModel'
 import { isMarketPreview } from '@/lib/marketPreview'
 
 /**
- * Shared chrome for every product page (overview and section pages), on the
- * NHS page template: width container → breadcrumb → main wrapper → grid row
+ * Shared chrome for every product page (first page, section pages and overview), on the
+ * NHS page template: width container, breadcrumb, main wrapper, then a grid row
  * with the section contents list in a one-third column and the page content
  * in a two-thirds column. Products without sections (no curated narrative)
  * render the content in a two-thirds column with no contents list.
@@ -29,27 +30,31 @@ export default function PdpFrame({
 
   return (
     <PdpSharePrintProvider>
-      <PdpShareRegion shareKey="breadcrumb" label="Browse trail" excludeFromShareUi>
-        <PageBreadcrumb items={breadcrumb} />
-      </PdpShareRegion>
+      <Page
+        beforeContent={
+          <PdpShareRegion shareKey="breadcrumb" label="Browse trail" excludeFromShareUi>
+            <PageBreadcrumb items={breadcrumb} />
+          </PdpShareRegion>
+        }
+      >
+        <div className="nhsuk-grid-row">
+          {hasSidebar ? (
+            <aside className="nhsuk-grid-column-one-third">
+              <PdpSectionNav sections={sections} title={app.app_name} />
+            </aside>
+          ) : null}
 
-      <div className="nhsuk-grid-row">
-        {hasSidebar ? (
-          <aside className="nhsuk-grid-column-one-third">
-            <PdpSectionNav sections={sections} title={app.app_name} />
-          </aside>
-        ) : null}
-
-        <div className="nhsuk-grid-column-two-thirds">
-          {isMarketPreview(app) && (
-            <WarningCallout
-              heading="Limited view"
-              text={`${app.app_name} is included so you can see the wider market. It is not available to commission through the NHS HealthStore.`}
-            />
-          )}
-          {children}
+          <div className="nhsuk-grid-column-two-thirds">
+            {isMarketPreview(app) && (
+              <WarningCallout
+                heading="Limited view"
+                text={`${app.app_name} is included so you can see the wider market. It is not available to commission through the NHS HealthStore.`}
+              />
+            )}
+            {children}
+          </div>
         </div>
-      </div>
+      </Page>
     </PdpSharePrintProvider>
   )
 }

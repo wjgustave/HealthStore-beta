@@ -5,46 +5,47 @@ import { usePathname } from 'next/navigation'
 import type { PdpSectionLink } from '@/lib/pdpOnThisPage'
 
 /**
- * Product section nav — the official NHS Contents list, with the product name
- * as its visually-hidden label. Each item links to a section page; the current
- * page is rendered as plain bold text (NHS `nhsuk-contents-list__current`).
- * The overview itself is reached via the breadcrumb.
- * [Provenance: NHS] service-manual.nhs.uk/design-system/components/contents-list
+ * Product section nav: the NHS service manual's side navigation (`app-side-nav`),
+ * which no NHS or GOV.UK package publishes (exception E16). The product name is
+ * the visible heading and labels the nav. Each item links to a section page; the
+ * current page keeps its link, in bold with a blue bar, and has aria-current.
+ * [Provenance: exception] service-manual.nhs.uk/design-system/components/contents-list (left-hand menu)
  */
 export default function PdpSectionNav({
   sections,
   title,
+  currentHref,
 }: {
   sections: PdpSectionLink[]
-  /** Product name — used in the nav's accessible label. */
+  /** Product name: the nav's heading and accessible name. */
   title: string
+  /** The current page's address; defaults to the browser's path. */
+  currentHref?: string
 }) {
   const pathname = usePathname()
+  const current = currentHref ?? pathname
   if (sections.length === 0) return null
 
   return (
-    <nav className="nhsuk-contents-list" role="navigation" aria-label={`${title} pages`}>
-      <h2 className="nhsuk-u-visually-hidden">Contents</h2>
-      <ol className="nhsuk-contents-list__list">
+    <nav className="app-side-nav" aria-labelledby="pdp-side-nav-heading">
+      <h2 className="app-side-nav__heading" id="pdp-side-nav-heading">
+        {title}
+      </h2>
+      <ul className="nhsuk-list app-side-nav__list">
         {sections.map((item) => {
-          const isActive = pathname === item.href
+          const isActive = current === item.href
           return (
             <li
               key={item.id}
-              className="nhsuk-contents-list__item"
-              aria-current={isActive ? 'page' : undefined}
+              className={isActive ? 'app-side-nav__item app-side-nav__item--current' : 'app-side-nav__item'}
             >
-              {isActive ? (
-                <span className="nhsuk-contents-list__current">{item.label}</span>
-              ) : (
-                <Link className="nhsuk-contents-list__link" href={item.href}>
-                  {item.label}
-                </Link>
-              )}
+              <Link className="app-side-nav__link" href={item.href} aria-current={isActive ? 'page' : undefined}>
+                {item.label}
+              </Link>
             </li>
           )
         })}
-      </ol>
+      </ul>
     </nav>
   )
 }

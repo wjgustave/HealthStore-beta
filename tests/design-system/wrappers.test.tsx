@@ -85,6 +85,12 @@ describe('component wrappers match the package fixtures the product uses', () =>
     expectFixture('nhsuk-frontend', 'password-input', 'with error message, without heading', PasswordInput))
   it('radios', () => expectFixture('nhsuk-frontend', 'radios', 'default', Radios))
   it('checkboxes', () => expectFixture('nhsuk-frontend', 'checkboxes', 'default', Checkboxes))
+  it('checkboxes with hints on items', () =>
+    expectFixture('nhsuk-frontend', 'checkboxes', 'with hints on items', Checkboxes))
+  it('checkboxes with a disabled input', () =>
+    expectFixture('nhsuk-frontend', 'checkboxes', 'disabled input', Checkboxes))
+  it('checkboxes without fieldset', () =>
+    expectFixture('nhsuk-frontend', 'checkboxes', 'without fieldset', Checkboxes))
   it('hint', () => expectFixture('nhsuk-frontend', 'hint', 'default', Hint))
   it('fieldset', () => expectFixture('nhsuk-frontend', 'fieldset', 'default', Fieldset))
   it('images', () => expectFixture('nhsuk-frontend', 'images', 'default', Images))

@@ -1,17 +1,6 @@
-import { Tag } from '@/components/nhsuk/Tag'
+import { ConditionSupervisionLine } from '@/components/Badges'
 import type { App } from '@/lib/data'
 import { isFundingCondition } from '@/lib/visibleConditions'
-
-const CONDITION_LABELS: Record<string, string> = {
-  copd: 'COPD',
-  insomnia: 'Insomnia',
-  weight_management: 'Weight management',
-  msk: 'MSK',
-  eating_disorders: 'Eating disorders',
-  cardiac_rehab: 'Cardiac rehab',
-  pulmonary_rehab: 'Pulmonary rehab',
-  anxiety: 'Anxiety',
-}
 
 /** Shape of rows in `content/funding/funding.json` used by the funding directory. */
 export type FundingDirectoryRecord = {
@@ -67,17 +56,9 @@ export function FundingDirectoryCard({
           {f.title}
         </Heading>
         <p className="nhsuk-u-font-weight-bold">{f.total_value || 'Amount not stated'}</p>
+        {conditions.length > 0 ? <ConditionSupervisionLine tags={conditions} /> : null}
         <p className="nhsuk-card__description">{f.description}</p>
         <p>{metaLine}</p>
-        {conditions.length > 0 ? (
-          <div>
-            {conditions.map((tag) => (
-              <span key={tag} className="nhsuk-u-margin-right-2">
-                <Tag text={CONDITION_LABELS[tag] ?? tag} colour="blue" />
-              </span>
-            ))}
-          </div>
-        ) : null}
         {f.notes ? <p>{f.notes}</p> : null}
         {f.external_url ? (
           <p className="nhsuk-u-margin-bottom-0">

@@ -3,6 +3,7 @@ import { PortalBreadcrumb } from '@/components/supplier-portal/PortalBreadcrumb'
 import ProductPageOverview from '@/components/supplier-portal/ProductPageOverview'
 import { MANAGED_PRODUCTS, PORTAL_PATHS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productPageBase } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -19,13 +20,12 @@ export default async function PublishedProductPage({ params }: { params: Params 
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <>
-      <PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: product.name }]} />
+    <Page beforeContent={<PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: product.name }]} />}>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageOverview productId={product.id} base={productPageBase(product)} />
         </div>
       </div>
-    </>
+    </Page>
   )
 }

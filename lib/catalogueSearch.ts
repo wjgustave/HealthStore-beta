@@ -1,7 +1,6 @@
 import Fuse, { type IFuseOptions } from 'fuse.js'
 import type { App } from '@/lib/data'
 import { getAllConditions } from '@/lib/data'
-import { isVisibleCondition } from '@/lib/visibleConditions'
 
 export type CatalogueSearchRecord = {
   id: string
@@ -49,21 +48,4 @@ export function filterAppsBySearchQuery(apps: App[], q: string): App[] {
   const fuse = createCatalogueFuseForApps(apps)
   const ids = new Set(fuse.search(t).map(r => r.item.id))
   return apps.filter((a: App) => ids.has(a.id))
-}
-
-/** Valid condition query for /catalogue/digital-therapeutics — only visible catalogue conditions or all. */
-export function parseBrowseConditionParam(param: string | null | undefined): string {
-  if (!param || param === 'all') return 'all'
-  // Pulmonary rehab is combined into the COPD pathway card / filter.
-  if (param === 'pulmonary_rehab') return 'copd'
-  return isVisibleCondition(param) ? param : 'all'
-}
-
-export function buildBrowseSearchParams(condition: string, q: string): string {
-  const p = new URLSearchParams()
-  if (condition !== 'all') p.set('condition', condition)
-  const qt = q.trim()
-  if (qt) p.set('q', qt)
-  const s = p.toString()
-  return s ? `?${s}` : ''
 }

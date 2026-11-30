@@ -1,0 +1,13 @@
+{
+  "path": "/guidance-and-resources/prior-to-appointment/patient-challenges",
+  "group": "resources",
+  "kind": "static",
+  "note": "",
+  "requestedUrl": "http://localhost:3002/guidance-and-resources/prior-to-appointment/patient-challenges",
+  "finalUrl": "http://localhost:3002/guidance-and-resources/prior-to-appointment/patient-challenges",
+  "status": 200,
+  "title": "Recognition of the challenges patients might have — NHS HealthStore",
+  "h1": "Recognition of the challenges patients might have",
+  "state": "first-load",
+  "width": 1280
+}

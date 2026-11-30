@@ -1,7 +1,7 @@
 import myCOPD from '@/content/apps/mycopd.json'
 import clinitouch from '@/content/apps/clinitouch.json'
 import copdhub from '@/content/apps/copdhub.json'
-import luscii from '@/content/apps/luscii.json'
+import luscii from '@/content/apps/luscii-copd.json'
 import sleepio from '@/content/apps/sleepio.json'
 import otherAppsData from '@/content/apps/other-apps.json'
 import jointAcademy from '@/content/apps/joint-academy.json'
@@ -65,6 +65,7 @@ export function getHomeCaseStudies(): CaseStudy[] {
   const story: CaseStudy = {
     id: 'story',
     title: grid.story.title,
+    description: grid.story.description,
     image: grid.story.image,
     image_alt: grid.story.alt,
     href: grid.story.href,
@@ -100,7 +101,7 @@ const allAppsUnfiltered: App[] = [myCOPD, clinitouch, copdhub, luscii, sleepio, 
  * Temporary catalogue allowlist — only these PDPs are surfaced in listings and
  * condition counts. Set to `null` to show every product again.
  */
-const VISIBLE_APP_SLUGS: string[] | null = ['luscii', 'myheart', 'mycopd', 'wellinks']
+const VISIBLE_APP_SLUGS: string[] | null = ['luscii-copd', 'myheart', 'mycopd', 'wellinks', 'gro-health-heartbuddy']
 
 export function getAllApps(): App[] {
   if (!VISIBLE_APP_SLUGS) return allAppsUnfiltered

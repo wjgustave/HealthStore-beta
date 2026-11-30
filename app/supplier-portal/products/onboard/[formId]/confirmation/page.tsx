@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import OnboardingConfirmationPage from '@/components/supplier-onboard/OnboardingConfirmationPage'
 import { SERVICE_NAME } from '@/lib/supplierOnboarding'
 import { ONBOARDING_FORMS, findOnboardingForm } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ formId: string }>
 
@@ -19,5 +20,9 @@ export default async function SupplierOnboardConfirmationPage({ params }: { para
   const { formId } = await params
   const form = findOnboardingForm(formId)
   if (!form) notFound()
-  return <OnboardingConfirmationPage formId={form.id} productName={form.productName} />
+  return (
+    <Page>
+      <OnboardingConfirmationPage formId={form.id} productName={form.productName} />
+    </Page>
+  )
 }

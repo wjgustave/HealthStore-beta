@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import ProductSubmissionConfirmation from '@/components/supplier-portal/ProductSubmissionConfirmation'
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -16,5 +17,9 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function ProductConfirmationPage({ params }: { params: Params }) {
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
-  return <ProductSubmissionConfirmation productId={product.id} />
+  return (
+    <Page>
+      <ProductSubmissionConfirmation productId={product.id} />
+    </Page>
+  )
 }

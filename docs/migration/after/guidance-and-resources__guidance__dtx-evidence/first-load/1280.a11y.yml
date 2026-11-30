@@ -1,0 +1,92 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Guidance and resources":
+          - /url: /guidance-and-resources
+          - strong: Guidance and resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+        - listitem:
+          - link "Guidance and resources":
+            - /url: /guidance-and-resources
+        - listitem:
+          - link "Training and guidance":
+            - /url: /guidance-and-resources/guidance
+    - heading "Evidence of digital therapeutics (DTx) success" [level=1]
+    - paragraph: Digital therapeutics (DTx) have been tested extensively in clinical trials. This table shows some of the evidence produced in UK trials.
+    - table "UK trial evidence for digital therapeutics":
+      - caption: UK trial evidence for digital therapeutics
+      - rowgroup:
+        - row "Condition / trial / rehabilitation What the evidence shows":
+          - columnheader "Condition / trial / rehabilitation"
+          - columnheader "What the evidence shows"
+      - rowgroup:
+        - row "NHS Digital Weight Management trials 63,937 referrals; 45% completion; people who finished lost an average of 3.9 kilograms; higher BAME uptake than traditional routes":
+          - rowheader "NHS Digital Weight Management trials"
+          - cell "63,937 referrals; 45% completion; people who finished lost an average of 3.9 kilograms; higher BAME uptake than traditional routes"
+        - 'row "COPD: Airedale NHS FT 1,000+ COPD patients enrolled in MyCare24 remote monitoring. Trial showed reduced emergency admissions; clinician-published statement confirms reduced need for clinical contact."':
+          - 'rowheader "COPD: Airedale NHS FT"'
+          - cell "1,000+ COPD patients enrolled in MyCare24 remote monitoring. Trial showed reduced emergency admissions; clinician-published statement confirms reduced need for clinical contact."
+        - 'row "COPD: NHS Grampian Hospital admissions: 6 → 0 at 5 months (a patient had six hospital stays in a previous reference period, which dropped to zero inpatient admissions during the first five months following a specific intervention, treatment, or milestone); inhaler technique improved from 48% to 91%; rescue inhaler (often called the blue inhaler) use down 33%; fewer unscheduled GP appointments."':
+          - 'rowheader "COPD: NHS Grampian"'
+          - 'cell "Hospital admissions: 6 → 0 at 5 months (a patient had six hospital stays in a previous reference period, which dropped to zero inpatient admissions during the first five months following a specific intervention, treatment, or milestone); inhaler technique improved from 48% to 91%; rescue inhaler (often called the blue inhaler) use down 33%; fewer unscheduled GP appointments."'
+    - paragraph: All products on NHS HealthStore have been recommended by NICE. Below are headline outcomes from deployed programmes across the two conditions currently available.
+    - table "Headline outcomes from deployed programmes":
+      - caption: Headline outcomes from deployed programmes
+      - rowgroup:
+        - row "Condition What the evidence shows":
+          - columnheader "Condition"
+          - columnheader "What the evidence shows"
+      - rowgroup:
+        - row "Cardiac rehabilitation KiActiv, deployed at Liverpool University Hospitals, showed a significant reduction in emergency heart failure readmissions. myHeart, developed at Dorset County Hospital, helped the trust exceed NHS England's 2028 cardiac rehab targets.":
+          - rowheader "Cardiac rehabilitation"
+          - cell "KiActiv, deployed at Liverpool University Hospitals, showed a significant reduction in emergency heart failure readmissions. myHeart, developed at Dorset County Hospital, helped the trust exceed NHS England's 2028 cardiac rehab targets."
+        - row "COPD pulmonary rehabilitation KiActiv's Long COVID programme in Suffolk and North East Essex ICS reported a £9 return for every £1 spent, with 304 programme completions. Digital pulmonary rehab tools consistently show higher completion rates than face-to-face programmes, which nationally reach only 13% of eligible patients.":
+          - rowheader "COPD pulmonary rehabilitation"
+          - cell "KiActiv's Long COVID programme in Suffolk and North East Essex ICS reported a £9 return for every £1 spent, with 304 programme completions. Digital pulmonary rehab tools consistently show higher completion rates than face-to-face programmes, which nationally reach only 13% of eligible patients."
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert

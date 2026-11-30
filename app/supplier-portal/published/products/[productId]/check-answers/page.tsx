@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import ProductPageCheckAnswers from '@/components/supplier-portal/ProductPageCheckAnswers'
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productPageBase } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string }>
 
@@ -18,12 +19,12 @@ export default async function PublishedProductCheckAnswersPage({ params }: { par
   const product = findManagedProduct((await params).productId)
   if (!product) notFound()
   return (
-    <>
+    <Page>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageCheckAnswers productId={product.id} base={productPageBase(product)} />
         </div>
       </div>
-    </>
+    </Page>
   )
 }

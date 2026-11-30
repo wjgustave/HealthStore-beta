@@ -63,12 +63,6 @@ export async function getExpressionsOfInterest(
   return rows.map(toEntry)
 }
 
-export async function clearAllExpressionsOfInterest(organizationId: string): Promise<void> {
-  await db()
-    .delete(orgExpressionsOfInterest)
-    .where(eq(orgExpressionsOfInterest.organizationId, organizationId))
-}
-
 export async function addExpressionOfInterest(
   payload: NewExpressionOfInterest,
 ): Promise<ExpressionOfInterestEntry[]> {

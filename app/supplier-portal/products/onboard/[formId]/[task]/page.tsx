@@ -3,6 +3,7 @@ import TaskQuestionPage from '@/components/supplier-onboard/TaskQuestionPage'
 import TaskStubPage from '@/components/supplier-onboard/TaskStubPage'
 import { ALL_TASKS, SERVICE_NAME, findTask } from '@/lib/supplierOnboarding'
 import { ONBOARDING_FORMS, findOnboardingForm } from '@/lib/supplierPortal'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ formId: string; task: string }>
 
@@ -23,7 +24,15 @@ export default async function SupplierOnboardTaskPage({ params }: { params: Para
   const match = findTask(slug)
   if (!match || !findOnboardingForm(formId)) notFound()
   if (match.task.questions.length === 0) {
-    return <TaskStubPage formId={formId} task={match.task} section={match.section} />
+    return (
+      <Page>
+        <TaskStubPage formId={formId} task={match.task} section={match.section} />
+      </Page>
+    )
   }
-  return <TaskQuestionPage formId={formId} task={match.task} section={match.section} step={1} />
+  return (
+    <Page>
+      <TaskQuestionPage formId={formId} task={match.task} section={match.section} step={1} />
+    </Page>
+  )
 }

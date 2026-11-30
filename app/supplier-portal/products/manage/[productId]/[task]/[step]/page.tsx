@@ -8,6 +8,7 @@ import {
   managedProductQuestionHref,
 } from '@/lib/supplierPortal'
 import { productDefaults } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string; task: string; step: string }>
 
@@ -41,12 +42,14 @@ export default async function ManagedProductStepPage({ params }: { params: Param
   if (!product || !match || !step || !match.task.questions[step - 1]) notFound()
   if (step === 1) redirect(managedProductQuestionHref(product.id, match.task.slug, 1))
   return (
-    <ManagedQuestionPage
-      productId={product.id}
-      task={match.task}
-      section={match.section}
-      step={step}
-      defaults={productDefaults(product)}
-    />
+    <Page>
+      <ManagedQuestionPage
+        productId={product.id}
+        task={match.task}
+        section={match.section}
+        step={step}
+        defaults={productDefaults(product)}
+      />
+    </Page>
   )
 }

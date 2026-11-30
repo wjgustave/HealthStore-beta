@@ -3,6 +3,7 @@ import ProductPageSectionEditor from '@/components/supplier-portal/ProductPageSe
 import { MANAGED_PRODUCTS, PORTAL_SERVICE_NAME, findManagedProduct } from '@/lib/supplierPortal'
 import { productPageBase } from '@/lib/supplierPortalContent'
 import { PRODUCT_PAGE_SECTIONS, findProductPageSection } from '@/lib/supplierProductPage'
+import { Page } from '@/components/app/Page'
 
 type Params = Promise<{ productId: string; section: string }>
 
@@ -24,12 +25,12 @@ export default async function ProductPageSectionPage({ params }: { params: Param
   const section = findProductPageSection(sectionId)
   if (!product || !section) notFound()
   return (
-    <>
+    <Page>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <ProductPageSectionEditor productId={product.id} sectionId={section.id} base={productPageBase(product)} />
         </div>
       </div>
-    </>
+    </Page>
   )
 }

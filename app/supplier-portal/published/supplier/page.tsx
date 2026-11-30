@@ -11,13 +11,13 @@ import {
   publishedSupplierCheckAnswersHref,
 } from '@/lib/supplierPortal'
 import { supplierPageReadOnly } from '@/lib/supplierPortalContent'
+import { Page } from '@/components/app/Page'
 
 export const metadata = { title: `Supplier page — ${PORTAL_SERVICE_NAME}` }
 
 export default function PublishedSupplierPage() {
   return (
-    <>
-      <PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: 'Supplier page' }]} />
+    <Page beforeContent={<PortalBreadcrumb items={[{ label: 'Published pages', href: PORTAL_PATHS.published }, { label: 'Supplier page' }]} />}>
       <div className="nhsuk-grid-row">
         <div className="nhsuk-grid-column-two-thirds">
           <PublishedPageEditor
@@ -35,6 +35,6 @@ export default function PublishedSupplierPage() {
           />
         </div>
       </div>
-    </>
+    </Page>
   )
 }

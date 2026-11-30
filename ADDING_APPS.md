@@ -320,11 +320,11 @@ Add a new entry:
 
 ### 4b. App UI accent (no per-condition TSX maps)
 
-App cards, detail-page CTAs/links, and catalogue CTAs use a **single** NHS blue accent: `STORE_ACCENT` in [`lib/storeAccent.ts`](lib/storeAccent.ts) (aligned with `--nhs-blue` in `globals.css`). **Adding a new condition does not require editing colour maps** in `page.tsx`, `CatalogueClient.tsx`, or `[slug]/page.tsx`.
+App cards, detail-page CTAs/links, and catalogue CTAs use a **single** NHS blue accent: `STORE_ACCENT` in [`lib/storeAccent.ts`](lib/storeAccent.ts) (aligned with `--nhs-blue` in `globals.css`). **Adding a new condition does not require editing colour maps** in `page.tsx`, `components/catalogue/ProductCard.tsx`, or `[slug]/page.tsx`.
 
 For **Browse by condition** tiles and **dashboard chart** segments, colours still come from `content/conditions/conditions.json` (`colour` on each condition). Set an appropriate hex when you add a condition there.
 
-For the **catalogue condition filter**, add the new condition to `conditionOptions` in `app/apps/CatalogueClient.tsx` when the condition is visible in `VISIBLE_CONDITIONS`.
+For the **catalogue condition or pathway page**, add an entry to `CATALOGUE_PATHWAYS` in `lib/cataloguePathways.ts` with its address (`slug`), name, the condition ids it covers and a one-sentence introduction. The page at `/catalogue/{slug}`, its card on `/catalogue` and the product breadcrumbs appear automatically once the pathway has a product available to commission. See [`docs/CATALOGUE_CONDITION_PAGES.md`](docs/CATALOGUE_CONDITION_PAGES.md).
 
 ### 4c. `components/Badges.tsx`
 
@@ -368,6 +368,6 @@ Confirm:
 | 2 | `public/logos/{slug}.svg` | Add logo SVG |
 | 3 | `lib/data.ts` | Add import + register in `getAllApps()` |
 | 4a | `content/conditions/conditions.json` | Add condition (new condition only) |
-| 4b | `app/apps/CatalogueClient.tsx` | Add filter option in `conditionOptions` if visible |
+| 4b | `lib/cataloguePathways.ts` | Add a pathway entry for the catalogue page (new condition only) |
 | 4c | `components/Badges.tsx` | Add label (new condition only) |
 | 4d | `components/HealthIcons.tsx` | Add icon (new condition only) |

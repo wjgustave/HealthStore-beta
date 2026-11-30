@@ -43,7 +43,7 @@
           },
 
           "deploymentSummary": { "status": "live", "count": 2, "activeUsers": 612, "productsLive": "Luscii (remote monitoring), myCOPD (self-management)" },
-          "relevantProductIds": ["luscii", "mycopd"],
+          "relevantProductIds": ["luscii-copd", "mycopd"],
           "evidenceStatus": "NICE HTG736 recommended; Bradford Teaching Hospitals RWE evaluation; multiple RCTs",
           "readinessStatus": "Fully assured; buyer pack and implementation guide available",
 
@@ -191,7 +191,7 @@
           },
 
           "deploymentSummary": { "status": "live", "count": 1, "activeUsers": 257, "productsLive": "Luscii (remote monitoring)" },
-          "relevantProductIds": ["luscii", "mycopd"],
+          "relevantProductIds": ["luscii-copd", "mycopd"],
           "evidenceStatus": "NICE HTG736 recommended; Bradford and Frimley RWE evaluations; multiple RCTs",
           "readinessStatus": "Fully assured; buyer pack and implementation guide available",
 

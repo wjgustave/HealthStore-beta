@@ -15,7 +15,7 @@ Every screen of the Commissioning Store and the Supplier portal now uses NHS.UK 
 | Removed | `nhsuk-frontend` 9.6.4, `nhsuk-frontend-v10` (10.6.1), `govuk-frontend` 6.3.0, Tailwind CSS 4 and `@tailwindcss/postcss` |
 | Added for checks | `axe-core` and `html-validate` (development only) |
 | Commit range | `0336498` to the head of `ds-rebuild`, from `813e42a`. Not pushed. |
-| Routes | 134 URLs plus 7 redirects, as listed by `scripts/baseline-routes.mjs`. Routes, content, data, API and authentication are unchanged. |
+| Routes | 136 URLs plus 7 redirects, as listed by `scripts/baseline-routes.mjs`. The rebuild kept routes, content, data, API and authentication. Two later route changes are recorded with their screens: Guidance and resources moved to `/guidance-and-resources`, and on 25 November 2026 the Digital therapeutics list became one page per condition or pathway at `/catalogue/{pathway}`. |
 | Reference sites | `public/DS`, `public/templates` and `public/sitemap` are generated from the product code by `npm run reference`. |
 | Before and after | [`before-after/index.html`](before-after/index.html), from `docs/migration/baseline` and `docs/migration/after` |
 
@@ -62,7 +62,7 @@ Agreed by the owner on 16 November 2026. These are not being reopened.
 | D12 | Figma capture script | The script tag in `app/layout.tsx` stays. It is a third-party script. |
 | D13 | GOV.UK palette black | Accepted by the owner on 16 November 2026. `#0b0c0c` stays where GOV.UK reads palette black, because `$govuk-palette` is not a setting. Logged as E1. |
 
-No new decisions. Ten exceptions are logged in `EXCEPTIONS.md`, each with its reason and impact:
+No new decisions. Sixteen exceptions are logged in `EXCEPTIONS.md`, each with its reason and impact:
 
 | # | Exception | Found |
 | --- | --- | --- |
@@ -76,6 +76,12 @@ No new decisions. Ten exceptions are logged in `EXCEPTIONS.md`, each with its re
 | E8 | `npm run build` uses webpack, because Turbopack cannot parse the NHS `scroll-state()` container query | Phase 5 |
 | E9 | Header navigation runs past the viewport on narrow screens until the NHS header script runs | After phase 6 |
 | E10 | Full-width white bands on the home page, at the owner's request | After phase 6 |
+| E11 | Comparison count shown as a number in a circle on the header link | After phase 6 |
+| E12 | Hero text is two-thirds and the illustration one-third, lined up with the bottom of the button | After phase 6 |
+| E13 | "How it works" numbers shown in NHS blue circles, as on the NHS Notify home page | After phase 6 |
+| E14 | The two home case study photographs share one short crop | After phase 6 |
+| E15 | The hint of a disabled compare checkbox keeps full contrast | After phase 6 |
+| E16 | Product section pages use a copy of the NHS service manual's side navigation in place of the NHS contents list | After phase 6 |
 
 ## 3. Change log by screen
 
@@ -83,8 +89,9 @@ Every screen sits in the same shell, which changed for everyone:
 
 | Before | After | What changed for the user |
 | --- | --- | --- |
-| Custom header and navigation (`AppShell`, `Nav`) with Tailwind | NHS header with service name and navigation; "More" menu on narrow screens | NHS look and behaviour. The compare count stays in the navigation link text. |
+| Custom header and navigation (`AppShell`, `Nav`) with Tailwind | NHS header with service name and navigation; "More" menu on narrow screens | NHS look and behaviour. The compare count is a number in a circle on the Comparison tool link (E11). The link's accessible name still says how many are selected. |
 | Skip link to `#main-content` | NHS skip link to `#maincontent` on `main.nhsuk-main-wrapper` | Same purpose, NHS styling |
+| Breadcrumb inside `main`, straight after the header | From 26 November 2026, the breadcrumb sits in the NHS template's `beforeContent` block: inside the width container, before `main` (`components/app/Page.tsx`). Every page renders `Page`; the shell supplies only the width container | NHS spacing: 24 pixels from the header and phase banner to the breadcrumb, then the main wrapper's 48 pixels before the h1 (16 and 24 on mobile). Inside `main`, the gap above was 48 to 72 pixels and the h1 touched the breadcrumb. "Skip to main content" now skips the breadcrumb, as on NHS services |
 | Custom phase banner | GOV.UK phase banner restyled to NHS | Same text |
 | Custom cookie banner | GOV.UK cookie banner restyled to NHS; buttons are GOV.UK buttons in NHS colours | Same choices and storage |
 | Custom footer with a Clear data button on portal pages | NHS footer; Clear data is a link to a confirm page (D4) | Clearing data asks first on its own page |
@@ -95,18 +102,19 @@ Every screen sits in the same shell, which changed for everyone:
 
 | Screen | Before | After: components used | What changed for the user |
 | --- | --- | --- | --- |
-| Home `/` | Custom hero, editorial pills, process steps, case-study tiles, KPI tiles | NHS hero with reverse button, action link, numbered list for steps, NHS cards with images for case studies, tags, inset text | Same content in NHS components. Editorial pills are tags. After phase 6, at the owner's request, the page became full-width bands after the NHS Notify home page: the hero spans the page, sections alternate white and the page grey, and each step's image sits beside its text from tablet width (E10). |
+| Home `/` | Custom hero, editorial pills, process steps, case-study tiles, KPI tiles | NHS hero with reverse button, action link, numbered list for steps, NHS cards with images for case studies, tags, inset text | Same content in NHS components. Editorial pills are tags. After phase 6, at the owner's request, the page became full-width bands after the NHS Notify home page: the hero spans the page, sections alternate white and the page grey, and each step's image sits beside its text from tablet width (E10). On a full-width screen the hero text is two-thirds and the illustration one-third, lined up with the bottom of the button (E12). The "How it works" numbers are NHS blue circles, as on the NHS Notify home page (E13). The HTG and MTG numbers on the condition cards are plain text, not NHS tags. |
 | About, Cookies, Funding, Gate, Page not found | Custom headings, cards, buttons and forms | NHS cards, radios (cookie preferences), password input and error summary (gate), tags, buttons | NHS styles. Funding card headings no longer skip a level. |
-| Catalogue `/catalogue`, Digital therapeutics | Custom filter panel, pills, cards, loading skeleton | NHS details for filter groups, checkboxes and radios, brand "Apply filters" button, removable filters as buttons named "Remove filter: …", NHS cards, tags, inset text | Filters are grouped in details and named by condition. The skeleton is gone because the page renders on the server with its data. |
+| Catalogue `/catalogue` and condition and pathway pages `/catalogue/{pathway}` | Custom filter panel, pills, cards, loading skeleton on one filtered list | NHS clickable cards on the catalogue; NHS cards and tags on each condition or pathway page | On 25 November 2026 the shared Digital therapeutics list (`/catalogue/digital-therapeutics`) became one page per condition or pathway, for example `/catalogue/copd-and-pulmonary-rehab`. Each catalogue card opens its own page, which lists only that pathway's products, with no filter panel. The "See all digital therapeutics" link is removed. The old address and its `?condition=` links show the not-found page, with no redirects. On each product card, the supplier name is secondary text, and the supervision model and conditions are one line of bold small text that reads "{supervision model} for {conditions}", for example "Self-management for COPD and pulmonary rehab". Products that are not available to commission, such as Wellinks, are listed after the others under the heading "Not on the Commissioning Store". The pages render on the server with their data. The flow change is described in [`docs/CATALOGUE_CONDITION_PAGES.md`](../CATALOGUE_CONDITION_PAGES.md). |
 | Comparison tool `/compare` | Custom comparison grid | NHS tables in the scroll container, tags, buttons | Same rows, readable as tables |
-| Resource library and 28 articles | Custom section cards and article styles | NHS cards, contents, tables, images, do and don't lists, inset text, warning callouts | Three articles had heading skips; heading levels now follow the outline |
-| Product pages (overview and 10 sections) | Custom frame with product accent colours, tabs, badges, KPI tiles, charts, videos | NHS grid, contents list with `aria-current`, cards, details, summary lists, tables, inset text, warning callout, tags (D2), compare button with hint; charts, pathway and videos as E4, E5, E6 | Product accent colours are gone. Badges are NHS tags with the same text. Charts have "View as table". The worth figures are a summary list. |
-| Compare control on product pages and cards | Custom toggle with a tooltip when blocked | NHS secondary button; when a product cannot be added, the reason is NHS hint text linked by `aria-describedby` and pressing does nothing | The reason is visible to everyone, not only on hover |
+| Guidance and resources and 28 articles | Custom section cards and article styles | NHS cards, contents, tables, images, do and don't lists, inset text, warning callouts | Three articles had heading skips; heading levels now follow the outline |
+| Product pages (overview and 10 sections) | Custom frame with product accent colours, tabs, badges, KPI tiles, charts, videos | NHS grid, side navigation copied from the NHS service manual (E16), cards, details, summary lists, tables, inset text, warning callout, tags (D2), "Add to compare" checkbox with hint; charts, pathway and videos as E4, E5, E6 | Product accent colours are gone. The supervision model and conditions are one line of bold small text, "{supervision model} for {conditions}", above the description. Other badges are NHS tags with the same text. Charts have "View as table". The worth figures are a summary list. From 27 November 2026 the menu of section pages is the NHS service manual's side navigation (E16): the product name as a visible heading, then the section links, with the current page in bold beside a blue bar. From 27 November 2026 a product with section pages has no overview. Its first page is at the product's address, `/apps/{slug}`, and is named after the product: the product name as the h1, the supplier as the caption (a link to the supplier page), the line "{supervision model} for {conditions}", the product summary, then the problem and how the product helps. Its logo, badges, "Get commissioning support" button, "Add to compare" checkbox and snapshot are gone from its pages; the checkbox stays on catalogue cards and the Get commissioning support section page stays. The pages are a hybrid of the NHS mini-hub: the side navigation stays in the one-third column, and every page ends with NHS pagination to the previous and next pages. Section headings use the product's short name: a name in the form "{Name} for {condition}" shortens to {Name}, so "Luscii for COPD" has "The problem Luscii addresses". |
+| Supplier pages `/suppliers/{supplier}` | None | NHS breadcrumb, caption, summary list, cards | Added 27 November 2026. One page per supplier with products in the catalogue: the supplier name, contact details where given (contact, email, website) and the supplier's products as catalogue cards. Reached from the supplier caption on a product's first page. |
+| Compare control on product pages and cards | Custom toggle with a tooltip when blocked, and a pop-up message on every add and remove | A single small NHS checkbox (`nhsuk-checkboxes--small`), "Add to compare" (`components/CompareCheckbox.tsx`), with the product name as visually hidden label text and an item hint such as "4 of 4 compare slots available". From 25 November 2026, the compare control shows no notification banners. When the product cannot be added, the checkbox is disabled and the hint gives the reason | Ticking the box adds the product; the ticked box, the hint and the header count show the change. Disabling the checkbox is a product decision: NHS guidance advises avoiding disabled controls, so the hint always says why the box cannot be ticked and what to do. The hint keeps full contrast while the label and box are faded (E15). The comparison tool in use for another condition takes priority over a full tool, because removing a product does not help in that case. |
 | Expression of interest (7 steps) | Custom fields, buttons and error display | NHS input, textarea, checkboxes with a conditional reveal, radios, summary list, panel, error summary, back link, brand button; "Error: " added to the page title on errors | NHS form patterns and error handling |
 | Supplier portal dashboard, product management, published pages, company | Custom cards, status chips, task lists | NHS task list, tags for statuses, cards, summary lists, panels, tables, back link | NHS task-list pattern; statuses keep their words |
 | Supplier questions (onboarding, manage, company) | Custom fields, file drop zone, add-another rows | NHS input, textarea, character count, radios and checkboxes with conditional reveals, date input, file upload, select with accessible-autocomplete for country, fieldsets; add-another built from NHS fieldsets and buttons | Same questions in NHS fields. Add another keeps its focus handling: the new item's first field, or the neighbouring item after Remove. |
 | Supplier sign-in | Custom form | NHS input and password input with show-password, error summary | Show-password is the NHS control |
-| Manage data and Clear data | `ClearDataModal` and `ui/Modal` dialogs | Confirm pages: `/manage-data`, `/manage-data/clear-eoi`, `/supplier-portal/clear-data`, each with a warning button and a panel on success (D4) | No dialog. Each action asks first on its own page. |
+| Clear data | `ClearDataModal` and `ui/Modal` dialogs | Confirm page `/supplier-portal/clear-data`, with a warning button and a panel on success (D4). `/manage-data` and `/manage-data/clear-eoi` were removed on 17 November 2026, with the footer link and the API that cleared an organisation's expressions of interest. | No dialog. Clearing portal data asks first on its own page. |
 | Portal statuses `/supplier-portal/statuses` | Custom table | NHS table; long status keys wrap | No sideways scroll at 320px |
 
 Screenshots of every route and state, before and after, are in [`before-after/index.html`](before-after/index.html).
@@ -118,7 +126,7 @@ Compared with `813e42a`, leaving out the archive, captures and generated referen
 | Area | Created | Rewritten or changed | Archived |
 | --- | --- | --- | --- |
 | Styles | `app/styles/nhsuk.scss`, `govuk.scss`, `app.scss` | `app/layout.tsx` loads them in that order | `app/globals.css`, the old `app/styles/*`, PostCSS config, the v9 type shim |
-| Shell | `components/app/SiteShell.tsx`, `RouteFocus.tsx`, `useMounted.ts`, `components/nhsuk/DesignSystemInit.tsx` | | `AppShell`, `Nav`, `BackToTop`, `PhaseBanner`, `CookieBanner` |
+| Shell | `components/app/SiteShell.tsx`, `Page.tsx`, `RouteFocus.tsx`, `useMounted.ts`, `components/nhsuk/DesignSystemInit.tsx` | | `AppShell`, `Nav`, `BackToTop`, `PhaseBanner`, `CookieBanner` |
 | Component layer | 39 wrappers in `components/nhsuk`, 2 in `components/govuk`, each with a golden test | | `components/ui/*` except `Button`, `Modal` and `Toast`, which the AI advisor and the banner use |
 | Exceptions | `components/exceptions/*` (E4, E5, E6) | | `components/charts/*`, the storytelling chart files, `ProductVideosSection`, `CatalogueSkeleton` |
 | Screens | Confirm pages for manage data and clear data | Every page and screen component that drew UI | `ClearDataModal`, old back and action links, unused components found in the sweep |
@@ -135,15 +143,16 @@ Every wrapper renders the 10.7.2 (or GOV.UK 6.6.0) template markup and has a gol
 | --- | --- | --- | --- | --- |
 | Skip link, header, footer | NHS | Skip link; header with service name and navigation; footer with meta links | Shell | default; "with navigation"; "with meta links" |
 | Main actions | NHS | Button, brand variant (D1) | Every form and call to action | default, secondary |
-| Secondary and destructive actions | NHS | Button, secondary, reverse (on the hero) and warning | Compare control, filters, add another, clear data | default, secondary |
+| Secondary and destructive actions | NHS | Button, secondary, reverse (on the hero) and warning | Filters, add another, clear data | default, secondary |
 | Links to next steps | NHS | Action link; back link (through Next Link) | Home, product overview; question pages | default |
 | Breadcrumb | NHS | Breadcrumb | Every page below the home page | default |
 | Cards | NHS | Card: clickable, secondary, with image | Catalogue, funding, resources, home, product sections | clickable, secondary |
-| Product section navigation | NHS | Contents list with `aria-current` | Product pages, portal preview | default |
-| Form fields | NHS | Input, textarea, character count, password input, date input, select, file upload, radios, checkboxes, fieldset, hint, error message | EOI, sign-in, gate, supplier questions, cookie preferences, catalogue filters | default; input and password input "with error message" |
+| Product section navigation | Exception (E16) | Side navigation copied from the NHS service manual (`app-side-nav`), with `aria-current` on the current link | Product pages | None; no package publishes it |
+| Supplier product page preview contents | NHS | Contents list | Portal preview | default |
+| Form fields | NHS | Input, textarea, character count, password input, date input, select, file upload, radios, checkboxes, fieldset, hint, error message | EOI, sign-in, gate, supplier questions, cookie preferences, compare checkbox on product cards and product pages | default; input and password input "with error message" |
 | Errors | NHS | Error summary | Gate, EOI, sign-in, supplier questions, clear data | default |
 | Disclosure | NHS | Details | Catalogue filters, chart tables, pathway text, supplier guidance | default |
-| Summaries | NHS | Summary list, with and without actions | Check answers pages, product facts, worth figures | default, "with actions" |
+| Summaries | NHS | Summary list, with and without actions | Check answers pages, product facts, worth figures, supplier details | default, "with actions" |
 | Tables | NHS | Table, in the scroll container where wide | Compare, articles, assurance, statuses, deployment register | default |
 | Status labels | NHS | Tag, no colour override (D2) | Catalogue, product badges, portal statuses, pathway changes | default |
 | Progress | NHS | Task list | Onboarding, company information, dashboard, assurance passport | default |
@@ -151,7 +160,8 @@ Every wrapper renders the 10.7.2 (or GOV.UK 6.6.0) template markup and has a gol
 | Hero | NHS | Hero with reverse button | Home | default |
 | Images | NHS | Images with caption | Home, articles, product hero | default |
 | Guidance lists | NHS | Do and don't list | Guidance articles | default |
-| Component layer, not used by a screen | NHS | Pagination, search input, tabs | Kept for future screens and shown in `public/DS` | default |
+| Previous and next pages | NHS | Pagination | Product pages, as in an NHS mini-hub | default |
+| Component layer, not used by a screen | NHS | Search input, tabs | Kept for future screens and shown in `public/DS` | default |
 | Cookie banner | GOV.UK restyled | Cookie banner, client-side implementation | Every page until a choice is stored | default, "client-side implementation" |
 | Phase banner | GOV.UK restyled | Phase banner with an Alpha tag | Every page | default |
 | Country search | Third party | `accessible-autocomplete` (GOV.UK) progressively enhancing an NHS select | Company question for country | not a design-system component |
@@ -179,7 +189,7 @@ Every wrapper renders the 10.7.2 (or GOV.UK 6.6.0) template markup and has a gol
 | Video embeds | Custom card and thumbnail overlay | Titled iframes and a link to each video | No component | Videos play in place | E6 |
 | Catalogue loading skeleton | Animated placeholder | Removed | The page renders on the server with its data, so there is no loading state | No placeholder flash | none |
 | Product accent colours | Each product had its own accent | NHS colours only | Not a design-system value | Products look alike; logos and names identify them | none |
-| Compare control when blocked | Disabled-looking toggle with a hover tooltip | Secondary button with the reason as hint text; pressing does nothing | Tooltips are not in either system and hide the reason | The reason is visible and announced | none |
+| Compare control when blocked | Disabled-looking toggle with a hover tooltip | Disabled small NHS checkbox with the reason as its item hint, at full contrast (E15) | Tooltips are not in either system and hide the reason | The reason is visible and announced | none |
 | Back links | Custom back link | NHS back link rendered through Next Link | Wrapper | Client navigation keeps journey state | D10 |
 | Footer Clear data | Button that wiped storage at once | Link to the clear-data confirm page | Modals are pages | One more step before clearing | D4 |
 | AI advisor | Header button and panel when its flag was on | Not mounted | Out of scope | Not available until rebuilt | D6 |
@@ -202,6 +212,11 @@ Every colour, size, spacing and type value in `app/styles/app.scss` comes from a
 | `CanvasText` | Forced-colours block | Edges when backgrounds are removed | System colour | Product team | 17 May 2027 |
 | `nhsuk-tint(nhsuk-colour("blue"), 20%)` | `$app-chart-tones` | A lighter chart series | Built from NHS functions; listed because it is a derived colour | Product team | 17 May 2027 |
 | `nhsuk-colour("white")` as a section background | `.app-band` | Full-width white bands on the home page (E10) | An NHS token; listed because NHS has no section background, so the rule is product code | Product team | 17 May 2027 |
+| `border-radius: 50%` | `.app-nav-count`, `.app-step__number` | The round compare count (E11) and the "How it works" numbers (E13) | NHS has no radius token | Product team | 17 May 2027 |
+| `2em`, `0.3em`, `1.5em`, `5.5em`, `85%` | `.app-step__number`, `.app-step__title`, `.app-step__body` | The Notify step circle and the gap beside it (E13) | NHS spacing is a fixed scale, not a size relative to the heading | Product team | 17 May 2027 |
+| `aspect-ratio: 3 / 1`, `object-position: center 12%` | `.app-case-study__img` | One short crop shared by the two home case study photographs (E14) | NHS card images have no crop | Product team | 17 May 2027 |
+| `opacity: 1 !important` | `.app-disabled-hint` | The reason hint on a disabled compare checkbox at full contrast (E15) | NHS fades a disabled item's hint and has no token to keep it | Product team | 17 May 2027 |
+| Line heights `1.25` and `1.3` | `.app-side-nav__heading`, `.app-side-nav__list` | The service manual's side navigation (E16) | The values are the service manual's own; NHS line heights are set per font size | Product team | 17 May 2027 |
 
 ## 9. Accessibility register
 
@@ -236,7 +251,7 @@ Needs a human, and is not marked as passed:
 - Screen readers: NVDA with Firefox, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome.
 - Voice control and screen magnification.
 - Content review of the strings added during the rebuild (section 10).
-- Design review of the decisions and exceptions E1 to E10, including the home page bands (E10).
+- Design review of the decisions and exceptions E1 to E16, including the home page bands (E10), the comparison count (E11), the hero illustration (E12), the step numbers (E13), the case study images (E14), the disabled compare hint (E15) and the product side navigation (E16).
 - Confirmation that the Frutiger licence covers self-hosting on the deployment domains (D8).
 - Usability testing of journeys whose interaction changed: confirm pages instead of modals (D4), banners instead of toasts (D5), and the compare control.
 
@@ -246,18 +261,22 @@ Approach to client navigation (plan section 11): after a client navigation, `com
 
 | String | Where | Why |
 | --- | --- | --- |
-| "Remove filter: {filter name}" | Catalogue selected filters (`app/apps/CatalogueClient.tsx`, `components/storytelling/RemovablePill.tsx`) | Each removable filter is a button named for what it removes |
 | "Dismiss this message" | Notification banner (`components/ui/Toast.tsx`) | E2 |
 | "Clear data?" and "This signs you out and removes every portal edit and onboarding form saved in this browser. This action cannot be undone." | `/supplier-portal/clear-data` | Confirm page (D4) |
-| "Clear EOI record?" and page titles "Clear EOI record – NHS HealthStore", "Manage data – NHS HealthStore", "Clear data – NHS HealthStore" | Manage data and clear data pages | Confirm pages (D4). Other wording on these pages came from the old dialog. |
+| "Clear data – NHS HealthStore" | `/supplier-portal/clear-data` | Confirm page (D4). The manage-data page titles were removed with those pages. |
 | "Support links" (visually hidden) | Footer | NHS footer template default heading |
 | "Browse More" ("Browse" visually hidden) | Header on narrow screens | NHS header template |
-| Compare reason as hint text, for example "A maximum of 4 apps can be in the comparison tool." | Compare control | Existing wording, now visible below the button |
+| Compare checkbox hints when the product cannot be added: "All slots are in use, remove a DTx to add another" and "Comparison tool is being used by another condition. Clear Comparison tool to add to compare" | Product cards and product pages | Added 25 November 2026; they replace "A maximum of 4 apps can be in the comparison tool." and the longer condition message |
+| Compare checkbox item hint "{n} of 4 compare slots available" | Product cards and product pages | Added 25 November 2026 with the checkbox |
+| Supplier page headings "Supplier details", "Product on the NHS HealthStore" and "Products on the NHS HealthStore ({n})", the caption "Supplier" and the row keys "Contact", "Email" and "Website" | `/suppliers/{supplier}` | Added 27 November 2026 with the supplier pages |
 
-Existing strings that moved into NHS components keep their wording, for example "View as table", "Text-only pathway description", "Apply filters", "Clear filters", "Add to compare" and "Error: " in page titles.
+Existing strings that moved into NHS components keep their wording, for example "View as table", "Text-only pathway description", "Add to compare" and "Error: " in page titles.
+
+The catalogue filter strings "Apply filters", "Clear filters" and "Remove filter: {filter name}" were removed on 25 November 2026 with the filtered list. Each condition or pathway now has its own page.
 
 ## 11. Open items
 
+- Back links on the expression of interest steps and supplier question and check-answers pages are still inside `main`. The NHS template puts them in `beforeContent`, like the breadcrumb; moving them into `Page`'s `beforeContent` gives them the same spacing.
 - Review the dismissible notification banner when either design system ships a dismiss control (D5, E2).
 - E7: suggest to the NHS design system (and GOV.UK Frontend, which does the same) that `aria-expanded` is set on checkboxes only, or on an element radios allow.
 - E8: return `npm run build` to Turbopack when it parses `scroll-state()`; `npm run dev:turbo` stops on the same rule.
@@ -270,6 +289,12 @@ Existing strings that moved into NHS components keep their wording, for example 
 - E9: check the header on a production deployment at 320px with a throttled connection, and suggest to the NHS design system that the navigation wraps until its script has run.
 - The home page captures in `docs/migration/after` predate the bands (E10). Re-run the after capture before the next review.
 - E10: remove the `app-band` rule if the NHS design system adds a section or band pattern. The Notify page also ends with a blue call-to-action band; the home page has no content for one yet, and content is out of scope.
+- E11: remove the comparison circle if the NHS header gains a count or notification.
+- E12: the hero illustration alignment is product layout. Remove the `app-hero` rules if the NHS hero gains a way to align an image with a line of text.
+- E13: remove the step circles if the NHS numbered list gains a circle.
+- E14: remove the home case study crop if the photographs are replaced with images that already match.
+- E15: remove the full-contrast hint rule if the NHS checkboxes stop fading the hint of a disabled item, or if the compare checkbox stops being disabled.
+- E16: replace the copied side navigation if the NHS design system publishes one, and suggest it to the NHS design system backlog (the service manual and NHS Notify each keep their own copy).
 - Before and after captures are on the development server. The AI advisor open state has no after capture, because the advisor is not mounted (D6).
 
 ## Screen inventories
@@ -279,7 +304,7 @@ These inventories were written in phase 0 and describe the product at `813e42a`,
 Shared chrome, from `components/AppShell.tsx` and `components/Nav.tsx`, on every page except the gate:
 
 - Skip link, "Skip to main content", target `#main-content`.
-- Header with the NHS logo, service name HealthStore, and navigation: About, Product catalogue, Comparison tool (the count is shown when the basket is not empty), Funding index, Resource library. AI Advisor is added only when auth is on and the advisor flag is on. In the supplier portal the links are Dashboard, Product management, Published pages.
+- Header with the NHS logo, service name HealthStore, and navigation: About, Product catalogue, Comparison tool (the count is shown when the basket is not empty), Funding index, Guidance and resources. AI Advisor is added only when auth is on and the advisor flag is on. In the supplier portal the links are Dashboard, Product management, Published pages.
 - One `main` with `id="main-content"`.
 - Footer links: Cookies, Supplier portal, and on portal pages a "Clear data" button. "Manage data" appears only when auth is on. Copyright line: "NHS HealthStore — prototype based on publicly available information as of March 2026."
 - A back-to-top control (D7 removes this later).
@@ -344,23 +369,30 @@ The baseline server has authentication off, the alpha line off and the AI adviso
 
 #### Catalogue `/catalogue`
 
-- Purpose: choose a care pathway. Pattern: hub.
+- Purpose: choose a condition or pathway. Pattern: hub.
 - Title: "Product catalogue — NHS HealthStore". Heading: "Product catalogue".
-- Regions: breadcrumb, lede "Browse digital therapeutics by pathway and condition.", "Care pathways" as a card group of conditions that have products, a "See all products in the catalogue" link with the product count, then "Pathways and conditions coming to the NHS HealthStore soon" for conditions with no products. Those cards are not links and say "Coming soon".
-- Interactive: each available pathway goes to `/catalogue/digital-therapeutics?condition={id}`. A `condition` or `q` query on `/catalogue` itself redirects to the digital therapeutics URL.
-- States: the coming-soon section is omitted when every condition has a product. Cookie and compare states change the chrome only. No form error.
-- Hidden text: card descriptions include the product count.
+- Regions: breadcrumb, then a "Digital therapeutics" section with the line "Find digital therapeutics by condition and pathway." and a group of NHS clickable cards, one for each condition or pathway that has a product available to commission. Today these are COPD and pulmonary rehab, and Cardiac rehabilitation. Then "Pathways and conditions coming to the NHS HealthStore soon", with a "Coming soon" bulleted list of the pathways with no products yet.
+- Interactive: each card opens its condition or pathway page at `/catalogue/{pathway}`. Query strings on `/catalogue` are ignored.
+- States: the coming-soon section is omitted when every pathway has a product. Cookie and compare states change the chrome only. No form error.
+- Pathways, their addresses and the condition tags they cover are listed in `lib/cataloguePathways.ts`. COPD and pulmonary rehab share one card and one page.
 
-### Digital therapeutics `/catalogue/digital-therapeutics`
+### Condition and pathway pages `/catalogue/{pathway}`
 
-- Purpose: the filterable product list. Pattern: catalogue.
-- Title: "Digital therapeutics — NHS HealthStore". Heading: "Digital therapeutics".
-- Regions: breadcrumb (Product catalogue, Digital therapeutics), a one-third filter column and a two-thirds result list. There is no search box. The `q` query is accepted by the hub redirect and then ignored.
-- Filter column: a "Filter" button that opens the panel on small screens (`aria-expanded`, `aria-controls`). From tablet the panel is always open and the button is hidden. Inside, two disclosures, collapsed by default: Condition (radios, legend visually hidden) and Supervision model (checkboxes, legend visually hidden). "Apply filters" commits the draft. "Clear filters" appears only when a draft filter is set. Applying a condition updates the URL. Supervision stays in the page and is not written to the URL.
-- Results: "{n} results", then removable pills "Remove {label} filter" when a filter is applied. Each product is a card: decorative logo (empty alt), product name linking to the product page, supplier, summary, condition and supervision tags, "View product details", and add or remove from comparison. A market-preview product is excluded. An NHSE £125k tag appears on eligible products other than CliniTouch.
-- Empty state: inset text "No apps match your filters", with visually hidden "Information:".
-- Status text "{n} of {total} apps" is in a polite live region with class `sr-only`.
-- States: no filters, one condition, supervision, no matches, compare empty, one and full.
+- Purpose: choose a product for one condition or pathway. Pattern: catalogue. Added on 25 November 2026 in place of the filtered Digital therapeutics list. See [`docs/CATALOGUE_CONDITION_PAGES.md`](../CATALOGUE_CONDITION_PAGES.md).
+- Pages: `/catalogue/copd-and-pulmonary-rehab` and `/catalogue/cardiac-rehabilitation`. A pathway gets its page once it has a product available to commission. Any other address under `/catalogue/`, such as `/catalogue/insomnia`, is the not-found page.
+- Title: "{pathway} — NHS HealthStore". Heading: the pathway name, followed by a one-sentence lede.
+- Regions: breadcrumb (Product catalogue, pathway), then in a two-thirds column a list of product cards in alphabetical order. Each card has a decorative logo (empty alt), the product name as an h2 linking to the product page, the supplier, the line "{supervision model} for {conditions}", a summary, maturity tag where shown, "View product details", and the small "Add to compare" checkbox with an item hint that shows the free compare slots, or why the product cannot be added. An NHSE £125k tag appears on eligible products other than CliniTouch.
+- "Not on the Commissioning Store": an h2 section after the list for products that are not available to commission, with h3 card headings and the grey tag "Not available to commission". Wellinks is listed here on the COPD page. The section is omitted when the pathway has no such product.
+- States: compare empty, one and full. No form.
+- The old list at `/catalogue/digital-therapeutics`, and its `?condition=` addresses, are not redirected. They return the not-found page.
+
+### Supplier pages `/suppliers/{supplier}`
+
+- Purpose: see who supplies a product and what else they have on the NHS HealthStore. Pattern: content page. Added on 27 November 2026. Captured on my mhealth (`/suppliers/my-mhealth-limited`), which has myCOPD and myHeart.
+- Pages: one for each supplier with a product in the catalogue. The address is the supplier name without any bracketed note, in lowercase words joined by hyphens, for example `/suppliers/luscii-healthtech-bv`. Built from the product records (`lib/suppliers.ts`). Any other address under `/suppliers/` is the not-found page. A product whose supplier has no page, because none of its products is in the catalogue, shows the supplier caption as plain text.
+- Title: "{supplier} — NHS HealthStore". Heading: the supplier name, with the caption "Supplier" under it.
+- Regions: breadcrumb (Product catalogue), then in a two-thirds column "Supplier details", a summary list of contact, email and website where the products give them (omitted when there are none), then "Products on the NHS HealthStore ({n})" with the catalogue's product cards and h3 card headings.
+- Interactive: email and website links, the product cards and their "Add to compare" checkboxes.
 
 ### Comparison tool `/compare`
 
@@ -368,14 +400,15 @@ The baseline server has authentication off, the alpha line off and the AI adviso
 - Title: "Comparison tool — NHS HealthStore". Heading: "Comparison tool".
 - Regions: breadcrumb, explanation, "Compared condition: None" or the shared condition name, then either an empty message with "Go to product catalogue" or the comparison tables.
 - Interactive: "Clear all" when at least one product is selected. Each selected product can be removed from the tables. `?ids=` writes those ids into the basket.
-- States: empty (no Clear all, empty message), one product, four COPD products (mycopd, luscii, copdhub, wellinks). A skeleton with no text is the Suspense fallback and is not the normal first paint.
+- States: empty (no Clear all, empty message), one product, four COPD products (mycopd, luscii-copd, copdhub, wellinks). A skeleton with no text is the Suspense fallback and is not the normal first paint.
 - Hidden text: none on the empty state beyond the shared chrome.
 
-### Resource library and articles
+### Guidance and resources and articles
 
-- Hub `/resources`. Title "Resource library — NHS HealthStore". Heading "Resource library". Six cards. Five go to section hubs. "Long-term management of a DTx" points at `#` and does not open a page.
-- Section hubs list their articles as cards. Headings match the metadata titles already listed in the route grep of `app/resources`.
-- Articles use `GuidanceArticle`: breadcrumb (Resource library, section, article), one h1, body in a two-thirds column. Some articles include a table with a caption, or a do and don't list. No forms. Cookie and compare states affect the chrome only.
+- Hub `/guidance-and-resources`. Title "Guidance and resources — NHS HealthStore". Heading "Guidance and resources". Six cards. Five go to section hubs. "Long-term management of a DTx" points at `#` and does not open a page.
+- Section hubs list their articles as cards. Headings match the metadata titles already listed in the route grep of `app/guidance-and-resources`.
+- Articles use `GuidanceArticle`: breadcrumb (Guidance and resources, section, article), one h1, body in a two-thirds column. Some articles include a table with a caption, or a do and don't list. No forms. Cookie and compare states affect the chrome only.
+- The old hub path `/resources` and its article paths are not redirected. They return the not-found page.
 
 ### Supplier portal dashboard `/supplier-portal`
 
@@ -387,27 +420,34 @@ The baseline server has authentication off, the alpha line off and the AI adviso
 
 ### Product pages
 
-Captured for myCOPD, Luscii, myHeart, and Sleepio (the sparse product). Every other file in `content/apps` uses the same templates. A product with no curated narrative has an overview only; section URLs 404.
+Captured for myCOPD, Luscii for COPD, myHeart, and Sleepio (the sparse product). Every other file in `content/apps` uses the same templates. A product with no curated narrative has an overview only; section URLs 404. A product with a curated narrative (myCOPD, Luscii for COPD, Joint Academy, myHeart and Wellinks) has no overview: `/apps/{slug}` is its first page, named after the product, and `/apps/{slug}/how-it-helps` is the not-found page.
 
-Overview `/apps/{slug}`:
+First page `/apps/{slug}` (products with section pages):
+
+- Purpose: understand what the product is and the problem it addresses. Pattern: hybrid mini-hub.
+- Title: "{product name} — NHS HealthStore". Heading: the product name, with the supplier as a caption under it, linked to the supplier page.
+- Regions, in order: breadcrumb (Product catalogue, the product's condition or pathway page), side navigation, market-preview warning when the product is not available to commission, heading and supplier caption, the line "{supervision model} for {conditions}", the product summary (the catalogue card text in full), the problem, how the product helps (omitted for a market preview), then pagination with a link to the next page.
+- Section headings use the short name ("The problem Luscii addresses"); the h1, caption, title, side navigation and breadcrumb use the full name.
+
+Overview `/apps/{slug}` (products without section pages):
 
 - Purpose: decide whether to read on or ask for commissioning support. Pattern: product hub.
 - Title: "{product name} — NHS HealthStore". Heading: the product name, with the supplier as a caption under it.
-- Regions, in order: breadcrumb (Product catalogue, Digital therapeutics, product), contents list in the one-third column when the product has sections, then in the two-thirds column a market-preview warning when the product is not available to commission, logo, condition and supervision tags, lede, "Get commissioning support" (omitted for a market preview and for Luscii's summary overview), add-or-remove comparison control, alerts when present, commissioning snapshot or the short section summaries.
-- Interactive: contents links, the commissioning-support link to `/apps/{slug}/express-interest`, the comparison control (label changes between add and remove; it does not add a product from a different condition).
+- Regions, in order: breadcrumb (Product catalogue, the product's condition or pathway page, product; a product whose condition has no page yet, such as Sleepio, has Product catalogue, product), then in the two-thirds column a market-preview warning when the product is not available to commission, logo, the line "{supervision model} for {conditions}", lede, "Get commissioning support" (omitted for a market preview), a small "Add to compare" checkbox with a hint showing the free compare slots, alerts when present, commissioning snapshot (omitted for a market preview), overview paragraphs, express-interest callout.
+- Interactive: the commissioning-support link to `/apps/{slug}/express-interest`, the "Add to compare" checkbox (ticked while the product is in the comparison tool; disabled, with the reason as its hint, when the tool is full or in use for a different condition; no notification banners).
 - States: compare empty, one, and full (four). Market preview (Wellinks is the example in content, not in this capture set). Missing slug is the not-found page. Cookie banner on first load.
 - Hidden text: logo alt is "{product name} logo". The market-preview warning prefixes "Important:" in visually hidden text, and uses `role="text"` on the warning label. That role is invalid and is listed for removal in the plan.
 
 Section pages `/apps/{slug}/{section}`:
 
-- Same frame and contents list. Breadcrumb adds the section name. Title: "{section} — {product} — NHS HealthStore".
-- How it helps: the problem, then how the product helps (the second block is omitted for a market preview). Heading is the section name, caption is the product.
+- Side navigation (E16) in the one-third column, headed with the product name; the first link is the product name (the first page). The current page is in bold beside a blue bar and has `aria-current="page"`. Breadcrumb: Product catalogue, the condition or pathway page, the product (its first page). Title: "{section} — {product} — NHS HealthStore". Heading is the section name, caption is the product.
+- Every page ends with NHS pagination: "Previous page" and "Next page" links named after the neighbouring pages, in side navigation order. The first page has only Next and the last only Previous.
 - Local impact and value: local impact figures and narrative. Shown in full for the demo commissioner context.
 - Funding levers: linked funds. Omitted content when the product has none.
 - Assurance, procurement, get commissioning support, and resources: one section, and that section's heading is the page h1.
 - Implementation: implementation plus interoperability.
 - Peer and patient experience: NHS experience when the product has sites, then publications unless it is a market preview.
-- Old URLs redirect: the-problem, local-impact, local-value-worth, nhs-experience, how-to-buy. Confirmed on 16 November 2026 for myCOPD.
+- Old URLs redirect: the-problem (to the first page), local-impact, local-value-worth, nhs-experience, how-to-buy. Confirmed on 16 November 2026 for myCOPD; the-problem confirmed on 27 November 2026.
 
 ### Expression of interest
 
@@ -441,33 +481,33 @@ Footer on every portal page adds "Clear data", which wipes portal storage and go
 Taken from the page files on 16 November 2026. Each article is a content page: breadcrumb, one h1 (the article title), body in a two-thirds column, no form. Section hubs are card lists. Supplier questions are one page each; a later step is the same template as the first question of that task. Conditional questions are omitted until the earlier answer shows them.
 
 ## Resource articles
-- `/resources/after-appointment/clinical-responsibility`. Title: Clinical responsibility — NHS HealthStore. No h2. Prose only.
-- `/resources/after-appointment/continued-access-to-alternative-care`. Title: Continued access to alternative care — NHS HealthStore. No h2. Prose only.
-- `/resources/after-appointment`. Title: After a patient appointment — NHS HealthStore. No h2. Contains: list.
-- `/resources/during-appointment/clinical-software-integration`. Title: Integration with clinical software — NHS HealthStore. Sections: Prescribing via DM+D; Communications via the NHS App and onboarding journey. Prose only.
-- `/resources/during-appointment/how-dtx-improve-outcomes`. Title: How digital therapeutics (DTx) improve patient outcomes — NHS HealthStore. Sections: Supporting behaviour changes over time; Building confidence to self-manage; Extending the reach of a clinical programme; Reducing pressure on services. Prose only.
-- `/resources/during-appointment/overcoming-barriers`. Title: Overcoming barriers to using digital therapeutics (DTx) — NHS HealthStore. Sections: Assessing a patient's digital capabilities; Using in-person help to support adoption; Working with local partners and third-sector organisations. Contains: list.
-- `/resources/during-appointment`. Title: During the appointment — NHS HealthStore. No h2. Contains: list.
-- `/resources/during-appointment/what-is-expected-of-patients`. Title: Make it clear what is expected of patients and keep it simple — NHS HealthStore. No h2. Prose only.
-- `/resources/during-appointment/why-nhs-england-advocates-dtx`. Title: Why NHS England is an advocate of digital therapeutics (DTx) — NHS HealthStore. No h2. Contains: list.
-- `/resources/guidance/dtx-evidence`. Title: Evidence of digital therapeutics (DTx) success — NHS HealthStore. No h2. Contains: table.
-- `/resources/guidance/local-partners-digital-inclusion`. Title: Utilising local partners and third-sector organisations to help deliver digital inclusion work — NHS HealthStore. No h2. Contains: list.
-- `/resources/guidance/nhs-10-year-health-plan`. Title: Alignment with The NHS 10-Year Health Plan — NHS HealthStore. No h2. Contains: list.
-- `/resources/guidance`. Title: Training and guidance — NHS HealthStore. No h2. Contains: list.
-- `/resources/guidance/targeted-human-support`. Title: Using targeted human support to enable digital inclusion — NHS HealthStore. No h2. Contains: do and don't list.
-- `/resources/guidance/understanding-digital-capabilities`. Title: Find ways of understanding patients' digital capabilities — NHS HealthStore. No h2. Contains: do and don't list.
-- `/resources/preparing-to-recommend/case-studies-and-best-practice`. Title: Case studies and best practice — NHS HealthStore. No h2. Prose only.
-- `/resources/preparing-to-recommend/clinician-onboarding-guidance`. Title: Clinician onboarding guidance — NHS HealthStore. No h2. Prose only.
-- `/resources/preparing-to-recommend/embedding-dtx-into-a-pathway`. Title: Embedding digital therapeutics (DTx) into a service or pathway — NHS HealthStore. No h2. Contains: do and don't list.
-- `/resources/preparing-to-recommend/identifying-suitable-patients`. Title: Identifying suitable patients for digital therapeutics (DTx) inclusion — NHS HealthStore. No h2. Contains: list.
-- `/resources/preparing-to-recommend/introducing-dtx-to-patients`. Title: How to introduce digital therapeutics (DTx) to your patients — NHS HealthStore. Sections: Language to use; Digital therapeutics as an integral part of treatment. Contains: table, list.
-- `/resources/preparing-to-recommend`. Title: Preparing to recommend a DTx — NHS HealthStore. No h2. Contains: list.
-- `/resources/preparing-to-recommend/using-nhs-healthstore`. Title: Using NHS HealthStore — NHS HealthStore. Sections: Start using NHS HealthStore; A simplified NHS HealthStore workflow; Clinical and information governance. Contains: image, list.
-- `/resources/preparing-to-recommend/what-the-nhs-healthstore-is`. Title: What The NHS HealthStore is — NHS HealthStore. Sections: For commissioners; For clinicians; For patients; For suppliers. Contains: list.
-- `/resources/prior-to-appointment/ardens-templates`. Title: Ensuring Ardens templates are updated to include digital therapeutics (DTx) — NHS HealthStore. No h2. Contains: list.
-- `/resources/prior-to-appointment`. Title: Prior to patient appointment — NHS HealthStore. No h2. Contains: list.
-- `/resources/prior-to-appointment/patient-challenges`. Title: Recognition of the challenges patients might have — NHS HealthStore. No h2. Contains: list.
-- `/resources/prior-to-appointment/self-management-and-remote-care`. Title: What we mean by Self-management, Remote Management and Remote Monitoring — NHS HealthStore. Sections: Self-management; Remote Management; Remote Monitoring (the virtual ward — a grouping of virtually monitored patients). Contains: list.
+- `/guidance-and-resources/after-appointment/clinical-responsibility`. Title: Clinical responsibility — NHS HealthStore. No h2. Prose only.
+- `/guidance-and-resources/after-appointment/continued-access-to-alternative-care`. Title: Continued access to alternative care — NHS HealthStore. No h2. Prose only.
+- `/guidance-and-resources/after-appointment`. Title: After a patient appointment — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/during-appointment/clinical-software-integration`. Title: Integration with clinical software — NHS HealthStore. Sections: Prescribing via DM+D; Communications via the NHS App and onboarding journey. Prose only.
+- `/guidance-and-resources/during-appointment/how-dtx-improve-outcomes`. Title: How digital therapeutics (DTx) improve patient outcomes — NHS HealthStore. Sections: Supporting behaviour changes over time; Building confidence to self-manage; Extending the reach of a clinical programme; Reducing pressure on services. Prose only.
+- `/guidance-and-resources/during-appointment/overcoming-barriers`. Title: Overcoming barriers to using digital therapeutics (DTx) — NHS HealthStore. Sections: Assessing a patient's digital capabilities; Using in-person help to support adoption; Working with local partners and third-sector organisations. Contains: list.
+- `/guidance-and-resources/during-appointment`. Title: During the appointment — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/during-appointment/what-is-expected-of-patients`. Title: Make it clear what is expected of patients and keep it simple — NHS HealthStore. No h2. Prose only.
+- `/guidance-and-resources/during-appointment/why-nhs-england-advocates-dtx`. Title: Why NHS England is an advocate of digital therapeutics (DTx) — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/guidance/dtx-evidence`. Title: Evidence of digital therapeutics (DTx) success — NHS HealthStore. No h2. Contains: table.
+- `/guidance-and-resources/guidance/local-partners-digital-inclusion`. Title: Utilising local partners and third-sector organisations to help deliver digital inclusion work — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/guidance/nhs-10-year-health-plan`. Title: Alignment with The NHS 10-Year Health Plan — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/guidance`. Title: Training and guidance — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/guidance/targeted-human-support`. Title: Using targeted human support to enable digital inclusion — NHS HealthStore. No h2. Contains: do and don't list.
+- `/guidance-and-resources/guidance/understanding-digital-capabilities`. Title: Find ways of understanding patients' digital capabilities — NHS HealthStore. No h2. Contains: do and don't list.
+- `/guidance-and-resources/preparing-to-recommend/case-studies-and-best-practice`. Title: Case studies and best practice — NHS HealthStore. No h2. Prose only.
+- `/guidance-and-resources/preparing-to-recommend/clinician-onboarding-guidance`. Title: Clinician onboarding guidance — NHS HealthStore. No h2. Prose only.
+- `/guidance-and-resources/preparing-to-recommend/embedding-dtx-into-a-pathway`. Title: Embedding digital therapeutics (DTx) into a service or pathway — NHS HealthStore. No h2. Contains: do and don't list.
+- `/guidance-and-resources/preparing-to-recommend/identifying-suitable-patients`. Title: Identifying suitable patients for digital therapeutics (DTx) inclusion — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/preparing-to-recommend/introducing-dtx-to-patients`. Title: How to introduce digital therapeutics (DTx) to your patients — NHS HealthStore. Sections: Language to use; Digital therapeutics as an integral part of treatment. Contains: table, list.
+- `/guidance-and-resources/preparing-to-recommend`. Title: Preparing to recommend a DTx — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/preparing-to-recommend/using-nhs-healthstore`. Title: Using NHS HealthStore — NHS HealthStore. Sections: Start using NHS HealthStore; A simplified NHS HealthStore workflow; Clinical and information governance. Contains: image, list.
+- `/guidance-and-resources/preparing-to-recommend/what-the-nhs-healthstore-is`. Title: What The NHS HealthStore is — NHS HealthStore. Sections: For commissioners; For clinicians; For patients; For suppliers. Contains: list.
+- `/guidance-and-resources/prior-to-appointment/ardens-templates`. Title: Ensuring Ardens templates are updated to include digital therapeutics (DTx) — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/prior-to-appointment`. Title: Prior to patient appointment — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/prior-to-appointment/patient-challenges`. Title: Recognition of the challenges patients might have — NHS HealthStore. No h2. Contains: list.
+- `/guidance-and-resources/prior-to-appointment/self-management-and-remote-care`. Title: What we mean by Self-management, Remote Management and Remote Monitoring — NHS HealthStore. Sections: Self-management; Remote Management; Remote Monitoring (the virtual ward — a grouping of virtually monitored patients). Contains: list.
 
 ## Supplier questions
 ### Product details

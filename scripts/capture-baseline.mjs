@@ -30,7 +30,7 @@ const WIDTHS = process.env.CAPTURE_WIDTHS ? process.env.CAPTURE_WIDTHS.split(','
 const JS_OFF_WIDTHS = [320, 1280]
 
 const COMPARE_ONE = ['mycopd']
-const COMPARE_FULL = ['mycopd', 'luscii', 'copdhub', 'wellinks']
+const COMPARE_FULL = ['mycopd', 'luscii-copd', 'copdhub', 'wellinks']
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true })
@@ -265,10 +265,10 @@ async function main() {
   const comparePaths = new Set([
     '/',
     '/catalogue',
-    '/catalogue/digital-therapeutics',
+    '/catalogue/copd-and-pulmonary-rehab',
     '/compare',
     '/apps/mycopd',
-    '/apps/luscii',
+    '/apps/luscii-copd',
     '/apps/myheart',
     '/apps/sleepio',
   ])

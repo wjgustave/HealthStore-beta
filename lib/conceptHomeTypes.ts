@@ -1,6 +1,7 @@
 export type ConceptStoryCard = {
   image: string
   title: string
+  description?: string
   href: string
   alt?: string
 }
@@ -49,7 +50,6 @@ export type CaseStudy = {
 
 export type ConceptFeaturedContent = {
   featured_app_slug: string
-  badge_label: string
   headline: string
   body: string
   right_image: string

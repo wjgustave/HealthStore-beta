@@ -1,0 +1,95 @@
+- region "Cookies on NHS HealthStore":
+  - heading "Cookies on NHS HealthStore" [level=2]
+  - paragraph: We use essential cookies to make this prototype work - for example to keep you signed in when you choose to use your account.
+  - paragraph: We'd also like to use analytics cookies so we can understand how to improve the NHS HealthStore.
+  - button "Accept analytics cookies"
+  - button "Reject analytics cookies"
+  - link "View cookies":
+    - /url: /cookies
+- link "Skip to main content":
+  - /url: "#maincontent"
+- banner:
+  - link "NHS NHS Commissioning Store homepage":
+    - /url: /
+    - img "NHS"
+    - text: NHS Commissioning Store
+  - navigation "Menu":
+    - list:
+      - listitem:
+        - link "About":
+          - /url: /about
+      - listitem:
+        - link "Product catalogue":
+          - /url: /catalogue
+      - listitem:
+        - link "Comparison tool":
+          - /url: /compare
+      - listitem:
+        - link "Funding index":
+          - /url: /funding
+      - listitem:
+        - link "Guidance and resources":
+          - /url: /guidance-and-resources
+          - strong: Guidance and resources
+- paragraph:
+  - strong: Alpha
+  - text: This is a new service. Help us improve it and give your feedback.
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+        - listitem:
+          - link "Guidance and resources":
+            - /url: /guidance-and-resources
+        - listitem:
+          - link "Preparing to recommend a DTx":
+            - /url: /guidance-and-resources/preparing-to-recommend
+    - heading "How to introduce digital therapeutics (DTx) to your patients" [level=1]
+    - paragraph: Offering Very Brief Advice (VBA) when a patient is diagnosed with a long-term health condition or discharged after surgery can help you start embedding DTx with your patients. Very Brief Advice enables you to have a conversation with your patients that lasts about 30 seconds to 2 minutes.
+    - paragraph: "To use the VBA technique, you should:"
+    - list:
+      - listitem:
+        - strong: Ask
+        - text: — establish your patient's situation, how they are feeling, how familiar they are with apps, what access they have to technology, what support they have around them to help, and how comfortable they are with self-management
+      - listitem:
+        - strong: Advise
+        - text: — explain the benefits as short verbal bullets, share what support exists and what they need to do
+      - listitem:
+        - strong: Act
+        - text: — offer a referral to the DTx
+    - heading "Language to use" [level=2]
+    - paragraph: One of the most important variables in whether a patient engages with a digital therapeutic (DTx) is the clinical conversation at the point of referral.
+    - paragraph: Patients who understand from their clinician why they have been recommended a DTx, are significantly more likely to onboard and continue using it.
+    - table "Suggested language to use during brief conversations that introduce DTx":
+      - caption: Suggested language to use during brief conversations that introduce DTx
+      - rowgroup:
+        - row "Say this Avoid this":
+          - columnheader "Say this"
+          - columnheader "Avoid this"
+      - rowgroup:
+        - row "I'm recommending this as part of your treatment There’s an app you might want to try":
+          - cell "I'm recommending this as part of your treatment"
+          - cell "There’s an app you might want to try"
+        - row "This has been recommended to help with your recovery You could have a look at this if you want":
+          - cell "This has been recommended to help with your recovery"
+          - cell "You could have a look at this if you want"
+        - row "This is part of your care — it's free and approved by the NHS It's just a digital thing, give it a go":
+          - cell "This is part of your care — it's free and approved by the NHS"
+          - cell "It's just a digital thing, give it a go"
+    - paragraph: During the next clinical contact, ask how the patient is getting on with the app.
+    - heading "Digital therapeutics as an integral part of treatment" [level=2]
+    - paragraph: We know that some people are sceptical of DTx apps. Research shows that clarifying that DTx is part of their treatment can help reduce negative associations with the app.
+- contentinfo:
+  - heading "Support links" [level=2]
+  - list:
+    - listitem:
+      - link "Cookies":
+        - /url: /cookies
+    - listitem:
+      - link "Supplier portal":
+        - /url: /supplier-portal
+  - paragraph: NHS HealthStore — prototype based on publicly available information as of March 2026.
+- alert
