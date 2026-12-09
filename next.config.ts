@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/apps/:slug/local-value-worth", destination: "/apps/:slug/local-impact-and-value", permanent: false },
       { source: "/apps/:slug/nhs-experience", destination: "/apps/:slug/peer-and-patient-experience", permanent: false },
       { source: "/apps/:slug/how-to-buy", destination: "/apps/:slug/procurement", permanent: false },
+      { source: "/apps/:slug/funding-levers", destination: "/apps/:slug", permanent: false },
+      { source: "/funding", destination: "/", permanent: false },
     ];
   },
 };

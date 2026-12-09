@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { getAllApps, type App } from '@/lib/data'
 import { catalogueTrailForApp } from '@/lib/cataloguePathways'
 import type { ProductNarrative } from '@/lib/content/productModel'
@@ -7,11 +6,11 @@ import { pdpBasePath, type PdpPageModel } from '@/lib/pdpPageModel'
 import type { PdpSectionLink } from '@/lib/pdpOnThisPage'
 import type { PdpPageId, PdpSectionId } from '@/lib/pdpSections'
 import { isMarketPreview } from '@/lib/marketPreview'
-import { supplierPathForApp } from '@/lib/suppliers'
 import PdpFrame from '@/components/product/PdpFrame'
 import { PdpShareRegion } from '@/components/PdpSharePrintContext'
 import { PdpSectionHeadingProvider } from '@/components/PdpSection'
 import { ConditionSupervisionLine } from '@/components/Badges'
+import { SuppliedByLine } from '@/components/product/SuppliedByLine'
 import { Pagination } from '@/components/nhsuk/Pagination'
 import PdpProblem from '@/components/product/PdpProblem'
 import PdpHowItHelps from '@/components/product/PdpHowItHelps'
@@ -42,10 +41,10 @@ const SINGLE_SECTION_PAGES: Partial<Record<PdpPageId, PdpSectionId>> = {
  * pages, and previous and next links close each page.
  *
  * The first page (how-it-helps, at /apps/[slug]) is named after the product:
- * the H1 is the product name, the caption is the supplier (linked to the
- * supplier page), then the condition and supervision line and the product
- * summary. Every other page has the page name as its H1 and the product name
- * as its caption.
+ * the H1 is the product name, then the condition and supervision line, then
+ * "Supplied by" with the supplier name (linked to the supplier page) in bold
+ * body text, then the product summary. Every other page has the page name as
+ * its H1 and the product name as its caption.
  * [Provenance: NHS] service-manual.nhs.uk/design-system/components/pagination
  */
 export default function PdpSectionPage({ model, current }: { model: PdpPageModel; current: PdpSectionLink }) {
@@ -55,7 +54,6 @@ export default function PdpSectionPage({ model, current }: { model: PdpPageModel
   const index = sections.findIndex((s) => s.id === current.id)
   const previous = sections[index - 1]
   const next = sections[index + 1]
-  const supplierHref = isFirstPage ? supplierPathForApp(app) : undefined
 
   return (
     <PdpFrame
@@ -73,16 +71,8 @@ export default function PdpSectionPage({ model, current }: { model: PdpPageModel
           description="Supplier, conditions, supervision model and what the product is."
         >
           <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
-          <span className="nhsuk-caption-xl nhsuk-caption--bottom">
-            {supplierHref ? (
-              <Link className="nhsuk-link" href={supplierHref}>
-                {app.supplier_name}
-              </Link>
-            ) : (
-              app.supplier_name
-            )}
-          </span>
           <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
+          <SuppliedByLine app={app} />
           {heroProposition ? <p>{heroProposition}</p> : null}
         </PdpShareRegion>
       ) : !h1SectionId ? (

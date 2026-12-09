@@ -9,7 +9,7 @@ import { getProductNarrative, resolveProductNarrative } from '@/lib/content/prod
 import { buildPdpSectionLinks, type PdpSectionLink } from '@/lib/pdpOnThisPage'
 import { isMarketPreview } from '@/lib/marketPreview'
 import { productSummary } from '@/lib/pdpSummary'
-import { pdpPagePath, type PdpPageId } from '@/lib/pdpSections'
+import { pdpLocalValueCondition, pdpPagePath, type PdpPageId } from '@/lib/pdpSections'
 
 export type PdpSearchParams = Record<string, string | string[] | undefined>
 
@@ -70,7 +70,7 @@ export async function getPdpPageModel(
   const marketPreview = isMarketPreview(app)
   const linkedFundingIds: string[] = marketPreview ? [] : (app.linked_funding_ids ?? app.funding_ids ?? [])
   const showLocalValue =
-    showNarrativeSpine && !marketPreview && (app.condition_tags?.includes('copd') ?? false)
+    showNarrativeSpine && !marketPreview && pdpLocalValueCondition(app) != null
   const hasNhsExperience =
     showNarrativeSpine &&
     (getDeploymentRegister(app).length > 0 || (app.case_studies?.length ?? 0) > 0)

@@ -8,19 +8,20 @@ import { getProductNarrative } from '@/lib/content/productNarratives'
 import { catalogueSummary } from '@/lib/pdpSummary'
 import { isMarketPreview } from '@/lib/marketPreview'
 
-/** A product in a catalogue list. Render inside a `ul`. */
+/**
+ * A product in a catalogue list. Render inside a `ul`.
+ * The product name heading stays plain text: "View product details" is the card's only link to the product page.
+ */
 export function ProductCard({ app, headingLevel = 2 }: { app: App; headingLevel?: 2 | 3 }) {
   const narrative = getProductNarrative(app.slug)
   const cardDescription = catalogueSummary(app, narrative)
   const Heading = headingLevel === 3 ? 'h3' : 'h2'
   return (
     <li>
-      <article className="nhsuk-card" aria-labelledby={`app-card-${app.id}`}>
+      <div className="nhsuk-card">
         <div className="nhsuk-card__content">
           {app.logo_path ? <Image src={app.logo_path} alt="" width={40} height={40} /> : null}
-          <Heading id={`app-card-${app.id}`} className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">
-            <Link className="nhsuk-card__link" href={`/apps/${app.slug}`}>{app.app_name}</Link>
-          </Heading>
+          <Heading className="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1">{app.app_name}</Heading>
           <p className="nhsuk-body-s nhsuk-u-secondary-text-colour">{app.supplier_name}</p>
           {app.nhse_125k_eligible && app.slug !== 'clinitouch' ? <Tag text="NHSE £125k" colour="green" /> : null}
 
@@ -35,12 +36,13 @@ export function ProductCard({ app, headingLevel = 2 }: { app: App; headingLevel?
           <Link
             href={`/apps/${app.slug}`}
             className="nhsuk-button nhsuk-button--brand nhsuk-u-margin-bottom-4"
+            aria-label={`View product details for ${app.app_name}`}
           >
             View product details
           </Link>
           <CompareCheckbox appId={app.id} appName={app.app_name} />
         </div>
-      </article>
+      </div>
     </li>
   )
 }

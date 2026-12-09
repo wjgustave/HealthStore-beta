@@ -8,9 +8,9 @@ import {
   useMemo,
   useState,
 } from 'react'
+import { usePathname } from 'next/navigation'
 import type { App } from '@/lib/data'
-import { canAddToSelection, sanitizeIdsForCompare } from '@/lib/compareConditions'
-import { useToast } from './ui/Toast'
+import { canAddToSelection, MAX_COMPARE, sanitizeIdsForCompare } from '@/lib/compareConditions'
 
 const LS_KEY = 'healthstore-compare-basket'
 
@@ -30,7 +30,7 @@ function resolveApps(ids: string[], allApps: App[]): App[] {
   return ids.map(i => allApps.find(a => a.id === i)).filter(Boolean) as App[]
 }
 
-/** Why a product cannot be added: the tool is in use for another condition, or all 4 slots are in use. */
+/** Why a product cannot be added: the tool is in use for another condition, or all slots are in use. */
 export type CompareBlock = 'condition' | 'full' | null
 
 type CompareBasketContextValue = {
@@ -42,6 +42,8 @@ type CompareBasketContextValue = {
   addBlock: (id: string) => CompareBlock
   isInBasket: (id: string) => boolean
   setFromUrlIds: (ids: string[]) => void
+  /** Reads a message out to screen readers through the shared status region. */
+  announce: (message: string) => void
 }
 
 const CompareBasketContext = createContext<CompareBasketContextValue | null>(null)
@@ -53,8 +55,13 @@ export function CompareBasketProvider({
   allApps: App[]
   children: React.ReactNode
 }) {
-  const toast = useToast()
   const [ids, setIds] = useState<string[]>([])
+  const [announcement, setAnnouncement] = useState('')
+  const pathname = usePathname()
+
+  useEffect(() => {
+    setAnnouncement('')
+  }, [pathname])
 
   useEffect(() => {
     const stored = readStoredIds()
@@ -80,7 +87,7 @@ export function CompareBasketProvider({
       const app = allApps.find(a => a.id === id)
       const selectedApps = resolveApps(ids, allApps)
       if (app && selectedApps.length > 0 && !canAddToSelection(selectedApps, app)) return 'condition'
-      if (ids.length >= 4) return 'full'
+      if (ids.length >= MAX_COMPARE) return 'full'
       return null
     },
     [ids, allApps],
@@ -93,7 +100,7 @@ export function CompareBasketProvider({
         return
       }
       if (addBlock(id) || !allApps.some(a => a.id === id)) return
-      setIds(prev => (prev.includes(id) || prev.length >= 4 ? prev : [...prev, id]))
+      setIds(prev => (prev.includes(id) || prev.length >= MAX_COMPARE ? prev : [...prev, id]))
     },
     [ids, allApps, addBlock],
   )
@@ -103,17 +110,8 @@ export function CompareBasketProvider({
   }, [])
 
   const clear = useCallback(() => {
-    const previous = ids
     setIds([])
-    // R7 UX-08: destructive one-click clear is recoverable via an Undo toast rather than a confirm dialog.
-    if (previous.length > 0) {
-      toast.info('Comparison tool cleared.', {
-        action: { label: 'Undo', onClick: () => setIds(previous) },
-      })
-    } else {
-      toast.info('Comparison tool cleared.')
-    }
-  }, [ids, toast])
+  }, [])
 
   const setFromUrlIds = useCallback(
     (next: string[]) => {
@@ -132,6 +130,7 @@ export function CompareBasketProvider({
       addBlock,
       isInBasket,
       setFromUrlIds,
+      announce: setAnnouncement,
     }),
     [
       ids,
@@ -145,7 +144,12 @@ export function CompareBasketProvider({
   )
 
   return (
-    <CompareBasketContext.Provider value={value}>{children}</CompareBasketContext.Provider>
+    <CompareBasketContext.Provider value={value}>
+      {children}
+      <div className="nhsuk-u-visually-hidden" role="status">
+        {announcement}
+      </div>
+    </CompareBasketContext.Provider>
   )
 }
 

@@ -22,12 +22,9 @@ export default function AppsDiscoveryClient({ pathways }: { pathways: PathwaySum
         </div>
       </div>
 
-      <section aria-labelledby="digital-therapeutics-heading" className="nhsuk-u-margin-bottom-7">
+      <section className="nhsuk-u-margin-bottom-7">
         <div className="nhsuk-grid-row">
           <div className="nhsuk-grid-column-two-thirds">
-            <h2 id="digital-therapeutics-heading" className="nhsuk-heading-l">
-              Digital therapeutics
-            </h2>
             <p>Find digital therapeutics by condition and pathway.</p>
           </div>
         </div>
@@ -37,8 +34,9 @@ export default function AppsDiscoveryClient({ pathways }: { pathways: PathwaySum
             <li key={p.slug} className="nhsuk-grid-column-one-third nhsuk-card-group__item">
               <Card
                 clickable
-                headingLevel={3}
+                headingLevel={2}
                 href={pathwayHref(p.slug)}
+                ariaLabel={`${p.label} digital therapeutics`}
                 heading={{ text: p.label, size: 'm' }}
               />
             </li>

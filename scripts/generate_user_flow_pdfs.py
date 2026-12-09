@@ -707,7 +707,7 @@ def flow4():
     c = canvas.Canvas(str(path), pagesize=PAGE)
     header(c, "Home → 2 products → compare",
            "Screen-by-screen: browse, open PDPs, add to basket, open Comparison tool")
-    footer(c, "Basket max 4 · same condition required · localStorage · /compare?ids=…")
+    footer(c, "Basket max 3 · same condition required · localStorage · /compare?ids=…")
 
     sw, sh = 120, 178
     gap = 10
@@ -756,7 +756,7 @@ def flow4():
         c.drawString(x + 3, y + h - 24, "myCOPD")
         text_line(c, x + 3, y + h - 32, w * 0.7, 2, MUTED)
         btn(c, x + 3, y + h - 46, 48, 11, "Express interest", primary=False)
-        checkbox(c, x + 3, y + h - 58, "Add to compare", "3 of 4 compare slots available", checked=True)
+        checkbox(c, x + 3, y + h - 58, "Add to compare", "2 of 3 compare slots available", checked=True)
         ring(c, x + 2, y + h - 59, 9, 9)
 
     def paint_pdp2(c, x, y, w, h):
@@ -766,7 +766,7 @@ def flow4():
         c.drawString(x + 3, y + h - 24, "Luscii")
         text_line(c, x + 3, y + h - 32, w * 0.7, 2, MUTED)
         btn(c, x + 3, y + h - 46, 48, 11, "Express interest", primary=False)
-        checkbox(c, x + 3, y + h - 58, "Add to compare", "2 of 4 compare slots available", checked=True)
+        checkbox(c, x + 3, y + h - 58, "Add to compare", "1 of 3 compare slots available", checked=True)
         ring(c, x + 2, y + h - 59, 9, 9)
 
     def paint_nav_click(c, x, y, w, h):
@@ -825,7 +825,7 @@ def flow4():
     c.drawString(20, 56, "Rules visible in the journey")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7)
-    c.drawString(20, 42, "Same condition only · Max 4 · Checkbox hint shows free slots · Nav badge updates · Alt: add from catalogue cards")
+    c.drawString(20, 42, "Same condition only · Max 3 · Checkbox hint shows free slots · Nav badge updates · Alt: add from catalogue cards")
 
     c.showPage()
     c.save()

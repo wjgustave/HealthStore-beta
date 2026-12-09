@@ -12,8 +12,6 @@ export type HeaderNavigationItem = {
   text: string
   /** Replaces `text` inside the link. The template's navigation item `html`. */
   html?: ReactNode
-  /** Accessible name when `html` hides part of the label, for example a count. */
-  ariaLabel?: string
   active?: boolean
   current?: boolean
 } | null
@@ -128,7 +126,6 @@ export function Header({ logo, service, navigation }: HeaderProps) {
                         className="nhsuk-header__navigation-link"
                         href={item.href}
                         aria-current={ariaCurrent}
-                        aria-label={item.ariaLabel}
                       >
                         {label}
                       </a>

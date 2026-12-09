@@ -196,6 +196,12 @@ export interface IcbReferenceData {
   /** Unscheduled / COPD-related GP appointments per year (illustrative). */
   annual_gp_appointments?: number
   readmission_rate_90d?: number
+  /** Cardiac rehabilitation: eligible people and rehabilitation starts a year, after an acute coronary syndrome (acs) and with heart failure (hf). */
+  acs_eligible?: number
+  acs_rehab_starts?: number
+  hf_eligible?: number
+  hf_rehab_starts?: number
+  rehab_starts?: number
   comparator_label?: string
   data_date: string
   source: string

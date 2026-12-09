@@ -6,6 +6,9 @@ import { PageBreadcrumb } from '@/components/PageBreadcrumb'
 import { ProductCard } from '@/components/catalogue/ProductCard'
 import { Page } from '@/components/app/Page'
 
+/** Products that are not available to commission are not listed on the catalogue. */
+const SHOW_NOT_ON_STORE = false
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -49,7 +52,7 @@ export default async function CataloguePathwayPage({ params }: { params: Promise
             ))}
           </ul>
 
-          {notOnStore.length > 0 && (
+          {SHOW_NOT_ON_STORE && notOnStore.length > 0 && (
             <section aria-labelledby="not-on-store-heading" className="nhsuk-u-margin-top-7">
               <h2 id="not-on-store-heading" className="nhsuk-heading-l">
                 Not on the Commissioning Store

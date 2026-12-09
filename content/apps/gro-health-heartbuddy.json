@@ -290,6 +290,25 @@
   "linked_funding_ids": [
     "health-innovation-network"
   ],
+  "local_value_model": {
+    "type": "cardiac_rehab_uptake",
+    "take_up_among_non_starters": {
+      "conservative": 0.1,
+      "central": 0.2,
+      "evidence_led": 0.3
+    },
+    "take_up_note": "Illustrative assumption. No published figure yet shows how many people who decline group rehabilitation take up HeartBuddy.",
+    "licence_gbp_per_patient": 250,
+    "delivery_gbp_per_person": 131.63,
+    "licence_gbp_per_person_offered": 103.25,
+    "conventional_gbp_per_person": 276.21,
+    "ten_year_gbp_per_person": 4528.68,
+    "ten_year_conventional_gbp_per_person": 4570.65,
+    "probability_cost_effective_20k": 0.732,
+    "implementation_gbp": [2000, 10000],
+    "training_gbp_per_15_staff": 750,
+    "source": "NICE HTG761 external assessment group economic model (2025)"
+  },
   "technical_integrations": {
     "fhir": "Not confirmed in public sources",
     "emis": "Not confirmed in public sources",

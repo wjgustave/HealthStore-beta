@@ -3,6 +3,7 @@
 import { Suspense, type ReactNode } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { ConditionSupervisionLine } from '@/components/Badges'
+import { SuppliedByLine } from '@/components/product/SuppliedByLine'
 import { PdpSharePrintProvider } from '@/components/PdpSharePrintContext'
 import PdpAssurancePassport from '@/components/product/PdpAssurancePassport'
 import PdpFundingLevers from '@/components/product/PdpFundingLevers'
@@ -17,7 +18,7 @@ import PdpGetInTouch from '@/components/product/PdpGetInTouch'
 import PdpProblem from '@/components/product/PdpProblem'
 import PdpResources from '@/components/product/PdpResources'
 import { buildPdpSectionLinks } from '@/lib/pdpOnThisPage'
-import { PDP_DEMO_CONTEXT, pdpPageTitle, type PdpPageId } from '@/lib/pdpSections'
+import { PDP_DEMO_CONTEXT, pdpLocalValueCondition, pdpPageTitle, type PdpPageId } from '@/lib/pdpSections'
 import type { PortalProductRecord } from '@/lib/portalProducts'
 import { publishedProductHref } from '@/lib/supplierPortal'
 import { buildPortalProductPage } from '@/lib/supplierProductPage'
@@ -53,7 +54,7 @@ function Preview({ productId, base }: { productId: string; base: PortalProductRe
     app,
     narrative,
     showNarrativeSpine: true,
-    showLocalValue: app.condition_tags?.includes('copd') ?? false,
+    showLocalValue: pdpLocalValueCondition(app) != null,
     hasLinkedFunding: linkedFundingIds.length > 0,
   })
   const has = (id: PdpPageId) => sections.some((s) => s.id === id)
@@ -87,11 +88,9 @@ function Preview({ productId, base }: { productId: string; base: PortalProductRe
       </div>
 
       <div className="nhsuk-u-margin-bottom-6">
-        <h1 className="nhsuk-heading-xl">
-          <span className="nhsuk-caption-xl">{app.supplier_name}</span>
-          {app.app_name}
-        </h1>
+        <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
         <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
+        <SuppliedByLine app={app} />
         {app.one_line_value_proposition && (
           <p className="nhsuk-body-l nhsuk-u-secondary-text-colour">{app.one_line_value_proposition}</p>
         )}

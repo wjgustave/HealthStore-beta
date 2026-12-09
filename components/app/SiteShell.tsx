@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation'
 import type { App } from '@/lib/data'
 import { CompareBasketProvider, useCompareBasket } from '@/components/CompareBasketProvider'
 import { EoiProvider } from '@/components/EoiProvider'
-import { ToastProvider } from '@/components/ui/Toast'
 import { Footer } from '@/components/nhsuk/Footer'
 import { Header } from '@/components/nhsuk/Header'
 import { SkipLink } from '@/components/nhsuk/SkipLink'
@@ -18,6 +17,9 @@ import {
   isSupplierPortalPath,
 } from '@/lib/supplierPortal'
 
+/** The Funding index is not part of this prototype. */
+const SHOW_FUNDING_INDEX = false
+
 const COPYRIGHT =
   'NHS HealthStore — prototype based on publicly available information as of March 2026.'
 
@@ -29,19 +31,17 @@ export default function SiteShell({
   allApps: App[]
 }) {
   return (
-    <ToastProvider>
-      <CompareBasketProvider allApps={allApps}>
-        <EoiProvider>
-          <ShellChrome>{children}</ShellChrome>
-        </EoiProvider>
-      </CompareBasketProvider>
-    </ToastProvider>
+    <CompareBasketProvider allApps={allApps}>
+      <EoiProvider>
+        <ShellChrome>{children}</ShellChrome>
+      </EoiProvider>
+    </CompareBasketProvider>
   )
 }
 
 function ShellChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? ''
-  const { ids, count } = useCompareBasket()
+  const { ids } = useCompareBasket()
   const isPortal = isSupplierPortalPath(pathname)
   const fullWidth = pathname === '/'
   const homeHref = isPortal ? PORTAL_PATHS.dashboard : '/'
@@ -81,19 +81,11 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
         {
           href: compareHref,
           text: 'Comparison tool',
-          ariaLabel: count > 0 ? `Comparison tool, ${count} selected` : undefined,
-          html:
-            count > 0 ? (
-              <>
-                <span className="app-nav-label">Comparison tool</span>
-                <span className="app-nav-count" aria-hidden="true">
-                  {count}
-                </span>
-              </>
-            ) : undefined,
           current: pathname === '/compare',
         },
-        { href: '/funding', text: 'Funding index', current: pathname === '/funding' },
+        ...(SHOW_FUNDING_INDEX
+          ? [{ href: '/funding', text: 'Funding index', current: pathname === '/funding' }]
+          : []),
         {
           href: '/guidance-and-resources',
           text: 'Guidance and resources',
@@ -103,7 +95,7 @@ function ShellChrome({ children }: { children: React.ReactNode }) {
   // The NHS header script moves navigation items into its "More" list on narrow screens,
   // so React must replace the whole header, never single items, when the navigation changes.
   const navigationKey = items
-    .map((item) => `${item.href}|${item.text}|${item.ariaLabel ?? ''}|${item.current ? 1 : 0}`)
+    .map((item) => `${item.href}|${item.text}|${item.current ? 1 : 0}`)
     .join(';')
 
   return (

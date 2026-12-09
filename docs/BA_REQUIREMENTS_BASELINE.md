@@ -44,11 +44,8 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **ROL-001** | **Unauthenticated** users may access **sign-in** and **cookies** information only; all other app routes redirect to login. | Middleware enforces auth except `/login`, `/cookies`, and excluded API paths. | [`middleware.ts`](../middleware.ts) |
-| **ROL-002** | **Primary demo user** (env-configured username + bcrypt password) signs in and lands on **home** with a **default commissioning context label** when no ICB is stored. | Session flags; default ICB display label. | [`app/api/auth/login/route.ts`](../app/api/auth/login/route.ts), [`lib/commissioningContextDisplay.ts`](../lib/commissioningContextDisplay.ts) (`DEFAULT_PRIMARY_ICB_NAME`) |
-| **ROL-003** | **Multi-organisation demo user** (optional second env user) signs in and must **select a commissioning entity** before the store. | `requiresCommissioningEntitySelection`; redirect to `/select-entity`. | [`app/api/auth/login/route.ts`](../app/api/auth/login/route.ts), [`middleware.ts`](../middleware.ts), [`app/select-entity/`](../app/select-entity/) |
-| **ROL-004** | **Named demo accounts** (JSON-configured) sign in with **profile** (display name, role, organisation, email) used for **nav subheader** and **Expression of interest** read-only fields. | Profile fields stored in session after password match against `content/auth-user-accounts.json`. | [`content/auth-user-accounts.json`](../content/auth-user-accounts.json), [`lib/authUserAccounts.ts`](../lib/authUserAccounts.ts), [`lib/expressionOfInterestPrefill.ts`](../lib/expressionOfInterestPrefill.ts), [`lib/commissioningContextDisplay.ts`](../lib/commissioningContextDisplay.ts) |
-| **ROL-005** | **Signed-in commissioner** can browse catalogue, PDPs, compare, funding, share/print flows per route rules. | Post-login access per middleware. | [`middleware.ts`](../middleware.ts), route tree under [`app/`](../app/) |
+| **ROL-001** | The prototype asks for a shared password at `/gate` before the rest of the site. | [`middleware.ts`](../middleware.ts), [`app/gate/page.tsx`](../app/gate/page.tsx) |
+| **ROL-005** | A visitor can browse the catalogue, product pages, comparison tool, and guidance. | Public pages behind the site gate. | [`middleware.ts`](../middleware.ts), route tree under [`app/`](../app/) |
 
 ---
 
@@ -57,20 +54,14 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
 | **IA-001** | **Home** route `/` presents dashboard-style content driven by JSON. | Server page composes home layouts. | [`app/page.tsx`](../app/page.tsx), [`components/home/`](../components/home/), [`content/dashboard/`](../content/dashboard/) |
-| **IA-002** | **Find apps** hub at `/apps` lets users search and jump to **condition catalogue**. | [`AppsDiscoveryClient`](../app/apps/AppsDiscoveryClient.tsx), redirects with query. | [`app/apps/page.tsx`](../app/apps/page.tsx) |
-| **IA-003** | **Condition catalogue** at `/apps/condition-catalogue` lists/filter catalogue (condition, supervision, maturity, etc.). | Since 25 November 2026: one page per condition or pathway at `/catalogue/{pathway}`, reached from the cards on `/catalogue`. Each page lists that pathway's products, with no filters. See [`CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md). | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/cataloguePathways.ts`](../lib/cataloguePathways.ts) |
-| **IA-004** | Legacy **`/apps/browse`** URLs **redirect** to condition catalogue (query preserved). | Server redirect. | [`app/apps/browse/page.tsx`](../app/apps/browse/page.tsx) |
-| **IA-005** | **Product detail** at `/apps/[slug]` shows full PDP for a catalogue app. | Dynamic route; `notFound` if unknown slug. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx) |
-| **IA-006** | **Comparison tool** at `/compare` compares selected apps (basket constraints). | Client page with basket from URL/localStorage. | [`app/compare/`](../app/compare/), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
-| **IA-015** | **Saved apps** at `/saved-apps` lists account-linked saved products; nav badge shows count. | Server page + bookmark API. | [`app/saved-apps/`](../app/saved-apps/), [`app/api/bookmarks/`](../app/api/bookmarks/), [`components/BookmarkProvider.tsx`](../components/BookmarkProvider.tsx) |
-| **IA-007** | **Funding directory** at `/funding` lists funding opportunities by status sections. | Server page + cards. | [`app/funding/page.tsx`](../app/funding/page.tsx), [`content/funding/`](../content/funding/) |
-| **IA-008** | **Shared product excerpt** at `/apps/[slug]/shared?t=…` shows allowlisted sections for valid token + session. | Dynamic route, JWT verification, org match. | [`app/apps/[slug]/shared/page.tsx`](../app/apps/[slug]/shared/page.tsx), [`docs/SHARE.md`](SHARE.md) |
-| **IA-009** | **Cookies** at `/cookies` explains storage and Hotjar; **public** (no login). | Static-ish page + reset control. | [`app/cookies/page.tsx`](../app/cookies/page.tsx), [`middleware.ts`](../middleware.ts) |
-| **IA-010** | **Select entity** at `/select-entity` for multi-org flow only. | Form + API. | [`app/select-entity/`](../app/select-entity/) |
-| **IA-011** | **Global nav** exposes Home, Find apps, Saved apps, Comparison tool, Funding; **Sign in / Sign out** per session; mobile menu. | [`components/Nav.tsx`](../components/Nav.tsx) |
-| **IA-012** | **Breadcrumbs** follow agreed IA (Home, Find apps peers, deeper under catalogue branch). | Reusable breadcrumb component. | [`components/PageBreadcrumb.tsx`](../components/PageBreadcrumb.tsx), usage in PDP/funding/cookies/etc. |
-| **IA-013** | **Footer** shows prototype note and links (Find apps, Funding, Cookies on deployments that include them). | [`components/AppShell.tsx`](../components/AppShell.tsx) |
-| **IA-014** | **Skip link** to main content for accessibility. | [`components/AppShell.tsx`](../components/AppShell.tsx) |
+| **IA-003** | **Product catalogue** at `/catalogue` links to one page per condition or pathway at `/catalogue/{pathway}`. Each page lists that pathway's products, with no filters. | [`docs/CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md) | [`app/catalogue/page.tsx`](../app/catalogue/page.tsx), [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx) |
+| **IA-005** | **Product pages** at `/apps/[slug]` and `/apps/[slug]/[section]`. | `notFound` if the slug or section is unknown. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx) |
+| **IA-006** | **Comparison tool** at `/compare` compares up to three products from one condition. | Client page with the basket in the URL and local storage. | [`app/compare/`](../app/compare/), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
+| **IA-009** | **Cookies** at `/cookies` explains storage and Hotjar. | Reset control. | [`app/cookies/page.tsx`](../app/cookies/page.tsx) |
+| **IA-011** | **Header** exposes About, Product catalogue, Comparison tool, and Guidance and resources. | [`components/app/SiteShell.tsx`](../components/app/SiteShell.tsx) |
+| **IA-012** | **Breadcrumbs** follow the catalogue branch (Product catalogue, condition or pathway, product). | [`components/PageBreadcrumb.tsx`](../components/PageBreadcrumb.tsx) |
+| **IA-013** | **Footer** shows the prototype note and links to Cookies and the Supplier portal. | [`components/app/SiteShell.tsx`](../components/app/SiteShell.tsx) |
+| **IA-014** | **Skip link** to main content. | [`components/app/SiteShell.tsx`](../components/app/SiteShell.tsx) |
 
 ---
 
@@ -78,21 +69,8 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **AUTH-001** | Session is held in an **httpOnly encrypted cookie** (`dtx-store-session`) using **iron-session**. | Cookie name and options in session config. | [`lib/session.ts`](../lib/session.ts) |
-| **AUTH-002** | **Login API** validates credentials (bcrypt); supports primary user, named accounts, optional multi user; sets **`accountKey`** for saved-apps persistence. | POST `/api/auth/login`. | [`app/api/auth/login/route.ts`](../app/api/auth/login/route.ts) |
-| **AUTH-003** | **Logout API** destroys session. | POST `/api/auth/logout`. | [`app/api/auth/logout/route.ts`](../app/api/auth/logout/route.ts) |
-| **AUTH-004** | **Select commissioning entity API** updates session for multi-org user. | POST `/api/auth/select-commissioning-entity`. | [`app/api/auth/select-commissioning-entity/route.ts`](../app/api/auth/select-commissioning-entity/route.ts) |
-| **AUTH-005** | **Middleware** evaluates session on each matched request; **excludes** `api/auth` and `api/apps` from redirect matcher where documented so share API returns JSON errors. | Matcher + iron-session in middleware. | [`middleware.ts`](../middleware.ts), [`docs/SHARE.md`](SHARE.md) |
-| **AUTH-006** | **Server misconfiguration** (e.g. missing `SESSION_SECRET`) causes middleware/runtime failure in deployment. | Non-functional risk; ops requirement. | [`middleware.ts`](../middleware.ts), [`README.md`](../README.md) |
-
----
-
-## 5. Commissioning organisation context
-
-| ID | Requirement (baseline) | As-built summary | Primary traceability |
-|----|------------------------|------------------|----------------------|
-| **ORG-001** | Canonical list of **selectable ICBs** for multi-org flow. | JSON-derived or static list in code. | [`lib/commissioningEntities.ts`](../lib/commissioningEntities.ts) |
-| **ORG-002** | **Nav subheader** shows commissioning context label when user is signed in (named profile org, selected entity, “select ICB” placeholder, or default primary ICB). | `getCommissioningContextLabel`. | [`lib/commissioningContextDisplay.ts`](../lib/commissioningContextDisplay.ts), [`components/Nav.tsx`](../components/Nav.tsx) |
+| **AUTH-001** | The site password is checked at `/gate`. A valid password sets the `hs-gate` cookie. | [`app/gate/page.tsx`](../app/gate/page.tsx), [`lib/siteGate.ts`](../lib/siteGate.ts) |
+| **AUTH-005** | **Middleware** sends a visitor without that cookie to `/gate`. | [`middleware.ts`](../middleware.ts) |
 
 ---
 
@@ -100,10 +78,10 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **CAT-001** | Only apps in **visible condition areas** appear in filtered catalogue datasets used for home/charts/PDP list. | `VISIBLE_CONDITIONS` gates `getAllApps`. | [`lib/visibleConditions.ts`](../lib/visibleConditions.ts), [`ADDING_APPS.md`](../ADDING_APPS.md) |
-| **CAT-002** | Catalogue supports **text search** and filters (e.g. condition, supervision, maturity, demo-only). | Since 25 November 2026 the condition is chosen by page: each condition or pathway has its own page, and the catalogue pages have no search box or filters. The text search in `lib/catalogueSearch.ts` serves the AI advisor. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/catalogueSearch.ts`](../lib/catalogueSearch.ts) |
-| **CAT-003** | **Compare basket** persists up to **four** app IDs in **localStorage** and enforces **shared condition tag** across selection. | `sanitizeIdsForCompare`, `canAddToSelection`. | [`lib/compareConditions.ts`](../lib/compareConditions.ts), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
-| **CAT-004** | Compare toggle communicates **max four** and **same condition** constraints to the user. | "Add to compare" checkbox hint; the checkbox is disabled with the reason as its hint when the product cannot be added. | [`components/CompareCheckbox.tsx`](../components/CompareCheckbox.tsx), [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx) |
+| **CAT-001** | Each pathway page lists the products available to commission on that pathway. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`docs/CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md) |
+| **CAT-002** | Each condition or pathway has its own page. The catalogue pages have no search box or filters. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx) |
+| **CAT-003** | **Compare basket** persists up to **three** app IDs in **localStorage** and enforces **shared condition tag** across selection. | `sanitizeIdsForCompare`, `canAddToSelection`. | [`lib/compareConditions.ts`](../lib/compareConditions.ts), [`components/CompareBasketProvider.tsx`](../components/CompareBasketProvider.tsx) |
+| **CAT-004** | Compare toggle communicates **max three** and **same condition** constraints to the user. | "Add to compare" checkbox hint; the checkbox is disabled with the reason as its hint when the product cannot be added. | [`components/CompareCheckbox.tsx`](../components/CompareCheckbox.tsx), [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx) |
 
 ---
 
@@ -111,13 +89,9 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **PDP-001** | PDP renders **structured sections** from app JSON (clinical context, scale/maturity, local effort, impact, evidence, integrations, commercial, funding links, etc.). | Large server page + section components. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx), [`components/AppDetailSections.tsx`](../components/AppDetailSections.tsx), [`docs/PDP_SECTIONS_DEV_PLAN.md`](PDP_SECTIONS_DEV_PLAN.md) |
-| **PDP-002** | PDP shows **badges** for DTAC, maturity, effort, supervision, NICE types, conditions, alerts where data present. | [`components/Badges.tsx`](../components/Badges.tsx), PDP blocks |
-| **PDP-003** | **Commissioning snapshot** cards tie product to funding posture where content supports it. | [`lib/commissioningSnapshot.ts`](../lib/commissioningSnapshot.ts), [`components/PdpCommissioningSnapshot.tsx`](../components/PdpCommissioningSnapshot.tsx) |
-| **PDP-004** | **Supplier contact** surface (e.g. email-focused card) appears per content rules. | [`components/PdpSupplierContactCard.tsx`](../components/PdpSupplierContactCard.tsx) |
-| **PDP-005** | **Expression of interest** is triggered from in-page controls; **modal** collects further fields with **read-only** contact block prefilled from session rules. | Client wrapper + modal. | [`app/apps/[slug]/AppDetailClient.tsx`](../app/apps/[slug]/AppDetailClient.tsx), [`components/ExpressInterestModal.tsx`](../components/ExpressInterestModal.tsx) |
-| **PDP-006** | **Share** and **print/PDF** flows register page regions and support selective export. | Provider + regions + modal. | [`docs/SHARE.md`](SHARE.md), [`components/PdpSharePrintContext.tsx`](../components/PdpSharePrintContext.tsx), [`components/SharePagePanel.tsx`](../components/SharePagePanel.tsx) |
-| **PDP-007** | **Live sites** list may show structured contact/tooltip behaviour where implemented. | [`components/LiveSitesStructuredList.tsx`](../components/LiveSitesStructuredList.tsx), [`lib/liveSiteContact.ts`](../lib/liveSiteContact.ts) |
+| **PDP-001** | A product with a curated narrative is a set of pages. The first page is `/apps/[slug]`: product name, "{supervision model} for {conditions}", then "Supplied by {supplier}". Later pages cover local impact and value, assurance, implementation, peer and patient experience, procurement, commissioning support and resources. | Side navigation and pagination. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx), [`app/apps/[slug]/[section]/page.tsx`](../app/apps/[slug]/[section]/page.tsx), [`docs/PRODUCT_NARRATIVE_AUTHORING.md`](PRODUCT_NARRATIVE_AUTHORING.md) |
+| **PDP-002** | The first page shows the supervision model and conditions as one line of bold small text, then "Supplied by" with the supplier name as a link. | [`components/product/SuppliedByLine.tsx`](../components/product/SuppliedByLine.tsx) |
+| **PDP-005** | **Get commissioning support** is its own page, and expression of interest is a sequence of pages under `/apps/[slug]/express-interest`. | [`app/apps/[slug]/express-interest/`](../app/apps/[slug]/express-interest/) |
 
 ---
 
@@ -125,45 +99,10 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 
 | ID | Requirement (baseline) | As-built summary | Primary traceability |
 |----|------------------------|------------------|----------------------|
-| **CMP-001** | Compare page shows **summary strip** and **grouped matrix** (clinical context, adoption & assurance, commercial & delivery) with defined row catalogue. | Hybrid layout implementation. | [`app/compare/CompareClient.tsx`](../app/compare/CompareClient.tsx), [`docs/compare-page-acceptance.md`](compare-page-acceptance.md) |
+| **CMP-001** | Compare page shows up to three products in separate NHS tables. Column widths use NHS width classes so each product reads down one column. | [`components/compare/CompareNarrativeTables.tsx`](../components/compare/CompareNarrativeTables.tsx), [`docs/COMPARE_CONTENT_MAP.md`](COMPARE_CONTENT_MAP.md) |
 | **CMP-002** | Cell content uses **formatting helpers** with **“Not stated”** fallbacks when JSON fields missing. | [`lib/compareFieldFormat.ts`](../lib/compareFieldFormat.ts) |
 | **CMP-003** | Empty compare basket shows **empty state** with CTA back to catalogue. | UX requirement; see acceptance doc checklist. | [`docs/compare-page-acceptance.md`](compare-page-acceptance.md) |
 | **CMP-004** | Table supports **accessibility** expectations (caption, section semantics, remove labels). | Documented in acceptance criteria. | [`docs/compare-page-acceptance.md`](compare-page-acceptance.md) |
-
----
-
-## 8a. Saved apps
-
-| ID | Requirement (baseline) | As-built summary | Primary traceability |
-|----|------------------------|------------------|----------------------|
-| **SAV-001** | User can **Save / Saved** toggle on PDP hero and catalogue cards. | Toggle mirrors compare styling; `wa-icon` bookmark. | [`components/SaveToggleButton.tsx`](../components/SaveToggleButton.tsx), [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx), [`components/catalogue/ProductCard.tsx`](../components/catalogue/ProductCard.tsx) |
-| **SAV-002** | **Saved apps** page at `/saved-apps` shows card grid, empty state, remove control, sorted by most recently saved. | Client page driven by bookmark provider. | [`app/saved-apps/SavedAppsClient.tsx`](../app/saved-apps/SavedAppsClient.tsx) |
-| **SAV-003** | **Nav** shows **Saved apps** link with count badge (desktop + mobile). | [`components/Nav.tsx`](../components/Nav.tsx) |
-| **SAV-004** | Bookmarks persist **per account** via server API (`GET`/`POST`/`DELETE` `/api/bookmarks`); prototype uses JSON file store keyed by `session.accountKey`. | [`lib/bookmarksStore.ts`](../lib/bookmarksStore.ts), [`app/api/bookmarks/`](../app/api/bookmarks/) |
-
-**Prototype caveat:** File-based store (`.data/bookmarks.json`) is suitable for local/`next start`; production serverless deploys should use KV or a database via the same store interface.
-
----
-
-## 9. Funding
-
-| ID | Requirement (baseline) | As-built summary | Primary traceability |
-|----|------------------------|------------------|----------------------|
-| **FUND-001** | **Funding directory** groups opportunities (e.g. open / upcoming / closed) and links to apps/conditions. | [`app/funding/page.tsx`](../app/funding/page.tsx), [`content/funding/funding.json`](../content/funding/funding.json) |
-| **FUND-002** | **PDP “related funding”** only surfaces commissioner-facing funding rows per `commissioner_display` and linking rules. | [`ADDING_APPS.md`](../ADDING_APPS.md) (`linked_funding_ids`, `commissioner_display`) |
-| **FUND-003** | **NHSE £125k** row suppressed for non-COPD contexts per content rules. | [`ADDING_APPS.md`](../ADDING_APPS.md) |
-
----
-
-## 10. Share, print, and product excerpts
-
-| ID | Requirement (baseline) | As-built summary | Primary traceability |
-|----|------------------------|------------------|----------------------|
-| **SHR-001** | User can open **Share** modal: **share as link** or **print/save PDF** with **section checklist**. | Two-step modal. | [`docs/SHARE.md`](SHARE.md), [`components/SharePagePanel.tsx`](../components/SharePagePanel.tsx) |
-| **SHR-002** | **Create link** POSTs allowlisted section keys; server returns signed URL with **JWT**, **~14 day expiry**, **slug + commissioning entity** embedded. | [`app/api/apps/[slug]/share/route.ts`](../app/api/apps/[slug]/share/route.ts), [`lib/productShareToken.ts`](../lib/productShareToken.ts), [`lib/pdpShareKeys.ts`](../lib/pdpShareKeys.ts) |
-| **SHR-003** | **Shared page** verifies token, session login, commissioning entity match; renders subset via `PdpSharedProductBody`. | [`app/apps/[slug]/shared/page.tsx`](../app/apps/[slug]/shared/page.tsx) |
-| **SHR-004** | **Browser print** path hides chrome and excluded regions per print CSS. | [`app/globals.css`](../app/globals.css) `@media print`, [`docs/SHARE.md`](SHARE.md) |
-| **SHR-005** | **Track B backlog**: persisted shares, revocation, opaque URLs, audit — **not implemented** (documented future). | [`docs/SHARE.md`](SHARE.md) “Follow-up (Track B)” |
 
 ---
 
@@ -185,7 +124,6 @@ Sections **§1–§13** describe **as-built** behaviour. **§14** maps **Epic pr
 |----|------------------------|------------------|----------------------|
 | **CNT-001** | **Per-app JSON** is the source of truth for catalogue and PDP fields; editors follow field mapping guide. | [`ADDING_APPS.md`](../ADDING_APPS.md), [`content/apps/*.json`](../content/apps/) |
 | **CNT-002** | **Shared enums/labels** live under `content/common`. | [`content/common/`](../content/common/) |
-| **CNT-003** | **Funding content** maintained in `content/funding/funding.json` with commissioner display classes. | [`ADDING_APPS.md`](../ADDING_APPS.md), [`content/funding/`](../content/funding/) |
 | **CNT-004** | **Dashboard/home** editorial content in `content/dashboard`. | [`content/dashboard/`](../content/dashboard/) |
 
 ---
@@ -212,7 +150,7 @@ Use this section to bridge **programme intent** (Epic) and **this prototype**. S
 |---------------------|------------------|---------------------------|
 | Centralised catalogue of NICE-assured digital therapeutics | Partial | Curated per-app JSON; condition **visibility** gated in code (`VISIBLE_CONDITIONS`). Not a live NICE feed. **CAT-001**, **CNT-001**, **IA-003**. |
 | Clinical evidence, NICE guidance, validation / assurance display | Partial | PDP + compare matrix surface evidence and DTAC/NICE-style badges from **content**; not verified supplier APIs. **PDP-001**, **PDP-002**, **CMP-001**, **CMP-002**. |
-| Transparent pricing (license fees, tariffs) | Partial | **Indicative** commercial text and models in JSON; depends on **DTX-533** and content for national consistency. **PDP-001**, **FUND-**\*, [`ADDING_APPS.md`](../ADDING_APPS.md). |
+| Transparent pricing (license fees, tariffs) | Partial | Indicative commercial text on the product pages and in the comparison tool. **PDP-001**, **CMP-001**. |
 | Procurement workflows | Minimal | **Expression of interest** modal only (no case tracking, approvals, or HS-hosted procurement). **PDP-005**. |
 | Role-based access (ICB / commissioning staff) | Prototype / demo | Env + JSON **demo** users; optional **multi-org** entity pick. Not NHS Login / enterprise RBAC. **ROL-**\*, **AUTH-**\*, **ORG-**\*. |
 | Reporting dashboards (uptake, outcomes, cost-effectiveness) | Not in prototype | Homepage / dashboard bands use **editorial JSON** and charts over **catalogue data**—not operational MI/BI or supplier feeds (**DTX-530**). **IA-001**, gap vs Epic. |
@@ -283,9 +221,7 @@ Compact index for test / IG / Jira linking. Expand per ID in sections **§1–§
 | ORG-* | Organisation | commissioningEntities, commissioningContextDisplay |
 | CAT-* | Catalogue | visibleConditions, cataloguePathways, ProductCard, compareConditions, CompareBasketProvider |
 | PDP-* | Product detail | page.tsx App slug, AppDetailSections, Share docs, ExpressInterestModal |
-| CMP-* | Compare | CompareClient, compareFieldFormat, compare-page-acceptance |
-| FUND-* | Funding | funding page, funding.json, ADDING_APPS |
-| SHR-* | Share / print | SHARE.md, SharePagePanel, shared page, share API |
+| CMP-* | Compare | CompareNarrativeTables, COMPARE_CONTENT_MAP |
 | PRIV-* | Privacy / analytics | Cookie*, Hotjar*, alphaLine, layout |
 | CNT-* | Content | content/*, ADDING_APPS |
 | NFR-* | Non-functional | README, TYPOGRAPHY, acceptance docs |
@@ -296,7 +232,6 @@ Compact index for test / IG / Jira linking. Expand per ID in sections **§1–§
 
 | Theme | Notes |
 |-------|--------|
-| **Share Track B** | Revocation, persistence, audit, shorter URLs ([`docs/SHARE.md`](SHARE.md)). |
 | **Compare QA** | Several acceptance checkboxes remain **unchecked** in [`docs/compare-page-acceptance.md`](compare-page-acceptance.md); BA can convert to formal UAT. |
 | **Legal / IG** | Cookies copy is prototype-level; production needs DPO sign-off. |
 | **Auth model** | Password-in-env / JSON is demo-only; production needs IdP, MFA, account lifecycle. |

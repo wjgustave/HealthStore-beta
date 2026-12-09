@@ -28,7 +28,7 @@ const HOW_IT_WORKS = [
     description: (
       <>
         <p>Eligible cohorts, coverage gaps, admission volumes and modelled impact ranges — all sourced and dated.</p>
-        <ActionLink href="#" text="Deployment toolkit" />
+        <ActionLink href="/guidance-and-resources" text="Resources and guidance" />
       </>
     ),
     media: <Images src="/images/how-it-works-step-1.png" alt="" />,

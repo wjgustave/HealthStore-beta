@@ -17,6 +17,7 @@ import {
 import { appConditionTags, formatConditionLabels } from '@/lib/compareConditions'
 import { supervisionLabels } from '@/lib/data'
 import { isMarketPreview } from '@/lib/marketPreview'
+import { SHOW_FUNDING_LEVERS } from '@/lib/pdpOnThisPage'
 
 /**
  * Comparison content model — captioned NHS tables whose rows mirror the PDP
@@ -357,7 +358,9 @@ export const COMPARE_TABLE_SECTIONS: CompareTableSectionDef[] = [
       { key: 'indicative_cost', label: 'Indicative cost', getCell: getIndicativeCost },
       { key: 'commercial_model', label: 'Commercial model', getCell: getCommercialModel },
       { key: 'procurement_route', label: 'Procurement route', getCell: getProcurementRoute },
-      { key: 'funding_levers', label: 'Funding levers', getCell: getFundingLevers },
+      ...(SHOW_FUNDING_LEVERS
+        ? [{ key: 'funding_levers', label: 'Funding levers', getCell: getFundingLevers }]
+        : []),
       { key: 'product_profile', label: 'Product page', getCell: getProductProfileLink },
     ],
   },

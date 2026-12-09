@@ -359,7 +359,6 @@ Dashboard, then Published pages, then a product. The product page hub lists ever
 | The problem X addresses | Supplier writes it |
 | How X changes a treatment pathway | Supplier writes bullet points and builds the current and new pathway step by step. The diagram and text version are generated |
 | What using X could mean for patients, What it could be worth | Worked out from held data. Not shown in the editor |
-| Funding levers and tariff alignment | Generic assumed data. Not shown in the editor |
 | Assurance and evidence | Worked out from the onboarding answers in Manage products. Shown read-only on the hub |
 | Clinical publications and evaluations | Held publications, plus any the supplier adds (type, title, where the study took place, outcome summary, optional link) |
 | NICE guidance | Held. Not shown in the editor |

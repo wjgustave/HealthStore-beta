@@ -4,54 +4,17 @@ This guide explains how to add a new app (and optionally a new condition area) t
 
 ---
 
-## Condition Visibility
+## Catalogue
 
-Not all conditions are visible in the live catalogue. Visibility is controlled by the `VISIBLE_CONDITIONS` array in `lib/visibleConditions.ts`:
+The catalogue has a page for a pathway once that pathway has a product available to commission. Today those pages are COPD and pulmonary rehab, and cardiac rehab. Other pathways are listed on `/catalogue` under "Pathways and conditions coming soon".
 
-```typescript
-export const VISIBLE_CONDITIONS = ['copd', 'cardiac_rehab']
-```
+A catalogue card can show an "NHSE £125k" tag when `nhse_125k_eligible` is true. That tag is for the COPD scheme. Leave `nhse_125k_eligible` unset on a cardiac rehab product.
 
-Apps belonging to hidden conditions still exist in the codebase (JSON files, imports, logos) but are filtered out of `getAllApps()` and `getConditionAreas()`. This means they do not appear in the catalogue, homepage, charts, or generated detail routes.
+### App detail page
 
-**Currently visible:** COPD, Cardiac rehabilitation
-**Currently hidden:** Insomnia, Weight management, MSK / Osteoarthritis, Eating disorders
+A product with a curated narrative is a set of pages, not one long page. The first page is `/apps/{slug}`: the product name, then "{supervision model} for {conditions}", then "Supplied by {supplier}". Later pages are listed in the side navigation. How to write that narrative is in [`docs/PRODUCT_NARRATIVE_AUTHORING.md`](docs/PRODUCT_NARRATIVE_AUTHORING.md).
 
-To show a hidden condition, add its id to `VISIBLE_CONDITIONS` in `lib/visibleConditions.ts`. No other changes are needed — dashboard stats, condition shortcuts, catalogue filters, and charts all derive from the filtered data automatically.
-
-### NHSE £125k funding fields (`nhse_125k_eligible`, `nhse_125k_note`)
-
-The ICB £125k technology funding scheme referenced in the UI is **COPD-context**. For apps whose primary condition is **`cardiac_rehab`**, set **`nhse_125k_note` to `null`** (and keep `nhse_125k_eligible` as `null`) so the “NHSE £125k funding” row does not appear under Financial and commercial considerations. Use non-null `nhse_125k_note` only where the scheme is relevant (typically COPD apps).
-
-### `linked_funding_ids` and `content/funding/funding.json`
-
-Each row in [`content/funding/funding.json`](content/funding/funding.json) includes **`commissioner_display`**:
-
-- **`funding_and_adoption`** — ICB/ICS cash or regional adoption support (shown in **Related funding opportunities** and the commissioning snapshot).
-- **`obligation_only`** — reserved for non-grant compliance-style rows (e.g. reporting programmes): **not** a cash opportunity; do **not** link from apps for Related funding; explain obligations via **NICE guidance** and the **Funding directory** intro, not as a funding card.
-- **`provider_or_research`** — supplier R&D or research programmes (e.g. SBRI award to company, NIHR i4i): **not** shown in commissioner funding lists unless reclassified with clear ICB benefit.
-
-Only ids with `commissioner_display: "funding_and_adoption"` appear when the PDP resolves `linked_funding_ids`. The shared [**Funding directory**](/funding) lists rows from `funding.json` (adoption, grants, and research-style programmes as present in content — not duplicate NICE obligation callouts).
-
-### App detail page: where fields appear
-
-The product detail template (`app/apps/[slug]/page.tsx` and `components/AppDetailSections.tsx`) maps JSON to these **main-column** sections (in order):
-
-| Section | Key fields (typical) |
-|---------|----------------------|
-| **Why it matters locally** | `why_it_matters_locally`, `sustainability_highlight` |
-| **Context of use** | `context_of_use` |
-| **Scale and maturity** | `maturity_level`, `evidence_strength`, optional `evidence_strength_rationale`, `patients_covered_note`, and **`deployment_register`** — the structured **Where it's live** table (status-filterable; ICB / place / care setting / status / confidence per row). Legacy `named_sites` / `live_sites` / `deployments` are retained for back-compat and used as a fallback when `deployment_register` is absent. (`live_icbs` remains in JSON for compare / snippets.) |
-| **What it takes locally** | `local_wraparound`, `local_wraparound_detail`, `onboarding_model`, `onboarding_detail`, `training_required`, `training_note`, `supplier_wrap`, `service_wrap_included`, `service_wrap_note`, `monitoring_note`, `escalation_note`, `operating_hours_caveat`, `implementation_prerequisites` |
-| **Expected impact and case studies** | `expected_benefit_note`, `case_studies` (shown whenever `case_studies` has entries — not gated on `clinical_evidence_detailed`) |
-| **Clinical evidence** | `evidence_summary`, `clinical_evidence_detailed` |
-| **NICE guidance** | `nice_guidance_refs` |
-| **Data quality flags** | `contradictory_evidence` |
-| **Demo access** | `demo_notes`, `demo_variants` (both render when present) |
-| **NHS and care system integrations** | Collapsible block from `technical_integrations` (NHS App / Login / Notify use the **hero** flags `nhs_app_integration`, `nhs_login_integration`, `nhs_notify_integration`; the table omits a duplicate NHS App row) |
-| **Financial and commercial** | **Indicative financial cost** callout: `indicative_price_text`, `pricing_confidence`. Collapsible **Procurement, tariff and ROI detail**: `procurement_notes` / `contract_note`, `nhse_125k_note`, `tariff_considerations`, `roi_note`, `monitoring_model`, `minimum_conditions_for_success` |
-| **Related funding opportunities** | `linked_funding_ids` (or legacy `funding_ids`), filtered to [`commissioner_display: funding_and_adoption`](content/funding/funding.json) rows only. NICE evidence-generation obligations are described on [**/funding**](/funding) and in the Funding directory intro, not here. The **NICE guidance** expander summarises linked NICE publications and programme references only. |
-| **Express interest** (main column, last) | CTA copy uses `supplier_contact_name` / `supplier_name`; opens the interest modal (`data-express-interest`). Sidebar **Supplier contact information** shows `supplier_contact_email` (`mailto` link when present). |
+The JSON template below is the product record. Fields that do not appear on a page are still stored on the record.
 
 ---
 

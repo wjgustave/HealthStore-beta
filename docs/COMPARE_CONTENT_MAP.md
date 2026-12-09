@@ -8,6 +8,18 @@ The compare page renders **six captioned NHS responsive tables** (`nhsuk-table-r
 - Table renderer: `components/compare/CompareNarrativeTables.tsx`
 - Page shell (intro, selected count, empty state): `app/compare/CompareClient.tsx`
 
+## Column widths
+
+Each product reads as one column from top to bottom. Every section is its own captioned NHS table, and NHS tables size their columns to their content, so the column headers carry NHS width classes to give every table the same columns (`COLUMN_WIDTHS` in `CompareNarrativeTables.tsx`):
+
+| Products | Row label column | Each product column |
+| --- | --- | --- |
+| 1 | `nhsuk-u-width-one-third` | `nhsuk-u-width-two-thirds` |
+| 2 | `nhsuk-u-width-one-third` | `nhsuk-u-width-one-third` |
+| 3 | `nhsuk-u-width-one-quarter` | `nhsuk-u-width-one-quarter` |
+
+The width classes come in quarters, thirds and halves, which cannot split a label column and four products equally, so the comparison tool holds at most three products (`MAX_COMPARE` in `lib/compareConditions.ts`). Below tablet width the tables scroll sideways and the columns can drift. A long unbroken string in a cell, such as a raw web address, can widen its column in one table, so keep cell text to words and descriptive link text.
+
 ## Sourcing rule: narrative first, catalogue fallback
 
 Every cell resolves in two steps:
@@ -79,15 +91,9 @@ Per app, domains resolve from `narrative.assurance_domains` when present, else `
 | `indicative_cost` | Indicative cost | `commercial_readiness.price_summary` | `getIndicativePriceShort` |
 | `commercial_model` | Commercial model | `commercial_readiness.proposition_type` | `getPricingModelDisplay` |
 | `procurement_route` | Procurement route | `commercial_readiness.route_status` | Check with supplier |
-| `funding_levers` | Funding levers | top 3 `commissioner_economics.funding_levers` labels | `getFundingEligibility` |
 | `product_profile` | Product profile | — | link to `/apps/{slug}` |
 
 ## Responsive behaviour
 
 `nhsuk-table-responsive` (compiled in `app/styles/nhsuk-theme.generated.css`) stacks each row into a labelled block under 768px; per-cell `nhsuk-table-responsive__heading` spans repeat the product name. Overrides in `app/globals.css` (`.hs-compare-tables`) keep long prose cells top-aligned and left-aligned on mobile (the NHS default right-aligns values, which suits short numeric data only), fix the table layout, and narrow the dimension column.
 
-## What was removed (July 2026 redesign)
-
-- The bespoke CSS-grid "decision workspace" (`CompareWorkspaceView`, `compareRowRenderers`, ~180 lines of `hs-compare-workspace*` CSS) — replaced by semantic tables.
-- Persona lenses and "differences only" filtering (`CompareLensControl`, `lib/compareConfig.ts`) — already hidden from the UI; deleted, not rebuilt. Git history preserves them.
-- Collapsible row groups — the re-edited content is ~25 purposeful rows across 6 flat captioned tables, so no open/close state is needed.

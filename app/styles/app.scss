@@ -145,38 +145,6 @@ html {
   }
 }
 
-// Exception E11: the number of products in the comparison tool, shown in a circle
-// beside the header link. NHS navigation items have no count. The link's own
-// underline is turned off here so it does not run through the circle; the words
-// keep an underline, which goes on hover and focus as the other header links do.
-.nhsuk-header__navigation-link:has(.app-nav-count) {
-  text-decoration: none;
-}
-
-.app-nav-label {
-  text-decoration: underline;
-}
-
-.nhsuk-header__navigation-link:hover .app-nav-label,
-.nhsuk-header__navigation-link:focus .app-nav-label {
-  text-decoration: none;
-}
-
-.app-nav-count {
-  display: inline-block;
-  min-width: nhsuk-spacing(4);
-  margin-left: nhsuk-spacing(2);
-  padding: 0 nhsuk-spacing(1);
-  border-radius: 50%;
-  background-color: nhsuk-colour("dark-blue");
-  color: nhsuk-colour("white");
-  text-align: center;
-  text-decoration: none;
-  vertical-align: middle;
-  @include nhsuk-font(16, $weight: bold);
-  line-height: nhsuk-spacing(4);
-}
-
 // Chart series colours. Exceptions pick a tone class; they never set a colour.
 $app-chart-tones: (
   "blue": $nhsuk-brand-colour,
@@ -454,12 +422,10 @@ $app-chart-stripes: repeating-linear-gradient(
   .app-chart__tile,
   .app-pathway__column,
   .app-pathway__step,
-  .app-nav-count,
   .app-step__number {
     border: thin solid CanvasText;
   }
 
-  .app-nav-count,
   .app-step__number {
     background-color: Canvas;
     color: CanvasText;

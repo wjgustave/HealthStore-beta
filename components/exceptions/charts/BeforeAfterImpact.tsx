@@ -11,6 +11,8 @@ export type BeforeAfterImpactProps = {
   withValue: number
   delta: number
   deltaLabel: string
+  /** Table heading for the difference column. */
+  deltaColumnLabel?: string
 }
 
 function fmt(n: number): string {
@@ -40,7 +42,7 @@ function Row({ label, value, pct, tone }: { label: string; value: number; pct: n
   )
 }
 
-type VariantProps = Omit<BeforeAfterImpactProps, 'variant' | 'title'>
+type VariantProps = Omit<BeforeAfterImpactProps, 'variant' | 'title' | 'deltaColumnLabel'>
 
 /** A — Paired horizontal bars: today (grey) against with the product (NHS blue). */
 function PairedBars({ todayLabel, todayValue, withLabel, withValue, delta, deltaLabel }: VariantProps) {
@@ -128,7 +130,7 @@ function VolumeTiles({ todayLabel, todayValue, withLabel, withValue, delta, delt
  * visible text and in the table inside Details.
  */
 export default function BeforeAfterImpact(props: BeforeAfterImpactProps) {
-  const { variant, title, ...rest } = props
+  const { variant, title, deltaColumnLabel = 'Avoided', ...rest } = props
   return (
     <div className="nhsuk-card">
       <div className="nhsuk-card__content">
@@ -142,7 +144,7 @@ export default function BeforeAfterImpact(props: BeforeAfterImpactProps) {
           head={[
             { text: rest.todayLabel, numeric: true },
             { text: rest.withLabel, numeric: true },
-            { text: 'Avoided', numeric: true },
+            { text: deltaColumnLabel, numeric: true },
           ]}
           rows={[[{ text: fmt(rest.todayValue) }, { text: fmt(rest.withValue) }, { text: fmt(rest.delta) }]]}
         />

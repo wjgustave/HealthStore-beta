@@ -98,7 +98,6 @@ export default function ProductPageOverview({ productId, base }: { productId: st
         <ul className="nhsuk-list nhsuk-list--bullet">
           <li>{pdpSectionTitle('local-impact', { appName: name })}</li>
           <li>{pdpSectionTitle('local-value-worth')}</li>
-          <li>{pdpSectionTitle('funding-levers')}</li>
           <li>{pdpSectionTitle('how-to-buy')}</li>
         </ul>
       </div>

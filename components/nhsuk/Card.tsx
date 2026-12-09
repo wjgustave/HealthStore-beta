@@ -7,6 +7,7 @@ export function Card({
   heading,
   description,
   href,
+  ariaLabel,
   clickable,
   variant,
   headingLevel = 2,
@@ -14,6 +15,7 @@ export function Card({
   heading?: { text?: string; size?: string } | string
   description?: string
   href?: string
+  ariaLabel?: string
   clickable?: boolean
   variant?: 'secondary' | 'feature'
   headingLevel?: 2 | 3
@@ -30,7 +32,7 @@ export function Card({
       <div className="nhsuk-card__content">
         <Heading className={['nhsuk-card__heading', size ? `nhsuk-heading-${size}` : ''].filter(Boolean).join(' ')}>
           {href ? (
-            <a className="nhsuk-card__link" href={href}>
+            <a className="nhsuk-card__link" href={href} aria-label={ariaLabel}>
               {text}
             </a>
           ) : (

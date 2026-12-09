@@ -36,7 +36,7 @@ export default function CompareClient({ allApps }: Props) {
         <div className="nhsuk-grid-column-two-thirds">
         <h1 className="nhsuk-heading-xl">Comparison tool</h1>
         <p className="nhsuk-body-l">
-          Select up to four digital therapeutics from the same condition area in the catalogue, then choose ‘add to compare’. The NHS HealthStore compares your selection side by side — what each product is, the evidence behind it, assurance, what it takes to work locally, NHS experience, and cost.
+          Select up to three digital therapeutics from the same condition area in the catalogue, then choose ‘add to compare’. The NHS HealthStore compares your selection side by side — what each product is, the evidence behind it, assurance, what it takes to work locally, NHS experience, and cost.
         </p>
         </div>
       </div>

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 
 /**
  * A supplier: contact details and the products it has in the catalogue.
- * Reached from the supplier caption on a product's first page.
+ * Reached from the "Supplied by" link on a product's first page.
  * [Provenance: NHS] service-manual.nhs.uk/design-system/components/summary-list
  */
 export default async function SupplierPage({ params }: { params: Promise<Params> }) {

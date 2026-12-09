@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { getAllAppsUnfiltered, getAppBySlug } from '@/lib/data'
 import { getPdpPageModel, type PdpSearchParams } from '@/lib/pdpPageModel'
 import { buildPdpSectionLinks, getPdpSection } from '@/lib/pdpOnThisPage'
-import { PDP_PAGE_IDS } from '@/lib/pdpSections'
+import { PDP_PAGE_IDS, pdpLocalValueCondition } from '@/lib/pdpSections'
 import { getProductNarrative, resolveProductNarrative } from '@/lib/content/productNarratives'
 import { isMarketPreview } from '@/lib/marketPreview'
 import PdpSectionPage from '@/components/product/PdpSectionPage'
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
     app,
     narrative: resolveProductNarrative(slug, app),
     showNarrativeSpine: true,
-    showLocalValue: !isMarketPreview(app) && (app.condition_tags?.includes('copd') ?? false),
+    showLocalValue: !isMarketPreview(app) && pdpLocalValueCondition(app) != null,
     hasLinkedFunding: !isMarketPreview(app) && (app.linked_funding_ids ?? app.funding_ids ?? []).length > 0,
   })
   const match = getPdpSection(links, section)

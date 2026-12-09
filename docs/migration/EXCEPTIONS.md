@@ -14,17 +14,6 @@ Accepted by the owner on 16 November 2026. Decision D13.
 | Impact | Those three places use GOV.UK black `#0b0c0c` instead of NHS black `#212b32`. Both are black text or icons on a light background. The difference is not a new colour meaning, and it is not the only signal for a status. Focus yellow, links and brand blue in the same stylesheet are the NHS colours. `#1d70b8`, `#ffdd00` and `GDS Transport` are absent. |
 | What we will not do | Edit `.govuk-*` rules or change files inside `node_modules`. The plan allows restyling only through settings. |
 
-## E2. Dismiss control on the notification banner
-
-Decision D5. Neither NHS.UK Frontend 10.7.2 nor GOV.UK Frontend 6.6.0 ships a dismiss control.
-
-| | |
-| --- | --- |
-| What | A button inside the notification banner content, after the message. |
-| Control | `<button type="button">` with the visible text "Dismiss this message". Class `nhsuk-button nhsuk-button--secondary nhsuk-button--small`. |
-| Behaviour | Dismiss removes the banner and moves focus to the page `h1`, which is given `tabindex="-1"`. The banner is not on a timer. Changing route clears it. Form errors stay on the error summary. |
-| Why an exception | The banner markup and roles are the official component. The button is the only addition. |
-
 ## E3. Page font family set in app.scss
 
 Found 17 November 2026. Decision D8 (self-hosted Frutiger) made it necessary.
@@ -128,17 +117,6 @@ Added 17 November 2026 at the owner's request, after the NHS Notify home page (n
 | Review | Remove if the NHS design system adds a section or band pattern. |
 
 Not exceptions, after review: the "What it could be worth" figures are an NHS summary list (`components/product/PdpWorthTiles.tsx`). The catalogue loading skeleton is gone because the catalogue now renders on the server with its data, so there is no loading state to show.
-
-## E11. Comparison count on the header link
-
-Added 17 November 2026 at the owner's request. The count had been written into the link as "Comparison tool, 2 selected".
-
-| | |
-| --- | --- |
-| What | When the comparison has products, the Comparison tool link shows the number in a dark blue circle. The words stay "Comparison tool". The link's accessible name is "Comparison tool, {count} selected", and the circle is hidden from assistive technology. |
-| Reason | NHS.UK Frontend navigation items are text. The circle is the indicator the product used before the rebuild. It is an `app-` element in `app/styles/app.scss`. The circle is NHS dark blue (`nhsuk-colour("dark-blue")`, `#003087`) with white text. One NHS selector is set: the link underline is removed when the circle is present, so the line does not run through it. The words keep their own underline. |
-| Impact | The header link shows a count again. No other navigation item changes. |
-| Review | Remove the circle if the NHS header gains a count or notification. |
 
 ## E12. Hero illustration lined up with the introduction
 

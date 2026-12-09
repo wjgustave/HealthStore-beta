@@ -10,6 +10,7 @@ import PdpExpressInterestCallout from '@/components/product/PdpExpressInterestCa
 import { PdpCommissioningSnapshot } from '@/components/PdpCommissioningSnapshot'
 import { overviewParagraphs } from '@/lib/pdpSummary'
 import { ConditionSupervisionLine, MaturityBadge, AlertBox } from '@/components/Badges'
+import { SuppliedByLine } from '@/components/product/SuppliedByLine'
 import { Tag } from '@/components/nhsuk/Tag'
 import { CompareCheckbox } from '@/components/CompareCheckbox'
 import { isMarketPreview } from '@/lib/marketPreview'
@@ -74,8 +75,8 @@ export default async function AppPage({
           />
         )}
         <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
-        <span className="nhsuk-caption-xl nhsuk-caption--bottom">{app.supplier_name}</span>
         <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
+        <SuppliedByLine app={app} />
         {app.maturity_level && !app.hide_maturity_tag ? <MaturityBadge level={app.maturity_level} hideEstablished /> : null}
         {app.maturity_level && app.content_confidence && app.content_confidence !== 'Confirmed' ? ' ' : null}
         {app.content_confidence && app.content_confidence !== 'Confirmed' ? (

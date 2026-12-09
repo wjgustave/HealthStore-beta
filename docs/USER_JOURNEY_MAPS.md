@@ -12,7 +12,7 @@
 2. Each journey links to **REQ / IA IDs** in [`BA_REQUIREMENTS_BASELINE.md`](BA_REQUIREMENTS_BASELINE.md) for BA and test traceability.
 3. Rows marked **Prototype** describe today’s interactive demo. **Programme** or **Beta** denotes future NHS capability (auth, MI/BI, procurement case management, etc.).
 4. **Emotional curve** entries are **hypotheses** — validate with commissioner research.
-5. Engineering detail: share flows → [`SHARE.md`](SHARE.md); compare acceptance → [`compare-page-acceptance.md`](compare-page-acceptance.md).
+5. Engineering detail: compare acceptance → [`compare-page-acceptance.md`](compare-page-acceptance.md).
 6. **Screen-level flows** (decisions, branches, routes): [`USER_FLOWS.md`](USER_FLOWS.md).
 
 ---
@@ -21,11 +21,8 @@
 
 | Persona | Description (as implemented or adjacent) | Typical routes |
 |---------|---------------------------------------------|----------------|
-| **Primary commissioner (demo)** | Single-env login; lands on home with default commissioning context label when none stored. | `/login` → `/` → catalogue / PDP / compare |
-| **Multi-ICB commissioner** | Must select commissioning entity after sign-in before accessing the store. | `/login` → `/select-entity` → `/` → … |
-| **Named profile demo** | JSON-backed account with display name, role, organisation — pre-fills Expression of interest fields. | Same as above + EOI modal on PDP |
-| **Colleague (share recipient)** | Authenticated user opening a **section-level** shared link; token scoped to commissioning context. | `/apps/[slug]/shared?t=…` |
-| **Unauthenticated visitor** | May access **login** and **cookies** only; all other app routes redirect to login. | `/login`, `/cookies` |
+| **Commissioner** | Browses the catalogue, product pages and comparison tool after the site password. | `/gate` → `/` → `/catalogue` / product pages / `/compare` |
+| **Visitor** | Can read the cookies page. The rest of the prototype asks for the site password first. | `/gate`, `/cookies` |
 
 ---
 
@@ -36,61 +33,35 @@ Reuse this horizontal scale on every map. It aligns with Epic language (**discov
 | Stage | Epic alignment | Typical prototype activity |
 |-------|----------------|----------------------------|
 | **Orient** | Context-setting | Sign-in, entity selection, home / dashboard band |
-| **Discover** | Discover | Find apps hub, condition catalogue, search/filter |
-| **Appraise** | Evaluate | PDP, compare tool, funding browse, share/PDF |
+| **Discover** | Discover | Product catalogue, condition and pathway pages |
+| **Appraise** | Evaluate | Product pages, comparison tool |
 | **Decide / act** | Procure (early) | Expression of interest; copy links; *full case workflow = programme* |
 | **Follow-up** | Monitor / govern | *Operational reporting = programme*; prototype home copy may imply monitoring only |
 
 ---
 
-## Journey 1 — Sign in and enter the store
+## Journey 1 — Enter the prototype
 
-**Primary persona:** Primary commissioner (demo) or Multi-ICB commissioner.  
-**Goal:** Access the Commissioner Store with a clear commissioning context.
+**Primary persona:** Commissioner.  
+**Goal:** Open the prototype and reach the home page.
 
 ### Happy path
 
 | Step | Stage | Touchpoint | System / backstage |
 |------|--------|------------|-------------------|
-| 1 | Orient | User opens store URL; unauthenticated requests hit **`/login`**. | Middleware + session check ([`middleware.ts`](../middleware.ts)). |
-| 2 | Orient | User enters credentials; successful login creates **iron-session** cookie. | [`app/api/auth/login/route.ts`](../app/api/auth/login/route.ts). |
-| 3a | Orient | **Primary** user → redirect **home** `/`. | Default commissioning label if applicable ([`lib/commissioningContextDisplay.ts`](../lib/commissioningContextDisplay.ts)). |
-| 3b | Orient | **Multi-org** user → redirect **`/select-entity`**; user picks ICB; session updated. | [`app/select-entity/page.tsx`](../app/select-entity/page.tsx), select-entity API. |
-| 4 | Orient | User sees **home** with dashboard-style content from JSON. | [`app/page.tsx`](../app/page.tsx), [`content/dashboard/`](../content/dashboard/). |
-
-### Emotional curve (hypothesis)
-
-Neutral (login) → brief **friction** if entity selection is unfamiliar → **reassurance** once nav shows commissioning context.
-
-### Pain points and risks
-
-| Area | Notes |
-|------|--------|
-| Demo auth | Password-in-env and demo accounts are **not** NHS Login; wrong mental model for production. |
-| Entity selection | Multi-ICB users may not understand *why* context is required until copy explains governance. |
-| Misconfiguration | Missing `SESSION_SECRET` breaks middleware — ops risk. |
-
-### Opportunities
-
-| Type | Idea |
-|------|------|
-| UCD | Onboarding microcopy for entity selection; error recovery for session failures. |
-| Programme | Replace demo auth with NHS staff IdP (feed **DTX-531**). |
-| Content | Align home “monitoring” band with realistic **DTX-530** scope when available. |
+| 1 | Orient | User opens the store. Without the site cookie they see **`/gate`**. | [`middleware.ts`](../middleware.ts), [`app/gate/page.tsx`](../app/gate/page.tsx). |
+| 2 | Orient | User enters the shared password and continues to **home** `/`. | [`app/page.tsx`](../app/page.tsx). |
 
 ### Traceability
 
-`ROL-001`–`ROL-005`, `IA-001`, `IA-010`, `IA-011`, `AUTH-001`–`AUTH-005`, `ORG-001`, `ORG-002`.
+`ROL-001`, `ROL-005`, `IA-001`, `IA-011`.
 
 ### Flow (summary)
 
 ```mermaid
 flowchart LR
-  startNode[Visit_store] --> loginPage[Login]
-  loginPage --> authOk{Auth_OK}
-  authOk -->|single_org| homePage[Home]
-  authOk -->|multi_org| selectEntity[Select_entity]
-  selectEntity --> homePage
+  startNode[Visit_store] --> gatePage[Gate]
+  gatePage --> homePage[Home]
 ```
 
 ---
@@ -104,7 +75,7 @@ flowchart LR
 
 | Step | Stage | Touchpoint | System / backstage |
 |------|--------|------------|-------------------|
-| 1 | Discover | **Global nav** → **Find apps** or home CTA → **`/apps`**. | [`components/Nav.tsx`](../components/Nav.tsx), [`app/apps/page.tsx`](../app/apps/page.tsx). |
+| 1 | Discover | **Header** → **Product catalogue** → **`/catalogue`**. | [`components/app/SiteShell.tsx`](../components/app/SiteShell.tsx), [`app/catalogue/page.tsx`](../app/catalogue/page.tsx). |
 | 2 | Discover | **Product catalogue** (`/catalogue`) → condition or pathway card → **`/catalogue/{pathway}`**, for example `/catalogue/copd-and-pulmonary-rehab`. | [`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`lib/cataloguePathways.ts`](../lib/cataloguePathways.ts); one page per pathway, no filters ([`CATALOGUE_CONDITION_PAGES.md`](CATALOGUE_CONDITION_PAGES.md)). |
 | 3 | Appraise | User opens a card → **`/apps/[slug]`** PDP. | [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx); content from JSON ([`content/`](../content/), [`ADDING_APPS.md`](../ADDING_APPS.md)). |
 
@@ -136,8 +107,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  homeNode[Home_or_nav] --> appsHub[Find_apps]
-  appsHub --> catalogue[Condition_catalogue]
+  homeNode[Home_or_nav] --> catalogue[Product_catalogue]
   catalogue --> pdp[Product_PDP]
 ```
 
@@ -152,8 +122,8 @@ flowchart LR
 
 | Step | Stage | Touchpoint | System / backstage |
 |------|--------|------------|-------------------|
-| 1 | Discover | User adds apps to **compare basket** from catalogue or PDP. | [`CompareBasketProvider`](../components/CompareBasketProvider.tsx). |
-| 2 | Appraise | User opens **`/compare`** — matrix across selected apps. | [`app/compare/page.tsx`](../app/compare/page.tsx), [`compareFieldFormat`](../lib/compareFieldFormat.ts). |
+| 1 | Discover | User ticks **Add to compare** on a catalogue card. Up to three products, all for the same condition. | [`CompareBasketProvider`](../components/CompareBasketProvider.tsx), [`components/CompareCheckbox.tsx`](../components/CompareCheckbox.tsx). |
+| 2 | Appraise | User opens **`/compare`**. Each product is one column, using NHS width classes. | [`components/compare/CompareNarrativeTables.tsx`](../components/compare/CompareNarrativeTables.tsx), [`docs/COMPARE_CONTENT_MAP.md`](COMPARE_CONTENT_MAP.md). |
 | 3 | Appraise | User resolves basket limits / URL or storage rules per implementation. | Client state + acceptance doc. |
 
 ### Emotional curve (hypothesis)
@@ -188,113 +158,6 @@ flowchart LR
 
 ---
 
-## Journey 3b — Revisit saved products
-
-**Primary persona:** Commissioner researching over multiple sessions.  
-**Goal:** Keep a personal list of products to return to without re-searching the catalogue.
-
-### Happy path
-
-| Step | Stage | Touchpoint | System / backstage |
-|------|--------|------------|-------------------|
-| 1 | Appraise | User clicks **Save** on PDP or catalogue card. | [`SaveToggleButton`](../components/SaveToggleButton.tsx), POST `/api/bookmarks`. |
-| 2 | Appraise | User opens **Saved apps** from nav (`/saved-apps`). | [`BookmarkProvider`](../components/BookmarkProvider.tsx), GET `/api/bookmarks`. |
-| 3 | Appraise | User opens **View details** or removes apps from the list. | [`SavedAppsClient`](../app/saved-apps/SavedAppsClient.tsx). |
-
-### Emotional curve (hypothesis)
-
-**Relief** when rediscovery is easy → **confidence** if list persists after sign-out/in on same account.
-
-### Pain points and risks
-
-| Area | Notes |
-|------|--------|
-| Compare vs save | Users may confuse with comparison tool — intro copy on saved page clarifies roles. |
-| Prototype storage | JSON file store (`.data/bookmarks.json`); Vercel serverless needs KV/DB swap. |
-| Legacy sessions | Users logged in before `accountKey` shipped must re-authenticate. |
-
-### Opportunities
-
-| Type | Idea |
-|------|------|
-| UCD | Task success: save → find → reopen PDP; optional “saved date” on cards. |
-| Programme | NHS Login user ID, audit trail, team shared lists. |
-
-### Traceability
-
-`SAV-001`–`SAV-004`, `IA-015`, `IA-011`, `AUTH-002` (`accountKey` on login).
-
-### Flow (summary)
-
-```mermaid
-flowchart LR
-  catalogueOrPdp[Catalogue_or_PDP] --> saveToggle[Save_toggle]
-  saveToggle --> savedPage[Saved_apps_page]
-  savedPage --> pdpReturn[Return_to_PDP]
-```
-
----
-
-## Journey 4 — Share evidence with a colleague
-
-**Primary persona:** Commissioner (sender); **Colleague** (recipient).  
-**Goal:** Pass a **bounded** excerpt of a PDP to another authorised user, or export PDF for offline.
-
-### Happy path (sender)
-
-| Step | Stage | Touchpoint | System / backstage |
-|------|--------|------------|-------------------|
-| 1 | Appraise | On PDP, user opens **Share** → modal step 1: link vs PDF. | [`SharePagePanel.tsx`](../components/SharePagePanel.tsx). |
-| 2 | Appraise | **Share as link:** user selects sections → **Create link and copy** → POST share API. | JWT (**14-day**), allowlisted keys — see [`SHARE.md`](SHARE.md), [`app/api/apps/[slug]/share/route.ts`](../app/api/apps/[slug]/share/route.ts). |
-| 3 | Decide / act | Sender shares URL via email/chat (off-product). | — |
-| 4 | Appraise | **Recipient** opens **`/apps/[slug]/shared?t=…`** while signed in; **commissioning entity** must match token. | [`app/apps/[slug]/shared/page.tsx`](../app/apps/[slug]/shared/page.tsx). |
-
-### Optional: PDF path
-
-User chooses **Print or save as a PDF**, selects sections → browser print → Save as PDF; **offline** sharing does not require recipient login (static file).
-
-### Emotional curve (hypothesis)
-
-**Control** (pick sections) → **confidence** if recipient sees same context → **anxiety** if token/org mismatch errors feel technical.
-
-### Pain points and risks
-
-| Area | Notes |
-|------|--------|
-| Session required for link | Shared **link** path requires logged-in recipient with matching org — not public dossier sharing. |
-| No revocation | Track A JWT has no server-side revoke — see [`SHARE.md`](SHARE.md) follow-up. |
-| Governance | No audit DB of who shared what with whom (programme). |
-
-### Opportunities
-
-| Type | Idea |
-|------|------|
-| UCD | Plain-language errors for org/token failure; sender checklist (“recipient needs HS access”). |
-| Programme | Track B: persistence, audit, rate limits; align with procurement governance. |
-
-### Traceability
-
-`IA-008`, `SHR-001`–`SHR-005`, `PDP-*` (shared body), `AUTH-005`.
-
-### Service blueprint slice
-
-| Lane | Sender journey | Recipient journey |
-|------|----------------|-------------------|
-| **Frontstage** | Opens Share modal, configures excerpt, copies link or PDF | Opens link, reads excerpt, may open full PDP |
-| **Backstage** | Next.js app, JWT mint/verify, JSON content, session | Same stack; validates token + org match |
-| **Other systems** | Email/chat (external) | *Future:* audit store, IdP claims, supplier CRM (**programme**) |
-
-### Flow (summary)
-
-```mermaid
-flowchart LR
-  pdp[PDP] --> shareModal[Share_modal]
-  shareModal --> createLink[Create_signed_link]
-  createLink --> colleague[Colleague_opens_shared]
-```
-
----
-
 ## Journey 5 — Express interest (procurement-oriented)
 
 **Primary persona:** Named profile commissioner (demo) or any signed-in user with modal access.  
@@ -305,7 +168,7 @@ flowchart LR
 | Step | Stage | Touchpoint | System / backstage |
 |------|--------|------------|-------------------|
 | 1 | Appraise | User reads PDP (evidence, commercial summary, integrations). | PDP sections. |
-| 2 | Decide / act | User opens **Expression of interest** (modal or CTA). | Pre-filled read-only fields from profile where configured ([`expressionOfInterestPrefill`](../lib/expressionOfInterestPrefill.ts)). |
+| 2 | Decide / act | User opens **Get commissioning support**, then **Express interest**, and works through the pages under `/apps/[slug]/express-interest`. | [`app/apps/[slug]/express-interest/`](../app/apps/[slug]/express-interest/). |
 | 3 | Decide / act | User submits intent per UX (prototype may **not** persist case or integrate to finance). | **Epic:** full procurement **may sit outside** HS env in Alpha. |
 
 ### Emotional curve (hypothesis)
@@ -346,45 +209,6 @@ flowchart LR
   pdpNode[PDP] --> readEvidence[Read_evidence]
   readEvidence --> eoiModal[Expression_of_interest]
   eoiModal --> nextSteps[Next_steps_programme]
-```
-
----
-
-## Journey 6 — Explore funding context
-
-**Primary persona:** Commissioner researching commissioning levers.  
-**Goal:** Scan funding opportunities related to digital health investment.
-
-### Happy path
-
-| Step | Stage | Touchpoint | System / backstage |
-|------|--------|------------|-------------------|
-| 1 | Discover | Nav → **Funding** → **`/funding`**. | [`app/funding/page.tsx`](../app/funding/page.tsx). |
-| 2 | Appraise | User reads cards/sections driven by JSON. | [`content/funding/`](../content/funding/). |
-
-### Emotional curve (hypothesis)
-
-**Mild interest** — helpful if clearly **indicative** and linked to store purpose.
-
-### Pain points and risks
-
-| Area | Notes |
-|------|--------|
-| Scope | Funding data is editorial; not transactional apply-within-HS. |
-
-### Opportunities
-
-| Type | Content / programme link |
-|------|-------------------------|
-| UCD | Cross-links from PDP/funding when programme defines real programmes. |
-| Trace | `IA-007`, `FUND-*` in BA baseline. |
-
-### Flow (summary)
-
-```mermaid
-flowchart LR
-  nav[Nav] --> fundingPage[Funding_page]
-  fundingPage --> fundingCards[Funding_cards_JSON]
 ```
 
 ---

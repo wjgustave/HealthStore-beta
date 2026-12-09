@@ -8,8 +8,6 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { useToast } from './ui/Toast'
-
 export type LoadStatus = 'loading' | 'ready' | 'error'
 
 export type ExpressionOfInterestEntry = {
@@ -56,7 +54,6 @@ type EoiContextValue = {
 const EoiContext = createContext<EoiContextValue | null>(null)
 
 export function EoiProvider({ children }: { children: React.ReactNode }) {
-  const toast = useToast()
   const [expressionsOfInterest, setExpressionsOfInterest] = useState<ExpressionOfInterestEntry[]>([])
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [sessionExpired, setSessionExpired] = useState(false)
@@ -84,9 +81,8 @@ export function EoiProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load expressions of interest.')
       setStatus('error')
-      toast.error('Couldn’t load expressions of interest.')
     }
-  }, [toast])
+  }, [])
 
   useEffect(() => {
     void refresh()

@@ -8,7 +8,7 @@ The `/compare` route implements a **hybrid layout**:
 2. **Grouped comparison matrix** — Three sections with sticky row-label column on wide screens; sticky header row with app names.
 3. **Evidence & procurement footer** — Short **first-block clinical evidence excerpt** per app (from `evidence_summary`) plus links to the full PDP for evidence, DTAC, and pricing caveats.
 
-Constraints unchanged: **up to four apps**, **same condition area** only (`CompareBasketProvider` + `sanitizeIdsForCompare`).
+Constraints unchanged: **up to three apps**, **same condition area** only (`CompareBasketProvider` + `sanitizeIdsForCompare`).
 
 ---
 
@@ -62,7 +62,7 @@ Test with at least:
 
 - **Two COPD apps** (e.g. myCOPD + Luscii) — pathways, integrations, live ICB fields populate.
 - **One app** — single column layout; summary grid still readable.
-- **Max four apps** — horizontal scroll; sticky column remains usable.
+- **Max three apps** — horizontal scroll; sticky column remains usable.
 
 ---
 

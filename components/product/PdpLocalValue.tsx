@@ -1,13 +1,14 @@
 import type { App } from '@/lib/data'
 import type { ProductNarrative } from '@/lib/content/productModel'
 import type { CommissionerContext } from '@/lib/context/types'
-import { pdpSectionTitle, pdpPatientCohortLabel, resolvePdpLocalArea } from '@/lib/pdpSections'
+import { pdpLocalValueCondition, pdpSectionTitle, pdpPatientCohortLabel, resolvePdpLocalArea } from '@/lib/pdpSections'
 import { computeMycopdImpactMetrics } from '@/lib/localData/mycopdImpact'
 import { getDtxImpactRanges } from '@/lib/localData/workspaceData'
 import { PdpSection } from '@/components/PdpSection'
 import MycopdImpactCharts from '@/components/exceptions/product/MycopdImpactCharts'
 import LusciiImpactCharts from '@/components/exceptions/product/LusciiImpactCharts'
 import PdpWorthTiles, { PdpTileRow, Tile } from '@/components/product/PdpWorthTiles'
+import PdpCardiacRehabValue from '@/components/product/PdpCardiacRehabValue'
 import { computeIllustrativeWorth, formatGbp, PRICE_HIGH, PRICE_LOW } from '@/lib/pdpWorth'
 
 /**
@@ -44,6 +45,19 @@ export default function PdpLocalValue({
   const area = resolvePdpLocalArea(app, context)
   if (!area) return null
   const { areaLabel, isExample, ref } = area
+
+  if (pdpLocalValueCondition(app) === 'cardiac_rehab') {
+    return (
+      <>
+        {!isExample ? (
+          <p className="nhsuk-u-margin-bottom-4">
+            Showing projected figures for <strong>{areaLabel}</strong>.
+          </p>
+        ) : null}
+        <PdpCardiacRehabValue app={app} narrative={narrative} areaLabel={areaLabel} isExample={isExample} reference={ref} />
+      </>
+    )
+  }
 
   const isMycopd = app.slug === 'mycopd'
 

@@ -1,0 +1,77 @@
+{
+  "national": {
+    "condition": "cardiac_rehab",
+    "acs_eligible": 66170,
+    "acs_rehab_starts": 29474,
+    "hf_eligible": 59011,
+    "hf_rehab_starts": 9668,
+    "eligible_cohort": 125181,
+    "rehab_starts": 39142,
+    "comparator_label": "England",
+    "data_date": "2024",
+    "source": "National Audit of Cardiac Rehabilitation 2025 report (England, 2024 data)",
+    "completeness": "full"
+  },
+  "icbs": [
+    {
+      "icb_id": "QOP",
+      "icb_name": "NHS Greater Manchester Integrated Care Board",
+      "condition": "cardiac_rehab",
+      "acs_eligible": 3326,
+      "acs_rehab_starts": 1481,
+      "hf_eligible": 2966,
+      "hf_rehab_starts": 486,
+      "eligible_cohort": 6292,
+      "rehab_starts": 1967,
+      "comparator_label": "North West",
+      "data_date": "2024",
+      "source": "National Audit of Cardiac Rehabilitation 2025 report (England, 2024 data), scaled by population share (about 2.9m of 57.7m)",
+      "completeness": "illustrative"
+    },
+    {
+      "icb_id": "QWO",
+      "icb_name": "NHS West Yorkshire Integrated Care Board",
+      "condition": "cardiac_rehab",
+      "acs_eligible": 2752,
+      "acs_rehab_starts": 1226,
+      "hf_eligible": 2455,
+      "hf_rehab_starts": 402,
+      "eligible_cohort": 5207,
+      "rehab_starts": 1628,
+      "comparator_label": "Yorkshire and Humber",
+      "data_date": "2024",
+      "source": "National Audit of Cardiac Rehabilitation 2025 report (England, 2024 data), scaled by population share (about 2.4m of 57.7m)",
+      "completeness": "illustrative"
+    },
+    {
+      "icb_id": "QMF",
+      "icb_name": "NHS Frimley Integrated Care Board",
+      "condition": "cardiac_rehab",
+      "acs_eligible": 917,
+      "acs_rehab_starts": 409,
+      "hf_eligible": 818,
+      "hf_rehab_starts": 134,
+      "eligible_cohort": 1735,
+      "rehab_starts": 543,
+      "comparator_label": "South East",
+      "data_date": "2024",
+      "source": "National Audit of Cardiac Rehabilitation 2025 report (England, 2024 data), scaled by population share (about 0.8m of 57.7m)",
+      "completeness": "illustrative"
+    },
+    {
+      "icb_id": "GEN",
+      "icb_name": "NHSE Average ICB",
+      "condition": "cardiac_rehab",
+      "acs_eligible": 1575,
+      "acs_rehab_starts": 702,
+      "hf_eligible": 1405,
+      "hf_rehab_starts": 230,
+      "eligible_cohort": 2980,
+      "rehab_starts": 932,
+      "comparator_label": "England average",
+      "data_date": "2024",
+      "source": "National Audit of Cardiac Rehabilitation 2025 report (England, 2024 data) divided across the 42 ICBs",
+      "completeness": "illustrative"
+    }
+  ]
+}

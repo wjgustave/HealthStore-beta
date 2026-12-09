@@ -1,6 +1,6 @@
 import type { App } from '@/lib/data'
 import type { CommissionerContext } from '@/lib/context/types'
-import { getLocalReferenceData } from '@/lib/localData/referenceData'
+import { getLocalReferenceData, type LocalReferenceCondition } from '@/lib/localData/referenceData'
 import type { IcbReferenceData } from '@/lib/content/productModel'
 import { productShortName } from '@/lib/productNames'
 
@@ -166,19 +166,32 @@ export type PdpLocalArea = {
 }
 
 /**
+ * Which local-value model a product uses. COPD products all use the COPD admissions
+ * model (R2-7 A); cardiac rehabilitation products need their own costed
+ * `local_value_model` (see lib/localData/cardiacRehabImpact.ts).
+ */
+export function pdpLocalValueCondition(app: App): LocalReferenceCondition | null {
+  if (app.condition_tags?.includes('copd')) return 'copd'
+  if (app.condition_tags?.includes('cardiac_rehab') && app.local_value_model?.type === 'cardiac_rehab_uptake') {
+    return 'cardiac_rehab'
+  }
+  return null
+}
+
+/**
  * Resolves the local-value area for a product + commissioner context. Shared by
  * PdpLocalValue (for its figures) and the nav builder (for the projected-impact
  * label), so both agree on the area name and example/real state. Returns null when
- * the local-value block does not apply (non-COPD or no reference data).
+ * the local-value block does not apply (no local-value model or no reference data).
  */
 export function resolvePdpLocalArea(app: App, context: CommissionerContext): PdpLocalArea | null {
-  // Scope guard: the ROI model is COPD-specific (R2-7 A).
-  if (!app.condition_tags?.includes('copd')) return null
+  const condition = pdpLocalValueCondition(app)
+  if (!condition) return null
 
-  const localRef = getLocalReferenceData(context)
+  const localRef = getLocalReferenceData(context, condition)
   const isLocal = context.geography_type !== 'national' && !!context.geography_id && !!localRef
   const effectiveContext = isLocal ? context : PDP_DEMO_CONTEXT
-  const ref = isLocal ? localRef! : getLocalReferenceData(PDP_DEMO_CONTEXT)
+  const ref = isLocal ? localRef! : getLocalReferenceData(PDP_DEMO_CONTEXT, condition)
   if (!ref) return null
 
   return {

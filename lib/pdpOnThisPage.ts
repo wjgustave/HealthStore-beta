@@ -7,6 +7,9 @@ import { isMarketPreview } from '@/lib/marketPreview'
 import { pdpPagePath, pdpPageTitle } from '@/lib/pdpSections'
 import type { PdpPageId } from '@/lib/pdpSections'
 
+/** The funding-levers page and the comparison row are not part of this prototype. */
+export const SHOW_FUNDING_LEVERS = false
+
 /** A product page: the first at /apps/[slug], the rest at /apps/[slug]/[id]. */
 export type PdpSectionLink = { id: PdpPageId; label: string; href: string }
 
@@ -62,6 +65,7 @@ export function buildPdpSectionLinks(input: {
     }
     const economics = narrative.commissioner_economics
     if (
+      SHOW_FUNDING_LEVERS &&
       !marketPreview &&
       ((economics?.funding_levers?.length ?? 0) > 0 || !!economics?.tariff_note?.trim() || hasLinkedFunding)
     ) {

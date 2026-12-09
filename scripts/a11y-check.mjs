@@ -155,11 +155,11 @@ if (checkStates) {
   for (const route of ['/', '/cookies']) {
     jobs.push({ route, state: 'cookies-accepted', width: 1280, contextOptions: { consent: 'analytics' } })
   }
-  const comparePaths = ['/', '/catalogue', '/catalogue/copd-and-pulmonary-rehab', '/compare', '/apps/mycopd', '/apps/luscii-copd', '/apps/myheart', '/apps/sleepio']
+  const comparePaths = ['/', '/catalogue', '/catalogue/copd-and-pulmonary-rehab', '/compare', '/apps/mycopd', '/apps/luscii-copd', '/apps/myheart', '/apps/gro-health-heartbuddy']
   for (const route of comparePaths) {
     for (const [state, compare] of [
       ['compare-one', ['mycopd']],
-      ['compare-full', ['mycopd', 'luscii-copd', 'copdhub', 'wellinks']],
+      ['compare-full', ['mycopd', 'luscii-copd', 'wellinks']],
     ]) {
       for (const width of WIDTHS) jobs.push({ route, state, width, contextOptions: { compare } })
     }

@@ -178,8 +178,6 @@ export function getDashboardContent() {
 export function getDashboardStats() {
   const apps = getAllApps()
   const conditions = getConditionAreas()
-  const openFunding = getOpenFunding()
-
   const niceRefs = new Set<string>()
   apps.forEach((a: App) => {
     (a.nice_guidance_refs ?? []).forEach((r: any) => niceRefs.add(r.ref))
@@ -189,7 +187,6 @@ export function getDashboardStats() {
     { value: String(apps.length), label: 'Apps in catalogue', sublabel: `across ${conditions.length} condition areas` },
     { value: String(niceRefs.size), label: 'NICE guidance references', sublabel: 'HTG and EVA recommendations' },
     { value: String(apps.filter((a: App) => a.condition_tags.includes('copd')).length), label: 'COPD apps', sublabel: 'including technologies that are not commissionable' },
-    { value: String(openFunding.length), label: 'Funding opportunities', sublabel: 'currently open or upcoming' },
   ]
 }
 

@@ -1,121 +1,65 @@
 # HealthStore — Basic requirements
 
-A plain-language summary of what the HealthStore prototype does today, based on what is visible and usable in the app. It is intended as a quick reference for stakeholders, UCD, and new team members. For the full as-built traceability matrix (REQ IDs, file links, Jira/Epic alignment), see [BA_REQUIREMENTS_BASELINE.md](BA_REQUIREMENTS_BASELINE.md).
+A plain-language summary of what the HealthStore prototype shows today.
 
-**Status:** Interactive prototype. Content is curated and indicative ("Prototype" badge shown throughout); it is not a live transactional buying system.
+**Status:** Interactive prototype. Content is curated and indicative. It is not a live buying system.
 
 ---
 
 ## 1. Who uses it
 
-| Role | What they can do |
-|------|------------------|
-| Visitor (signed out) | View the public marketing pages: Home, News, Campaigns, Case studies, Cookies. Sign in. |
-| Commissioner (signed in) | Everything above, plus the org workspace: Dashboard, Find apps, Comparison tool, Funding directory, Saved apps, EOI record, Org settings. |
-| Multi-organisation user | On sign-in, must select a commissioning entity (ICB) before reaching the workspace. |
+A visitor enters a shared password at `/gate`, then browses the site. The header is About, Product catalogue, Comparison tool, and Guidance and resources.
 
-The signed-in experience is shared at organisation level — saved apps and the EOI record are visible to everyone in the same organisation.
+The supplier portal at `/supplier-portal` is a separate area for a supplier to maintain their company and product pages.
 
 ---
 
-## 2. Navigation and structure
+## 2. Pages
 
-- **Two-tier navigation when signed in:**
-  - **Primary line (public, always visible):** Home, News, Campaigns, Case studies.
-  - **Secondary bar (signed in only):** organisation name (links to Org settings) on the left; Dashboard, Find apps, Comparison tool, Funding directory on the right.
-- **Signed out:** only the public primary line plus Sign in.
-- A "Prototype" pill sits at the far left of the nav; the AI Advisor control (when enabled) sits at the far right.
-- **Breadcrumbs** reflect the catalogue branch, e.g. Home / Find apps / Condition catalogue / [product]. Tool pages do not nest under Dashboard in the breadcrumb trail.
-- **Footer** shows the prototype note and links; Find apps and Funding directory links are hidden when signed out.
-- Access control: public pages are Home, News, Campaigns, Case studies, Cookies. All other pages require sign-in.
+### Home
 
----
+What the store addresses, how it works, the conditions it supports, and case studies. The action link reads "Resources and guidance" and opens Guidance and resources.
 
-## 3. Pages and features
+### Product catalogue
 
-### Home (public)
-- Hero banner with headline, sub-text, and a primary call to action ("Find out more" when signed out; "Go to Dashboard" / "Find apps" when signed in).
-- Editorial sections: News and Campaigns (with "see all" links), a Case studies band, impact metrics, and a prototype disclaimer.
+`/catalogue` links to one page per condition or pathway. Each page lists the products available to commission, with a card, a maturity tag where one is shown, and an "Add to compare" checkbox.
 
-### Dashboard (signed in)
-- Title "Dashboard" with the org-name subtitle ("[Organisation]'s shared space").
-- **Catalogue search** plus an **Or** divider and a **Find apps** button.
-- **Three stat tiles** (Saved apps, EOI record, Commissioned) linking to their pages.
-- **Widgets:** Expression of interest activity, Saved apps, Commissioned apps.
+### Product pages
 
-### Find apps (signed in)
-- Search by app name, supplier, or condition (with type-ahead suggestions).
-- **Condition catalogue** grid of condition areas plus an "All apps" entry.
+A product with a curated narrative opens at `/apps/{slug}`. The heading is the product name, then "{supervision model} for {conditions}", then "Supplied by {supplier}" as a link. The page continues with the summary, the problem, and how the product helps.
 
-### Condition catalogue (signed in)
-- Filterable, searchable list of digital therapeutics (condition, supervision, maturity, demo availability, price signals, related funding).
-- Cards link to product detail and can be added to the compare basket or saved.
+Later pages sit in the side navigation and end with previous and next links. They cover local impact and value (where the product has a model), assurance, implementation, peer and patient experience, procurement, get commissioning support, and resources.
 
-### Product detail page / PDP (signed in)
-- Structured product information: clinical context, scale and maturity, where it's live, local effort, evidence, integrations, commercial model, and related funding.
-- Badges (DTAC, maturity, effort, supervision, NICE types, conditions).
-- Commissioning snapshot, supplier contact, save toggle, share/print, and an **Express interest** action that opens a modal.
+COPD local impact uses an admissions model. Gro Health HeartBuddy uses a cardiac rehab uptake model.
 
-### Comparison tool (signed in)
-- Compares up to **four** apps that share a condition tag.
-- Decision workspace grouped by task area, with persona lenses to emphasise relevant groups, and "Check with supplier" fallbacks for missing data.
+Get commissioning support leads into the expression-of-interest pages under `/apps/{slug}/express-interest`.
 
-### Funding directory (signed in)
-- Funding opportunities grouped by status (open / upcoming / closed), linked to apps and conditions.
+### Comparison tool
 
-### Saved apps (signed in)
-- Grid of products the organisation has saved, with remove controls and an empty state. Saved state is shared per organisation.
+Up to three products, all for the same condition. Each product is one column. The column widths use NHS width classes.
 
-### EOI record (signed in)
-- A shared record of submitted expressions of interest (app, who submitted, when). Reached at `/eoi-record` (the old `/express-interest` URL redirects here).
+### Guidance and resources
 
-### Org settings (signed in)
-- Organisation profile, persisted at organisation level.
+Articles grouped for someone preparing to recommend a product, and for before, during and after an appointment.
 
-### Cookies (public)
-- Explains storage and analytics, with a consent reset control.
+### Cookies
+
+Explains storage and analytics, with a control to change the stored choice.
 
 ---
 
-## 4. Sharing and export
+## 3. Content
 
-- PDP sections can be **shared as a link** or **printed / saved as PDF** via a section checklist.
-- Share links are signed (JWT), expire after ~14 days, and embed the product slug and commissioning entity. The recipient must be signed in and in the matching organisation to view the shared excerpt.
-
----
-
-## 5. Privacy and analytics
-
-- GOV.UK-style cookie banner with accept / reject; choice stored in the browser.
-- Optional Hotjar analytics, loaded only with consent.
-- An "alpha line" deployment mode can disable the cookie UI and analytics entirely.
+Catalogue and product content comes from structured JSON in `content/`. Product narratives are written as described in [PRODUCT_NARRATIVE_AUTHORING.md](PRODUCT_NARRATIVE_AUTHORING.md).
 
 ---
 
-## 6. Content
+## 4. Non-functional notes
 
-- All catalogue, funding, and editorial content comes from structured JSON files in `content/` (no live CMS).
-- Missing fields degrade gracefully to "Not stated" / "Check with supplier" rather than blank.
-- Reflects publicly available information as of March 2026.
+Built with Next.js (App Router), React and TypeScript, styled with the NHS design system.
 
----
-
-## 7. Non-functional notes
-
-- Built with Next.js (App Router), React, Tailwind, TypeScript; sessions via encrypted httpOnly cookie (iron-session); passwords hashed with bcrypt.
-- Accessibility: skip link, landmarks, breadcrumb semantics, keyboard-accessible search and modals.
-- NHS-oriented typography and styling.
+Accessibility: skip link, landmarks, breadcrumb, and keyboard-accessible forms.
 
 ---
 
-## 8. Not in the prototype (known gaps)
-
-- Real NHS authentication / enterprise role-based access (demo accounts only).
-- End-to-end procurement workflow beyond the expression-of-interest modal.
-- Operational reporting / MI dashboards (current metrics are illustrative).
-- Live NICE / supplier data feeds and automated evidence validation.
-- Persisted audit trail, share revocation, and a content authoring CMS.
-
----
-
-*This is a lightweight companion to the full baseline. When behaviour changes, update this summary and the matching ID rows in [BA_REQUIREMENTS_BASELINE.md](BA_REQUIREMENTS_BASELINE.md).*
+*When behaviour changes, update this summary and the matching rows in [BA_REQUIREMENTS_BASELINE.md](BA_REQUIREMENTS_BASELINE.md).*

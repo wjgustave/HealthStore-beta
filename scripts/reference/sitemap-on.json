@@ -21,19 +21,17 @@
   "/catalogue/[pathway]": [
     "The page trail: Product catalogue, then the condition or pathway",
     "The condition or pathway name as the heading, for example “COPD and pulmonary rehab”, with a one-sentence introduction",
-    "A card for each product on that pathway: logo, name, supplier in the secondary text colour, one line of bold small text that reads “{supervision model} for {conditions}”, for example “Self-management for COPD and pulmonary rehab”, then a one-line description, a maturity badge where shown, a button to view it, and a small “Add to compare” checkbox with a hint showing how many of the 4 compare slots are free; the checkbox is disabled, with the reason as its hint, when the comparison tool is full or in use for another condition",
-    "“Not on the Commissioning Store”: products on the pathway that are not available to commission, such as Wellinks on the COPD page. This section appears only when the pathway has such a product"
+    "A card for each product on that pathway that is available to commission: logo, name, supplier in the secondary text colour, one line of bold small text that reads “{supervision model} for {conditions}”, for example “Self-management for COPD and pulmonary rehab”, then a one-line description, a maturity badge where shown, a button to view it, and a small “Add to compare” checkbox with a hint showing how many of the 3 compare slots are free; the checkbox is disabled, with the reason as its hint, when the comparison tool is full or in use for another condition"
   ],
   "/apps/[slug]": [
-    "For a product with section pages (myCOPD, Luscii for COPD, Joint Academy, myHeart and Wellinks), the first of its pages, named after the product:",
+    "For a product with section pages (myCOPD, Luscii for COPD, myHeart and Gro Health HeartBuddy), the first of its pages, named after the product:",
     "The page trail: Product catalogue, then the product’s condition or pathway page",
     "A side menu headed with the product name, listing each page, with the current page in bold beside a blue bar",
-    "The product name as the heading, with the supplier’s name under it as a link to the supplier page, then one line of bold small text that reads “{supervision model} for {conditions}”",
+    "The product name as the heading, then one line of bold small text that reads “{supervision model} for {conditions}”, then bold body text that reads “Supplied by” with the supplier’s name as a link to the supplier page",
     "The product summary: one short paragraph saying what the product is, who it is for and where it is used (the same text as the product’s catalogue card)",
     "The problem it addresses: A few sentences explaining the gap in care this product is trying to fix. For example: too many patients ending up in hospital, or long waits for a service. It also says why this matters to a buyer right now. Its job is to set the scene.",
     "How it changes a treatment pathway: First, a simple bullet list of what the product does. Then a side-by-side picture: example steps a patient goes through today, next to example steps they could go through with this product in place. New or changed steps are highlighted so you can see exactly what’s different. For accessibility there is a text-only pathway description that describes both journeys in plain text.",
-    "A link to the next page at the end",
-    "For a product without section pages, the overview: the page trail, a header with the product’s logo, name, supplier, the “{supervision model} for {conditions}” line, maturity badges and a one-line description, a “Get commissioning support” button and an “Add to compare” checkbox, warnings where relevant, and a snapshot strip of platforms, NHS connections and where it is live"
+    "A link to the next page at the end"
   ],
   "/apps/[slug]/express-interest": [
     "A link back to the product page",
@@ -93,11 +91,6 @@
     "A toolbar showing which condition you are comparing, with a “Clear all” button",
     "If you have not picked anything yet, a friendly prompt to go to the catalogue",
     "Comparison tables covering: product details; what each product is and who it is for; evidence and expected impact; assurance; what it takes to run locally; NHS experience; and cost and commercial route"
-  ],
-  "/funding": [
-    "The page trail",
-    "The heading “Funding index” and an introduction, with a reminder to confirm each scheme is still available before building a business case",
-    "A card for each open, upcoming or recurring scheme: its name, total value where known, the conditions it covers on one line of bold small text separated by commas, a description, who runs it, when it closes, and a link to the official page"
   ],
   "/guidance-and-resources": [
     "The page trail",
@@ -403,13 +396,7 @@
   "/apps/[slug]/local-impact-and-value": [
     "The page trail: catalogue → condition or pathway → product (its first page) → this section",
     "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
-    "The product’s local impact and worth: Two parts on one page. What using the product could mean for patients, and what it could be worth (calculations in these sections and their origin are a work in progress: NICE, national data). The human and resource impact: an estimate of what the product could save in your area, roughly how many hospital admissions and A&E visits might be avoided, shown as a cautious-to-optimistic range. The monetary impact: a worked example of costs versus savings. The figures use information about an average population (local population is a future iteration). All information here is clearly labelled as illustrative only.",
-    "Links to the previous and next pages at the end, as in an NHS mini-hub"
-  ],
-  "/apps/[slug]/funding-levers": [
-    "The page trail: catalogue → condition or pathway → product (its first page) → this section",
-    "A side menu headed with the product name, listing each section page, with the current page in bold beside a blue bar",
-    "Funding levers and tariff alignments: Where the money could come from. It covers how the product fits with existing NHS payment and incentive schemes, and lists any funding under the funding index that may be applicable to this product.",
+    "The product’s local impact and worth: Two parts on one page. What using the product could mean for patients, and what it could be worth. COPD products estimate hospital admissions and A&E visits that might be avoided. Cardiac rehab products that have a cardiac model, such as Gro Health HeartBuddy, estimate extra people starting rehab. The monetary impact is a worked example of costs versus savings. The figures use an average population and are labelled as illustrative.",
     "Links to the previous and next pages at the end, as in an NHS mini-hub"
   ],
   "/apps/[slug]/assurance": [

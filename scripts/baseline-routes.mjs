@@ -2,8 +2,8 @@
  * Concrete URLs for the Phase 0 baseline (plan section 9).
  *
  * Static routes come from app/**\/page.tsx, skipping dynamic segments.
- * Dynamic routes are representative instances: the four products named in
- * the plan (mycopd, luscii-copd, myheart, and sleepio as the sparse product),
+ * Dynamic routes are representative instances: the catalogue products
+ * (mycopd, luscii-copd, myheart, and gro-health-heartbuddy),
  * the expression-of-interest journey on mycopd, and the supplier-portal
  * sample records in lib/supplierPortal.ts.
  */
@@ -14,16 +14,15 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const appDir = path.join(root, 'app')
 
-export const PRODUCTS = ['mycopd', 'luscii-copd', 'myheart', 'sleepio']
+export const PRODUCTS = ['mycopd', 'luscii-copd', 'myheart', 'gro-health-heartbuddy']
 
 /** Condition and pathway pages that have products (`lib/cataloguePathways.ts`). */
 export const CATALOGUE_PATHWAYS = ['copd-and-pulmonary-rehab', 'cardiac-rehabilitation']
-export const SPARSE_PRODUCT = 'sleepio'
+export const SPARSE_PRODUCT = ''
 
 /** Section pages after the first. The first page, named after the product, is /apps/[slug]. */
 export const PDP_SECTIONS = [
   'local-impact-and-value',
-  'funding-levers',
   'assurance',
   'implementation',
   'peer-and-patient-experience',
@@ -87,6 +86,7 @@ function walk(dir, routes) {
     const segments = rel === '' ? [] : rel.split(path.sep)
     if (segments.some((s) => s.startsWith('['))) continue
     const url = segments.length === 0 ? '/' : `/${segments.join('/')}`
+    if (url === '/funding') continue
     routes.push(url)
   }
 }

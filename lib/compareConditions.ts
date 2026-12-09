@@ -24,11 +24,14 @@ export function canAddToSelection(selectedApps: App[], candidate: App): boolean 
   return sharedConditionTags([...selectedApps, candidate]).length > 0
 }
 
+/** Most products the comparison tool holds. The comparison tables need NHS width classes to split the columns equally, and those come in quarters, thirds and halves, so a label column plus three products is the most they fit. */
+export const MAX_COMPARE = 3
+
 /** Keep order; drop ids that break the shared-condition rule or unknown apps. */
 export function sanitizeIdsForCompare(ids: string[], allApps: App[]): string[] {
   const out: string[] = []
   for (const id of ids) {
-    if (out.length >= 4) break
+    if (out.length >= MAX_COMPARE) break
     const app = allApps.find(a => a.id === id)
     if (!app) continue
     if (out.length === 0) {

@@ -159,7 +159,7 @@ flowchart TD
 
 - **`/`** — Home. The pathway cards open the condition or pathway pages ([`components/home/HomeStorytelling.tsx`](../components/home/HomeStorytelling.tsx)).
 - **`/catalogue`** — Product catalogue: one card per condition or pathway with products, then a Coming soon list ([`app/catalogue/page.tsx`](../app/catalogue/page.tsx), [`AppsDiscoveryClient`](../app/apps/AppsDiscoveryClient.tsx)).
-- **`/catalogue/{pathway}`** — Condition or pathway page, for example `/catalogue/copd-and-pulmonary-rehab`: product cards with an "Add to compare" checkbox, then "Not on the Commissioning Store" where relevant ([`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`ProductCard`](../components/catalogue/ProductCard.tsx)).
+- **`/catalogue/{pathway}`** — Condition or pathway page, for example `/catalogue/copd-and-pulmonary-rehab`: product cards with an "Add to compare" checkbox ([`app/catalogue/[pathway]/page.tsx`](../app/catalogue/[pathway]/page.tsx), [`ProductCard`](../components/catalogue/ProductCard.tsx)).
 - **`/apps/[slug]`** — [`app/apps/[slug]/page.tsx`](../app/apps/[slug]/page.tsx): PDP sections, compare, share, express interest. The breadcrumb is Product catalogue, then the product's condition or pathway page.
 
 ### Edge cases
@@ -199,7 +199,7 @@ flowchart TD
   compareUi --> adjust[Add_remove_clear_via_UI]
 ```
 
-**Compatibility rule:** A candidate app must share **at least one** `condition_tags` intersection with the current selection ([`canAddToSelection`](../lib/compareConditions.ts)). Maximum **4** apps ([`CompareBasketProvider`](../components/CompareBasketProvider.tsx)).
+**Compatibility rule:** A candidate app must share **at least one** `condition_tags` intersection with the current selection ([`canAddToSelection`](../lib/compareConditions.ts)). Maximum **3** apps (`MAX_COMPARE` in [`lib/compareConditions.ts`](../lib/compareConditions.ts)), so the comparison columns can be split equally with NHS width classes.
 
 ### Screen index
 
@@ -212,7 +212,7 @@ flowchart TD
 |------|-----------|
 | Hydrate from `localStorage` on load | IDs sanitized to valid apps and compatibility rule ([`sanitizeIdsForCompare`](../lib/compareConditions.ts)). |
 | `localStorage` quota / private mode | Writes ignored silently in provider catch. |
-| Add or remove a product | No notification banner. The checkbox, its "{n} of 4 compare slots available" hint and the header count update. |
+| Add, remove or clear the comparison | Adding and removing update the checkbox, its "{n} of 3 compare slots available" hint and the header count. "Clear all" removes the products. |
 | Comparison tool full (product not added) | Checkbox disabled; hint "All slots are in use, remove a DTx to add another". No banner. |
 | Comparison tool in use for a different condition | Checkbox disabled; hint "Comparison tool is being used by another condition. Clear Comparison tool to add to compare". No banner. This takes priority over the full hint. |
 | Compare with fewer than 2 apps | Behaviour is defined in [`app/compare/page.tsx`](../app/compare/page.tsx) (empty state / guidance). |

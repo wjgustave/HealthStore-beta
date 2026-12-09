@@ -1,9 +1,6 @@
-# Authoring a product narrative (hybrid PDP)
+# Authoring a product narrative
 
-How to bring a product onto the hybrid PDP (`/apps/{slug}`): the narrative spine
-(problem -> how it helps -> local value -> how to buy -> assurance) layered on top of the
-existing reference tabs. Distilled from the Luscii pilot (content migration Rounds 1-3, see
-`/DS/Audits/Luscii-Content-Mig-1..4`).
+How to bring a product onto the section pages (`/apps/{slug}`). The first page is the product name, then "{supervision model} for {conditions}", then "Supplied by {supplier}", then the problem and how the product helps. Later pages are local impact and value, assurance, implementation, peer and patient experience, procurement, get commissioning support, and resources.
 
 ## How gating works
 
@@ -16,8 +13,10 @@ const showNarrativeSpine = getProductNarrative(slug) != null
 ```
 
 - **Spine + assurance passport** render for any product returned by `getProductNarrative`.
-- **Local-value block** (`PdpLocalValue`) self-gates to COPD (`app.condition_tags.includes('copd')`)
-  because that is the only condition with local reference and ROI data today.
+- **Local-value block** (`PdpLocalValue`) self-gates through `pdpLocalValueCondition`: COPD products
+  use the COPD admissions model, and cardiac rehabilitation products need a costed
+  `local_value_model` (`type: "cardiac_rehab_uptake"`, see Gro Health HeartBuddy) to use the
+  cardiac uptake model. Reference data lives in `content/local/*-reference.json`.
 - Products with no curated narrative keep the reference-only layout (they fall back to
   `buildNarrativeFromApp` for the hero proposition only).
 

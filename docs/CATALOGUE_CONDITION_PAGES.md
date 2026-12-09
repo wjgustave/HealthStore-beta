@@ -63,8 +63,7 @@ The old addresses are not redirected. They show the "Page not found" page:
 - The page trail: Product catalogue, then the condition or pathway.
 - The condition or pathway name as the main heading, for example "COPD and pulmonary rehab".
 - One sentence that says what the pathway covers.
-- A card for each product on the pathway, in alphabetical order. Each card has the logo, product name, supplier, the line "{supervision model} for {conditions}" (for example "Self-management for COPD and pulmonary rehab"), a short description, any maturity badge, "View product details", and a small "Add to compare" checkbox whose hint shows how many of the 4 compare slots are free. When the comparison tool is full, or in use for another condition, the checkbox is disabled and the hint says why. These are the same cards the old list used.
-- "Not on the Commissioning Store": products that are on the market but are not available to commission through the NHS HealthStore. Wellinks is listed here on the COPD page. The section appears only when a pathway has such a product.
+- A card for each product on the pathway that is available to commission, in alphabetical order. Each card has the logo, product name, supplier, the line "{supervision model} for {conditions}" (for example "Self-management for COPD and pulmonary rehab"), a short description, any maturity badge, "View product details", and a small "Add to compare" checkbox whose hint shows how many of the 3 compare slots are free. When the comparison tool is full, or in use for another condition, the checkbox is disabled and the hint says why. <span style="background:#cce5ff">Each card is a list item holding an NHS card `div`, so a screen reader announces the list item and then the product heading, without an extra "article" announcement.</span> <span style="background:#cce5ff">Rule for all product cards, on every condition or pathway page (and supplier pages, which use the same card): the product name heading is plain text, not a link. "View product details" is the only link to the product page, and its `aria-label` reads `"View product details for {product name}"` with the full product name, for example "View product details for Gro Health HeartBuddy". This keeps the heading structure clean and gives each card one link with a unique, descriptive name for screen reader navigation. New products and new condition pages get this automatically from `components/catalogue/ProductCard.tsx`.</span> <span style="background:#cce5ff">When the "Add to compare" box is ticked or unticked, a screen reader reads the new state and then the new slot count, for example "ticked, 2 of 3 compare slots available". Screen readers do not re-read the checkbox hint when the state changes, so the count is sent to one shared, visually hidden status region (`role="status"`) in `components/CompareBasketProvider.tsx`. The message is cleared when the user moves to another page.</span>
 
 The pages have no filter panel and no result count. Each page holds only one pathway's products, so there is nothing to filter.
 
@@ -72,7 +71,7 @@ COPD and pulmonary rehab share one page, as they already shared one card. A prod
 
 ## The catalogue page
 
-The catalogue keeps its "Digital therapeutics" section with one card per condition or pathway, and its "Coming soon" list for pathways without products yet. The cards now open the condition or pathway pages. The "See all digital therapeutics" link is removed.
+The catalogue keeps its "Digital therapeutics" section with one card per condition or pathway, and its "Coming soon" list for pathways without products yet. The cards now open the condition or pathway pages. The "See all digital therapeutics" link is removed. <span style="background:#cce5ff">Each condition or pathway card link carries an `aria-label` in the form `"{condition} digital therapeutics"` (for example `"COPD and pulmonary rehab digital therapeutics"`), so screen readers announce what the card opens. This applies automatically to any new condition or pathway card added to the catalogue.</span>
 
 ## Product page trail
 
@@ -80,8 +79,6 @@ Product pages and their section pages now show the condition or pathway in the p
 
 - Before: Product catalogue > Digital therapeutics > myCOPD
 - After: Product catalogue > COPD and pulmonary rehab > myCOPD
-
-A product whose condition has no page yet, such as Sleepio for insomnia, shows Product catalogue > Sleepio.
 
 ## Other links that changed
 

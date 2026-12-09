@@ -159,7 +159,7 @@ const components: Entry[] = [
   nhs('Hint', 'hint', 'components/nhsuk/Hint', Hint, ['default'], 'Extra help for a question.'),
   nhs('Images', 'images', 'components/nhsuk/Images', Images, ['default'], 'Editorial images with captions.'),
   nhs('Inset text', 'inset-text', 'components/nhsuk/InsetText', InsetText, ['default'], 'Highlighted notes inside content.'),
-  nhs('Notification banner', 'notification-banner', 'components/nhsuk/NotificationBanner', NotificationBanner, ['default'], 'Page messages, with a dismiss control (D5, E2).'),
+  nhs('Notification banner', 'notification-banner', 'components/nhsuk/NotificationBanner', NotificationBanner, ['default'], 'The NHS notification banner. The product does not show one.'),
   nhs('Pagination', 'pagination', 'components/nhsuk/Pagination', Pagination, ['default'], 'Previous and next pages.'),
   nhs('Panel', 'panel', 'components/nhsuk/Panel', Panel, ['default'], 'Confirmation pages.'),
   nhs('Password input', 'password-input', 'components/nhsuk/PasswordInput', PasswordInput, ['default'], 'Supplier sign-in.'),
@@ -657,7 +657,7 @@ function buildSitemap() {
     return { key: path, href: path }
   }
   const genericCaption = (text: string) =>
-    ['myCOPD', 'Luscii for COPD', 'Luscii', 'myHeart', 'Sleepio'].reduce((caption, name) => caption.replaceAll(name, '{product}'), text)
+    ['myCOPD', 'Luscii for COPD', 'Luscii', 'myHeart', 'Gro Health HeartBuddy', 'Sleepio'].reduce((caption, name) => caption.replaceAll(name, '{product}'), text)
 
   // Signed-out captures show the sign-in heading on every portal page. Use the heading the page
   // shows once someone is signed in, with {product} standing in for a product name.
