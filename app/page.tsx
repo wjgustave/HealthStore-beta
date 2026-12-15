@@ -4,7 +4,6 @@ import {
   getDashboardContent,
   getHomeNews,
   getHomeCampaigns,
-  getHomeCaseStudies,
 } from '@/lib/data'
 import HomePublicContent from '@/components/home/HomePublicContent'
 
@@ -12,7 +11,6 @@ export default async function HomePage() {
   const dash = getDashboardContent()
   const news = getHomeNews()
   const campaigns = getHomeCampaigns()
-  const caseStudies = getHomeCaseStudies()
 
   return (
     <div>
@@ -74,7 +72,6 @@ export default async function HomePage() {
         dash={dash}
         news={news}
         campaigns={campaigns}
-        caseStudies={caseStudies}
       />
     </div>
   )

@@ -4,15 +4,12 @@ import { getDeploymentRegister } from '@/lib/deploymentRegister'
 import { splitPdpEvidence } from '@/lib/pdpEvidence'
 import { resolveProductNarrative, getProductNarrative } from '@/lib/content/productNarratives'
 import PdpNarrativeSpine from '@/components/product/PdpNarrativeSpine'
-import PdpLocalValue from '@/components/product/PdpLocalValue'
 import PdpAssurancePassport from '@/components/product/PdpAssurancePassport'
 import PdpImplementation from '@/components/product/PdpImplementation'
 import PdpNhsExperience from '@/components/product/PdpNhsExperience'
 import PdpClinicalPublications from '@/components/product/PdpClinicalPublications'
 import PdpResources from '@/components/product/PdpResources'
 import PdpExpressInterestCallout from '@/components/product/PdpExpressInterestCallout'
-import PdpFundingLevers from '@/components/product/PdpFundingLevers'
-import { getServerContext } from '@/lib/context/serverContext'
 import { PdpCommissioningSnapshot } from '@/components/PdpCommissioningSnapshot'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -56,7 +53,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function AppPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>
   searchParams: Promise<Record<string, string | string[] | undefined>>
@@ -65,22 +61,13 @@ export default async function AppPage({
   const app = getAppBySlug(slug)
   if (!app) notFound()
 
-  // Round 2 content migration: commissioner context drives the personalised
-  // local-value block. Prefer the guided-start cookie; only honour URL params
-  // when an explicit geography override is present so unrelated query strings
-  // (share tokens etc.) don't reset personalisation to the national baseline.
-  const sp = await searchParams
-  const commissionerContext = await getServerContext(
-    typeof sp?.geo === 'string' ? sp : undefined
-  )
-
   const accent = STORE_ACCENT
   const showPdpFactsGrid = false
 
   // Content migration (hybrid page): fold the curated narrative spine onto the canonical PDP.
   // Round 3 (R3-4 D) replaces the Luscii-only gate with data-driven gating: any product with a
-  // curated narrative gets the spine + assurance passport; the local-value block self-gates to
-  // COPD, and other products keep the reference-only layout.
+  // curated narrative gets the spine + assurance passport. Local-value sections
+  // ("What using … could mean" / worth / funding levers) are not shown on the PDP for now.
   const narrative = resolveProductNarrative(slug, app)
   const showNarrativeSpine = getProductNarrative(slug) != null
   const heroProposition =
@@ -95,7 +82,7 @@ export default async function AppPage({
       ? { commercialHref: '#how-to-buy', interopHref: '#resources', demoHref: '#resources' }
       : { demoHref: '#demo-access' },
   )
-  const showLocalValue = showNarrativeSpine && (app.condition_tags?.includes('copd') ?? false)
+  const showLocalValue = false
   const hasNhsExperience =
     showNarrativeSpine &&
     (getDeploymentRegister(app).length > 0 || (app.case_studies?.length ?? 0) > 0)
@@ -128,7 +115,6 @@ export default async function AppPage({
     showNarrativeSpine,
     showLocalValue,
     hasLinkedFunding: linkedFundingIds.length > 0,
-    context: commissionerContext,
   })
 
   const hasPdpAlerts =
@@ -525,8 +511,6 @@ export default async function AppPage({
               <PdpNarrativeSpine
                 app={app}
                 narrative={narrative}
-                localValue={<PdpLocalValue app={app} narrative={narrative} context={commissionerContext} />}
-                fundingLevers={<PdpFundingLevers narrative={narrative} fundingIds={linkedFundingIds} />}
                 assurance={<PdpAssurancePassport app={app} narrative={narrative} />}
                 implementation={<PdpImplementation app={app} narrative={narrative} />}
                 nhsExperience={hasNhsExperience ? <PdpNhsExperience app={app} /> : undefined}

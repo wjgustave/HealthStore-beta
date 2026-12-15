@@ -59,11 +59,6 @@ export function buildPdpOnThisPageLinks(input: {
     }
     if (showLocalValue) {
       push('local-impact')
-      push('local-value-worth')
-    }
-    const economics = narrative.commissioner_economics
-    if ((economics?.funding_levers?.length ?? 0) > 0 || !!economics?.tariff_note?.trim() || hasLinkedFunding) {
-      push('funding-levers')
     }
     const hasAssuranceEvidence =
       evidenceSplit.publications.length > 0 ||
