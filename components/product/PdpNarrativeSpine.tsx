@@ -154,18 +154,6 @@ export default function PdpNarrativeSpine({
               </p>
             </div>
           )}
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { label: 'Proposition type', val: commercial.proposition_type },
-              { label: 'Recommended route', val: commercial.route_status },
-              { label: 'Buyer pack', val: commercial.buyer_pack_status },
-            ].map((f) => (
-              <div key={f.label} className="hs-surface-card-sm bg-white rounded-lg border p-4" style={{ borderColor: 'var(--border)' }}>
-                <div className="hs-text-caption hs-font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--text-muted)' }}>{f.label}</div>
-                <div className="hs-text-label" style={{ color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.val}</div>
-              </div>
-            ))}
-          </div>
           {expressInterest}
         </PdpSection>
       )}
