@@ -67,8 +67,8 @@ export async function getPdpPageModel(
 
   const marketPreview = isMarketPreview(app)
   const linkedFundingIds: string[] = marketPreview ? [] : (app.linked_funding_ids ?? app.funding_ids ?? [])
-  const showLocalValue =
-    showNarrativeSpine && !marketPreview && (app.condition_tags?.includes('copd') ?? false)
+  // Local impact and value (including "What using … could mean" and worth) is off the PDP for now.
+  const showLocalValue = false
   const hasNhsExperience =
     showNarrativeSpine &&
     (getDeploymentRegister(app).length > 0 || (app.case_studies?.length ?? 0) > 0)

@@ -8,7 +8,6 @@ import type { PdpPageId } from '@/lib/pdpSections'
 import { PdpShareRegion } from '@/components/PdpSharePrintContext'
 import ActionLink from '@/components/ActionLink'
 import PdpRegulatoryPosition from '@/components/product/PdpRegulatoryPosition'
-import { computeIllustrativeWorth, formatGbp } from '@/lib/pdpWorth'
 
 /**
  * Summary-style product overview: one short block per section page, each
@@ -89,14 +88,12 @@ export default function PdpOverviewSummary({
     )
   }
   const bullets = narrative.what_it_does_bullets ?? []
-  const tariffNote = narrative.commissioner_economics?.tariff_note
   const impl = narrative.implementation
   const commercial = narrative.commercial_readiness
   const deployments = getDeploymentRegister(app)
   const deploymentSummary = summarizeDeployments(deployments)
   const settings = careSettings(app)
   const hasRegulatory = !!narrative.regulatory_position
-  const worth = computeIllustrativeWorth()
 
   return (
     <PdpShareRegion
@@ -115,45 +112,8 @@ export default function PdpOverviewSummary({
           </ul>,
         )}
 
-      {block(
-        'local-impact-and-value',
-        `${name}'s local impact`,
-        <>
-          <div className="nhsuk-inset-text" style={{ marginTop: 0, marginBottom: 24 }}>
-            <span className="nhsuk-u-visually-hidden">Information: </span>
-            <p style={{ margin: 0 }}>
-              Illustrative economics for a 500-patient cohort. Cash and capacity are reported separately.
-            </p>
-          </div>
-          <ul className="nhsuk-list nhsuk-list--bullet" style={{ margin: 0 }}>
-            <li>
-              <strong>{formatGbp(worth.capacity)}</strong> capacity released per year — freed acute beds and clinician time
-            </li>
-            <li>
-              <strong>{formatGbp(worth.cash)}</strong> cash-releasing per year — about 40% of capacity converted to elective
-            </li>
-            <li>
-              <strong>
-                {formatGbp(worth.netLow)} to {formatGbp(worth.netHigh)}
-              </strong>{' '}
-              net position per year, across the indicative price band
-            </li>
-          </ul>
-        </>,
-      )}
-
-      {tariffNote &&
-        block(
-          'funding-levers',
-          'Funding levers and tariffs',
-          <p className="nhsuk-body-m" style={{ margin: 0 }}>
-            {fundingTeaser(tariffNote)}
-          </p>,
-        )}
-
       {hasRegulatory &&
         block('assurance', 'Assurance', <PdpRegulatoryPosition narrative={narrative} heading={null} />)}
-
       {impl?.workforce &&
         block(
           'implementation',
@@ -197,13 +157,4 @@ export default function PdpOverviewSummary({
         )}
     </PdpShareRegion>
   )
-}
-
-/**
- * The overview quotes only the incentive part of the tariff note (QOF, BPT,
- * virtual ward tariff) — the emergency-tariff caveat stays on the section page.
- */
-function fundingTeaser(tariffNote: string): string {
-  const idx = tariffNote.indexOf('QOF indicator')
-  return idx >= 0 ? tariffNote.slice(idx).trim() : tariffNote
 }

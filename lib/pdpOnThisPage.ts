@@ -30,7 +30,7 @@ export function buildPdpSectionLinks(input: {
   showLocalValue: boolean
   hasLinkedFunding: boolean
 }): PdpSectionLink[] {
-  const { app, narrative, showNarrativeSpine, showLocalValue, hasLinkedFunding } = input
+  const { app, narrative, showNarrativeSpine, showLocalValue } = input
   const links: PdpSectionLink[] = []
 
   const push = (id: PdpPageId) =>
@@ -59,13 +59,7 @@ export function buildPdpSectionLinks(input: {
     if (showLocalValue) {
       push('local-impact-and-value')
     }
-    const economics = narrative.commissioner_economics
-    if (
-      !marketPreview &&
-      ((economics?.funding_levers?.length ?? 0) > 0 || !!economics?.tariff_note?.trim() || hasLinkedFunding)
-    ) {
-      push('funding-levers')
-    }
+    // Funding levers stays off the PDP for now (same as local impact and value).
     if (
       !marketPreview &&
       ((narrative.assurance_domains?.length ?? 0) > 0 ||

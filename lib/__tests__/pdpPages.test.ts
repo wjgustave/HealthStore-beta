@@ -14,7 +14,7 @@ const pages = (app: typeof BREATHEWELL_APP & { market_preview?: boolean }) =>
     app,
     narrative,
     showNarrativeSpine: true,
-    showLocalValue: !app.market_preview,
+    showLocalValue: false,
     hasLinkedFunding: false,
   })
 
@@ -23,21 +23,28 @@ describe('PDP pages', () => {
     const links = pages(BREATHEWELL_APP)
     const ids = links.map((l) => l.id)
     expect(ids).toContain('how-it-helps')
-    expect(ids).toContain('local-impact-and-value')
     expect(ids).toContain('get-in-touch')
+    expect(ids).not.toContain('local-impact-and-value')
+    expect(ids).not.toContain('funding-levers')
     expect(ids).not.toContain('the-problem')
     expect(ids).not.toContain('nhs-experience')
     expect(ids).not.toContain('how-to-buy')
     expect(ids.indexOf('get-in-touch')).toBe(ids.indexOf('resources') - 1)
     expect(links.find((l) => l.id === 'how-it-helps')?.label).toBe(`How ${BREATHEWELL_APP.app_name} helps`)
-    expect(links.find((l) => l.id === 'local-impact-and-value')?.label).toBe('Local impact and value')
     expect(links.every((l) => l.href === `/apps/${BREATHEWELL_APP.slug}/${l.id}`)).toBe(true)
   })
 
   it('keeps market-preview products to the problem page', () => {
     const ids = pages({ ...BREATHEWELL_APP, market_preview: true }).map((l) => l.id)
     expect(ids[0]).toBe('how-it-helps')
-    for (const hidden of ['funding-levers', 'assurance', 'implementation', 'procurement', 'get-in-touch']) {
+    for (const hidden of [
+      'local-impact-and-value',
+      'funding-levers',
+      'assurance',
+      'implementation',
+      'procurement',
+      'get-in-touch',
+    ]) {
       expect(ids).not.toContain(hidden)
     }
   })
