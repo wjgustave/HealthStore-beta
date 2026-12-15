@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
       { source: "/apps/:slug/funding-levers", destination: "/apps/:slug", permanent: false },
       { source: "/apps/:slug/nhs-experience", destination: "/apps/:slug/peer-and-patient-experience", permanent: false },
       { source: "/apps/:slug/how-to-buy", destination: "/apps/:slug/procurement", permanent: false },
+      // Funding index is off for now — may come back later.
+      { source: "/funding", destination: "/", permanent: false },
+      { source: "/funding-index", destination: "/", permanent: false },
+      { source: "/funding-index/:path*", destination: "/", permanent: false },
     ];
   },
 };

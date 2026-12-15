@@ -189,12 +189,6 @@ export default function Nav({
       active: path === '/compare',
     },
     {
-      id: 'funding',
-      href: '/funding',
-      label: 'Funding index',
-      active: path === '/funding',
-    },
-    {
       id: 'resources',
       href: '/resources',
       label: 'Resource library',
