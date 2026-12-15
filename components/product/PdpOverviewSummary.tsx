@@ -138,22 +138,13 @@ export default function PdpOverviewSummary({
           </p>,
         )}
 
-      {commercial &&
+      {commercial?.healthstore_role &&
         block(
           'procurement',
           'How to commission and procure',
-          <ul className="nhsuk-list nhsuk-list--bullet" style={{ margin: 0 }}>
-            {[
-              { label: 'Recommended route', value: commercial.route_status },
-              { label: 'Buyer pack', value: commercial.buyer_pack_status },
-            ]
-              .filter((f) => !!f.value)
-              .map((f) => (
-                <li key={f.label}>
-                  <strong>{f.label}:</strong> {f.value}
-                </li>
-              ))}
-          </ul>,
+          <p className="nhsuk-body-m" style={{ margin: 0 }}>
+            {commercial.healthstore_role}
+          </p>,
         )}
     </PdpShareRegion>
   )
