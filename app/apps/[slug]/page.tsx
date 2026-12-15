@@ -1,4 +1,4 @@
-import { getAllAppsUnfiltered, getAppBySlug, getCommissionerFacingFunding } from '@/lib/data'
+import { getAllAppsUnfiltered, getAppBySlug } from '@/lib/data'
 import { getCommissioningSnapshot } from '@/lib/commissioningSnapshot'
 import { getDeploymentRegister } from '@/lib/deploymentRegister'
 import { splitPdpEvidence } from '@/lib/pdpEvidence'
@@ -27,7 +27,6 @@ import {
   TechnicalIntegrationTable,
   CommercialModelAndCostSection,
   IndicativeFinancialContextSection,
-  RelatedFundingSection,
   hasWhatItTakesContent,
   shouldShowImpactSection,
 } from '@/components/AppDetailSections'
@@ -73,7 +72,6 @@ export default async function AppPage({
   const heroProposition =
     (showNarrativeSpine && narrative.decision_summary?.one_line_proposition) || app.one_line_value_proposition
 
-  const linkedFundingIds = app.linked_funding_ids ?? app.funding_ids ?? []
   const showIndicativeFinancialInTab = !(showNarrativeSpine && (app.condition_tags?.includes('copd') ?? false))
   const showCommercialTab = !showNarrativeSpine || showIndicativeFinancialInTab
   const commissioningCards = getCommissioningSnapshot(
@@ -114,7 +112,7 @@ export default async function AppPage({
     narrative: showNarrativeSpine ? narrative : null,
     showNarrativeSpine,
     showLocalValue,
-    hasLinkedFunding: linkedFundingIds.length > 0,
+    hasLinkedFunding: false,
   })
 
   const hasPdpAlerts =
@@ -286,17 +284,6 @@ export default async function AppPage({
             description="Expected benefits, tariff, provider income and ROI considerations for local modelling."
           >
             <IndicativeFinancialContextSection app={app} />
-          </PdpSection>
-          )}
-
-          {!showNarrativeSpine && getCommissionerFacingFunding(linkedFundingIds).length > 0 && (
-          <PdpSection
-            id="related-funding"
-            shareKey="related-funding"
-            title="Related funding opportunities"
-            description="Cash or adoption support for commissioners — not supplier R&D or NICE reporting obligations (see NICE guidance)."
-          >
-            <RelatedFundingSection fundingIds={linkedFundingIds} />
           </PdpSection>
           )}
         </>

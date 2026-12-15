@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       { source: "/DS/Report-v:slug", destination: "/DS/Audits/Report-v:slug/index.html", permanent: true },
       { source: "/DS/Report-v:slug/", destination: "/DS/Audits/Report-v:slug/index.html", permanent: true },
       { source: "/DS/Report-v:slug/index.html", destination: "/DS/Audits/Report-v:slug/index.html", permanent: true },
+      // Funding index is off for now — may come back later.
+      { source: "/funding", destination: "/", permanent: false },
+      { source: "/funding-index", destination: "/", permanent: false },
+      { source: "/funding-index/:path*", destination: "/", permanent: false },
     ];
   },
 };

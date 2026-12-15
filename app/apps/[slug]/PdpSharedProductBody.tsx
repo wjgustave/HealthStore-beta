@@ -12,7 +12,6 @@ import {
   TechnicalIntegrationTable,
   CommercialModelAndCostSection,
   IndicativeFinancialContextSection,
-  RelatedFundingSection,
   hasWhatItTakesContent,
   shouldShowImpactSection,
   shouldShowDemoAccess,
@@ -20,7 +19,6 @@ import {
 import { PdpCommissioningSnapshot } from '@/components/PdpCommissioningSnapshot'
 import { PdpReadOnlySection } from '@/components/PdpReadOnlySection'
 import { getCommissioningSnapshot } from '@/lib/commissioningSnapshot'
-import { getCommissionerFacingFunding } from '@/lib/data'
 import { getDeploymentRegister } from '@/lib/deploymentRegister'
 import { getProductNarrative } from '@/lib/content/productNarratives'
 import { splitPdpEvidence } from '@/lib/pdpEvidence'
@@ -55,8 +53,6 @@ export default function PdpSharedProductBody({
   const showClinicalEvidenceSection =
     evidenceForTab.length > 0 || (!showNarrativeSpine && evidenceSplit.publications.length === 0)
 
-  const linkedFundingIds = app.linked_funding_ids ?? app.funding_ids ?? []
-  const commissionerFunding = getCommissionerFacingFunding(linkedFundingIds)
   const commissioningCards = getCommissioningSnapshot(app)
 
   return (
@@ -341,16 +337,6 @@ export default function PdpSharedProductBody({
               description="Expected benefits, tariff, provider income and ROI considerations for local modelling."
             >
               <IndicativeFinancialContextSection app={app} />
-            </PdpReadOnlySection>
-          ) : null}
-
-          {a.has('related-funding') && commissionerFunding.length > 0 ? (
-            <PdpReadOnlySection
-              id="related-funding"
-              title="Related funding opportunities"
-              description="Cash or adoption support for commissioners — not supplier R&D or NICE reporting obligations (see NICE guidance)."
-            >
-              <RelatedFundingSection fundingIds={linkedFundingIds} />
             </PdpReadOnlySection>
           ) : null}
         </div>

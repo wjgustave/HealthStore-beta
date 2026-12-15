@@ -1,6 +1,6 @@
 import { permanentRedirect } from 'next/navigation'
 
-/** Legacy `/funding-index` — redirects to `/funding`. */
-export default function FundingIndexLegacyRedirect() {
-  permanentRedirect('/funding')
+/** Legacy `/funding-index` — funding index is off for now. */
+export default function FundingIndexRedirect() {
+  permanentRedirect('/')
 }

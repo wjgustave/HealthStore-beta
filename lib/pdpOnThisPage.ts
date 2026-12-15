@@ -22,7 +22,7 @@ export function buildPdpOnThisPageLinks(input: {
   /** Commissioner context — needed to resolve the projected-impact area label. */
   context?: CommissionerContext
 }): PdpOnThisPageLink[] {
-  const { app, narrative, showNarrativeSpine, showLocalValue, hasLinkedFunding, context } = input
+  const { app, narrative, showNarrativeSpine, showLocalValue, context } = input
   const links: PdpOnThisPageLink[] = []
 
   // Labels come from the same title source as the rendered sections, so editing a
@@ -89,9 +89,6 @@ export function buildPdpOnThisPageLinks(input: {
   }
   if (!showNarrativeSpine) {
     links.push({ id: 'commercial-model', label: 'Commercial model and cost' })
-  }
-  if (!showNarrativeSpine && hasLinkedFunding) {
-    links.push({ id: 'related-funding', label: 'Related funding' })
   }
   if (!showNarrativeSpine) {
     links.push({ id: 'nhs-integrations', label: 'NHS integrations' })
