@@ -66,12 +66,6 @@ export default function PdpNhsExperience({ app }: { app: any }) {
           <h3 className="hs-font-bold mb-1" style={{ fontSize: 'var(--text-card-title-sm)', color: 'var(--text-secondary)' }}>
             Case studies and evaluations
           </h3>
-          <p className="hs-text-caption mb-0 p-2 rounded" style={{ background: '#E6F0FB', color: '#003087', lineHeight: 1.5 }}>
-            <strong>Commissioner note:</strong>{' '}
-            Case studies and service evaluations are illustrative local reports and may not meet the same
-            standard as peer-reviewed trials. See the formal record in the{' '}
-            <a href="#assurance" className="hs-font-bold underline" style={{ color: '#003087' }}>Assurance and evidence</a> section.
-          </p>
           <CaseStudyCards caseStudies={caseStudies} />
         </div>
       )}
