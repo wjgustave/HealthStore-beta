@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "archive/**",
+    // macOS Finder duplicates, as in .gitignore
+    "**/* 2.*",
   ]),
 ]);
 
