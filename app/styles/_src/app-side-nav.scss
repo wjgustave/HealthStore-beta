@@ -1,0 +1,67 @@
+// Side navigation for Guidance and resources. Provenance: Bespoke.
+//
+// Neither nhsuk-frontend nor govuk-frontend publishes a side navigation. This
+// follows the NHS service manual's own `app-side-nav`
+// (https://service-manual.nhs.uk/design-system), using nhsuk-frontend's Sass
+// tokens and mixins only. It emits no nhsuk-* rules.
+//
+// Registered in docs/component-decision-log.md (C-12) and in the gap register in
+// docs/NHS_DESIGN_SYSTEM_MIGRATION.md.
+
+$nhsuk-font: "Frutiger";
+$nhsuk-include-font-face: false;
+
+@import "core/settings/all";
+@import "core/tools/all";
+
+.app-side-nav {
+  @include nhsuk-responsive-margin(6, "bottom");
+}
+
+// The NHS grid only goes side by side from desktop, so the two copies swap there.
+.app-side-nav--from-desktop {
+  @include mq($until: desktop) {
+    display: none;
+  }
+}
+
+.app-side-nav--until-desktop {
+  @include mq($from: desktop) {
+    display: none;
+  }
+}
+
+.app-side-nav__heading {
+  margin-top: 0;
+  margin-bottom: nhsuk-spacing(2) + nhsuk-spacing(1);
+  padding-top: nhsuk-spacing(1);
+  color: $nhsuk-secondary-text-color;
+  @include nhsuk-font(19, $weight: bold, $line-height: 1.25);
+}
+
+.app-side-nav__list {
+  @include nhsuk-responsive-margin(4, "bottom");
+  @include nhsuk-font(16, $line-height: 1.3);
+}
+
+.app-side-nav__item {
+  margin-bottom: 0;
+  padding-top: nhsuk-spacing(1);
+  padding-bottom: nhsuk-spacing(1);
+}
+
+// The bar sits in the gutter, so the current link lines up with the others.
+.app-side-nav__item--current {
+  margin-left: -(nhsuk-spacing(2) + nhsuk-spacing(1));
+  padding-left: nhsuk-spacing(2);
+  border-left: nhsuk-spacing(1) solid $color_nhsuk-blue;
+}
+
+.app-side-nav__link {
+  @include nhsuk-link-style-default;
+  @include nhsuk-link-style-no-visited-state;
+}
+
+.app-side-nav__item--current .app-side-nav__link {
+  @include nhsuk-typography-weight-bold;
+}

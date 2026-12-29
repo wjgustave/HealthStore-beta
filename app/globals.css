@@ -10,6 +10,7 @@
 @import "./styles/nhsuk-theme.generated.css" layer(nhs);
 @import "./styles/nhsuk-v10-gaps.generated.css" layer(nhs); /* NHS v10-only components (File upload) */
 @import "./styles/govuk-gaps.generated.css" layer(govuk);
+@import "./styles/app-side-nav.generated.css" layer(components); /* Bespoke side navigation (C-12) */
 
 @source "../app/**/*.tsx";
 @source "../components/**/*.tsx";
