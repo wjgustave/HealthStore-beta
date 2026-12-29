@@ -12,6 +12,7 @@ import { PdpSectionHeadingProvider } from '@/components/PdpSection'
 import { ConditionSupervisionLine } from '@/components/Badges'
 import { SuppliedByLine } from '@/components/product/SuppliedByLine'
 import { Pagination } from '@/components/nhsuk/Pagination'
+import { NotificationBanner } from '@/components/nhsuk/NotificationBanner'
 import PdpProblem from '@/components/product/PdpProblem'
 import PdpHowItHelps from '@/components/product/PdpHowItHelps'
 import PdpLocalValue from '@/components/product/PdpLocalValue'
@@ -65,16 +66,24 @@ export default function PdpSectionPage({ model, current }: { model: PdpPageModel
       ]}
     >
       {isFirstPage ? (
-        <PdpShareRegion
-          shareKey="hero"
-          label="Product summary"
-          description="Supplier, conditions, supervision model and what the product is."
-        >
-          <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
-          <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
-          <SuppliedByLine app={app} />
-          {heroProposition ? <p>{heroProposition}</p> : null}
-        </PdpShareRegion>
+        <>
+          {/* NHS: banner sits below breadcrumbs and before the H1. */}
+          {narrative.regulatory_position?.assurance_banner_reason ? (
+            <NotificationBanner text="This DTx currently has pending or out of date assurance criteria.">
+              <p>{narrative.regulatory_position.assurance_banner_reason}</p>
+            </NotificationBanner>
+          ) : null}
+          <PdpShareRegion
+            shareKey="hero"
+            label="Product summary"
+            description="Supplier, conditions, supervision model and what the product is."
+          >
+            <h1 className="nhsuk-heading-xl">{app.app_name}</h1>
+            <ConditionSupervisionLine tags={app.condition_tags} model={app.supervision_model} />
+            <SuppliedByLine app={app} />
+            {heroProposition ? <p>{heroProposition}</p> : null}
+          </PdpShareRegion>
+        </>
       ) : !h1SectionId ? (
         <>
           <h1 className="nhsuk-heading-xl">{current.label}</h1>

@@ -146,6 +146,17 @@ export interface ProductNarrative {
       /** Brand/trade name as registered on PARD, e.g. "Luscii Vitals" */
       registered_name: string
     }
+    /**
+     * Yellow tag under the device class (above the MHRA link) when classification
+     * is not yet confirmed — e.g. "Assessment pending. Expected May 2027"
+     */
+    device_class_pending_note?: string
+    /**
+     * When set, the product page shows a yellow notification banner. The fixed
+     * heading warns that assurance criteria are pending or out of date; this
+     * string is the specific reason under it.
+     */
+    assurance_banner_reason?: string
     /** DTAC — form complete and evidence provided. */
     dtac_complete?: boolean
   }

@@ -117,6 +117,8 @@ export const LUSCII_NARRATIVE: ProductNarrative = {
     assurance_speed_note: ASSURANCE_SUPPORT_NOTE,
     nice: { ...NICE_HTG736 },
     mhra_pard: { url: 'https://pard.mhra.gov.uk/manufacturer-details/31696', registered_name: 'Luscii Vitals' },
+    device_class_pending_note: 'Assessment pending. Expected May 2027',
+    assurance_banner_reason: 'Medical device class assessment pending',
     dtac_complete: true,
   },
   // DTAC-ordered assurance pack — see docs/assurance-feedback-before-after.md.
@@ -270,6 +272,8 @@ export const MYCOPD_NARRATIVE: ProductNarrative = {
     assurance_speed_note: ASSURANCE_SUPPORT_NOTE,
     nice: { ...NICE_HTG736 },
     mhra_pard: { ...MY_MHEALTH_PARD },
+    device_class_pending_note: 'Assessment pending. Expected May 2027',
+    assurance_banner_reason: 'Medical device class assessment pending',
     dtac_complete: true,
   },
   // DTAC-ordered assurance pack — see docs/assurance-feedback-before-after.md.

@@ -58,6 +58,11 @@ export function buildRegulatoryFacts(narrative: ProductNarrative, app?: App): Re
       value: (
         <>
           <span className="nhsuk-u-display-block">{reg.device_class}</span>
+          {reg.device_class_pending_note ? (
+            <span className="nhsuk-u-display-block nhsuk-u-margin-top-1 nhsuk-u-margin-bottom-1">
+              <Tag text={reg.device_class_pending_note} colour="yellow" />
+            </span>
+          ) : null}
           {reg.mhra_pard && (
             <a href={reg.mhra_pard.url} target="_blank" rel="noopener noreferrer" className="nhsuk-link">
               MHRA PARD record
