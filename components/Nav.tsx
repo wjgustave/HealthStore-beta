@@ -174,7 +174,7 @@ export default function Nav({
     {
       id: 'resources',
       href: '/resources',
-      label: 'Resource library',
+      label: 'Guidance and resources',
       active: path === '/resources' || path.startsWith('/resources/'),
     },
   ]
