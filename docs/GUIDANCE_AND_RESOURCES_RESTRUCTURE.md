@@ -1,0 +1,51 @@
+# Guidance and resources: restructure record
+
+29 December 2026. Branch `guidance-and-resources-restructure`, from `nhs_ds`.
+
+The resource library at `/resources` is now "Guidance and resources": a first page, 6 groups and 14 pages. Wording comes from `NHS HealthStore resource library.docx` (the copy with the "Additional content" section).
+
+This branch has no `docs/migration/RECORD.md`, so this file is the record. Component exceptions are in `component-decision-log.md` (C-12) and the gap register in `NHS_DESIGN_SYSTEM_MIGRATION.md`.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Groups, page names, slugs, titles | `lib/guidanceLibrary.ts` |
+| Page layout and side navigation | `components/resources/GuidancePage.tsx`, `GuidanceSideNav.tsx` |
+| Content | `app/resources/<slug>/page.tsx` |
+| Redirects from old URLs | `next.config.ts` |
+| Removed pages and dropped content | `archive/2026-12-resource-library/INDEX.md` |
+
+## Content changes
+
+- Added the six pieces from "Additional content".
+- Dropped "Clinician onboarding guidance", "For patients" and "For suppliers". All are archived.
+- "North Lincolnshire" is now "North East Lincolnshire" in "Assessing a patient's digital capabilities".
+- "How to escalate…" and "If a patient does not have the NHS App installed" are headings. The missing bracket in the first is closed.
+
+## Live wording that differed from the file
+
+The live pages added "(opens in a new tab)" to 5 links. The file does not have it, so it is gone and the links open in the same tab:
+
+- "Read more from The King's Fund…" (Embedding digital therapeutics)
+- "The King's Fund…", twice (Overcoming barriers)
+- "Good Things Foundation" and "Digital Poverty Alliance" (Utilising local partners)
+
+Everything else matched.
+
+## Open decisions
+
+| Decision | Default applied |
+| --- | --- |
+| "Fallbacks and non-digital routes" has no content | Heading and placeholder line kept as in the file |
+| The two example workflows have no diagrams | Shown as on the live page: heading and sentence only |
+| Home page calls the library "Deployment toolkit" | Wording kept. The link went to `#` and now goes to `/resources` |
+| Page slugs | Page name in kebab case |
+| Old section pages and "Clinician onboarding guidance" have no new page | Redirect to `/resources` |
+| `/resources/case-studies` (hidden page, linked from the home page component) | Redirects to "Case studies and best practice" instead of `/resources` |
+| Side navigation on small screens | Inside an NHS Details component, "All guidance and resources" |
+
+## Headings that nearly repeat the page name
+
+- "Overcoming barriers to using digital therapeutics (DTx)"
+- "If a patient chooses not to use a digital therapeutic (DTx)"
