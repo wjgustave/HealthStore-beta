@@ -2,12 +2,15 @@
  * Structure of the "Guidance and resources" library.
  *
  * Single source for the side navigation, the first page, page titles and
- * breadcrumbs. Groups are sub-headings only: they are not links and have no page.
+ * breadcrumbs. Each group has a landing page, but its name is not a link in the
+ * side navigation or on the first page.
  */
 
 export const GUIDANCE_LIBRARY = { title: 'Guidance and resources', href: '/resources' } as const
 
 export type GuidanceGroup = {
+  /** The group's landing page. */
+  slug: string
   title: string
   /** Shown under the group heading on the first page. */
   description: string
@@ -16,6 +19,7 @@ export type GuidanceGroup = {
 
 export const GUIDANCE_GROUPS = [
   {
+    slug: 'about-digital-therapeutics-and-nhs-healthstore',
     title: 'About digital therapeutics and NHS HealthStore',
     description:
       'Find out what NHS HealthStore is, how it works, why the NHS is using digital therapeutics and the evidence for them.',
@@ -30,6 +34,7 @@ export const GUIDANCE_GROUPS = [
     ],
   },
   {
+    slug: 'set-up-digital-therapeutics-in-your-service',
     title: 'Set up digital therapeutics in your service',
     description:
       'See what to put in place before you start, including the pathway, governance and Ardens templates.',
@@ -39,6 +44,7 @@ export const GUIDANCE_GROUPS = [
     ],
   },
   {
+    slug: 'prescribe-a-digital-therapeutic-to-a-patient',
     title: 'Prescribe a digital therapeutic to a patient',
     description:
       'Learn how to identify suitable patients, what to say when you introduce a digital therapeutic, and what happens after you prescribe it.',
@@ -52,6 +58,7 @@ export const GUIDANCE_GROUPS = [
     ],
   },
   {
+    slug: 'help-patients-get-started',
     title: 'Help patients get started',
     description:
       'Get help supporting patients who are less confident with technology, or who do not have the NHS App or a smartphone.',
@@ -67,6 +74,7 @@ export const GUIDANCE_GROUPS = [
     ],
   },
   {
+    slug: 'follow-up-and-long-term-management',
     title: 'Follow-up and long-term management',
     description:
       "Check who holds clinical responsibility and what to do if a patient's condition gets worse. You can also see what happens if a patient chooses not to use a digital therapeutic.",
@@ -79,6 +87,7 @@ export const GUIDANCE_GROUPS = [
     ],
   },
   {
+    slug: 'case-studies',
     title: 'Case studies',
     description:
       'Read how Roxton Practice, Airedale NHS Foundation Trust and Cornwall and Scilly Integrated Care Board put digital therapeutics into practice.',
@@ -86,7 +95,10 @@ export const GUIDANCE_GROUPS = [
   },
 ] as const satisfies readonly GuidanceGroup[]
 
-export type GuidanceSlug = (typeof GUIDANCE_GROUPS)[number]['pages'][number]['slug']
+type Group = (typeof GUIDANCE_GROUPS)[number]
+
+/** Every page below the first page: the group landing pages and the pages in each group. */
+export type GuidanceSlug = Group['slug'] | Group['pages'][number]['slug']
 
 export function guidanceHref(slug: GuidanceSlug): string {
   return `${GUIDANCE_LIBRARY.href}/${slug}`
@@ -94,6 +106,7 @@ export function guidanceHref(slug: GuidanceSlug): string {
 
 export function guidanceTitle(slug: GuidanceSlug): string {
   for (const group of GUIDANCE_GROUPS) {
+    if (group.slug === slug) return group.title
     for (const page of group.pages) if (page.slug === slug) return page.title
   }
   throw new Error(`Unknown guidance page: ${slug}`)

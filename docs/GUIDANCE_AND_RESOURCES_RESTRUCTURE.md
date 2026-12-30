@@ -2,7 +2,7 @@
 
 29 December 2026. Branch `guidance-and-resources-restructure`, from `nhs_ds`.
 
-The resource library at `/resources` is now "Guidance and resources": a first page, 6 groups and 14 pages. Wording comes from `NHS HealthStore resource library.docx` (the copy with the "Additional content" section).
+The resource library at `/resources` is now "Guidance and resources": a first page, 6 groups (each with a landing page) and 14 pages. Wording comes from `NHS HealthStore resource library.docx` (the copy with the "Additional content" section).
 
 This branch has no `docs/migration/RECORD.md`, so this file is the record. Component exceptions are in `component-decision-log.md` (C-12) and the gap register in `NHS_DESIGN_SYSTEM_MIGRATION.md`.
 
@@ -42,13 +42,15 @@ Everything else matched.
 | Home page calls the library "Deployment toolkit" | Wording kept. The link went to `#` and now goes to `/resources` |
 | Page slugs | Page name in kebab case |
 | Old section pages and "Clinician onboarding guidance" have no new page | Redirect to `/resources` |
-| `/resources/case-studies` (hidden page, linked from the home page component) | Redirects to "Case studies and best practice" instead of `/resources` |
+| `/resources/case-studies` (hidden page, linked from the home page component) | Redirected to "Case studies and best practice" at first. Now the "Case studies" landing page (see "Changes since") |
 | Side navigation on small screens | Inside an NHS Details component, "All guidance and resources" |
 
 ## Changes since
 
 - 30 December 2026: the side navigation now matches the product pages' one, at the owner's request. It first copied the NHS service manual's `app-side-nav`. The page also uses the product pages' two-column layout, with text held to the NHS reading width.
 - 30 December 2026: side navigation headings, on guidance and product pages, use the NHS service manual's side navigation heading colour (`--text-muted`, `#4c6272`).
+- 30 December 2026: each of the 6 groups has a landing page, at the owner's request. This replaces the original rule that groups have none. Slugs are the group name in kebab case. Nothing links to the landing pages yet: group names are still plain sub-headings in the side navigation and on the first page.
+- 30 December 2026: `/resources/case-studies` is now the "Case studies" landing page. It no longer redirects to "Case studies and best practice".
 
 ## Headings that nearly repeat the page name
 
