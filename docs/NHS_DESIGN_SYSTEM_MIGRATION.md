@@ -81,7 +81,7 @@ Built to NHS principles, annotated "Bespoke" in `public/DS`, each with a backlog
 | Dashboard bento (`DashboardV4`, `WidgetShell`, widgets) | Product-specific composition | NHS Card-based tiles, NHS spacing scale |
 | AI advisor drawer (`AiAdvisorPanel`, `ChatInput`, …) | Product-specific | NHS surfaces, focus management, NHS form inputs |
 | Loading skeletons | No DS equivalent | NHS grey-4 shimmer, `prefers-reduced-motion` aware, `aria-busy` |
-| `resources/GuidanceSideNav.tsx` (`app/styles/_src/app-side-nav.scss`) | No side navigation in NHS or GOV.UK packages | Markup and styles from the NHS service manual's `app-side-nav`; `nhsuk-frontend` Sass tokens and mixins only, no custom values; `aria-current="page"`; NHS Details below desktop |
+| `resources/GuidanceSideNav.tsx` | No side navigation in NHS or GOV.UK packages | Same styles as the product side navigation (`PdpOnThisPage`, `hs-on-this-page`); `aria-current="page"`; NHS Details below 1024px |
 | `HealthIcons.tsx` condition glyphs | Domain SVGs | Decorative `aria-hidden`, NHS sizing |
 
 ## Delivery status (iteration 1)

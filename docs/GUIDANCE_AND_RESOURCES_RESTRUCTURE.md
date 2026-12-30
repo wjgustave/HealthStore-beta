@@ -45,6 +45,10 @@ Everything else matched.
 | `/resources/case-studies` (hidden page, linked from the home page component) | Redirects to "Case studies and best practice" instead of `/resources` |
 | Side navigation on small screens | Inside an NHS Details component, "All guidance and resources" |
 
+## Changes since
+
+- 30 December 2026: the side navigation now matches the product pages' one, at the owner's request. It first copied the NHS service manual's `app-side-nav`. The page also uses the product pages' two-column layout, with text held to the NHS reading width.
+
 ## Headings that nearly repeat the page name
 
 - "Overcoming barriers to using digital therapeutics (DTx)"

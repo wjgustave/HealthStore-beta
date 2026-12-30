@@ -11,12 +11,10 @@ export function GuidancePage({ slug, children }: { slug?: GuidanceSlug; children
   return (
     <div className="hs-page">
       <PageBreadcrumb items={[...parents, { label: title }]} />
-      <div className="nhsuk-grid-row">
-        <div className="nhsuk-grid-column-one-third">
-          <GuidanceSideNav current={slug} />
-        </div>
-        <div className="nhsuk-grid-column-two-thirds">
-          <article>
+      <div className="hs-pdp-with-sidebar">
+        <GuidanceSideNav current={slug} />
+        <div className="hs-pdp-with-sidebar__main">
+          <article className="nhsuk-u-reading-width">
             <h1 className="nhsuk-heading-xl">{title}</h1>
             {children}
           </article>

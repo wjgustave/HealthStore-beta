@@ -10,7 +10,6 @@
 @import "./styles/nhsuk-theme.generated.css" layer(nhs);
 @import "./styles/nhsuk-v10-gaps.generated.css" layer(nhs); /* NHS v10-only components (File upload) */
 @import "./styles/govuk-gaps.generated.css" layer(govuk);
-@import "./styles/app-side-nav.generated.css" layer(components); /* Bespoke side navigation (C-12) */
 
 @source "../app/**/*.tsx";
 @source "../components/**/*.tsx";
@@ -1035,6 +1034,29 @@
 }
 .hs-pdp-with-sidebar__main {
   min-width: 0;
+}
+
+/*
+ * Guidance and resources side navigation: the product side nav styles above, in
+ * groups. Not sticky, unlike the product one: the list is taller than most
+ * screens, so its last links would be cut off.
+ */
+.hs-guidance-nav__group + .hs-guidance-nav__group {
+  margin-top: var(--space-4);
+}
+.hs-guidance-nav__group .hs-on-this-page__title {
+  line-height: inherit;
+}
+.hs-guidance-nav__full {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hs-guidance-nav__full {
+    display: block;
+  }
+  .hs-guidance-nav__compact {
+    display: none;
+  }
 }
 
 /**

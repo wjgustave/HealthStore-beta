@@ -23,3 +23,4 @@ This content is not on the new site. Bring it back from these files.
 | `app/resources/*/section.ts` | removed | groups in `lib/guidanceLibrary.ts` |
 | `app/resources/*/*/page.tsx` (22 articles) | moved | 21 are now on the 14 new pages, 1 was dropped. See the redirects in `next.config.ts` |
 | `components/resources/GuidanceArticle.tsx` | replaced | `components/resources/GuidancePage.tsx` and `DoDontList.tsx` |
+| `app/styles/_src/app-side-nav.scss` | replaced on 30 December 2026 | the product side navigation styles, `hs-on-this-page` in `app/globals.css` |
