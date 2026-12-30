@@ -9,7 +9,7 @@ import {
   type GuidanceSlug,
 } from '@/lib/guidanceLibrary'
 
-/** Layout for every page in Guidance and resources. Omit `slug` on the first page. */
+/** Layout for every page in Guidance and resources, matching the product pages (`PdpFrame`). Omit `slug` on the first page. */
 export function GuidancePage({ slug, children }: { slug?: GuidanceSlug; children: ReactNode }) {
   const title = slug ? guidanceTitle(slug) : GUIDANCE_LIBRARY.title
   const group = slug ? guidanceGroup(slug) : undefined
@@ -19,12 +19,14 @@ export function GuidancePage({ slug, children }: { slug?: GuidanceSlug; children
   ]
 
   return (
-    <div className="hs-page">
+    <div className="nhsuk-width-container">
       <PageBreadcrumb items={[...parents, { label: title }]} />
-      <div className="hs-pdp-with-sidebar">
-        <GuidanceSideNav current={slug} />
-        <div className="hs-pdp-with-sidebar__main">
-          <article className="nhsuk-u-reading-width">
+      <div className="nhsuk-main-wrapper nhsuk-main-wrapper--s">
+        <div className="nhsuk-grid-row">
+          <aside className="nhsuk-grid-column-one-third hs-pdp-aside">
+            <GuidanceSideNav current={slug} />
+          </aside>
+          <article className="nhsuk-grid-column-two-thirds hs-pdp-main">
             <h1 className="nhsuk-heading-xl">{title}</h1>
             {children}
           </article>

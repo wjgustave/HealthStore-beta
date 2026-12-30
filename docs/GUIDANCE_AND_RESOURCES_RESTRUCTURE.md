@@ -4,7 +4,7 @@
 
 The resource library at `/resources` is now "Guidance and resources": a first page, 6 groups (each with a landing page) and 14 pages. Wording comes from `NHS HealthStore resource library.docx` (the copy with the "Additional content" section).
 
-This branch has no `docs/migration/RECORD.md`, so this file is the record. Component exceptions are in `component-decision-log.md` (C-15) and the gap register in `NHS_DESIGN_SYSTEM_MIGRATION.md`.
+This branch has no `docs/migration/RECORD.md`, so this file is the record. On `main` the section uses NHS components only, so it has no entry in the component decision log.
 
 ## Where things are
 
@@ -47,8 +47,9 @@ Everything else matched.
 
 ## Changes since
 
-- 30 December 2026: the side navigation was matched to the product pages' one on the `nhs_ds` branch, at the owner's request. On `main` the product pages use the NHS Contents list, so here the styles belong to this section only. It first copied the NHS service manual's `app-side-nav`. The page uses a two-column layout, with text held to the NHS reading width.
-- 30 December 2026: side navigation headings use the NHS service manual's side navigation heading colour (`--text-muted`, `#4c6272`).
+- 30 December 2026: the side navigation was matched to the product pages' one on the `nhs_ds` branch, at the owner's request. On `main` the product pages use the NHS Contents list (see the next entry). It first copied the NHS service manual's `app-side-nav`. The page uses a two-column layout, with text held to the NHS reading width.
+- 30 December 2026, `main` only: the side navigation is now the NHS Contents list on the NHS one-third and two-thirds grid, the same as the product pages on `main`. The current page is bold text, not a link. The list has no visible heading, and shows above the content on small screens instead of inside a Details component. The `nhs_ds` branch keeps the earlier design.
+- 30 December 2026: on `nhs_ds`, side navigation headings use the NHS service manual's side navigation heading colour (`--text-muted`, `#4c6272`).
 - 30 December 2026: each of the 6 groups has a landing page, at the owner's request. This replaces the original rule that groups have none. The trial below gives them short slugs and links them.
 
 ## Trial: two-level side navigation
