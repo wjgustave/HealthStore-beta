@@ -39,7 +39,7 @@ Everything else matched.
 | --- | --- |
 | "Fallbacks and non-digital routes" has no content | Heading and placeholder line kept as in the file |
 | The two example workflows have no diagrams | Shown as on the live page: heading and sentence only |
-| Home page calls the library "Deployment toolkit" | Wording kept. The link went to `#` and now goes to `/resources` |
+| Home page called the library "Deployment toolkit" | Link text changed to "Guidance and resources" on 30 December 2026. The link went to `#` and now goes to `/resources` |
 | Page slugs | Page name in kebab case |
 | Old section pages and "Clinician onboarding guidance" have no new page | Redirect to `/resources` |
 | `/resources/case-studies` (hidden page, linked from the home page component) | Redirects to "Case studies and best practice" instead of `/resources` |
