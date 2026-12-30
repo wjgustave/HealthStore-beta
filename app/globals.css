@@ -1049,6 +1049,81 @@
   width: 100%;
   margin-top: 0.75rem;
 }
+/*
+ * Guidance and resources side navigation and two-column layout (C-15).
+ * From 1024px the full list shows; below that it sits in an NHS Details component.
+ */
+.hs-on-this-page {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: #f0f4f5;
+}
+.hs-on-this-page__title {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.hs-on-this-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-on-this-page__link {
+  display: block;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 5px solid transparent;
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--nhs-blue);
+  text-decoration: none;
+}
+.hs-on-this-page__link:hover {
+  text-decoration: underline;
+}
+.hs-on-this-page__link--active {
+  font-weight: 700;
+  border-left-color: var(--nhs-blue);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.hs-on-this-page__link--active:hover {
+  text-decoration: underline;
+}
+.hs-pdp-with-sidebar {
+  display: grid;
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .hs-pdp-with-sidebar {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
+.hs-pdp-with-sidebar__main {
+  min-width: 0;
+}
+
+.hs-guidance-nav__full .hs-on-this-page__title {
+  line-height: inherit;
+}
+.hs-guidance-nav__full {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hs-guidance-nav__full {
+    display: block;
+  }
+  .hs-guidance-nav__compact {
+    display: none;
+  }
+}
+
 /**
  * PDP page layout — official NHS grid: contents list (`.nhsuk-contents-list`)
  * in a one-third column, page content in a two-thirds column. The contents

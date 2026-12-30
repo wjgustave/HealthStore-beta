@@ -37,7 +37,7 @@ const HOW_IT_WORKS = [
         Eligible cohorts, coverage gaps, admission volumes and modelled impact ranges — all sourced and dated.
         {/* NHS action link [Provenance: NHS — service-manual.nhs.uk/design-system/components/action-link] */}
         <span className="block mt-3">
-          <Link className="nhsuk-action-link__link" href="#">
+          <Link className="nhsuk-action-link__link" href="/resources">
             <svg
               className="nhsuk-icon nhsuk-icon__arrow-right-circle"
               xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +49,7 @@ const HOW_IT_WORKS = [
             >
               <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
             </svg>
-            <span className="nhsuk-action-link__text">Deployment toolkit</span>
+            <span className="nhsuk-action-link__text">Guidance and resources</span>
           </Link>
         </span>
       </>
