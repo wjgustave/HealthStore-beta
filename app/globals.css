@@ -1037,14 +1037,10 @@
 }
 
 /*
- * Guidance and resources side navigation: the product side nav styles above, in
- * groups. Not sticky, unlike the product one: the list is taller than most
- * screens, so its last links would be cut off.
+ * Guidance and resources side navigation: the product side nav styles above.
+ * Not sticky, unlike the product one.
  */
-.hs-guidance-nav__group + .hs-guidance-nav__group {
-  margin-top: var(--space-4);
-}
-.hs-guidance-nav__group .hs-on-this-page__title {
+.hs-guidance-nav__full .hs-on-this-page__title {
   line-height: inherit;
 }
 .hs-guidance-nav__full {
