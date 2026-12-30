@@ -42,15 +42,44 @@ Everything else matched.
 | Home page calls the library "Deployment toolkit" | Wording kept. The link went to `#` and now goes to `/resources` |
 | Page slugs | Page name in kebab case |
 | Old section pages and "Clinician onboarding guidance" have no new page | Redirect to `/resources` |
-| `/resources/case-studies` (hidden page, linked from the home page component) | Redirected to "Case studies and best practice" at first. Now the "Case studies" landing page (see "Changes since") |
-| Side navigation on small screens | Inside an NHS Details component, "All guidance and resources" |
+| `/resources/case-studies` (hidden page, linked from the home page component) | Redirects to "Case studies and best practice" instead of `/resources` |
+| Side navigation on small screens | Inside an NHS Details component. Its summary is the navigation's label (see the trial below) |
 
 ## Changes since
 
 - 30 December 2026: the side navigation now matches the product pages' one, at the owner's request. It first copied the NHS service manual's `app-side-nav`. The page also uses the product pages' two-column layout, with text held to the NHS reading width.
 - 30 December 2026: side navigation headings, on guidance and product pages, use the NHS service manual's side navigation heading colour (`--text-muted`, `#4c6272`).
-- 30 December 2026: each of the 6 groups has a landing page, at the owner's request. This replaces the original rule that groups have none. Slugs are the group name in kebab case. Nothing links to the landing pages yet: group names are still plain sub-headings in the side navigation and on the first page.
-- 30 December 2026: `/resources/case-studies` is now the "Case studies" landing page. It no longer redirects to "Case studies and best practice".
+- 30 December 2026: each of the 6 groups has a landing page, at the owner's request. This replaces the original rule that groups have none. The trial below gives them short slugs and links them.
+
+## Trial: two-level side navigation
+
+30 December 2026. Branch `guidance-two-level-navigation`, from `guidance-and-resources-restructure`.
+
+- First page: the side navigation lists the 6 groups, each linking to its landing page.
+- Landing pages and content pages: the side navigation lists only the pages in that group.
+- The `nav` label is the group name, or "Guidance and resources" on the first page.
+- Content page breadcrumbs include the group, linking to its landing page.
+- The first page's body, the 14 content pages and their URLs are unchanged.
+
+| Group | Landing page |
+| --- | --- |
+| About digital therapeutics and NHS HealthStore | `/resources/about-digital-therapeutics` |
+| Set up digital therapeutics in your service | `/resources/set-up-your-service` |
+| Prescribe a digital therapeutic to a patient | `/resources/prescribe-to-a-patient` |
+| Help patients get started | `/resources/help-patients-get-started` |
+| Follow-up and long-term management | `/resources/follow-up` |
+| Case studies | `/resources/nhs-case-studies` |
+
+Defaults applied:
+
+| Decision | Default applied |
+| --- | --- |
+| Slug for "Case studies" | `nhs-case-studies`. `case-studies` already redirects to "Case studies and best practice" |
+| Group name above the links | Kept as a plain heading on landing and content pages. The first page has no heading |
+| Current page on a landing page | Nothing is marked, because the landing page is not in its own list |
+| Small screens | Details component kept. Its summary is the navigation's label |
+
+To go back to the single list, use `archive/2026-12-resource-library/components/resources/GuidanceSideNav.tsx` and restore the `hs-guidance-nav__group` styles from git.
 
 ## Headings that nearly repeat the page name
 
