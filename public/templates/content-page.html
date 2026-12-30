@@ -14,7 +14,7 @@
       <h1 class="ds-page-title">Content page</h1>
       <p class="ds-lede">
         The workhorse template: breadcrumb, extra-large title, lede, then stacked sections of prose or a list of links,
-        all in a two-thirds column. This is the page type the Back Office team will create most often.
+        all in a two-thirds column. Guidance pages add a contents list in a one-third column. This is the page type the Back Office team will create most often.
       </p>
     </div>
 
@@ -22,25 +22,27 @@
     <table class="ds-table">
       <thead><tr><th>Route</th><th>H1</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>/about</code></td><td>How the NHS HealthStore helps</td><td>Prose sections</td></tr>
+        <tr><td><code>/about</code></td><td>About</td><td>Prose sections and an NHS Do list for the benefits</td></tr>
         <tr><td><code>/cookies</code></td><td>Cookies</td><td>Denser legal prose plus a reset-consent control</td></tr>
-        <tr><td><code>/resources/guidance</code></td><td>Training and guidance</td><td>Section index: lede and a bullet list of articles</td></tr>
-        <tr><td><code>/resources/preparing-to-recommend</code></td><td>Preparing to recommend a DTx</td><td>Section index</td></tr>
-        <tr><td><code>/resources/prior-to-appointment</code></td><td>Prior to patient appointment</td><td>Section index</td></tr>
-        <tr><td><code>/resources/during-appointment</code></td><td>During the appointment</td><td>Section index</td></tr>
-        <tr><td><code>/resources/after-appointment</code></td><td>After a patient appointment</td><td>Section index</td></tr>
-        <tr><td><code>/resources/&hellip;/[article]</code></td><td><em>Article title</em></td><td>The articles linked from the section indexes. Breadcrumb includes the resource library and the parent section.</td></tr>
+        <tr><td><code>/resources</code></td><td>Guidance and resources</td><td>First page: a short introduction, then the six groups, each with a description and links to its pages. The contents list shows the groups</td></tr>
+        <tr><td><code>/resources/about-digital-therapeutics</code></td><td>About digital therapeutics and NHS HealthStore</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/set-up-your-service</code></td><td>Set up digital therapeutics in your service</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/prescribe-to-a-patient</code></td><td>Prescribe a digital therapeutic to a patient</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/help-patients-get-started</code></td><td>Help patients get started</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/follow-up</code></td><td>Follow-up and long-term management</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/nhs-case-studies</code></td><td>Case studies</td><td>Group landing page: short text, with the group&rsquo;s pages in the contents list</td></tr>
+        <tr><td><code>/resources/[page]</code></td><td><em>Page title</em></td><td>The 14 guidance pages. The breadcrumb includes Guidance and resources and the group.</td></tr>
       </tbody>
     </table>
-    <p>&ldquo;Long-term management of a DTx&rdquo; appears as a card on the resource library but has no page yet, so it is not in this list.</p>
 
     <h2>Structure and content regions</h2>
     <table class="ds-table">
       <thead><tr><th style="width:26%">Region</th><th>Content</th><th style="width:20%">Who edits</th></tr></thead>
       <tbody>
         <tr><td>Breadcrumb</td><td>Ancestors only (current page not shown), above the main area, derived from page position in the tree.</td><td><span class="badge badge-blue">Automatic</span></td></tr>
+        <tr><td>Contents list</td><td>Guidance pages only. NHS Contents list in the one-third column: the six groups on the first page, and the pages in the group everywhere else. The current page is bold.</td><td><span class="badge badge-blue">Automatic</span></td></tr>
         <tr><td>Page header</td><td>Extra-large title and NHS lede, in the two-thirds column.</td><td><span class="badge badge-green">CMS editor</span></td></tr>
-        <tr><td>Body</td><td>Stacked sections of rich text, or a bullet list of links on a section index. Headings step down from the page title (large, then medium).</td><td><span class="badge badge-green">CMS editor</span></td></tr>
+        <tr><td>Body</td><td>Stacked sections of rich text, with tables, images and NHS Do and Don&rsquo;t lists where needed. Headings step down from the page title (large, then medium).</td><td><span class="badge badge-green">CMS editor</span></td></tr>
         <tr><td>Inline functional widgets</td><td>For example the reset-consent button on Cookies. Rendered by site functionality, placed via a block.</td><td><span class="badge badge-amber">Developer block</span></td></tr>
       </tbody>
     </table>
