@@ -981,7 +981,7 @@
   margin-bottom: 0.5rem;
   font-size: var(--text-label);
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-muted);
 }
 .hs-on-this-page__list {
   display: flex;

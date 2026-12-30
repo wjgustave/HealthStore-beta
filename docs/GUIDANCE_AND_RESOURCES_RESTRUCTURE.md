@@ -48,6 +48,7 @@ Everything else matched.
 ## Changes since
 
 - 30 December 2026: the side navigation now matches the product pages' one, at the owner's request. It first copied the NHS service manual's `app-side-nav`. The page also uses the product pages' two-column layout, with text held to the NHS reading width.
+- 30 December 2026: side navigation headings, on guidance and product pages, use the NHS service manual's side navigation heading colour (`--text-muted`, `#4c6272`).
 
 ## Headings that nearly repeat the page name
 
